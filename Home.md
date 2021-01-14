@@ -28,7 +28,7 @@ The following functions are currently implemented and available to use from serv
 - creating recurring events.
 - setting / handling timezones and their offsets (by default the FC uses UTC times and dates).
 
-- Event handling for
+- Event handling for:
     - clicking an empty time spot in the calendar.
     - selecting a block of empty time spots in the calendar.
     - clicking an entry.
