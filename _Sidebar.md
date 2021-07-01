@@ -4,10 +4,10 @@
 ### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Functionality)
 ### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples)
 
-## FullCalendar Scheduler
-### License information
-### Functionality
-### Examples
+## [FullCalendar Scheduler](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler)
+### [License](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-License)
+### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Functionality)
+### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Examples)
 
 ## Known Issues
 
