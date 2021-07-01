@@ -9,6 +9,6 @@
 ### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Functionality)
 ### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Examples)
 
-## Known Issues
+## [Known Issues](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Known-Issues)
 
-## FAQ
+## [FAQ](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FAQ)
