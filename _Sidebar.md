@@ -1,6 +1,6 @@
-# Home
+## Home
 
-# FullCalendar
+## FullCalendar
 
-# FullCalendar Scheduler
+## FullCalendar Scheduler
 
