@@ -21,6 +21,6 @@ calendar.addResource(resource);
 
 // When we want to link an entry with a resource, we need to use ResourceEntry (a subclass of Entry)
 ResourceEntry entry = new ResourceEntry(null, title, start.atStartOfDay(), start.plusDays(days).atStartOfDay(), true, true, color, "Some description...");
-entry.setResource(resource);
+entry.assignResource(resource);
 calendar.addEntry(entry);
 ```
