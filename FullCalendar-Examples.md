@@ -61,3 +61,33 @@ calendar.addEntryClickedListener(event -> {
 	// ... show and editor
 });
 ```
+
+# Add, update or remove an entry
+
+```java
+// ... create a form and binder to provide editable components to the user
+
+HorizontalLayout buttons = new HorizontalLayout();
+Button buttonSave;
+if (newInstance) {
+    buttonSave = new Button("Create", e -> {
+        if (binder.validate().isOk()) {
+            // add the entry to the calendar instance
+            calendar.addEntry(entry);
+        }
+    });
+} else {
+    buttonSave = new Button("Save", e -> {
+        if (binder.validate().isOk()) {
+             // update an existing entry in the client side
+             calendar.updateEntry(entry);
+        }
+    });
+}       
+buttons.add(buttonSave);
+
+if (!newInstance) {
+    Button buttonRemove = new Button("Remove", e -> calendar.removeEntry(entry));
+    buttons.add(buttonRemove);
+}
+```
