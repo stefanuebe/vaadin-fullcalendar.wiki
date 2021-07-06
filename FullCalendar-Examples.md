@@ -1,4 +1,5 @@
 # Creating a basic instance and add an entry
+
 ```java
 // Create a new calendar instance and attach it to our layout
 FullCalendar calendar = FullCalendarBuilder.create().build();
@@ -14,6 +15,7 @@ calendar.addEntry(entry);
 ```
 
 # Show a dialog to create new entries or modify existing ones
+
 ```java
 /*
  * Triggered when a date/time selection is made. 
@@ -36,7 +38,7 @@ calendar.addTimeslotsSelectedListener((event) -> {
  * The dateClick trigger is not fired when the user clicks a day heading in list view.
  * 
  * For resource views, this callback will receive an additional Resource Object parameter. 
- * See {@link org.vaadin.stefan.fullcalendar.FullCalendarScheduler#addTimeslotClickedListener(...)}
+ * See {@link org.vaadin.stefan.fullcalendar.FullCalendarScheduler#addTimeslotClickedSchedulerListener(...)}
  */
 calendar.addTimeslotClickedListener((event) -> {
 	// react on the selected timeslot, for instance create a new instance and let the user edit it 
