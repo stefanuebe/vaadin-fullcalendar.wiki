@@ -1,1 +1,61 @@
-### Work In Progress. Please be patient.
+# Creating a basic instance and add an entry
+```java
+// Create a new calendar instance and attach it to our layout
+FullCalendar calendar = FullCalendarBuilder.create().build();
+
+// Create a initial sample entry
+Entry entry = new Entry();
+entry.setTitle("Some event");
+entry.setStart(LocalDate.now().withDayOfMonth(3).atTime(10, 0), calendar.getTimezone());
+entry.setEnd(entry.getStart().plusHours(2), calendar.getTimezone());
+entry.setColor("#ff3333");
+
+calendar.addEntry(entry);
+```
+
+# Show a dialog to create new entries or modify existing ones
+```java
+/*
+ * Triggered when a date/time selection is made. 
+ */
+calendar.addTimeslotsSelectedListener((event) -> {
+	// react on the selected timeslot, for instance create a new instance and let the user edit it 
+	Entry entry = new Entry();
+
+	entry.setStart(calendar.getTimezone().convertToUTC(event.getStartDateTime()));
+	entry.setEnd(calendar.getTimezone().convertToUTC(event.getEndDateTime()));
+	entry.setAllDay(event.isAllDay());
+
+	entry.setColor("dodgerblue");
+
+	// ... show and editor
+});
+
+/*
+ * Triggered when the user clicks on a date or a time.
+ * The dateClick trigger is not fired when the user clicks a day heading in list view.
+ * 
+ * For resource views, this callback will receive an additional Resource Object parameter. 
+ * See {@link org.vaadin.stefan.fullcalendar.FullCalendarScheduler#addTimeslotClickedListener(...)}
+ */
+calendar.addTimeslotClickedListener((event) -> {
+	// react on the selected timeslot, for instance create a new instance and let the user edit it 
+	Entry entry = new Entry();
+
+	entry.setStart(calendar.getTimezone().convertToUTC(event.getDateTime()));
+	entry.setEnd(calendar.getTimezone().convertToUTC(event.getDateTime().plusDays(1)));
+	entry.setAllDay(event.isAllDay());
+
+	entry.setColor("dodgerblue");
+
+	// ... show and editor
+});
+
+/*
+ * The entry click event listener is called when the user clicks on an existing entry. 
+ * The event provides the clicked event which might be then opened in a dialog.
+ */
+calendar.addEntryClickedListener(event -> {
+	// ... show and editor
+});
+```
