@@ -377,7 +377,6 @@ export class FullCalendarWithTooltip extends FullCalendarScheduler {
     callTooltip(info) {
         if (info.event.extendedProps && info.event.extendedProps.description) {
             tippy(info.el, {
-                // content: info.event.extendedProps.description
                 theme: 'light',
                 content: info.event.extendedProps.description
             });
