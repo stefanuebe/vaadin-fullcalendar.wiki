@@ -1,5 +1,3 @@
-# Information
-
 The FullCalendar Scheduler library has a different license model then the basic FullCalendar.
 
 For more details please vistit https://fullcalendar.io/license.
