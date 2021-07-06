@@ -1,12 +1,12 @@
-## Authors of this addon
-This addon is currently maintained by Carlo Zanocco and me. If you have any questions or issues, please
-use the GitHub repository issues page.
-
 ## Vaadin directory
 
 Fullcalendar: https://vaadin.com/directory/component/full-calendar-flow
 
 Fullcalendar Scheduler: https://vaadin.com/directory/component/full-calendar-scheduler-flow/overview
+
+## Authors of this addon
+This addon is currently maintained by Carlo Zanocco and me. If you have any questions or issues, please
+use the GitHub repository issues page.
 
 ## Additional links and information
 * Homepage about the FullCalendar (functionality, features, license information, etc.) visit https://fullcalendar.io/
