@@ -1,4 +1,3 @@
-# Addon Functionality
 The following functions are currently implemented and available to use from server side:
 - adding / updating / removing calendar items,
 - switching between shown intervals (next month, previous month, etc.),
