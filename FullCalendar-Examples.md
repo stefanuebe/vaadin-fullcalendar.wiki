@@ -91,3 +91,35 @@ if (!newInstance) {
     buttons.add(buttonRemove);
 }
 ```
+
+# Show the current shown time interval (e. g. month) with Vaadin components 
+
+```java
+private void init() {
+    // The element that should show the current interval. 
+    HasText intervalLabel = new Span();
+
+    // combo box to select a view for the calendar, like "monthly", "weekly", ...
+    ComboBox<CalendarView> viewBox = new ComboBox<>("", CalendarViewImpl.values());
+    viewBox.addValueChangeListener(e -> {
+        CalendarView value = e.getValue();
+        calendar.changeView(value == null ? CalendarViewImpl.MONTH : value);
+    });
+    viewBox.setValue(CalendarViewImpl.MONTH);
+
+    /*
+      * The view rendered listener is called when the view has been rendererd on client side 
+      * and FC is aware of the current shown interval. Might be accessible more directly in 
+      * future.
+      */ 
+    calendar.addDatesRenderedListener(event -> 
+        LocalDate intervalStart = event.getIntervalStart();
+        CalendarView cView = viewBox.getValue();
+
+        String formattedInterval = ... // format the intervalStart based on cView 
+
+        intervalLabel.setText(formattedInterval);
+    });
+}
+```
+
