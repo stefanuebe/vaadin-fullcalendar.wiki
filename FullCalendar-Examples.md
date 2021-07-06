@@ -268,3 +268,83 @@ public class MyFullCalendar extends FullCalendar {
 ```java
 calendar = new MyFullCalendar(5);
 ```
+
+# Creating a background event
+
+```java
+Entry entry = new Entry();
+// ... setup entry details
+
+entry.setRenderingMode(Entry.RenderingMode.BACKGROUND);
+calendar.addEntry(entry);
+```
+
+### Adding business hours
+
+```java
+// Single instance for "normal" business week (mo-fr)
+calendar.setBusinessHours(new BusinessHours(LocalTime.of(9, 0), LocalTime.of(17, 0),BusinessHours.DEFAULT_BUSINESS_WEEK));
+
+// Multiple instances
+calendar.setBusinessHours(
+                new BusinessHours(LocalTime.of(9, 0), LocalTime.of(17, 0),BusinessHours.DEFAULT_BUSINESS_WEEK),
+                new BusinessHours(LocalTime.of(12, 0), LocalTime.of(15, 0), DayOfWeek.SATURDAY)
+        );
+        
+// Single instance for "each day from 9am to midnight"
+calendar.setBusinessHours(new BusinessHours(LocalTime.of(9, 0)));
+```
+
+# Using timezones
+
+```java
+// Per default, our FC works with UTC. You can set a custom timezone to be shown for the user. 
+// This will automatically update all entries on the client side.
+Timezone tzBerlinGermany = new Timezone(ZoneId.of("Europe/Berlin"));
+calendar.setTimezone(tzBerlinGermany);
+
+// We can also reset the timezone to default.
+calendar.setTimezone(Timezone.UTC);
+
+// We can also read the browsers timezone, after the component has been attached to the client side.
+// There are other ways to obtain the browser's timezone, so you are not obliged to use the listener.
+calendar.addBrowserTimezoneObtainedListener(event -> calendar.setTimezone(event.getTimezone()));
+
+// If you want to let the calendar obtain the browser time zone automatically, you may simply use the builder.
+// In that case as soon as the client connected, it will set it's timezone in the server side instance. 
+FullCalendarBuilder.create().withAutoBrowserTimezone().build();
+
+// When using timezones, entries can calculate their start and end in different ways.
+Entry entry = new Entry();
+entry.setStart(Instant.now()); // UTC 
+entry.setStart(LocalDateTime.now(), tzBerlinGermany); // timezone is used to calculate the UTC value
+entry.setStart(LocalDateTime.now()); // Uses the calendars timezone (or UTC as fallback)
+
+calendar.addEntry(entry);
+
+// Timezone provides some convenient methods to work with the two different temporal types
+tzBerlinGermany.convertToUTC(LocalDateTime.of(2018, 10, 1, 10, 0, 0)); // Standard time, returns Instant for 9:00 UTC this day.
+tzBerlinGermany.convertToUTC(LocalDateTime.of(2018, 8, 1, 10, 0, 0)); // Summer time, returns Instant for 8:00 UTC this day.
+tzBerlinGermany.convertToLocalDateTime(Instant.now()); // returns a date time with +1/+2 hours (depending on summer time).
+```
+
+# Passing custom initial options in Java
+
+You can fully customize the client side options in Java by passing a JsonObject when creating the FullCalendar.
+Please be aware, that some options are always set, regardless of the values you set. Please check the
+ApiDocs of the withInitialOptions method (or respective constructors) for details
+
+The following example shows the default initial options as they are set internally by the web component.
+
+```java
+JsonObject initialOptions = Json.createObject();
+JsonObject initialOptions = Json.createObject();
+initialOptions.put("height", "100%");
+initialOptions.put("timeZone", "UTC");
+initialOptions.put("headerToolbar", false);
+initialOptions.put("weekNumbers", true);
+initialOptions.put("dayMaxEventRows", false); // A value of false (the default) will display all events as-is
+initialOptions.put("navLinks", true); 
+initialOptions.put("selectable", true);
+calendar = FullCalendarBuilder.create().withScheduler().withInitialOptions(initialOptions).build();
+```
