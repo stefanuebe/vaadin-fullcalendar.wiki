@@ -91,3 +91,25 @@ parent.addChild(child);
 ((FullCalendarScheduler) calendar).removeResource(child); 
 parent.removeChild(child); 
 ```
+
+# Making a resource entry draggable between resources
+
+```java
+ResourceEntry entry = new ResourceEntry(null);
+
+// activate for the client to have an entry being draggable between resources
+entry.setResourceEditable(true);
+
+// update the entry on the client side, if it is already added to the calendar
+calendar.updateEntry(entry);
+```
+
+# Switching to a timeline view
+```java
+calendar.changeView(SchedulerView.TIMELINE_DAY);
+```
+
+# Activate vertical resource view 
+```java
+((FullCalendarScheduler) calendar).setGroupEntriesBy(GroupEntriesBy.RESOURCE_DATE);
+```
