@@ -11,3 +11,10 @@ The latest version 3.x.x of this addon uses the FullCalendar 5. The version 2.x.
 Note Version 2.x.x will only receive maintenance fixes, while new features will be developed for the 3.x.x version.
 
 Please also have a look at the demo for some basic examples and source code of how to integrate the FC. For more examples please have a look into the example section.
+
+## Additional links and information
+
+For information about the Scheduler (functionality, features, license information, etc.) 
+visit https://fullcalendar.io/scheduler. 
+
+For a Vaadin 10-13 version (that is built on FC 3.10.x), see https://vaadin.com/directory/component/full-calendar-scheduler-extension-vaadin10
