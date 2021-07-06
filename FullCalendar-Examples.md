@@ -123,3 +123,148 @@ private void init() {
 }
 ```
 
+# Example combinations of parent and calendar height settings.
+
+```java
+// #1 setting a fixed height
+calendar.setHeight(500);
+
+// #2 setting a auto height - this is calculated by the w-h-ratio of the calendar
+calendar.setHeightAuto();
+
+// #3 calculate height by parent. parent is a block container.
+calendar.setHeightByParent();
+calendar.setSizeFull();
+
+// #4 calculate height by parent + usage of css calc(). parent is a block container.
+calendar.setHeightByParent();
+calendar.getElement().getStyle().set("height", "calc(100vh - 450px)");
+
+// #5 calculate height by parent. parent is a flex container.
+calendar.setHeightByParent();
+calendar.getElement().getStyle().set("flex-grow", "1");
+```
+
+# Modify FCs appearance by using css variables
+
+1. Copy the styles.css from the GitHub demo or create your own css file and place it in your
+ applications frontend folder (e. g. frontend/styles/my-custom-full-calendar-styles.css)
+
+An example file can be found from here:
+https://github.com/stefanuebe/vaadin_fullcalendar/blob/master/demo/frontend/styles.css
+
+(Please be aware, that these custom properties are generated from the original styles. Since some dom elements
+have classes, which are not used in the css files, there are no generated custom attributes for these class
+combinations. In that case you'll have to subclass the Polymer class.) 
+
+
+2. Modify the styles as needed.
+```
+html{
+    /* light blue to be used instead of default light yellow*/
+    --fc-unthemed_tdfc-today-background: #81DAF5 !important;
+    
+    /* and some fancy border */
+    --fc_td-border-style: dotted !important;
+    --fc_td-border-width: 2px !important;
+}
+```
+
+3. Use the styles file in your application.
+```java
+@CssImport("./styles/my-custom-full-calendar-styles.css")
+public class FullCalendarApplication extends ... {
+    // ...
+}
+```
+
+# Modifiy FC's appearance by using a custom class.
+
+Create a custom component, that extends FullCalendar or FullCalendarScheduler. 
+Override the static template method and reuse the parent's methods to create the basic styles.
+
+The following example shows how a custom class extends the basic fc class and adds it's own styles. It will 
+set the background of the "today" cell to red. 
+
+Please note, that you also need a Java class using this Polymer class on the server side. The Scheduler is
+working the same way, please have a look at its implementation for further details.
+
+```javascript
+import {html} from '@polymer/polymer/polymer-element.js';
+import {FullCalendar} from 'full-calendar';
+
+export class MyFullCalendar extends FullCalendar {
+    static get template() {
+        return html`
+            ${this.templateCalendarCss}
+            
+            ${this.templateCustomCalendarCss}
+        
+            ${this.templateElementCss}
+            ${this.templateContainer}
+        `;
+    }
+
+    static get templateCustomCalendarCss() {
+        return html`
+        <style>
+             .fc-unthemed td.fc-today {
+               background: red;
+             }
+        </style>
+        `;
+    }
+}
+
+customElements.define('my-full-calendar', MyFullCalendar);
+```
+
+# Creating a subclass of FullCalendar for custom mods
+
+1. Create a custom Polymer component
+Create a custom component, that extends FullCalendar or FullCalendarScheduler. 
+
+For changes on the appeareance, override the static template method and reuse the parent's methods 
+to create the basic styles and layout (see example for modifying FC's appearance for details).
+
+For changes on the initial options see the following example. 
+
+```javascript
+import {html} from '@polymer/polymer/polymer-element.js';
+import {FullCalendar} from 'full-calendar';
+
+export class MyFullCalendar extends FullCalendar {
+    _createInitOptions() {
+        var options = super._createInitOptions();
+        options.eventRender = function (event, element) {
+            element.css('color', 'red');
+            return element;
+        };
+        return options;
+    }
+}
+
+customElements.define('my-full-calendar', MyFullCalendar);
+```
+
+2. Create a subclass of FullCalendar 
+
+```java
+import com.vaadin.flow.component.Tag;
+import com.vaadin.flow.component.dependency.JsModule;
+import org.vaadin.stefan.fullcalendar.FullCalendar;
+
+@Tag("my-full-calendar")
+@JsModule("./my-full-calendar.js")
+public class MyFullCalendar extends FullCalendar {
+    MyFullCalendar(int entryLimit) {
+        super(entryLimit);
+    }
+}
+```
+
+3. Use this class in your code
+
+```java
+calendar = new MyFullCalendar(5);
+```
