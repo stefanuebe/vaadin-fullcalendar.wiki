@@ -4,6 +4,8 @@ Fullcalendar: https://vaadin.com/directory/component/full-calendar-flow
 
 Fullcalendar Scheduler: https://vaadin.com/directory/component/full-calendar-scheduler-flow/overview
 
+Demo: https://stefan.app.fi/fullcalendar-demo/
+
 ## Authors of this addon
 This addon is currently maintained by Carlo Zanocco and me. If you have any questions or issues, please
 use the GitHub repository issues page.
