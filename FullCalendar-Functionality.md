@@ -33,3 +33,4 @@ The following functions are currently implemented and available to use from serv
     - rendering mode (normal, background, inversed background)
     - recurring data (day of week, start / end date and time)
     - class names
+    - group id
