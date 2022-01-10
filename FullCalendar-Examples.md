@@ -371,14 +371,14 @@ export class FullCalendarWithTooltip extends FullCalendarScheduler {
 
     _initCalendar() {
         super._initCalendar();
-        this.getCalendar().setOption("eventRender", this.callTooltip);
+        this.getCalendar().setOption("eventDidMount", this.callTooltip);
     }
 
     callTooltip(info) {
-        if (info.event.extendedProps && info.event.extendedProps.description) {
+        if (info.event.title && !info.isMirror) {
             tippy(info.el, {
                 theme: 'light',
-                content: info.event.extendedProps.description
+                content: info.event.title
             });
         }
     }
