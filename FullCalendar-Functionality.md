@@ -12,7 +12,7 @@ The following functions are currently implemented and available to use from serv
 - setting a eventRender JS function from server side
 - setting business hours information (multiple entries possible)
 - creating recurring events
-- setting / handling timezones and their offsets (by default the FC uses UTC times and dates)
+- setting a client side timezone
 
 - Event handling for
     - clicking an empty time spot in the calendar,
@@ -25,12 +25,10 @@ The following functions are currently implemented and available to use from serv
     - clicking on a day's or week's number link (when activated)
     
 - Model supports setting 
-    - title
-    - start / end / all day flag
-    - color (html colors, like "#f00" or "red")
-    - description (not shown via FC)
+    - title, 
+    - start / end / all day flag, 
+    - color (html colors, like "#f00" or "red"), 
+    - description (not shown via FC), 
     - editable / read only
     - rendering mode (normal, background, inversed background)
     - recurring data (day of week, start / end date and time)
-    - class names
-    - group id
