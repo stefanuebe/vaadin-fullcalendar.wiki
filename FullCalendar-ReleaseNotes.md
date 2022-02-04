@@ -1,3 +1,6 @@
+# Index
+* [4.0.x](#40x)
+
 # 4.0.x
 - introduced a new type JsonItem for creating item classes with dynamic property handling and automated conversion from and to json
 - integrated json item api into Entry types for dynamic type conversion. Due to that entries will not send all data to the client, when updating existing ones
