@@ -1,5 +1,5 @@
 # Creating a basic calendar instance and add an entry
-```
+```java
 // Create a new calendar instance and attach it to our layout
 FullCalendar calendar = FullCalendarBuilder.create().build();
 container.add(calendar);
@@ -18,7 +18,7 @@ calendar.add(entry);
 ```
 
 # React to basic calendar interaction
-```
+```java
 /*
  * The day click event listener is called when a user clicks in an empty space inside of the 
  * calendar. Depending of if the clicked point was a day or time slot the event will provide the 
@@ -45,7 +45,7 @@ calendar.addEntryClickListener(event -> /* ... */);
 ```
 
 # Add, update or remove a calendar entry
-```
+```java
 // ... create a form and binder to provide editable components to the user
 
 HorizontalLayout buttons = new HorizontalLayout();
@@ -75,7 +75,7 @@ if (!newInstance) {
 ```
 
 # Show the current shown time interval (e. g. month) with Vaadin components
-```
+```java
 private void init() {
     // The element that should show the current interval. 
     HasText intervalLabel = new Span();
@@ -105,7 +105,7 @@ private void init() {
 ```
 
 # Example combinations of parent and calendar height settings.
-```
+```java
 // #1 setting a fixed height
 calendar.setHeight(500);
 
@@ -147,7 +147,7 @@ Also with version 4.x the css properties will not be maintained any longer.
 
 
 2. Modify the styles as needed.
-```
+```css
 html{
     /* light blue to be used instead of default light yellow*/
     --fc-unthemed_tdfc-today-background: #81DAF5 !important;
@@ -159,7 +159,7 @@ html{
 ```
 
 3. Use the styles file in your application.
-```
+```java
 @CssImport("./styles/my-custom-full-calendar-styles.css")
 public class FullCalendarApplication extends ... {
     // ...
@@ -176,7 +176,7 @@ set the background of the "today" cell to red.
 Please note, that you also need a Java class using this Polymer class on the server side. The Scheduler is
 working the same way, please have a look at its implementation for further details.
 
-```
+```javascript
 import {html} from '@polymer/polymer/polymer-element.js';
 import {FullCalendar} from 'full-calendar';
 
@@ -211,7 +211,7 @@ You can add a style tag to the existing full calendar implementation to add cust
 Please be advised, that this method can be used to introduce malicious code into your
 page, so you should be sure, that the added css code is safe (e.g. not taken from user input or the databse).
 
-```
+```java
 String customCss = "" +
     ".fc-today.fc-day {" + // marks today with red
     "   background-color: red !important;" +
@@ -226,7 +226,7 @@ and attached as eventContent callback. See https://fullcalendar.io/docs/content-
 
 Make sure, that it does not contain any harmful code.
 
-```
+```java
 calendar.setEntryContentCallback("" +
 	"function(info) {" +
         "   console.log(info.event.title + 'X');" +
@@ -245,7 +245,7 @@ to create the basic styles and layout (see example for modifying FC's appearance
 
 For changes on the initial options see the following example.
 
-```
+```javascript
 import {html} from '@polymer/polymer/polymer-element.js';
 import {FullCalendar} from 'full-calendar';
 
@@ -265,7 +265,7 @@ customElements.define('my-full-calendar', MyFullCalendar);
 
 2. Create a subclass of FullCalendar
 
-```
+```java
 import com.vaadin.flow.component.Tag;
 import com.vaadin.flow.component.dependency.JsModule;
 import org.vaadin.stefan.fullcalendar.FullCalendar;
@@ -281,14 +281,15 @@ public class MyFullCalendar extends FullCalendar {
 
 3. Use this class in your code
 
-```
+```java
 calendar = new MyFullCalendar(5);
 ```
 
 # Creating a background event
+```java
 Entry entry = new Entry();
 // ... setup entry details
-
+        
 entry.setRenderingMode(Entry.RenderingMode.BACKGROUND);
 calendar.addEntry(entry);
 
@@ -304,8 +305,10 @@ new BusinessHours(LocalTime.of(12, 0), LocalTime.of(15, 0), DayOfWeek.SATURDAY)
 
 // Single instance for "each day from 9am to midnight"
 calendar.setBusinessHours(new BusinessHours(LocalTime.of(9, 0)));
+```
 
 # Using timezones
+```java
 // FC allows to show entries in a specifc timezone. Setting a timezone only affects the client side
 // and might be interesting, when editing those entries in some kind of edit form
 
@@ -341,6 +344,7 @@ LocalDateTime offsetStart = entry.getStartWithOffset() // will be 2000-01-01, 01
 entry.setStartWithOffset(modifiedOffsetStart); // automatically takes care of conversion back to utc
 LocalDateTime utcStart = entry.getStart(); // will be 2000-01-01, 04:00
 LocalDateTime offsetStart = entry.getStartWithOffset() // will be 2000-01-01, 05:00
+```
 
 # Passing custom initial options in Java
 You can fully customize the client side options in Java by passing a JsonObject when creating the FullCalendar.
@@ -349,7 +353,7 @@ ApiDocs of the withInitialOptions method (or respective constructors) for detail
 
 The following example shows the default initial options as they are set internally by the web component.
 
-```
+```java
 JsonObject initialOptions = Json.createObject();
 initialOptions.put("height", "parent");
 initialOptions.put("timeZone", "UTC");
@@ -371,7 +375,7 @@ as a tooltip when hovering the entry inside the FC. Please customize the example
 
 full-calendar-with-tooltips.js
 
-```
+```javascript
 import {FullCalendarScheduler} from '@vaadin/flow-frontend/full-calendar-scheduler.js';
 import tippy from 'tippy.js';
 
@@ -418,7 +422,7 @@ customElements.define(FullCalendarWithTooltip.is, FullCalendarWithTooltip);
 
 2. Now create a simple JavaClass, that utilizes your js file. This Java class also imports the needed CSS files.
 
-```
+```java
 @Tag("full-calendar-with-tooltip")
 @JsModule("./full-calendar-with-tooltip.js")
 @CssImport("tippy.js/dist/tippy.css")
