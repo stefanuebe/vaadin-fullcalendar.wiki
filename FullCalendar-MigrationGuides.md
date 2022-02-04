@@ -45,11 +45,11 @@ Please notify that `getStartUTC / getEndUTC` have been deprecated. Replace them 
 
 If you have used the `LocalDateTime` based versions, you will most likely need to change your code as the LocalDateTime based `getStart / getEnd` and
 `setStart / setEnd` methods are now always referring to UTC and never to the timezones. If you want to set or get the date time including
-the calendar timezone's offset, please use the respective `getStartWithOffset / getEndWithOffset` and `setStartWithOffset / setEndWithOffset`.
+the calendar timezone's offset, please use the newly introduced `getStartWithOffset / getEndWithOffset` and `setStartWithOffset / setEndWithOffset`.
 They take care of adding/subtracting the timezone's offset.
 
-It might feel a bit unnecessary to have the method names changed, but this way we wanted to assure, that it is always clear,
-what "kind" of date time the respective method is working with. Either with utc or some explicit offset.
+It might feel a bit unnecessary to have the method names changed, but we wanted to assure, that it is always clear,
+what "kind" of date time the respective method is working with. Either with the default (utc) or some explicit offset.
 
 ```java
 // Editing an existing entry inside an edit form
