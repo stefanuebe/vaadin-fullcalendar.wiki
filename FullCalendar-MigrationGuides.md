@@ -1,4 +1,4 @@
-We know, that migrations suck. Not only developers fear the appearance of a new major version but also every
+We know that migrations suck. Not only developers fear the appearance of a new major version but also every
 product or project manager of an application, that uses 3rd party software, knows, that it can be a stressful and time consuming horror to
 integrate a new major version.
 
@@ -13,6 +13,8 @@ as smoothly as possible.
 * [3.x > 4.0](#migrating-from-3x--40)
 
 # Migrating from 3.x > 4.0
+## Introduction
+### Timezones
 The most breaking change when migrating from version 3.x to 4.0 will be that the server side got
 rid of any timezone inclusion regarding date times. You still may set a timezone for the calendar
 or set/get offsetted local date times, but the regular api is now always utc based and we try to keep
@@ -21,23 +23,21 @@ anything as clear as possible regarding whether a local date time represents a u
 Part of this change is
 * Getter and Setter of Entry start and end have changed in name and meaning
 * Timezones are not applied anymore to the server side times
-* Calendar time related api is also now utc based (e.g. finding entries in a timespan)
+* Calendar and event time related api is also now utc based (e.g. finding entries in a timespan)
 
-## Removed features
-If you used a feature in your calendar, that an entry could have a different timezone for start and end:
-this is not supported anymore out of the box. We know, that this is a step back regarding functionality,
-but at this point we thing having a straight way of storing the times internally is a bigger and more
-common advantage, since this spares a lot of network overhead (entries do not need to be resend on 
-timezone change anymore). Implementing this would have taken too much time now without us knowing, if it is needed at all.
-Instead we wanted to bring you the new version as fast as possible. 
-If you need this feature again, please contact us and we will check how to bring it back in one or another way.
+### JsonItem
+With this version also the foundation of the `Entry` type has changed to a more dynamic, automated way of handling and converting properties, when communicating with the client. This is done in a new class `JsonItem` which `Entry` now extends. 
+
+In theory, this should not break your code, unless you have extended the Entry class. In that case please have a look into the examples page or the implementation of Entry to get an idea what has changed. We hope, that we have covered now all basic properties of the client side FullCalendar items and that subclasses are not necessary anymore. 
+
+If you still need your subclass, you may have to overhaul the conversion part. For this case it is not really possible to foresee any implementation details and give advices on those, unfortunately. 
 
 ## Migration steps / manual in detail
 ### Timezone
 Before heading into all utc and timezone related changes, the first thing to mention is, that the Timezone class now
 has some simple methods to apply or remove the offset of the timezone it represents from a local date time to create
 another ((un)offsetted) local date time to help doing things manual. Just to keep in mind, when one of the following 
-things might seem to be a to breaking change.
+things might seem to be a too breaking change.
 
 ### Entry start / end and timezone.
 If you have used the `Instant` based start / end api only, you theoretically do not need to change your code. 
@@ -208,3 +208,12 @@ and using it will lead to javascript errors.
 Some methods have been deprecated due to typos or ambigious meaning. Please check any compiler warnings and apidocs
 regarding deprecated methods. They might be removed in any upcoming minor or major release without additional
 warning.
+
+## Removed features
+If you used a feature in your calendar, that an entry could have a different timezone for start and end:
+this is not supported anymore out of the box. We know, that this is a step back regarding functionality,
+but at this point we thing having a straight way of storing the times internally is a bigger and more
+common advantage, since this spares a lot of network overhead (entries do not need to be resend on 
+timezone change anymore). Implementing this would have taken too much time now without us knowing, if it is needed at all.
+Instead we wanted to bring you the new version as fast as possible. 
+If you need this feature again, please contact us and we will check how to bring it back in one or another way.
