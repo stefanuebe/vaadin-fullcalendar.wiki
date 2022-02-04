@@ -9,6 +9,9 @@ to get a detailed insight of what has changed and what needs to be done to get y
 If we missed something or anything is unclear, please ping us on GitHub. We hope, that your upgrade goes through
 as smoothly as possible.
 
+# Index
+* [3.x > 4.0](#migrating-from-3x--40)
+
 # Migrating from 3.x > 4.0
 The most breaking change when migrating from version 3.x to 4.0 will be that the server side got
 rid of any timezone inclusion regarding date times. You still may set a timezone for the calendar
