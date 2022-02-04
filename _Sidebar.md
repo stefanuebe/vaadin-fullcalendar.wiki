@@ -3,6 +3,7 @@
 ## [FullCalendar](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar)
 ### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Functionality)
 ### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples)
+### [Release Notes](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-ReleaseNotes)
 
 ## [FullCalendar Scheduler](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler)
 ### [License](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-License)
