@@ -4,6 +4,7 @@
 ### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Functionality)
 ### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples)
 ### [Release Notes](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-ReleaseNotes)
+### [Release Notes](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Migration)
 
 ## [FullCalendar Scheduler](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler)
 ### [License](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-License)
