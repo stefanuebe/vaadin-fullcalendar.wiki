@@ -140,7 +140,7 @@ calendar.addTimeslotSelectedEvent(event -> {
 Getters in `TimeslotsSelectedEvent` have changed to be more aligned to the entry's and other events names to simplify the code to read a bit (e. g. from `getStartDateTime` to `getStart`). We added respective methods for getting the Instant and the offsetted variant.
 
 #### Removed getters in all-day related events
-See chapter **All-day behavior** for details.
+See chapter [**All-day behavior**](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-MigrationGuides#all-day-behavior) for details.
 
 ### Recurrence
 `setRecurring(boolean)` is gone. There is no replacement for this method, since recurrence is now detected automatically
