@@ -2,7 +2,7 @@
 * [4.0.x](#40x)
 
 # 4.0.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-ReleaseNotes/4.0.x)
+[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-Notes-4.0.x)
 - introduced a new type JsonItem for creating item classes with dynamic property handling and automated conversion from and to json
 - integrated json item api into Entry types for dynamic type conversion. Due to that entries will not send all data to the client, when updating existing ones
 - changed date time handling on server side and communication to be always utc 
