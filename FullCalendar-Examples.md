@@ -465,23 +465,33 @@ Subclasses of `JsonItem` (for instance `Entry` and `ResourceEntry`, there might 
 a  `set(Key, ...)` and a `get(Key)` method (and variants), which are also used internal. With these you may access
 a property of a predefined `Key` or define your own using the `KeyBuilder`.
 
-Let's say we've forgotten to create a high level api to set the "all day" property of the entry. You can simply create
+Let's say we've forgotten to create a high level api to set the "foo" property of the entry. You can simply create
 your own key and either set/get the respective value on the Entry instance directly or extend it with
 your own Entry class. 
 
 ```java
-public class EntryWithAllDay extends EntryWithoutAllDay {
-    private static final KEY_ALL_DAY = JsonItem.Key.builder()
-           .name("allDay")
-           .updateFromClientAllowed(true)
-           .build();
-    
-    public boolean isAllDay() {
-        return get(KEY_ALL_DAY, false); // alternatively we can use native based methods like getBoolean(Key)
+public class ExtendedEntry extends Entry {
+
+    private static final Set<Key> KEYS = Key.readAndRegisterKeysAsUnmodifiable(ExtendedKey.class);
+
+    @Override
+    public Set<Key> getKeys() {
+        return KEYS;
     }
 
-   public void setAllDay(boolean allDay) {
-        set(KEY_ALL_DAY, allDay);
+    public boolean isFoo() {
+        return get(KEY_FOO , false); // alternatively we can use native based methods like getBoolean(Key)
+    }
+
+    public void setFoo(boolean foo) {
+        set(KEY_FOO , foo);
+    }
+
+   public static class ExtendedKey extends EntryKey {
+       private static final KEY_FOO = JsonItem.Key.builder()
+           .name("foo")
+           .updateFromClientAllowed(true)
+           .build();
    }
 }
 ```
