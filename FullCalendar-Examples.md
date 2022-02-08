@@ -488,7 +488,7 @@ public class ExtendedEntry extends Entry {
     }
 
    public static class ExtendedKey extends EntryKey {
-       private static final KEY_FOO = JsonItem.Key.builder()
+       private static final Key KEY_FOO = JsonItem.Key.builder()
            .name("foo")
            .updateFromClientAllowed(true)
            .build();
