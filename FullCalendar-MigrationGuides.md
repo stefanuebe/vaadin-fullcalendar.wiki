@@ -10,7 +10,29 @@ If we missed something or anything is unclear, please ping us on GitHub. We hope
 as smoothly as possible.
 
 # Index
+* [4.0 > 4.1](#migrating-from-40--41)
 * [3.x > 4.0](#migrating-from-3x--40)
+
+# Migrating from 4.0 > 4.1
+## Entry Provider and old CRUD operations
+4.1 most important change is the introduction of EntryProviders. Please see the release notes or examples for details regarding the new variants.
+
+By default the FullCalendar uses an `EagerInMemoryEntryProvider`, which behaves the same way as the FullCalendar did before. This means, this should not be a breaking change for your application. Yet we recommend to change to either the `LazyInMemoryEntryProvider` or a callback variant to use the advantages of the new entry providers.
+
+## Changed behavior of getEntries with single parameter
+We had a small change in the getEntries method in FullCalendar (and the new versions in the InMemoryProvider). The intention of these methods is to return all entries for a single day. But not all of them assured to have the date as you would expect it, i. e. from start of the day to the start of the next day. So we fixed that to match the apidocs. 
+
+This may lead to breaking changes, if you used the old behavior. In that case you'll have to replace the method call
+
+```
+LocalDateTime now = LocalDateTime.now(); // today at e.g. 13:15.
+
+// old
+calendar.getEntries(now); // returns all entries crossing today 13:15 and tomorrow 13:15
+
+// new 
+calendar.getEntries(now, now.plusDays(1)); // returns all entries crossing today 13:15 and tomorrow 13:15
+```
 
 # Migrating from 3.x > 4.0
 ## Introduction
