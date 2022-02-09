@@ -26,8 +26,12 @@ Be aware, that any calls to the CRUD operations will lead to an exception, if yo
 ## Callback Entry Provider
 For easy integration of using a callback based variant we introduced the `CallbackEntryProvider`. You can simply create an instance by calling `EntryProvider.fromCallbacks()`.
 
-# Fixed behavior in getEntries with single parameter
-We had a small change in the getEntries method in FullCalendar (and the new versions in the InMemoryProvider). The intention of these methods is to return all entries for a single day. But not all of them assured to have the date as you would expect it, i. e. from start of the day to the start of the next day. So we fixed that to match the apidocs. This may lead to breaking changes, if you used the old behavior. 
+# Changed behavior in getEntries with single parameter
+We had a small change in the getEntries method in FullCalendar (and the new versions in the InMemoryProvider). 
+
+The old intention of these methods was to return all entries for a single day. With the new version, that is only the case for the `LocalDate` variant. The timepoint variantes will now return all entries, that cross the particular point of time (utc based). Reason for that was, that it is not transparent  by simply the method name and parameters, that the entries will be matched against the date, not just the point of time.
+
+This may lead to breaking changes, if you used those methods and needed all entries crossing the particular day, not just the point of time. 
 
 
 
