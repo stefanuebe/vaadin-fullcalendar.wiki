@@ -80,12 +80,39 @@ calendar.addEntryClickListener(event -> /* ... */);
 # Entry providers
 > Introduced in version 4.1
 
-Entry providers allow you to minimize the memory footprint by activating lazy loading for calendar entries (except for the `EagerInMemoryEntryProvider`).
+Entry providers allow you to minimize the memory footprint by activating lazy loading for calendar entries. The only exception from that is the `EagerInMemoryEntryProvider`, which simulates the old behavior of the FullCalendar. 
 
-The default entry provider of a new FullCalendar stores all registered entries on the server and the client. This may lead to memory or performance issues, when huge amounts of entries need to be displayed. The following examples show how to use lazy loading instead. 
+The following examples show the different types of `EntryProvider`s and how to use them. The eager variant is the way to get rid of the deprecated API in the `FullCalendar`.
+
+## In memory eager loading
+The eager in memory entry provider keeps all entries in server and client side memory. It takes care of automatically update the client side on changes. Please be aware, that this approach might have a huge impact on your memory and performance. On the other hand it may lead to faster calendar period switches, when the network connection is slow.
+
+Follow this example, when you want to replace the deprecated FullCalendar Entry CRUD API
+
+```java
+// load items from backend
+List<Entry> entryList = backend.streamEntries().collect(Collectors.toList());
+
+// since the calendar is initialized with an eager in memory provider, the next two calls are optional
+EagerInMemoryEntryProvider<Entry> entryProvider = EntryProvider.eagerInMemoryFromItems(entryList);
+calendar.setEntryProvider(entryProvider);
+
+// CRUD operations - we should not call refreshAll, since that will send ALL data back to the client
+// The eager in memory provider takes care of that itself.
+
+// to add
+Entry entry = new Entry();       // ... plus some init
+entryProvider.addEntries(entry); // register in data provider
+
+// after some change
+entryProvider.updateEntry(entry);
+
+// to remove
+entryProvider.removeEntry(entry);
+```
 
 ## In memory lazy loading
-The `LazyInMemoryEntryProvider` caches all registered entries on the server side, but provides only a subset of them to the client (i. e. the entries of the current shown timespan).
+The `LazyInMemoryEntryProvider` caches all registered entries on the server side, but provides only a subset of them to the client (i. e. the entries of the current shown timespan). This way you can use the CRUD API on the server side without the need of implementing it yourself. On the other hand the client will be kept free of unnecessary information.
 
 ```java
 // load items from backend
@@ -107,10 +134,49 @@ entryProvider.refreshAll();
 ```
 
 ## Using callbacks
+The callback entry provider is a base implementation of the `EntryProvider` interface. It does not take care of the backend at all, but only fetches the entries to show from it by passing a query. The backend is responsible for providing the entries and handle any changes to the data (e. g. due to calendar entry events).
 
+```java
+// the callback provider uses the given callback to fetch entries when necessary
+CallbackEntryProvider<Entry> entryProvider = EntryProvider.fromCallbacks(query -> backend.streamEntries(query));
 
+// set entry provider
+calendar.setEntryProvider(entryProvider);
+
+// CRUD operations
+// to add
+Entry entry = new Entry();          // ... plus some init
+backend.addEntry(entry);            // register in your backend
+entryProvider.refreshAll();         // call refresh to inform the client about the data change and trigger a refetch
+
+// after some change
+backend.updateEntry(entry);         // inform your backend
+entryProvider.refreshItem(entry);   // call refresh to inform the client about the data change and trigger a refetch
+
+// to remove
+backend.removeEntry(entry);         // remove from your backend
+entryProvider.refreshAll();   // call refresh to inform the client about the data change and trigger a refetch
+```
 
 ## Custom implementation
+Feel free to create your own custom implementation, for instance to provide advanced internal caching on the server side. We recommend to extend the `AbstractEntryProvider` to start with.
+
+The simples variant is similar to the callback variant, but with its own class:
+
+```java
+private static class BackendEntryProvider extends AbstractEntryProvider<Entry> {
+    private final EntryService service;
+
+    public BackendEntryProvider(EntryService service) {
+        this.service = service;
+    }
+
+    @Override
+    public Stream<Entry> fetch(@NonNull EntryQuery query) {
+        return service.streamEntries(query);
+    }
+}
+```
 
 
 # Setting the calendar's dimensions
