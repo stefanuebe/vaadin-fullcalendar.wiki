@@ -1,5 +1,8 @@
 # Creating a basic calendar instance and add an entry
+The FullCalendar is a normal Vaadin component, that can be added to your view as any other component. By default it uses an eager loading in memory entry provider, with which you simply can add, update or remove calendar entries.
+
 ```java
+
 // Create a new calendar instance and attach it to our layout
 FullCalendar calendar = FullCalendarBuilder.create().build();
 container.add(calendar);
@@ -73,6 +76,42 @@ calendar.addTimeslotsSelectedListener((event) -> {
  */
 calendar.addEntryClickListener(event -> /* ... */);
 ```
+
+# Entry providers
+> Introduced in version 4.1
+
+Entry providers allow you to minimize the memory footprint by activating lazy loading for calendar entries (except for the `EagerInMemoryEntryProvider`).
+
+The default entry provider of a new FullCalendar stores all registered entries on the server and the client. This may lead to memory or performance issues, when huge amounts of entries need to be displayed. The following examples show how to use lazy loading instead. 
+
+## In memory lazy loading
+The `LazyInMemoryEntryProvider` caches all registered entries on the server side, but provides only a subset of them to the client (i. e. the entries of the current shown timespan).
+
+```java
+// load items from backend
+List<Entry> entryList = backend.streamEntries().collect(Collectors.toList());
+
+// init lazy loading provider based on given collection - does NOT use the collection as backend as ListDataProvider does
+InMemoryEntryProvider<Entry> entryProvider = EntryProvider.lazyInMemoryFromItems(entryList);
+
+// set entry provider
+calendar.setEntryProvider(entryProvider);
+
+// at some later point, modify content by using CRUD operations
+Entry newEntry = new Entry();
+// ... init entry
+entryProvider.addEntries(newEntry);
+
+// call refresh to inform the client about the data change and trigger a refetch
+entryProvider.refreshAll();
+```
+
+## Using callbacks
+
+
+
+## Custom implementation
+
 
 # Setting the calendar's dimensions
 ```java
@@ -453,8 +492,9 @@ public class FullCalendarWithTooltip extends FullCalendarScheduler {
     }
 }
 ```
-
 # Use the low level JsonItem API to modify a calendar item
+> Introduced in Version 4.0
+
 In normal use cases you should use the provided high level api to access the `Entry`'s properties, e.g. 
 `setTitle(String)` or `getStart()`.
 
