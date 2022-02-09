@@ -1,7 +1,6 @@
 # Release notes for 4.1
 This page gives you an overview of the major changes, that came with the release of [FullCalendar for Flow, version 4.1](https://vaadin.com/directory/component/full-calendar-flow).
 
-# Entry Provider
 With 4.1 we introduced a new way of providing calendar items. Up to now the official supported way was to register all known entries to the server side, which itself would push it then to the client. This means that both, the server and the client, needed to keep all the data in memory. 
 
 With the newly introduces `EntryProvider` we provide a way of providing entries similar to the common Vaadin `DataProvider`. When using an `EntryProvider`, the client will control via parameters, which entries are to be fetched to the client. The server on the otherside only needs to create and provide the entries, that are requested. 
@@ -26,14 +25,7 @@ Be aware, that any calls to the CRUD operations will lead to an exception, if yo
 ## Callback Entry Provider
 For easy integration of using a callback based variant we introduced the `CallbackEntryProvider`. You can simply create an instance by calling `EntryProvider.fromCallbacks()`.
 
-# Changed behavior in getEntries with single parameter
-We had a small change in the getEntries method in FullCalendar (and the new versions in the InMemoryProvider). 
-
-The old intention of these methods was to return all entries for a single day. With the new version, that is only the case for the `LocalDate` variant. The timepoint variantes will now return all entries, that cross the particular point of time (utc based). Reason for that was, that it is not transparent  by simply the method name and parameters, that the entries will be matched against the date, not just the point of time.
-
-This may lead to breaking changes, if you used those methods and needed all entries crossing the particular day, not just the point of time. 
-
-# Deprecation
+## Deprecation
 Some methods have become deprecated, especially the CRUD operations in the `FullCalendar`. We recommend to replace them with the respective replacements, since they might be removed with the next major release.
 
 
