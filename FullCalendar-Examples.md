@@ -119,18 +119,23 @@ The `LazyInMemoryEntryProvider` caches all registered entries on the server side
 List<Entry> entryList = backend.streamEntries().collect(Collectors.toList());
 
 // init lazy loading provider based on given collection - does NOT use the collection as backend as ListDataProvider does
-InMemoryEntryProvider<Entry> entryProvider = EntryProvider.lazyInMemoryFromItems(entryList);
+LazyInMemoryEntryProvider<Entry> entryProvider = EntryProvider.lazyInMemoryFromItems(entryList);
 
 // set entry provider
 calendar.setEntryProvider(entryProvider);
 
-// at some later point, modify content by using CRUD operations
-Entry newEntry = new Entry();
-// ... init entry
-entryProvider.addEntries(newEntry);
+// CRUD operations
+// to add
+Entry entry = new Entry();       // ... plus some init
+entryProvider.addEntries(entry); // register in data provider
+entryProvider.refreshAll();         // call refresh to inform the client about the data change and trigger a refetch
 
-// call refresh to inform the client about the data change and trigger a refetch
-entryProvider.refreshAll();
+// after some change
+entryProvider.refreshItem(entry); // call refresh to inform the client about the data change and trigger a refetch
+
+// to remove
+entryProvider.removeEntry(entry);
+entryProvider.refreshAll(); // call refresh to inform the client about the data change and trigger a refetch
 ```
 
 ## Using callbacks
@@ -138,7 +143,10 @@ The callback entry provider is a base implementation of the `EntryProvider` inte
 
 ```java
 // the callback provider uses the given callback to fetch entries when necessary
-CallbackEntryProvider<Entry> entryProvider = EntryProvider.fromCallbacks(query -> backend.streamEntries(query));
+CallbackEntryProvider<Entry> entryProvider = EntryProvider.fromCallbacks(
+        query -> backend.streamEntries(query),
+        entryId -> backend.getEntry(entryId).orElse(null)
+);
 
 // set entry provider
 calendar.setEntryProvider(entryProvider);
@@ -155,7 +163,7 @@ entryProvider.refreshItem(entry);   // call refresh to inform the client about t
 
 // to remove
 backend.removeEntry(entry);         // remove from your backend
-entryProvider.refreshAll();   // call refresh to inform the client about the data change and trigger a refetch
+entryProvider.refreshAll();   // call refresh to inform the client about the 
 ```
 
 ## Custom implementation
@@ -174,6 +182,11 @@ private static class BackendEntryProvider extends AbstractEntryProvider<Entry> {
     @Override
     public Stream<Entry> fetch(@NonNull EntryQuery query) {
         return service.streamEntries(query);
+    }
+
+    @Override
+    public Optional<Entry> fetchById(@NonNull String id) {
+        return service.getEntry(id);
     }
 }
 ```
