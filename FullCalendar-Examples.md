@@ -139,7 +139,7 @@ entryProvider.refreshAll(); // call refresh to inform the client about the data 
 ```
 
 ## Using callbacks
-The callback entry provider is a base implementation of the `EntryProvider` interface. It does not take care of the backend at all, but only fetches the entries to show from it by passing a query. The backend is responsible for providing the entries and handle any changes to the data (e. g. due to calendar entry events).
+The callback entry provider is a base implementation of the `EntryProvider` interface. It does care about how the backend creates or stores the entry data, but only fetches the entries to show from it by passing a query. The backend is responsible for providing the entries and handle any changes to the data (e. g. due to calendar entry events).
 
 ```java
 // the callback provider uses the given callback to fetch entries when necessary
