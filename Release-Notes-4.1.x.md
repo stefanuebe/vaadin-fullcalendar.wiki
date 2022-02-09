@@ -33,7 +33,8 @@ The old intention of these methods was to return all entries for a single day. W
 
 This may lead to breaking changes, if you used those methods and needed all entries crossing the particular day, not just the point of time. 
 
-
+# Deprecation
+Some methods have become deprecated, especially the CRUD operations in the `FullCalendar`. We recommend to replace them with the respective replacements, since they might be removed with the next major release.
 
 
  
