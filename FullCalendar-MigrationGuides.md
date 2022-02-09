@@ -20,9 +20,9 @@ as smoothly as possible.
 By default the FullCalendar uses an `EagerInMemoryEntryProvider`, which behaves the same way as the FullCalendar did before. This means, this should not be a breaking change for your application. Yet we recommend to change to either the `LazyInMemoryEntryProvider` or a callback variant to use the advantages of the new entry providers.
 
 ## Changed behavior of getEntries with single parameter
-We had a small change in the getEntries method in FullCalendar (and the new versions in the InMemoryProvider). The intention of these methods is to return all entries for a single day. But not all of them assured to have the date as you would expect it, i. e. from start of the day to the start of the next day. So we fixed that to match the apidocs. 
+The single parameter, point of time based `getEntries()` methods (taking an Instant or LocalDateTime) changed in behavior. Previously they returned all entries crossing the represented date. Now they return only entries crossing the represented point of time. 
 
-This may lead to breaking changes, if you used the old behavior. In that case you'll have to replace the method call
+If you used one of those two methods, you'll have to replace the method call.
 
 ```
 LocalDateTime now = LocalDateTime.now(); // today at e.g. 13:15.
