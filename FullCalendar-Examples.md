@@ -493,7 +493,7 @@ public class FullCalendarWithTooltip extends FullCalendarScheduler {
 }
 ```
 # Use the low level JsonItem API to modify a calendar item
-> Introduced in Version 4.0
+> Introduced in version 4.0
 
 In normal use cases you should use the provided high level api to access the `Entry`'s properties, e.g. 
 `setTitle(String)` or `getStart()`.
