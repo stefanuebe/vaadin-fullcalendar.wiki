@@ -5,6 +5,7 @@
 # 4.1.x (in progress)
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-Notes-4.1.x)
 - added EntryProvider, a data provider like callback based class to allow lazy loading entries based on the actual displayed timespan
+- added missing offset variant api for recurring time. Please note, that recurring time is also UTC based since 4.0.x
 
 # 4.0.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-Notes-4.0.x)
