@@ -638,3 +638,38 @@ into consideration, if it had changed.
     });
 ```
 
+## Create a temporary copy
+The JsonItem provides a copy API, that allows you to create a copy of an entry or from a given entry. This allows you easily create temporary instances for an edit dialog without needing to write a lot of "get-set" calls. This is useful, when your binders work with the `setBean` api 
+
+Please be aware, that this api is considered "experimental" and might not work in every special use case or with every custom property key.
+
+```java
+Entry entry = ...;
+Entry tmpEntry = entry.copy(); // create a temporary copy
+
+Binder<Entry> binder = new Binder<>();
+
+// ... init binder
+
+binder.setBean(tmpEntry); // you can of course also use the read/writeBean api
+
+// modify the bound fields
+
+if (binder.validate().isOk()) {
+    entry.copyFrom(tmpEntry); // this will overwrite the entry with the values of the tmpEntry
+
+    // ... update the backend as needed
+}
+```
+
+Alternatively you can use the copy API in a JPA fashion, where new instances are created on changes.
+
+```java
+Entry entry = ...;
+Entry tmpEntry = entry.copy(); // create a temporary copy
+
+// ... modify the temporary copy
+
+// return a new copy at the end without changing the initial entry
+return tmpEntry.copy(); 
+```
