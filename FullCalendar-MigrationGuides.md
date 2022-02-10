@@ -15,7 +15,7 @@ as smoothly as possible.
 
 # Migrating from 4.0 > 4.1
 ## Entry Provider and old CRUD operations
-4.1 most important change is the introduction of EntryProviders. Please see the release notes or examples for details regarding the new variants.
+4.1 most important change is the introduction of EntryProviders. Please see the [examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples#entry-providers) for details regarding the different new variants.
 
 By default the FullCalendar uses an `EagerInMemoryEntryProvider`, which behaves the same way as the FullCalendar did before. This means, this should not be a breaking change for your application. Yet we recommend to change to either the `LazyInMemoryEntryProvider` or a callback variant to use the advantages of the new entry providers.
 
