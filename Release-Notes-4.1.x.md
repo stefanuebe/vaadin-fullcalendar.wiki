@@ -28,6 +28,9 @@ Be aware, that any calls to the CRUD operations will lead to an exception, if yo
 ### Callback Entry Provider
 For easy integration of using a callback based variant we introduced the `CallbackEntryProvider`. You can simply create an instance by calling `EntryProvider.fromCallbacks()`.
 
+### Custom implemenation
+If none of the predefined variants fits your needs, you are of course free to implement your own version. In that case we recommend to extend the `AbstractEntryProvider` as a starting point.
+
 ## Info on missing offset api for recurrence
 With 4.0.x the date time api for entries has changed. You might have seen, that the recurring start / end time variants do not provide an offset variant. This is due to an [issue in the native FullCalendar library](https://github.com/fullcalendar/fullcalendar/issues/5273). As soon as the issue has been fixed, we try to add the respective api.
 
