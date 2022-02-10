@@ -26,8 +26,8 @@ Be aware, that any calls to the CRUD operations will lead to an exception, if yo
 ### Callback Entry Provider
 For easy integration of using a callback based variant we introduced the `CallbackEntryProvider`. You can simply create an instance by calling `EntryProvider.fromCallbacks()`.
 
-## Added missing offset api for recurrence
-With 4.0.x the date time api for entries has changed. Unfortunately the recurring start / end time variants have been forgotten. They are added now and work the same way as the normal start / end api variants. This means, the "normal" start / end time is always UTC based. The variants with "offset" will automatically try to apply the calendar's timezone connected to the entry. 
+## Info on missing offset api for recurrence
+With 4.0.x the date time api for entries has changed. You might have seen, that the recurring start / end time variants do not provide an offset variant. This is due to an [issue in the native FullCalendar library](https://github.com/fullcalendar/fullcalendar/issues/5273). As soon as the issue has been fixed, we try to add the respective api.
 
 ## Deprecation
 Some methods have become deprecated, especially the CRUD operations in the `FullCalendar`. We recommend to replace them with the respective replacements, since they might be removed with the next major release.
