@@ -399,10 +399,10 @@ FC allows you to modify the content of an entry. The given string will be interp
 and attached as `eventContent` callback. See https://fullcalendar.io/docs/content-injection ("...a function") for details.
 
 ```java
-calendar.setEntryContentCallback("" +
-	"function(info) {" +
-        "   info.el.style.color = 'red';" +
-        "   return info.el; " +
+calendar.setEntryDidMountCallback("" +
+        "function(info) {" +
+        " info.el.style.color = 'red';" +
+        " return info.el; " +
         "}"
 );
 ```
