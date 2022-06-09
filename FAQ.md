@@ -5,9 +5,7 @@ A: This may hapen, when not including the addon packages into Vaadin's whitelist
 vaadin.whitelisted-packages=com.vaadin,org.vaadin.stefan,some.other.addon,etc.etc.etc
 ```
 
-If the issue still occurs, please [check](https://github.com/stefanuebe/vaadin_fullcalendar/issues/), if there might be an open issue already or create a new one.
-
-Please also see [Build problems / JS (client side) errors with V14+](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Known-Issues#build-problems--js-client-side-errors-v14)
+Please also see [Build problems / JS (client side) errors with V14+](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Known-Issues#build-problems--js-client-side-errors-v14) for more details. If the issue still occurs, please [check](https://github.com/stefanuebe/vaadin_fullcalendar/issues/), if there might be an open issue already or create a new one.
 
 Q: The `DatesRenderedEvent` is not fired when setting an option, that changes the view. 
 
