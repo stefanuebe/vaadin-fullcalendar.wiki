@@ -1,3 +1,12 @@
+Q: I get JavaScript errors like "setOption is not a function" or "addEvents is not a function".
+
+A: This may hapen, when not including the addon packages into Vaadin's whitelisting. Please check, if your 'application.properties' contain the property "vaadin.whitelist" and if it does, if the whitelist includes "org.vaadin.stefan".
+```
+vaadin.whitelisted-packages=com.vaadin,org.vaadin.stefan,some.other.addon,etc.etc.etc
+```
+
+If the issue still occurs, please [check](https://github.com/stefanuebe/vaadin_fullcalendar/issues/), if there might be an open issue already or create a new one.
+
 Q: The calendar instance is not recognized during build time or loading of frontend dependencies (leads client side errors)
 
 A: Please see `Build problems / JS (client side) errors with V14` for further details.
