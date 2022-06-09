@@ -12,11 +12,16 @@ For some, currently unknown reason, the sizing by parent does not work anymore i
 For some, currently unknown reason, sizing a calendar after the view has changed manually on a newly created calendar lets the calendar crash, when clicking inside somewhere. I have no idea, why that is so. Please see https://github.com/stefanuebe/vaadin_fullcalendar/issues/45 for details and progress.
 
 # Build problems / JS (client side) errors (V14+)
-It might be, that the transitive dependencies are not resolved correctly.
+It might be, that the transitive dependencies are not resolved correctly. This mostly happens in Spring Boot due to its built in class path scanning, which is adapted by Vaadin. 
 
-If you are using Spring Boot please add the `@EnableVaadin` annotation to your application class. Add
-the package `org.vaadin.stefan` plus your root package as parameters. This should enable Spring to analyze
-all npm dependencies at runtime. Other CDI version should work the same.
+Please ensure, that, if you are using the `vaadin.whitelist` property, that it lists the addon's package `org.vaadin.stefan` (or simply `org.vaadin`). 
+
+If you are not using any whitelist / blacklist in the properties and still have the issue, please check, if you have added the `@EnableVaadin` annotation to your Spring application class. If that is the case, check, if there are packages listed. If yes, add the package `org.vaadin.stefan` to it. 
+
+If the annotation is not added or added without any parameter and the issue occur, please add
+the package `org.vaadin.stefan` plus other necessary package, that have to be scanned, as parameters. 
+
+This should enable Spring to analyze all relevant npm dependencies at runtime. Other CDI version should work the same.
 
 If you are not using Spring, but have similiar issues try to add also the goal `build-frontend` to the vaadin maven plugin. This should resolve transitive npm dependencies at build time.
 
