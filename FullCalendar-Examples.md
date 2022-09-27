@@ -278,39 +278,6 @@ calendar = FullCalendarBuilder.create().withScheduler().withInitialOptions(initi
 ```
 
 # Style the calendar
-## Modify the calendar's appearance by using css variables (deprecated with 4.x)
-1. Copy the styles.css from the GitHub demo or create your own css file and place it in your
-   applications frontend folder (e. g. frontend/styles/my-custom-full-calendar-styles.css)
-
-An example file can be found from here:
-https://github.com/stefanuebe/vaadin_fullcalendar/blob/master/demo/frontend/styles.css
-
-Please be aware, that these custom properties are generated from the original styles. Since some dom elements
-have classes, which are not used in the css files, there are no generated custom attributes for these class
-combinations. In that case you'll have to subclass the Polymer class.
-Also with version 4.x the css properties will not be maintained any longer.
-
-
-2. Modify the styles as needed.
-```css
-html{
-    /* light blue to be used instead of default light yellow*/
-    --fc-unthemed_tdfc-today-background: #81DAF5 !important;
-    
-    /* and some fancy border */
-    --fc_td-border-style: dotted !important;
-    --fc_td-border-width: 2px !important;
-}
-```
-
-3. Use the styles file in your application.
-```java
-@CssImport("./styles/my-custom-full-calendar-styles.css")
-public class FullCalendarApplication extends ... {
-    // ...
-}
-```
-
 ## Modifiy the calendar's appearance by using a custom polymer class.
 Create a custom component, that extends FullCalendar or FullCalendarScheduler.
 Override the static template method and reuse the parent's methods to create the basic styles.
@@ -363,6 +330,43 @@ String customCss = "" +
     "}";
 calendar.addCustomStyles(customCss);
 ```
+
+## Modify the calendar's appearance by using css variables (deprecated with 4.x)
+
+**Please note, that this approach is no longer supported with the version 4.x and we will not provide any support, when using this functionality. Please use one of the other approaches.**
+
+1. Copy the styles.css from the GitHub demo or create your own css file and place it in your
+   applications frontend folder (e. g. frontend/styles/my-custom-full-calendar-styles.css)
+
+An example file can be found from here:
+https://github.com/stefanuebe/vaadin_fullcalendar/blob/master/demo/frontend/styles.css
+
+Please be aware, that these custom properties are generated from the original styles. Since some dom elements
+have classes, which are not used in the css files, there are no generated custom attributes for these class
+combinations. In that case you'll have to subclass the Polymer class.
+Also with version 4.x the css properties will not be maintained any longer.
+
+
+2. Modify the styles as needed.
+```css
+html{
+    /* light blue to be used instead of default light yellow*/
+    --fc-unthemed_tdfc-today-background: #81DAF5 !important;
+    
+    /* and some fancy border */
+    --fc_td-border-style: dotted !important;
+    --fc_td-border-width: 2px !important;
+}
+```
+
+3. Use the styles file in your application.
+```java
+@CssImport("./styles/my-custom-full-calendar-styles.css")
+public class FullCalendarApplication extends ... {
+    // ...
+}
+```
+
 
 # Show the current shown time interval (e. g. month) with Vaadin components
 ```java
