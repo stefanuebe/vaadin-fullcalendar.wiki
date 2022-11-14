@@ -290,7 +290,7 @@ working the same way, please have a look at its implementation for further detai
 
 ```javascript
 import {html} from '@polymer/polymer/polymer-element.js';
-import {FullCalendar} from 'full-calendar';
+import {FullCalendar} from '@vaadin/flow-frontend/full-calendar';
 
 export class MyFullCalendar extends FullCalendar {
     static get template() {
@@ -446,7 +446,7 @@ For changes on the initial options see the following example.
 
 ```javascript
 import {html} from '@polymer/polymer/polymer-element.js';
-import {FullCalendar} from 'full-calendar';
+import {FullCalendar} from '@vaadin/flow-frontend/full-calendar';
 
 export class MyFullCalendar extends FullCalendar {
     _createInitOptions() {
