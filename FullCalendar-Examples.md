@@ -416,7 +416,9 @@ you can set beforehand, using the custom property api (e. g.`setCustomProperty(S
 In the callback you can access the custom property in a similar way, using `getCustomProperty(key)`
 or `getCustomProperty(key, defaultValue)`.
 
-Make sure, that your callback function does not contain any harmful code or allow cross side scripting. 
+Please be aware, that the entry content callback has to be set before the client side is attached. Setting it afterwards has no effect.
+
+Also make sure, that your callback function does not contain any harmful code or allow cross side scripting. 
 
 ```java
 // set the custom property beforehand
@@ -424,7 +426,8 @@ Entry someEntry = ...;
 someEntry.setCustomProperty(EntryCustomProperties.DESCRIPTION, "some description");
 
 // use the custom property
-calendar.setEntryContentCallback("" +
+FullCalendarBuilder.create()
+    .withEntryContent(
 	"function(info) {" +
         "   let entry = info.event;" +
         "   console.log(entry.title);" + // standard property
@@ -432,7 +435,7 @@ calendar.setEntryContentCallback("" +
         "   /* ... do something with the event content ...*/" +
         "   return info.el; " +
         "}"
-);
+    ).build();
 ```
 
 # Creating a subclass of FullCalendar for custom mods
