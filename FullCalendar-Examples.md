@@ -426,7 +426,7 @@ Entry someEntry = ...;
 someEntry.setCustomProperty(EntryCustomProperties.DESCRIPTION, "some description");
 
 // use the custom property
-FullCalendarBuilder.create()
+FullCalendar calendar = FullCalendarBuilder.create()
     .withEntryContent(
 	"function(info) {" +
         "   let entry = info.event;" +
@@ -435,7 +435,9 @@ FullCalendarBuilder.create()
         "   /* ... do something with the event content ...*/" +
         "   return info.el; " +
         "}"
-    ).build();
+    )
+    // ... other settings
+    .build();
 ```
 
 # Creating a subclass of FullCalendar for custom mods
