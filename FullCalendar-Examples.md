@@ -472,8 +472,16 @@ import org.vaadin.stefan.fullcalendar.FullCalendar;
 @Tag("my-full-calendar")
 @JsModule("./my-full-calendar.js")
 public class MyFullCalendar extends FullCalendar {
+
+    public MyFullCalendar() {
+    }
+
     MyFullCalendar(int entryLimit) {
         super(entryLimit);
+    }
+
+    public MyFullCalendar(@NotNull JsonObject initialOptions) {
+        super(initialOptions);
     }
 }
 ```
