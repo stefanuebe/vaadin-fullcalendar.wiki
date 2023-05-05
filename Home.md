@@ -1,11 +1,16 @@
 # FullCalendar web component addon
-This addon is an integration of the FullCalendar as a Flow component for Vaadin 14+. 
+This addon is an integration of the FullCalendar as a Flow component. It is based on the version 6.1.6 of the 
+FullCalendar library.
 
-It is based on the latest version of the FullCalendar library 5.x.
+## Requirements / versions / support
+The addon is built against Vaadin 14.x and Java 8, but is intended to be used with the latest major Vaadin version
+and thus also supports Vaadin 23 and 24 / Java 11+.
 
-**Note** Version 3.x.x will only receive maintenance fixes. Version 2.x is deprecated and will no longer be maintained.
+Addon versions prior to the current major version are not supported anymore. If you need a fix for such a version
+feel free to fork the project. You may create an issue, but due to limited time it is very unlikely, that we will fix
+it.
 
-Please also have a look at the demo for some basic examples and source code of how to integrate the FC. 
+Please also have a look at the demo for some basic examples and source code of how to integrate the FC.
 For more examples please have a look into the example section.
 
 ## Authors of this addon
@@ -18,5 +23,4 @@ Fullcalendar Scheduler: https://vaadin.com/directory/component/full-calendar-sch
 
 ## Additional links and information
 * Homepage about the FullCalendar (functionality, features, license information, etc.) visit https://fullcalendar.io/
-* For a Vaadin 10-13 version (built on FC 3.10.x) https://vaadin.com/directory/component/full-calendar-web-component-vaadin10
 * GitHub profile of Carlo: https://github.com/aetasoul
