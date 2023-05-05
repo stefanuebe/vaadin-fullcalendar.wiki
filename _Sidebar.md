@@ -1,13 +1,13 @@
 ## [FullCalendar](https://github.com/stefanuebe/vaadin_fullcalendar/wiki)
-### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Functionality)
-### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples)
+### [Features](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Functionality)
+### [Samples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples)
 ### [Release Notes](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-ReleaseNotes)
 ### [Migration Guides](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-MigrationGuides)
 
 ## [FullCalendar Scheduler](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler)
 ### [License](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-License)
-### [Functionality](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Functionality)
-### [Examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Examples)
+### [Features](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Functionality)
+### [Samples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Scheduler-Examples)
 
 ## [Known Issues](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Known-Issues)
 
