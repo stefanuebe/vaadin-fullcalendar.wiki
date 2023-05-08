@@ -16,7 +16,6 @@ The FullCalendar is a normal Vaadin component, that can be added to your view as
 an eager loading in memory entry provider, with which you simply can add, update or remove calendar entries.
 
 ```java
-
 // Create a new calendar instance and attach it to our layout
 FullCalendar calendar = FullCalendarBuilder.create().build();
 container.add(calendar);
@@ -71,7 +70,8 @@ if (!newInstance) {
 }
 ```
 
-# Basic calendar interaction
+# Calendar event handling
+This sample shows how to react on calendar events, that are triggered by the user or the calendar lifecycle.
 
 ```java
 /*
