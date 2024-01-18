@@ -5,6 +5,7 @@
 * [4.0.x](#40x)
 
 # 6.1.x
+[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-Notes-6.1.x)
 - added an optional Lumo theme for the addon
 
 # 6.0.x
