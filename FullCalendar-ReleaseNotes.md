@@ -1,7 +1,11 @@
 # Index
+* [6.1.x](#61x)
 * [6.0.x](#60x)
 * [4.1.x](#41x)
 * [4.0.x](#40x)
+
+# 6.1.x
+- added an optional Lumo theme for the addon
 
 # 6.0.x
 - updated to FullCalendar 6.1.6
