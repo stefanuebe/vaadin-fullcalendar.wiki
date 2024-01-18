@@ -10,3 +10,11 @@ this theme.
 ```java
 calendar.addThemeVariant(FullCalendarVariant.LUMO);
 ```
+
+Major changes:
+* the today marker is now shown as a badge instead of having a background color
+* header font sizes reduced
+* selection colors aligned with Grid selection
+* using the lumo prime color as the default color for events (that have no own color); the default color of background events is not changed at the moment
+* applying several other lumo colors, sizes and spaces to different parts of the calendar
+ 
