@@ -560,7 +560,7 @@ as a tooltip when hovering the entry inside the FC. Please customize the example
 
 1. Create a new TypeScript file inside the frontend folder of your project. It needs to extend either FullCalendar or
    FullCalendarScheduler. This example utilized FullCalendarScheduler. If you want to use the normal FC, simply remove
-   all the -Scheduler parts. You may also have a simply JavaScript file, in that case you may need to change the
+   all the -Scheduler parts. You may also have a simply JavaScript file, in that case you need to change the
    following script a bit.
 
 full-calendar-with-tooltips.ts
