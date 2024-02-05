@@ -599,6 +599,18 @@ public void MyCalendarView extends VerticalLayout {
 } 
 ```
 
+You can combine the event handlers with a custom entryDidMount callback, if you want additional customizations
+of the entries. The FC will take care of combining the event handlers and you EDM callback
+```java
+calendar.setEntryDidMountCallback("""
+       function(info) {
+           console.warn("my custom callback");
+       }""");
+
+calendar.addEntryNativeEventListener("mouseover", "e => info.el.style.opacity = '0.5'");
+calendar.addEntryNativeEventListener("mouseout", "e => info.el.style.opacity = ''");
+```
+
 # Creating a subclass of FullCalendar for custom mods
 Since version 6.0.0, the client side component is based on a simple HTMLElement and thus there is
 no framework lifecycle to hook into. The main entry points for your components are therefore:
