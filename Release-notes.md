@@ -6,7 +6,7 @@
 * [4.0.x](#40x)
 
 ## 7.0.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/release-notes-7-0)
+[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/release-notes-7.0)
 - updated to FullCalendar 6.1.19
 - increased required Vaadin version to 25
 - increased required Java version to 21
