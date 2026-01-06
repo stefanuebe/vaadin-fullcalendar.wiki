@@ -1,4 +1,4 @@
-# Index
+# Release Notes
 * [6.2.x](#62x)
 * [6.1.x](#61x)
 * [6.0.x](#60x)
