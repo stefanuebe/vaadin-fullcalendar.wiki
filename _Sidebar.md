@@ -6,3 +6,4 @@
 ### [FAQ](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FAQ)
 ### [Known Issues](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Known-issues)
 ### [Scheduler License Info](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Scheduler-license)
+### [MCP-Server](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/MCP-Server)
