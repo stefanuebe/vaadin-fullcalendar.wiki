@@ -53,4 +53,4 @@ The scheduler extension integrates the features of the commercial Scheduler plug
 
 ## Developer Tools
 
-- **[MCP Server](MCP-Server.md)**: Model Context Protocol server for AI assistants (Claude Code, GitHub Copilot, etc.) providing searchable documentation, Java API reference, code examples, and model schemas.
+- **[MCP Server](MCP-Server)**: Model Context Protocol server for AI assistants (Claude Code, GitHub Copilot, etc.) providing searchable documentation, Java API reference, code examples, and model schemas.
