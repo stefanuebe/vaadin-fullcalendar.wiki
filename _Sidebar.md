@@ -1,4 +1,5 @@
 ## [FullCalendar](https://github.com/stefanuebe/vaadin_fullcalendar/wiki)
+### [Getting Started](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Getting-Started)
 ### [Features](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Features)
 ### [Samples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Samples)
 ### [Release Notes](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes)
