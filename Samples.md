@@ -439,9 +439,11 @@ calendar.setOption(SchedulerOption.LICENSE_KEY, "YourFullCalendarSchedulerKey");
 
 ### Adding a resource to a calendar and link it with entries
 ```java
+Scheduler scheduler = (Scheduler) calendar;
+
 // null as first argument means: let FullCalendar auto-generate an ID
 Resource resource = new Resource(null, "Room A", color);
-calendar.addResource(resource);
+scheduler.addResource(resource);
 
 // When we want to link an entry with a resource, we need to use ResourceEntry
 // (a subclass of Entry)
@@ -452,7 +454,7 @@ entry.setEnd(start.plusDays(days).atStartOfDay());
 entry.setAllDay(true);
 entry.setColor(color);
 entry.setDescription("Some description...");
-entry.assignResource(resource);
+entry.addResources(resource);
 calendar.getEntryProvider().asInMemory().addEntry(entry);
 ```
 
@@ -496,19 +498,21 @@ calendar.getEntryProvider().asInMemory().addEntry(entry);
 // Create a parent resource. When adding the sub resources first before adding the parent to the calendar,
 // the sub resources are registered automatically on client side and server side.
 
+Scheduler scheduler = (Scheduler) calendar;
+
 Resource parent = new Resource();
 parent.addChildren(new Resource(), new Resource(), new Resource());
 
-calendar.addResource(parent); // will add the resource and also it's children to server and client
+scheduler.addResource(parent); // will add the resource and also its children to server and client
 
 // add new resources to already registered parents
-Resource child = new Resource()
+Resource child = new Resource();
 parent.addChild(child);
-calendar.addResource(child); // this will update the client side
+scheduler.addResource(child); // this will update the client side
 
 // or remove them from already registered ones
-calendar.removeResource(child); 
-parent.removeChild(child); 
+scheduler.removeResource(child);
+parent.removeChild(child);
 ```
 
 ### Making a resource entry draggable between resources
@@ -698,7 +702,7 @@ public class MyCalendarView extends VerticalLayout {
         FullCalendar calendar = new FullCalendar();
         // adds a contextmenu / right client event listener, that calls our openContextMenu.
         // "this" is the fc object, "this.el" is the Flow element and "this.el.parentElement" is our current view.
-        // This hierarchy access may changed, when you nest the FC into other containers.
+        // This hierarchy access may change, when you nest the FC into other containers.
 
         calendar.addEntryNativeEventListener("contextmenu",
                 "e => this.el.parentElement.$server.openContextMenu(info.event, e.clientX, e.clientY)");
@@ -716,7 +720,7 @@ public class MyCalendarView extends VerticalLayout {
 ```
 
 You can combine the event handlers with a custom entryDidMount callback, if you want additional customizations
-of the entries. The FC will take care of combining the event handlers and you EDM callback
+of the entries. The FC will take care of combining the event handlers and your EDM callback
 ```java
 calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of("""
        function(info) {
@@ -742,7 +746,7 @@ public class MyCalendarView extends VerticalLayout {
         FullCalendar calendar = new FullCalendar();
         // adds a contextmenu / right client event listener, that calls our openContextMenu.
         // "this" is the fc object, "this.el" is the Flow element and "this.el.parentElement" is our current view.
-        // This hierarchy access may changed, when you nest the FC into other containers.
+        // This hierarchy access may change, when you nest the FC into other containers.
 
         calendar.addEntryNativeEventListener("contextmenu",
                 "e => {" +
@@ -761,7 +765,7 @@ public class MyCalendarView extends VerticalLayout {
 
     @ClientCallable
     public void openContextMenu (String id){
-        initPopup(); // init the popp
+        initPopup(); // init the popup
 
         popup.removeAll(); // remove old content
 
@@ -1084,8 +1088,9 @@ calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH,
 
 ## Force calendar to recalculate its size
 
-Call `updateSize()` after programmatically making the calendar container visible.
-The most common case is placing a calendar inside a Vaadin `Dialog`.
+If a calendar is rendered inside a hidden container (e.g., a `Dialog`), it may have zero dimensions
+on first render. A `ResizeObserver` on the client side handles most cases automatically, but in some
+edge cases you may need to trigger a resize manually:
 
 ```java
 Dialog dialog = new Dialog();
@@ -1094,9 +1099,8 @@ dialog.add(calendar);
 
 dialog.addOpenedChangeListener(event -> {
     if (event.isOpened()) {
-        // Calendar was hidden when it first rendered (size = 0).
-        // Force recalculation now that the dialog is visible.
-        calendar.updateSize();
+        // Force recalculation now that the dialog is visible
+        calendar.getElement().callJsFunction("updateSize");
     }
 });
 ```
@@ -1190,11 +1194,11 @@ feed.withDisplay("background");    // render as background events
 feed.withDefaultAllDay(true);
 
 // Transform incoming event data before FC processes it
-feed.withEventDataTransform("""
+feed.withEventDataTransform(JsCallback.of("""
     function(eventData) {
         eventData.title = '[EXT] ' + eventData.title;
         return eventData;
-    }""");
+    }"""));
 
 calendar.addClientSideEventSource(feed);
 ```
@@ -1299,11 +1303,11 @@ scheduler.setResourceAreaColumns(List.of(nameCol, roleCol, deptCol));
 scheduler.setOption(SchedulerOption.RESOURCE_GROUP_FIELD, "department");
 
 // Create resources with matching extendedProps
-Resource dev1 = new Resource("1", "Alice");
+Resource dev1 = new Resource("1", "Alice", null);
 dev1.addExtendedProps("role", "Developer");
 dev1.addExtendedProps("department", "Engineering");
 
-Resource dev2 = new Resource("2", "Bob");
+Resource dev2 = new Resource("2", "Bob", null);
 dev2.addExtendedProps("role", "Designer");
 dev2.addExtendedProps("department", "Design");
 
@@ -1453,17 +1457,17 @@ Resources can define default display properties for all entries assigned to them
 
 ```java
 // Room A: all its entries are green by default
-Resource roomA = new Resource("room-a", "Room A");
+Resource roomA = new Resource("room-a", "Room A", null);
 roomA.setEntryBackgroundColor("#4caf50");
 roomA.setEntryBorderColor("#388e3c");
 
 // Room B: entries cannot overlap each other on this resource
-Resource roomB = new Resource("room-b", "Room B");
+Resource roomB = new Resource("room-b", "Room B", null);
 roomB.setEntryOverlap(false);
 roomB.setEntryBackgroundColor("#2196f3");
 
 // Room C: restrict entries to business hours on this resource
-Resource roomC = new Resource("room-c", "Room C");
+Resource roomC = new Resource("room-c", "Room C", null);
 roomC.setEntryConstraint("businessHours");
 
 // Add CSS classes to all entries on this resource

@@ -8,7 +8,7 @@
 * [4.0.x](#40x)
 
 ## 7.1.x
-[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.1)
+[Details](Release-notes-7.1)
 - significantly expanded Java API surface for FullCalendar v6 options (previously required raw `setOption` calls)
 - added entry model enhancements: URL, interactive flag, RRule recurrence, recurring duration
 - added option converter system

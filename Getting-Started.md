@@ -26,7 +26,7 @@ Add the core dependency:
 <dependency>
     <groupId>org.vaadin.stefan</groupId>
     <artifactId>fullcalendar2</artifactId>
-    <version>7.0.0</version>
+    <version>7.1.2</version>
 </dependency>
 ```
 
@@ -38,7 +38,7 @@ If you need resource-based views (Timeline, Vertical Resource), add the Schedule
 <dependency>
     <groupId>org.vaadin.stefan</groupId>
     <artifactId>fullcalendar2-scheduler</artifactId>
-    <version>7.0.0</version>
+    <version>7.1.2</version>
 </dependency>
 ```
 
@@ -67,7 +67,7 @@ calendar.getEntryProvider().asInMemory().addEntry(entry);
 
 ## Next Steps
 
-- Check the [Samples](Samples.md) for more code examples
-- Review [Features](Features.md) for a full feature overview
-- See the [FAQ](FAQ.md) for common questions and troubleshooting
+- Check the [Samples](Samples) for more code examples
+- Review [Features](Features) for a full feature overview
+- See the [FAQ](FAQ) for common questions and troubleshooting
 - If you use AI tools like Claude, Cursor, or Copilot, check out our [MCP Server](MCP-Server) for enhanced assistance with the addon

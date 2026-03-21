@@ -35,3 +35,6 @@ With 4.0.x the date time api for entries has changed. You might have seen, that 
 
 ## Deprecation
 Some methods have become deprecated, especially the CRUD operations in the `FullCalendar`. We recommend to replace them with the respective replacements, since they might be removed with the next major release.
+
+
+ 
