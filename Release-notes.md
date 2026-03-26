@@ -9,20 +9,18 @@
 * [4.0.x](#40x)
 
 ## 7.1.x
-[Details](Release-notes-7.1)
-- significantly expanded Java API surface for FullCalendar v6 options (previously required raw `setOption` calls)
+[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
 - added entry model enhancements: URL, interactive flag, RRule recurrence, recurring duration
-- added option converter system
+- added typed `Option` enum constants to close the feature gap with FullCalendar JS v6 (replaces individual setter methods, now unified via `setOption`)
 - added `JsCallback` wrapper and unified callback API: all callback options set via `setOption(Option, JsCallback.of(...))`
-- added drag/resize lifecycle events and external entry drop/resize events
-- added typed event source wrappers: `JsonFeedEventSource`, `GoogleCalendarEventSource`, `ICalendarEventSource`
-- added scheduler resource area columns including support for interactive Vaadin components via `ComponentResourceAreaColumn`, resource grouping, and refetch-on-navigate
+- added option converter system
+- added missing event types
+- added typed event source wrappers for Google Calendar, ICal and Json
 - added accessibility hints and options (WCAG 2.1 AA support)
-- added `Entry.overlap` `null` state to inherit global overlap setting
-- deprecated a lot of setters (e.g. `setSlotMinTime`, `setSnapDuration`, `setBusinessHours`, etc.) in favour of `setOption` with converters
-- deprecated callback setters (e.g. `setEntryDidMountCallback`, `setEntryContentCallback`, etc.) in favour of `setOption` with `JsCallback`
-- fixed `EntryQuery` incorrectly excluding entries without an explicit end date
-- fixed "lost" resources after scheduler re-attachment
+- added scheduler resource area columns including support for interactive Vaadin components via `ComponentResourceAreaColumn`, resource grouping, and refetch-on-navigate
+- deprecated a lot of setters in favour of `setOption` with converters
+- deprecated callback setters in favour of `setOption` with `JsCallback`
+- several bugfixes
 
 ## 7.0.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.0)
@@ -35,7 +33,7 @@
 - renamed theme variant `LUMO` to `VAADIN` and integrated Aura into theming
 
 ## 6.4.x
-[Details](Release-notes-6.4)
+[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-6.4)
 - platform upgrade: Vaadin 14 → 24.10, Java 8 → 17
 - backported v7 features to Vaadin 24: RRule, JsCallback, event sources, scheduler extensions
 - entry model: url, interactive, nullable overlap, recurringDuration
