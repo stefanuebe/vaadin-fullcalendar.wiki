@@ -225,6 +225,63 @@ We recommend keeping this feature enabled, unless you experience issues due to s
 calendar.setPrefetchEnabled(false); // disables the prefetch feature
 ```
 
+### Signal binding (experimental, Vaadin 25.1)
+
+Instead of using an entry provider, you can bind a `ListSignal<Entry>` to the calendar. Entries are then managed
+reactively — the calendar updates automatically when entries are added, removed, or modified through the signal.
+
+```java
+ListSignal<Entry> entries = new ListSignal<>();
+
+// Bind the signal to the calendar
+calendar.bindEntries(entries);
+
+// Add an entry — appears on the calendar automatically
+Entry meeting = new Entry();
+meeting.setTitle("Team Meeting");
+meeting.setStart(LocalDate.now().atTime(9, 0));
+meeting.setEnd(meeting.getStart().plusHours(1));
+ValueSignal<Entry> meetingSignal = entries.insertLast(meeting);
+
+// Modify the entry — calendar updates automatically
+meetingSignal.modify(e -> e.setTitle("Updated Meeting"));
+
+// Remove the entry — disappears from the calendar automatically
+entries.remove(meetingSignal);
+```
+
+**Important:** Direct mutation like `entry.setTitle("new")` does NOT trigger reactive updates.
+Always use `ValueSignal.modify()` to change entries.
+
+Signal binding and `setEntryProvider()` are mutually exclusive — calling one while the other is active
+throws `BindingActiveException`. Use `bindEntries(null)` to unbind.
+
+For scheduler resources, use `bindResources()`:
+
+```java
+ListSignal<Resource> resources = new ListSignal<>();
+ListSignal<Entry> entries = new ListSignal<>();
+
+scheduler.bindResources(resources);
+scheduler.bindEntries(entries);
+
+// Add resource — appears in timeline automatically
+ValueSignal<Resource> room = resources.insertLast(
+    new Resource(null, "Room A", "#3788d8"));
+
+// Add entry with resource reference
+ResourceEntry entry = new ResourceEntry();
+entry.setTitle("Meeting");
+entry.addResources(room.peek());
+entries.insertLast(entry);
+
+// Modify resource — display updates automatically
+room.modify(r -> r.setTitle("Room A (renovated)"));
+```
+
+`bindResources()` and manual resource management (`addResource`, `removeResource`, `removeAllResources`)
+are mutually exclusive. Use `bindResources(null)` to unbind.
+
 ## Setting the calendar's dimensions
 
 You may set the dimensions as with every other Vaadin component. The FC library also brings in some additional
@@ -1009,6 +1066,30 @@ calendar.addEntryDroppedListener(event -> {
         event.getSource().getEntryProvider().refreshItem(event.getEntry()); // refresh the entry to update the UI
     }
 });
+```
+
+### Auto-revert unapplied changes
+
+By default (`autoRevertUnappliedEntryChanges = true`), when `applyChangesOnEntry()` is **not** called in a
+drop or resize listener, the calendar automatically reverts the entry to its original position on the client.
+This keeps the client and server in sync without requiring explicit handling.
+
+```java
+// Validation example: reject drops before a certain date
+calendar.addEntryDroppedListener(event -> {
+    Entry copy = event.createCopyBasedOnChanges();
+    if (copy.getStartAsLocalDate().isAfter(minDate)) {
+        event.applyChangesOnEntry();
+        entryProvider.refreshItem(event.getEntry());
+    }
+    // If validation fails: entry automatically reverts on the client
+});
+```
+
+To disable auto-revert and keep the previous behavior (client keeps new position regardless):
+
+```java
+calendar.setAutoRevertUnappliedEntryChanges(false);
 ```
 
 ### Create a temporary copy
