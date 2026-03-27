@@ -9,7 +9,7 @@
 * [4.1.x](#41x)
 * [4.0.x](#40x)
 
-## 7.2.x
+## 7.2.x (wip / not yet released)
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2)
 - requires Vaadin 25.1 (up from 25.0)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
