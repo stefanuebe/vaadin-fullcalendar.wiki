@@ -13,6 +13,10 @@ as smoothly as possible.
 
 - [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) — auto-revert, `FullCalendarBuilder` deprecation *(work in progress)*
 
+## Upgrading within 6.x
+
+- [6.4 → 6.5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) — backport of the 7.2 feature set to Vaadin 24 / Java 17 / elemental JSON *(work in progress)*
+
 ## Upgrading to Vaadin 25 (v7.x)
 
 - [6.4 → 7.1](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-7.1) — Vaadin 24.10 to Vaadin 25 (technical only)

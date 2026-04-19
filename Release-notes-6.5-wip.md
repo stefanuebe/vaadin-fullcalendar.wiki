@@ -1,0 +1,198 @@
+> **Work in progress** — this page documents the in-development 6.5 release. On release, it will be renamed to `Release-notes-6.5`.
+
+This page gives you an overview of the major changes that came with the release of
+[FullCalendar for Flow, version 6.5](https://vaadin.com/directory/component/full-calendar-flow).
+
+**Platform (unchanged from 6.4):** FullCalendar JS 6.1.20, Vaadin 24.9.8, Java 17, elemental JSON. 6.5 is a source-compatible minor release backporting the 7.2 feature set; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) for the single binary-compat caveat and migration notes.
+
+### Highlights
+
+- **[Client-side entry IDs](#client-side-entry-ids-provided-automatically-202)** — default on, no configuration needed.
+- **[Auto-revert for unapplied entry changes](#auto-revert-for-unapplied-entry-changes-225)** — default on; prevents server/client drift when a drop/resize listener rejects the change.
+- **[`FullCalendarBuilder` deprecated](#deprecated-fullcalendarbuilder-232)** — direct construction + `setOption(...)` is the forward path. No removal scheduled for 6.x.
+- Bug fixes for scheduler extended-prop updates ([#230](#schedulerupdateresource-now-propagates-extended-props-230)), scheduler timeline sizing ([#231](#scheduler-timeline-sizing-in-dense-resource-layouts-231)) and per-entry editable ([#212](#per-entry-editable-default-no-longer-overrides-calendar-level-editable-false-212)).
+
+## Client-Side Entry IDs Provided Automatically (#202)
+
+Server-side components such as `Popover` anchor to target elements via `document.getElementById`. Before 6.5, rendered calendar entries had no DOM `id`, so anchoring required a custom `eventDidMount` callback with JavaScript-side id generation.
+
+Starting with 6.5, `FullCalendar` assigns `id="entry-<entryId>"` to the **start segment** of each rendered entry by default. The feature is controlled by `setAutoProvideEntryIdOnClient(boolean)`, which defaults to `true`.
+
+### Usage
+
+```java
+// Default on — nothing to configure.
+Entry meeting = new Entry("m-1");
+meeting.setTitle("Quarterly review");
+// ...
+
+// Anchor a Popover to the rendered entry:
+Popover popover = new Popover();
+popover.setFor("entry-m-1");
+```
+
+Opt-out:
+
+```java
+calendar.setAutoProvideEntryIdOnClient(false);
+```
+
+### ID schema and uniqueness
+
+- **Single-day entry**, any view → `id="entry-<entryId>"` on the single segment.
+- **Multi-day entry** (month/week view) → `id="entry-<entryId>"` on the **start segment only**; continuation segments stay id-free so HTML id uniqueness is preserved.
+- **Scheduler, entry assigned to multiple resources** → to keep ids unique across the resource rows, the id is suffixed with the row's resource id: `id="entry-<entryId>-<resourceId>"`. Entries that live in a single resource row get the plain `entry-<entryId>` schema.
+- **Drag-preview ("mirror") elements** during an ongoing drag are not tagged — the id stays on the real element.
+
+### Overriding the default
+
+If you set your own `eventDidMount` callback via `setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(...))`, the default snippet runs first and your callback runs afterwards, so reassigning `info.el.id` in your callback wins.
+
+```java
+calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+    "function(info) { info.el.id = 'my-' + info.event.id; }"));
+// Result: id='my-<entryId>' (your value, the default was overwritten)
+```
+
+### Notes
+
+- For anchoring to the exact segment a user clicked, prefer the element from the click event rather than `getElementById` — the click element always points at the clicked segment, even for multi-day entries whose id lives only on the start.
+- The feature relies on the `eventDidMount` render hook. If you replace that hook with a brace-less arrow expression (e.g. `"info => info.el.title = info.event.title"`), the default snippet is skipped to keep the output syntactically valid. Use a braced function body to keep the default id-assignment alongside your callback.
+
+## Auto-Revert for Unapplied Entry Changes (#225)
+
+When a user drags or resizes an entry, FullCalendar JS immediately moves the entry to its new position on the client. The server receives an `EntryDroppedEvent` or `EntryResizedEvent`. Previously, if the developer chose not to call `event.applyChangesOnEntry()` (e.g., after a validation failure), the client would keep showing the entry at the new position while the server still had the old data — an inconsistent state.
+
+Starting with 6.5, the calendar **automatically reverts** the client-side entry to its original position when `applyChangesOnEntry()` is not called. This is controlled by `setAutoRevertUnappliedEntryChanges(boolean)`, which defaults to `true`.
+
+### Usage
+
+```java
+// Auto-revert is enabled by default — no configuration needed.
+// Entries revert automatically when applyChangesOnEntry() is not called.
+
+calendar.addEntryDroppedListener(event -> {
+    if (isDropAllowed(event)) {
+        event.applyChangesOnEntry();       // entry stays at new position
+        entryProvider.refreshItem(event.getEntry());
+    }
+    // If not called: entry reverts to original position on the client
+});
+```
+
+To restore the previous behavior (client keeps the new position regardless):
+
+```java
+calendar.setAutoRevertUnappliedEntryChanges(false);
+```
+
+### How It Works
+
+1. When a drop or resize occurs, the FullCalendar JS `revert()` function is captured on the client side.
+2. On the server, after all event listeners have been executed, a `beforeClientResponse` callback checks whether `applyChangesOnEntry()` was called.
+3. If not called (and auto-revert is enabled), the server sends a `revertEntry` command to the client, which triggers FullCalendar's native revert animation.
+4. If `applyChangesOnEntry()` was called, the pending revert is cleared — the entry stays at the new position.
+
+### Notes
+
+- Auto-revert works for `EntryDroppedEvent`, `EntryResizedEvent`, and `EntryDroppedSchedulerEvent`.
+- `ExternalEntryDroppedEvent` / `ExternalEntryResizedEvent` (from client-side event sources or draggable external DOM) do **not** participate in auto-revert — those flows create new entries on drop, so the server-side handler typically owns the accept/reject decision explicitly.
+- The revert uses FullCalendar's native revert mechanism, which provides a smooth animation back to the original position.
+- The `isChangesApplied()` method on `EntryDataEvent` indicates whether `applyChangesOnEntry()` was called.
+
+## Deprecated: `FullCalendarBuilder` (#232)
+
+`FullCalendarBuilder` and all its `with...` methods are now `@Deprecated`. `FullCalendar` and `FullCalendarScheduler` can be constructed directly and configured through `setOption(Option, value)`; the builder no longer provides value beyond syntactic sugar. No removal is scheduled for 6.x — the class is slated for removal in a future major version.
+
+### Example
+
+```java
+// 6.4 — builder
+FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
+    .withScheduler(licenseKey)
+    .withEntryLimit(5)
+    .build();
+```
+
+```java
+// 6.5 — direct construction
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
+scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
+```
+
+See the [6.4 → 6.5 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip#deprecated-fullcalendarbuilder) for the full mapping table.
+
+**New `Option.INITIAL_VIEW`:** verified that FullCalendar 6.1.20 applies the `initialView` option correctly on first render, so the `withInitialView(view)` replacement is a clean `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` rather than the attach-listener + `changeView()` workaround the builder used to carry. The builder's `build()` method now uses the option directly as well.
+
+Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
+
+## Demo: DemoDialog now supports resource assignment (#164)
+
+The bundled `DemoDialog` (used by the full demo and entry-provider demos) now shows a "Resources" multi-select field when the edited entry is a `ResourceEntry` on a Scheduler-capable calendar. Available resources are read from `Scheduler.getResources()`. When creating an entry via timeslot selection in a resource view, the resource the user clicked on is pre-selected.
+
+Demo-only change — no addon API surface.
+
+## Deprecated: `Delta.getYears()` and `Delta.getMonths()` (#191)
+
+FullCalendar JS normalises year/month portions of a drop/resize delta into `days` before sending it to the server — dragging an entry from e.g. 31 March to 29 February produces `days: -31`, not `months: -1`. The `Delta.years` and `Delta.months` fields therefore stay zero for every FC-originated drag/drop event.
+
+The two getters are now `@Deprecated` to document this. Handlers that react to drag/drop should read `Delta.getDays()` and the time components; the year/month fields remain only for manually-constructed `Delta` instances.
+
+No removal scheduled; deprecated methods continue to work throughout 6.x.
+
+## Renamed: `EntryDataEvent.createCopyBasedOnChanges()` → `getChangesAsEntry()`
+
+The old name was verbose and did not describe what the method actually returns. From 6.5 the method is called `getChangesAsEntry()`. The old name remains as a `@Deprecated` delegate — existing code keeps working.
+
+## Bug Fixes
+
+### `Scheduler.updateResource` now propagates extended props (#230)
+
+Previously, calling `scheduler.updateResource(resource)` only applied changes to known built-in properties (title, color, eventOverlap, …) on the client side. Any changes to extended props were silently dropped.
+
+```java
+Resource room = new Resource("room-1", "Room 1", null);
+room.addExtendedProps("department", "Engineering");
+scheduler.addResource(room);
+
+// Later — update the extended prop
+room.addExtendedProps("department", "Marketing");
+scheduler.updateResource(room);
+// Before 6.5: client still shows "Engineering"
+// From 6.5:  client reflects "Marketing"
+```
+
+Resource properties that are not part of FC's built-in resource object (anything except `title`, `eventColor`, `eventBackgroundColor`, `eventBorderColor`, `eventTextColor`, `eventConstraint`, `eventOverlap`, `eventAllow`, `eventClassNames`) now route through FC's `Resource.setExtendedProp(name, value)` on update, matching the initial-creation behavior.
+
+### Scheduler timeline sizing in dense resource layouts (#231)
+
+Previously, when a scheduler timeline was rendered with enough resources to push FC's inner Preact tree past its typical settling window (~2 animation frames), the scrollgrid chunk tables could get stuck at `style="width: 0px; min-width: 930px"` and render at min-width instead of filling the container. Users saw a large empty dead-zone to the right of the timeline.
+
+Root cause: our wrapper's `updateSize()` fired before the scrollgrid layout had settled; `computeScrollerDims()` then wrote `width: 0px`, and nothing re-fired the measurement afterwards (no outer size change, no window resize, no FC-internal observer).
+
+Fix: after the initial `updateSize()`, a bounded retry loop re-fires on wall-clock intervals (10 ms by default) until the scrollgrid stabilises or a cap of 500 ms is reached. On normal fast-settling timelines the retry stops immediately with zero overhead.
+
+Both thresholds are overrideable for extreme edge cases (very large resource counts, very slow hardware) via element properties:
+
+```java
+calendar.getElement().setProperty("sizingRetryMaxWaitMs", 1000);
+calendar.getElement().setProperty("sizingRetryIntervalMs", 20);
+```
+
+### Per-entry `editable` default no longer overrides calendar-level `editable: false` (#212)
+
+Calling `calendar.setOption(Option.EDITABLE, false)` to disable drag'n'drop globally used to have no effect — entries still responded to drag. Reason: each `Entry` carried an implicit `editable: true` default that was serialized to the client, overriding the calendar-level setting.
+
+Starting with 6.5, `Entry.editable` defaults to "not set" (internally `null`). An unset value is no longer sent to the client, so the calendar-level option takes effect. Explicit `entry.setEditable(true)` or `setEditable(false)` continue to work as before — they remain per-entry overrides.
+
+```java
+// 6.5 — actually works
+calendar.setOption(Option.EDITABLE, false);
+calendar.setEntryProvider(EntryProvider.inMemoryFrom(someEntries));
+// None of the entries are draggable.
+```
+
+**Source-level compatibility:** `entry.isEditable()` still returns `boolean` with the same default (true), and `entry.setEditable(true/false)` still works (auto-boxing). `setEditable(null)` is newly allowed — it clears the explicit override and lets the entry inherit the calendar-level setting again.
+
+**Binary compatibility note:** the `setEditable` method descriptor changed from `(Z)V` (primitive boolean) to `(Ljava/lang/Boolean;)V` (boxed). Pre-compiled dependents calling `setEditable(...)` must be recompiled against 6.5 before use. Source recompilation is the normal path when upgrading the addon, so this rarely matters in practice.

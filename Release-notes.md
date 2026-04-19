@@ -2,6 +2,7 @@
 * [7.2.x (work in progress)](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
+* [6.5.x (work in progress)](#65x)
 * [6.4.x](#64x)
 * [6.2.x](#62x)
 * [6.1.x](#61x)
@@ -17,6 +18,20 @@
 - renamed `EntryDataEvent.createCopyBasedOnChanges()` to `getChangesAsEntry()` (old name deprecated, still works)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
+- fixed `Scheduler.updateResource` to propagate extended props to the client (#230)
+- fixed scheduler timeline sizing race in dense resource layouts (#231)
+- fixed per-entry `editable` default overriding calendar-level `editable: false` (#212)
+
+## 6.5.x
+[Details (work in progress)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5-wip)
+
+Backport of the 7.2 feature set to the 6.x line (Vaadin 24 / Java 17 / elemental JSON):
+- added automatic publishing of entry ids as client-side DOM ids (#202)
+- added auto-revert for unapplied entry changes after drop/resize (#225)
+- deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
+- deprecated `Delta.getYears()` / `getMonths()` — FC never produces a non-zero year/month delta (#191)
+- renamed `EntryDataEvent.createCopyBasedOnChanges()` to `getChangesAsEntry()` (old name deprecated, still works)
+- demo: `DemoDialog` now allows selecting resources for `ResourceEntry` (#164)
 - fixed `Scheduler.updateResource` to propagate extended props to the client (#230)
 - fixed scheduler timeline sizing race in dense resource layouts (#231)
 - fixed per-entry `editable` default overriding calendar-level `editable: false` (#212)
