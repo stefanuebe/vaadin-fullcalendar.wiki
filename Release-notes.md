@@ -1,4 +1,5 @@
 ## Index
+* [7.2.x (work in progress)](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
 * [6.4.x](#64x)
@@ -7,6 +8,10 @@
 * [6.0.x](#60x)
 * [4.1.x](#41x)
 * [4.0.x](#40x)
+
+## 7.2.x
+[Details (work in progress)](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2-wip)
+- added auto-revert for unapplied entry changes after drop/resize (#225)
 
 ## 7.1.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
