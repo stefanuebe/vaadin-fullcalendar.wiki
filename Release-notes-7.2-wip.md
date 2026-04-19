@@ -67,3 +67,23 @@ scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
 See the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip#deprecated-fullcalendarbuilder) for the full mapping table.
 
 Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
+
+## Bug Fixes
+
+### `Scheduler.updateResource` now propagates extended props (#230)
+
+Previously, calling `scheduler.updateResource(resource)` only applied changes to known built-in properties (title, color, eventOverlap, …) on the client side. Any changes to extended props were silently dropped.
+
+```java
+Resource room = new Resource(id, "Room 1", null);
+room.addExtendedProps("department", "Engineering");
+scheduler.addResource(room);
+
+// Later — update the extended prop
+room.addExtendedProps("department", "Marketing");
+scheduler.updateResource(room);
+// Before 7.2: client still shows "Engineering"
+// From 7.2:  client reflects "Marketing"
+```
+
+Resource properties that are not part of FC's built-in resource object (anything except `title`, `eventColor`, `eventBackgroundColor`, `eventBorderColor`, `eventTextColor`, `eventConstraint`, `eventOverlap`, `eventAllow`, `eventClassNames`) now route through FC's `Resource.setExtendedProp(name, value)` on update, matching the initial-creation behavior.

@@ -13,6 +13,7 @@
 [Details (work in progress)](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2-wip)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
+- fixed `Scheduler.updateResource` to propagate extended props to the client (#230)
 
 ## 7.1.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
