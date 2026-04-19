@@ -5,6 +5,13 @@ This page gives you an overview of the major changes that came with the release 
 
 **Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) for the single binary-compat caveat and migration notes.
 
+### Highlights
+
+- **[Client-side entry IDs](#client-side-entry-ids-provided-automatically-202)** — default on, no configuration needed.
+- **[Auto-revert for unapplied entry changes](#auto-revert-for-unapplied-entry-changes-225)** — default on; prevents server/client drift when a drop/resize listener rejects the change.
+- **[`FullCalendarBuilder` deprecated](#deprecated-fullcalendarbuilder-232)** — direct construction + `setOption(...)` is the forward path. No removal scheduled for 7.x.
+- Bug fixes for scheduler extended-prop updates ([#230](#schedulerupdateresource-now-propagates-extended-props-230)), scheduler timeline sizing ([#231](#scheduler-timeline-sizing-in-dense-resource-layouts-231)) and per-entry editable ([#212](#per-entry-editable-default-no-longer-overrides-calendar-level-editable-false-212)).
+
 ## Client-Side Entry IDs Provided Automatically (#202)
 
 Server-side components such as `Popover` anchor to target elements via `document.getElementById`. Before 7.2, rendered calendar entries had no DOM `id`, so anchoring required a custom `eventDidMount` callback with JavaScript-side id generation.
@@ -89,6 +96,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 ### Notes
 
 - Auto-revert works for `EntryDroppedEvent`, `EntryResizedEvent`, and `EntryDroppedSchedulerEvent`.
+- `ExternalEntryDroppedEvent` / `ExternalEntryResizedEvent` (from client-side event sources or draggable external DOM) do **not** participate in auto-revert — those flows create new entries on drop, so the server-side handler typically owns the accept/reject decision explicitly.
 - The revert uses FullCalendar's native revert mechanism, which provides a smooth animation back to the original position.
 - The `isChangesApplied()` method on `EntryDataEvent` indicates whether `applyChangesOnEntry()` was called.
 
@@ -144,7 +152,7 @@ The old name was verbose and did not describe what the method actually returns. 
 Previously, calling `scheduler.updateResource(resource)` only applied changes to known built-in properties (title, color, eventOverlap, …) on the client side. Any changes to extended props were silently dropped.
 
 ```java
-Resource room = new Resource(id, "Room 1", null);
+Resource room = new Resource("room-1", "Room 1", null);
 room.addExtendedProps("department", "Engineering");
 scheduler.addResource(room);
 

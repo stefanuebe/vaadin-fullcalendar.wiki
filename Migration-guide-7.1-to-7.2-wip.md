@@ -12,6 +12,17 @@ This guide covers upgrading from v7.1.x to v7.2.0.
 - *Start segment* — FullCalendar renders multi-day entries as one DOM element per day-cell; the "start segment" is the one rendered on the entry's first day.
 - *`applyChangesOnEntry()`* — method on `EntryDataEvent` subclasses (drop/resize) that copies the client-side change onto the server-side `Entry`. Skipping this call is the trigger for auto-revert.
 
+## Rolling back to 7.1 behaviour
+
+Two new default-on behaviours landed in 7.2. If you hit unexpected issues, switch them off in one place to get the 7.1 defaults back:
+
+```java
+calendar.setAutoProvideEntryIdOnClient(false);       // revert id propagation (#202)
+calendar.setAutoRevertUnappliedEntryChanges(false);  // revert auto-revert (#225)
+```
+
+All other 7.2 changes are either opt-in (new API like `Option.INITIAL_VIEW`) or pure bug fixes (#212, #230, #231) — those have no runtime switch because reverting them would re-introduce the bug.
+
 ## New: Client-side entry IDs provided automatically (#202)
 
 Enabled by default. Each rendered entry's start segment receives `id="entry-<entryId>"` on the DOM, so server-side components (e.g. `Popover`) can anchor via `document.getElementById`. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#client-side-entry-ids-provided-automatically-202) for details.
