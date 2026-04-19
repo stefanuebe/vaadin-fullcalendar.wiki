@@ -155,11 +155,11 @@ with `addResources`.
 
 # Migrating from 4.0 > 4.1
 ## Entry Provider and old CRUD operations
-4.1 most important change is the introduction of EntryProviders. Please see the [examples](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples#entry-providers) for details regarding the different new variants.
+4.1 most important change is the introduction of EntryProviders. Please see the [examples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Examples#entry-providers) for details regarding the different new variants.
 
 By default the FullCalendar uses an `EagerInMemoryEntryProvider`, which behaves the same way as the FullCalendar did before. This means, this should not be a breaking change for your application. Yet we recommend to change to either the `LazyInMemoryEntryProvider` or a callback variant to use the advantages of the new entry providers.
 
-Please note, that the Entry CRUD API on the FullCalendar has been marked as deprecated. It is recommended to replace it with the respective API of the eager in memory provider, if you want to stay with that implementation. See the [examples page](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples#in-memory-eager-loading) for an example on how that could look like.
+Please note, that the Entry CRUD API on the FullCalendar has been marked as deprecated. It is recommended to replace it with the respective API of the eager in memory provider, if you want to stay with that implementation. See the [examples page](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Examples#in-memory-eager-loading) for an example on how that could look like.
 
 # Migrating from 3.x > 4.0
 ## Introduction
@@ -289,7 +289,7 @@ calendar.addTimeslotSelectedEvent(event -> {
 Getters in `TimeslotsSelectedEvent` have changed to be more aligned to the entry's and other events names to simplify the code to read a bit (e. g. from `getStartDateTime` to `getStart`). We added respective methods for getting the Instant and the offsetted variant.
 
 #### Removed getters in all-day related events
-See chapter [**All-day behavior**](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-MigrationGuides#all-day-behavior) for details.
+See chapter [**All-day behavior**](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-MigrationGuides#all-day-behavior) for details.
 
 ### Recurrence
 `setRecurring(boolean)` is gone. There is no replacement for this method, since recurrence is now detected automatically

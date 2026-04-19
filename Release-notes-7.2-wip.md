@@ -3,6 +3,8 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.2](https://vaadin.com/directory/component/full-calendar-flow).
 
+**Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) for the single binary-compat caveat and migration notes.
+
 ## Client-Side Entry IDs Provided Automatically (#202)
 
 Server-side components such as `Popover` anchor to target elements via `document.getElementById`. Before 7.2, rendered calendar entries had no DOM `id`, so anchoring required a custom `eventDidMount` callback with JavaScript-side id generation.

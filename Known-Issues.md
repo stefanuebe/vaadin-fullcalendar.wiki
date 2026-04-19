@@ -3,7 +3,7 @@
 ### Multiline events drag & drop cause the scrollbar to lose position
 The problem appears when you remove the events and add them back. When you remove all the events from the calendar it resizes itself. When the calendar has no events, it is much shorter which explains why the scroll position is changing.
 
-Take a look here for a workaround https://github.com/stefanuebe/vaadin_fullcalendar/issues/76
+Take a look here for a workaround https://github.com/stefanuebe/vaadin-fullcalendar/issues/76
 
 Another good way to fix it is to provide the resources/events as JSON feed and refetch the events instead of removing and adding them back.
 

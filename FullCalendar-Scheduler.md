@@ -3,7 +3,7 @@ additional resource based views (Timeline View and Vertical Resource View) for V
 
 It is based on the latest version of the FullCalendar Scheduler library 6.x.
 
-It needs the [basic addon](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar) to work.
+It needs the [basic addon](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar) to work.
 Since this addon is not always updated when the basis gets an update, I suggest, that you add both dependencies
 (basis and extension) to always use the latest versions. This extension is compatible as long as the readme
 does not tells anything else.

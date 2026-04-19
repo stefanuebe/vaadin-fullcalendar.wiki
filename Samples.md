@@ -7,6 +7,12 @@ need to adapt those parts, if you use a different entry provider.
 Also we tried to keep things short. So you may see variables like `calendar`, `entry` or `entryProvider`
 without any declaration. In those cases these represent the basic types `FullCalendar`, `Entry` or `EntryProvider`.
 
+> **Note for 7.2.x readers:** several samples below still use the pre-7.2 API
+> (`FullCalendarBuilder.create()`, `event.createCopyBasedOnChanges()`). Both
+> remain functional in 7.2 as `@Deprecated(since = "7.2.0")` with no removal
+> scheduled for 7.x. For the equivalents, see
+> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip).
+
 If you find an outdated sample, please create an issue for that.
 
 ## Creating a basic calendar instance and add an entry

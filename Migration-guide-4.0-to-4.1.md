@@ -34,6 +34,6 @@ CallbackEntryProvider<Entry> provider = EntryProvider.fromCallbacks(
 calendar.setEntryProvider(provider);
 ```
 
-See the [FullCalendar Examples wiki page](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/FullCalendar-Examples#entry-providers) for complete code samples of each variant.
+See the [FullCalendar Examples wiki page](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Examples#entry-providers) for complete code samples of each variant.
 
-> **Note:** `EagerInMemoryEntryProvider` was removed in v6.0. If you skip v5.x and jump to 6.x, see the [4.1 → 6.0 guide](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Migration-guide-4.1-to-6.0) for the replacement (`InMemoryEntryProvider`, now lazy-only).
+> **Note:** `EagerInMemoryEntryProvider` was removed in v6.0. If you skip v5.x and jump to 6.x, see the [4.1 → 6.0 guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-4.1-to-6.0) for the replacement (`InMemoryEntryProvider`, now lazy-only).

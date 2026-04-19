@@ -10,7 +10,7 @@
 * [4.0.x](#40x)
 
 ## 7.2.x
-[Details (work in progress)](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2-wip)
+[Details (work in progress)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip)
 - added automatic publishing of entry ids as client-side DOM ids (#202)
 - deprecated `Delta.getYears()` / `getMonths()` — FC never produces a non-zero year/month delta (#191)
 - demo: `DemoDialog` now allows selecting resources for `ResourceEntry` (#164)
@@ -22,7 +22,7 @@
 - fixed per-entry `editable` default overriding calendar-level `editable: false` (#212)
 
 ## 7.1.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.1)
 - added entry model enhancements: URL, interactive flag, RRule recurrence, recurring duration
 - added typed `Option` enum constants to close the feature gap with FullCalendar JS v6 (replaces individual setter methods, now unified via `setOption`)
 - added `JsCallback` wrapper and unified callback API: all callback options set via `setOption(Option, JsCallback.of(...))`
@@ -36,7 +36,7 @@
 - several bugfixes
 
 ## 7.0.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.0)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.0)
 - updated to FullCalendar 6.1.20
 - increased required Vaadin version to 25
 - increased required Java version to 21
@@ -46,7 +46,7 @@
 - renamed theme variant `LUMO` to `VAADIN` and integrated Aura into theming
 
 ## 6.4.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-6.4)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.4)
 - platform upgrade: Vaadin 14 → 24.10, Java 8 → 17
 - backported v7 features to Vaadin 24: RRule, JsCallback, event sources, scheduler extensions
 - entry model: url, interactive, nullable overlap, recurringDuration
@@ -60,11 +60,11 @@
 - see [Migration Guide 6.3 → 6.4](Migration-guide-6.3-to-6.4) for upgrade instructions
 
 ## 6.2.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-6.2)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.2)
 - added custom native event handlers for entries
 
 ## 6.1.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-6.1)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.1)
 - added an optional Lumo theme for the addon
 
 ## 6.0.x
@@ -100,11 +100,11 @@ Other things that we may have overseen :)
 Due to lack of time, we have no release note details at this time. We tried to provide additional info as part of the migration page.
 
 ## 4.1.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-4.1)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-4.1)
 - added EntryProvider, a data provider like callback based class to allow lazy loading entries based on the actual displayed timespan
 
 ## 4.0.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-4.0)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-4.0)
 - introduced a new type JsonItem for creating item classes with dynamic property handling and automated conversion from and to json
 - integrated json item api into Entry types for dynamic type conversion. Due to that entries will not send all data to the client, when updating existing ones
 - changed date time handling on server side and communication to be always utc
