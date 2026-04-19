@@ -102,3 +102,20 @@ Both thresholds are overrideable for extreme edge cases (very large resource cou
 calendar.getElement().setProperty("sizingRetryMaxWaitMs", 1000);
 calendar.getElement().setProperty("sizingRetryIntervalMs", 20);
 ```
+
+### Per-entry `editable` default no longer overrides calendar-level `editable: false` (#212)
+
+Calling `calendar.setOption(Option.EDITABLE, false)` to disable drag'n'drop globally used to have no effect — entries still responded to drag. Reason: each `Entry` carried an implicit `editable: true` default that was serialized to the client, overriding the calendar-level setting.
+
+Starting with 7.2, `Entry.editable` defaults to "not set" (internally `null`). An unset value is no longer sent to the client, so the calendar-level option takes effect. Explicit `entry.setEditable(true)` or `setEditable(false)` continue to work as before — they remain per-entry overrides.
+
+```java
+// 7.2 — actually works
+calendar.setOption(Option.EDITABLE, false);
+calendar.setEntryProvider(EntryProvider.inMemoryFrom(someEntries));
+// None of the entries are draggable.
+```
+
+**Source-level compatibility:** `entry.isEditable()` still returns `boolean` with the same default (true), and `entry.setEditable(true/false)` still works (auto-boxing). `setEditable(null)` is newly allowed — it clears the explicit override and lets the entry inherit the calendar-level setting again.
+
+**Binary compatibility note:** the `setEditable` method descriptor changed from `(Z)V` (primitive boolean) to `(Ljava/lang/Boolean;)V` (boxed). Pre-compiled dependents calling `setEditable(...)` must be recompiled against 7.2 before use. Source recompilation is the normal path when upgrading the addon, so this rarely matters in practice.

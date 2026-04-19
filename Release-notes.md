@@ -15,6 +15,7 @@
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
 - fixed `Scheduler.updateResource` to propagate extended props to the client (#230)
 - fixed scheduler timeline sizing race in dense resource layouts (#231)
+- fixed per-entry `editable` default overriding calendar-level `editable: false` (#212)
 
 ## 7.1.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
