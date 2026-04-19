@@ -87,3 +87,18 @@ scheduler.updateResource(room);
 ```
 
 Resource properties that are not part of FC's built-in resource object (anything except `title`, `eventColor`, `eventBackgroundColor`, `eventBorderColor`, `eventTextColor`, `eventConstraint`, `eventOverlap`, `eventAllow`, `eventClassNames`) now route through FC's `Resource.setExtendedProp(name, value)` on update, matching the initial-creation behavior.
+
+### Scheduler timeline sizing in dense resource layouts (#231)
+
+Previously, when a scheduler timeline was rendered with enough resources to push FC's inner Preact tree past its typical settling window (~2 animation frames), the scrollgrid chunk tables could get stuck at `style="width: 0px; min-width: 930px"` and render at min-width instead of filling the container. Users saw a large empty dead-zone to the right of the timeline.
+
+Root cause: our wrapper's `updateSize()` fired before the scrollgrid layout had settled; `computeScrollerDims()` then wrote `width: 0px`, and nothing re-fired the measurement afterwards (no outer size change, no window resize, no FC-internal observer).
+
+Fix: after the initial `updateSize()`, a bounded retry loop re-fires on wall-clock intervals (10 ms by default) until the scrollgrid stabilises or a cap of 500 ms is reached. On normal fast-settling timelines the retry stops immediately with zero overhead.
+
+Both thresholds are overrideable for extreme edge cases (very large resource counts, very slow hardware) via element properties:
+
+```java
+calendar.getElement().setProperty("sizingRetryMaxWaitMs", 1000);
+calendar.getElement().setProperty("sizingRetryIntervalMs", 20);
+```
