@@ -2,7 +2,9 @@
 
 This guide covers upgrading from v6.4.x to v6.5.0.
 
-**Platform:** 6.5 keeps the same platform baseline as 6.4 — FullCalendar JS 6.1.20, Vaadin 24.9.8, Java 17, elemental JSON.
+**What 6.5 is:** a **backport of the 7.2 feature set** to the v6 line (Vaadin 24 / Java 17 / elemental JSON). If you can move to Vaadin 25 / Java 21, upgrade to 7.2 instead — that's the forward line; 6.5 is for teams that need to stay on V24. 6.5 and 7.2 ship the same feature set; the choice is about platform, not functionality.
+
+**Platform:** FullCalendar JS 6.1.20, Vaadin 24.9.x, Java 17, elemental JSON — same stack as 6.4.
 
 **Source compatibility:** 6.5 is a minor release. Existing source compiles against 6.5 unchanged; all migration steps below are **optional** and deprecated API continues to work throughout 6.x.
 
@@ -59,7 +61,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 | `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` / `new FullCalendarScheduler(obj)` |
 | `.withEntryLimit(n).build()` | `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
 | `.withEntryProvider(p).build()` | `new FullCalendar()` + `setEntryProvider(p)` |
-| `.withInitialEntries(entries).build()` | `new FullCalendar()` + `((InMemoryEntryProvider<Entry>) calendar.getEntryProvider()).addEntries(entries)` — see caveat below |
+| `.withInitialEntries(entries).build()` | `FullCalendar calendar = new FullCalendar();`<br>`((InMemoryEntryProvider<Entry>) calendar.getEntryProvider()).addEntries(entries);` — see caveat below |
 | `.withInitialView(view).build()` | `new FullCalendar()` + `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
 | `.withLocale(l).build()` / `.withTimezone(t).build()` / `.withBusinessHours(h).build()` | `new FullCalendar()` + `setLocale(l)` / `setTimezone(t)` / `setBusinessHours(h)` |
 | `.withDirection(d).build()` | `new FullCalendar()` + `setOption(Option.DIRECTION, d.getClientSideValue())` |
