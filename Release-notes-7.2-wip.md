@@ -3,6 +3,53 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.2](https://vaadin.com/directory/component/full-calendar-flow).
 
+## Auto-Assign Entry IDs (#202)
+
+Server-side components such as `Popover` anchor to target elements via `document.getElementById`. Before 7.2, rendered calendar entries had no DOM `id`, so anchoring required a custom `eventDidMount` callback with JavaScript-side id generation.
+
+Starting with 7.2, `FullCalendar` assigns `id="entry-<entryId>"` to the **start segment** of each rendered entry by default. The feature is controlled by `setAutoAssignEntryIds(boolean)`, which defaults to `true`.
+
+### Usage
+
+```java
+// Default on — nothing to configure.
+Entry meeting = new Entry("m-1");
+meeting.setTitle("Quarterly review");
+// ...
+
+// Anchor a Popover to the rendered entry:
+Popover popover = new Popover();
+popover.setFor("entry-m-1");
+```
+
+Opt-out:
+
+```java
+calendar.setAutoAssignEntryIds(false);
+```
+
+### ID schema and uniqueness
+
+- **Single-day entry**, any view → `id="entry-<entryId>"` on the single segment.
+- **Multi-day entry** (month/week view) → `id="entry-<entryId>"` on the **start segment only**; continuation segments stay id-free so HTML id uniqueness is preserved.
+- **Scheduler, entry assigned to multiple resources** → to keep ids unique across the resource rows, the id is suffixed with the row's resource id: `id="entry-<entryId>-<resourceId>"`. Entries that live in a single resource row get the plain `entry-<entryId>` schema.
+- **Drag-preview ("mirror") elements** during an ongoing drag are not tagged — the id stays on the real element.
+
+### Overriding the default
+
+If you set your own `eventDidMount` callback via `setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(...))`, the default snippet runs first and your callback runs afterwards, so reassigning `info.el.id` in your callback wins.
+
+```java
+calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+    "function(info) { info.el.id = 'my-' + info.event.id; }"));
+// Result: id='my-<entryId>' (your value, the default was overwritten)
+```
+
+### Notes
+
+- For anchoring to the exact segment a user clicked, prefer the element from the click event rather than `getElementById` — the click element always points at the clicked segment, even for multi-day entries whose id lives only on the start.
+- The feature relies on the `eventDidMount` render hook. If you replace that hook with a brace-less arrow expression (e.g. `"info => info.el.title = info.event.title"`), the default snippet is skipped to keep the output syntactically valid. Use a braced function body to keep the default id-assignment alongside your callback.
+
 ## Auto-Revert for Unapplied Entry Changes (#225)
 
 When a user drags or resizes an entry, FullCalendar JS immediately moves the entry to its new position on the client. The server receives an `EntryDroppedEvent` or `EntryResizedEvent`. Previously, if the developer chose not to call `event.applyChangesOnEntry()` (e.g., after a validation failure), the client would keep showing the entry at the new position while the server still had the old data — an inconsistent state.
