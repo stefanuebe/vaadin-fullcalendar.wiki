@@ -49,7 +49,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 | `.withEntryLimit(n).build()` | `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
 | `.withEntryProvider(p).build()` | `new FullCalendar()` + `setEntryProvider(p)` |
 | `.withInitialEntries(entries).build()` | `new FullCalendar()` + `((InMemoryEntryProvider<Entry>) calendar.getEntryProvider()).addEntries(entries)` — see caveat below |
-| `.withInitialView(view).build()` | `new FullCalendar()` + attach listener (see caveat below) |
+| `.withInitialView(view).build()` | `new FullCalendar()` + `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
 | `.withLocale(l).build()` / `.withTimezone(t).build()` / `.withBusinessHours(h).build()` | `new FullCalendar()` + `setLocale(l)` / `setTimezone(t)` / `setBusinessHours(h)` |
 | `.withDirection(d).build()` | `new FullCalendar()` + `setOption(Option.DIRECTION, d.getClientSideValue())` |
 | `.withAutoBrowserTimezone().build()` | `new FullCalendar()` + `addBrowserTimezoneObtainedListener(e -> calendar.setTimezone(e.getTimezone()))` |
@@ -60,12 +60,10 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 **Caveats:**
 
 - *`withInitialEntries` replacement assumes the default in-memory entry provider is still in place.* A fresh `new FullCalendar()` ships with an `InMemoryEntryProvider`, so the cast is safe. Only call this before switching to a different provider — otherwise the cast will fail at runtime.
-- *`withInitialView` uses an attach listener instead of a plain `changeView(view)` call.* Matches the builder's pre-7.2 implementation: some FullCalendar state is not ready to accept a view change until after the component is attached to the UI tree. The attach listener runs once at first attach:
+- *`withInitialView` replacement uses the new `Option.INITIAL_VIEW` constant, added in 7.2 after verifying that FullCalendar 6.1.20 applies the `initialView` option correctly on first render (earlier FC versions required an attach-listener + `changeView()` workaround that the builder still carries). The option takes the FC view key as a String; pass `view.getClientSideValue()` to translate a `CalendarView` to it. Example:*
   ```java
-  calendar.addAttachListener(e -> {
-      calendar.changeView(view);
-      e.unregisterListener();
-  });
+  FullCalendar calendar = new FullCalendar();
+  calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue());
   ```
 
 ### Example
