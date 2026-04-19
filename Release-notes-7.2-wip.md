@@ -115,6 +115,12 @@ See the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullc
 
 Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
 
+## Demo: DemoDialog now supports resource assignment (#164)
+
+The bundled `DemoDialog` (used by the full demo and entry-provider demos) now shows a "Resources" multi-select field when the edited entry is a `ResourceEntry` on a Scheduler-capable calendar. Available resources are read from `Scheduler.getResources()`. When creating an entry via timeslot selection in a resource view, the resource the user clicked on is pre-selected.
+
+Demo-only change — no addon API surface.
+
 ## Deprecated: `Delta.getYears()` and `Delta.getMonths()` (#191)
 
 FullCalendar JS normalises year/month portions of a drop/resize delta into `days` before sending it to the server — dragging an entry from e.g. 31 March to 29 February produces `days: -31`, not `months: -1`. The `Delta.years` and `Delta.months` fields therefore stay zero for every FC-originated drag/drop event.

@@ -13,6 +13,7 @@
 [Details (work in progress)](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2-wip)
 - added auto-assign of DOM ids to rendered entry elements (#202)
 - deprecated `Delta.getYears()` / `getMonths()` — FC never produces a non-zero year/month delta (#191)
+- demo: `DemoDialog` now allows selecting resources for `ResourceEntry` (#164)
 - renamed `EntryDataEvent.createCopyBasedOnChanges()` to `getChangesAsEntry()` (old name deprecated, still works)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
