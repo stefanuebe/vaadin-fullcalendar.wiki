@@ -60,7 +60,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 **Caveats:**
 
 - *`withInitialEntries` replacement assumes the default in-memory entry provider is still in place.* A fresh `new FullCalendar()` ships with an `InMemoryEntryProvider`, so the cast is safe. Only call this before switching to a different provider — otherwise the cast will fail at runtime.
-- *`withInitialView` replacement uses the new `Option.INITIAL_VIEW` constant, added in 7.2 after verifying that FullCalendar 6.1.20 applies the `initialView` option correctly on first render (earlier FC versions required an attach-listener + `changeView()` workaround that the builder still carries). The option takes the FC view key as a String; pass `view.getClientSideValue()` to translate a `CalendarView` to it. Example:*
+- *`withInitialView` replacement uses the new `Option.INITIAL_VIEW` constant, added in 7.2 after verifying that FullCalendar 6.1.20 applies the `initialView` option correctly on first render (earlier FC versions needed an attach-listener + `changeView()` workaround, which is why the pre-7.2 builder carried it). The option takes the FC view key as a String; pass `view.getClientSideValue()` on any `CalendarView` — typically a `CalendarViewImpl` enum constant like `TIME_GRID_WEEK`. Example:*
   ```java
   FullCalendar calendar = new FullCalendar();
   calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue());
