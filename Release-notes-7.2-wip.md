@@ -3,11 +3,11 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.2](https://vaadin.com/directory/component/full-calendar-flow).
 
-## Auto-Assign Entry IDs (#202)
+## Client-Side Entry IDs Provided Automatically (#202)
 
 Server-side components such as `Popover` anchor to target elements via `document.getElementById`. Before 7.2, rendered calendar entries had no DOM `id`, so anchoring required a custom `eventDidMount` callback with JavaScript-side id generation.
 
-Starting with 7.2, `FullCalendar` assigns `id="entry-<entryId>"` to the **start segment** of each rendered entry by default. The feature is controlled by `setAutoAssignEntryIds(boolean)`, which defaults to `true`.
+Starting with 7.2, `FullCalendar` assigns `id="entry-<entryId>"` to the **start segment** of each rendered entry by default. The feature is controlled by `setAutoProvideEntryIdOnClient(boolean)`, which defaults to `true`.
 
 ### Usage
 
@@ -25,7 +25,7 @@ popover.setFor("entry-m-1");
 Opt-out:
 
 ```java
-calendar.setAutoAssignEntryIds(false);
+calendar.setAutoProvideEntryIdOnClient(false);
 ```
 
 ### ID schema and uniqueness

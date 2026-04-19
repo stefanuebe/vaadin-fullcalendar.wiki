@@ -2,17 +2,17 @@
 
 This guide covers upgrading from v7.1.x to v7.2.0. 7.2 is a minor release — no breaking changes. All migration steps on this page are **optional**: deprecated API continues to work throughout 7.x.
 
-## New: Auto-assign entry IDs (#202)
+## New: Client-side entry IDs provided automatically (#202)
 
-Enabled by default. Each rendered entry's start segment receives `id="entry-<entryId>"` on the DOM, so server-side components (e.g. `Popover`) can anchor via `document.getElementById`. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#auto-assign-entry-ids-202) for details.
+Enabled by default. Each rendered entry's start segment receives `id="entry-<entryId>"` on the DOM, so server-side components (e.g. `Popover`) can anchor via `document.getElementById`. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#client-side-entry-ids-provided-automatically-202) for details.
 
 No code changes required to benefit. To opt out:
 
 ```java
-calendar.setAutoAssignEntryIds(false);
+calendar.setAutoProvideEntryIdOnClient(false);
 ```
 
-**If you already set `id` in a custom `eventDidMount` callback in 7.1:** your callback now runs AFTER the default id-assignment, so reassigning `info.el.id` inside your callback still wins. No change required. If your callback used to check `if (!info.el.id)` before assigning, that condition will now be false — remove the guard or call `setAutoAssignEntryIds(false)`.
+**If you already set `id` in a custom `eventDidMount` callback in 7.1:** your callback now runs AFTER the default id-assignment, so reassigning `info.el.id` inside your callback still wins. No change required. If your callback used to check `if (!info.el.id)` before assigning, that condition will now be false — remove the guard or call `setAutoProvideEntryIdOnClient(false)`.
 
 ## New: Auto-revert for unapplied entry changes (#225)
 
