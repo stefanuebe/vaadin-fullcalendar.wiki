@@ -1,0 +1,72 @@
+> **Work in progress** — this page documents the in-development 7.2 release. On release, it will be renamed to `Migration-guide-7.1-to-7.2`.
+
+This guide covers upgrading from v7.1.x to v7.2.0. 7.2 is a minor release — no breaking changes. All migration steps on this page are **optional**: deprecated API continues to work throughout 7.x.
+
+## New: Auto-revert for unapplied entry changes (#225)
+
+Enabled by default. Entries dragged or resized on the client now revert to their original position if `event.applyChangesOnEntry()` is not called on the server. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#auto-revert-for-unapplied-entry-changes-225) for details.
+
+No code changes required to benefit. To opt out and restore pre-7.2 behavior:
+
+```java
+calendar.setAutoRevertUnappliedEntryChanges(false);
+```
+
+## Deprecated: `FullCalendarBuilder`
+
+`FullCalendarBuilder` is deprecated since 7.2.0. **No removal is scheduled for 7.x** — the class will continue to work throughout the 7.x line and is only slated for removal in a future major version. `FullCalendar` and `FullCalendarScheduler` can be constructed directly and configured through `setOption(Option, value)`; the builder no longer provides value beyond syntactic sugar.
+
+### Migration table
+
+| Builder call | Replacement |
+|---|---|
+| `FullCalendarBuilder.create().build()` | `new FullCalendar()` |
+| `.withScheduler().build()` | `new FullCalendarScheduler()` |
+| `.withScheduler(key).build()` | `new FullCalendarScheduler()` + `setOption(Option.SCHEDULER_LICENSE_KEY, key)` |
+| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` / `new FullCalendarScheduler(obj)` |
+| `.withEntryLimit(n).build()` | `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
+| `.withEntryProvider(p).build()` | `new FullCalendar()` + `setEntryProvider(p)` |
+| `.withInitialEntries(entries).build()` | `new FullCalendar()` + `((InMemoryEntryProvider<Entry>) calendar.getEntryProvider()).addEntries(entries)` — see caveat below |
+| `.withInitialView(view).build()` | `new FullCalendar()` + attach listener (see caveat below) |
+| `.withLocale(l).build()` / `.withTimezone(t).build()` / `.withBusinessHours(h).build()` | `new FullCalendar()` + `setLocale(l)` / `setTimezone(t)` / `setBusinessHours(h)` |
+| `.withDirection(d).build()` | `new FullCalendar()` + `setOption(Option.DIRECTION, d.getClientSideValue())` |
+| `.withAutoBrowserTimezone().build()` | `new FullCalendar()` + `addBrowserTimezoneObtainedListener(e -> calendar.setTimezone(e.getTimezone()))` |
+| `.withAutoBrowserLocale().build()` | `new FullCalendar()` + `setLocale(UI.getCurrent().getLocale())` (after UI is available) |
+| `.withCustomCalendarViews(views).build()` | `new FullCalendar()` + `setCustomCalendarViews(views)` |
+| `.withCustomType(Cls.class).build()` | `new Cls()` — the builder previously instantiated a user-provided `FullCalendar` subclass via reflection; direct construction is simpler |
+
+**Caveats:**
+
+- *`withInitialEntries` replacement assumes the default in-memory entry provider is still in place.* A fresh `new FullCalendar()` ships with an `InMemoryEntryProvider`, so the cast is safe. Only call this before switching to a different provider — otherwise the cast will fail at runtime.
+- *`withInitialView` uses an attach listener instead of a plain `changeView(view)` call.* Matches the builder's pre-7.2 implementation: some FullCalendar state is not ready to accept a view change until after the component is attached to the UI tree. The attach listener runs once at first attach:
+  ```java
+  calendar.addAttachListener(e -> {
+      calendar.changeView(view);
+      e.unregisterListener();
+  });
+  ```
+
+### Example
+
+```java
+// Old (7.1)
+FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
+    .withScheduler(licenseKey)
+    .withEntryLimit(5)
+    .withLocale(Locale.GERMAN)
+    .build();
+```
+
+```java
+// New (7.2)
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
+scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
+scheduler.setLocale(Locale.GERMAN);
+```
+
+Deprecated methods still work in 7.2.x. Migration is recommended but not urgent.
+
+## Also deprecated in 7.2.0
+
+- **`FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)` constructors** — replaced by `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.

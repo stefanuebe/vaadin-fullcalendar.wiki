@@ -42,3 +42,28 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 - Auto-revert works for `EntryDroppedEvent`, `EntryResizedEvent`, and `EntryDroppedSchedulerEvent`.
 - The revert uses FullCalendar's native revert mechanism, which provides a smooth animation back to the original position.
 - The `isChangesApplied()` method on `EntryDataEvent` indicates whether `applyChangesOnEntry()` was called.
+
+## Deprecated: `FullCalendarBuilder` (#232)
+
+`FullCalendarBuilder` and all its `with...` methods are now `@Deprecated`. `FullCalendar` and `FullCalendarScheduler` can be constructed directly and configured through `setOption(Option, value)`; the builder no longer provides value beyond syntactic sugar. No removal is scheduled for 7.x — the class is slated for removal in a future major version.
+
+### Example
+
+```java
+// 7.1 — builder
+FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
+    .withScheduler(licenseKey)
+    .withEntryLimit(5)
+    .build();
+```
+
+```java
+// 7.2 — direct construction
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
+scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
+```
+
+See the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip#deprecated-fullcalendarbuilder) for the full mapping table.
+
+Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
