@@ -115,6 +115,10 @@ See the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullc
 
 Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
 
+## Renamed: `EntryDataEvent.createCopyBasedOnChanges()` → `getChangesAsEntry()`
+
+The old name was verbose and did not describe what the method actually returns. From 7.2 the method is called `getChangesAsEntry()`. The old name remains as a `@Deprecated(since = "7.2.0")` delegate — existing code keeps working.
+
 ## Bug Fixes
 
 ### `Scheduler.updateResource` now propagates extended props (#230)

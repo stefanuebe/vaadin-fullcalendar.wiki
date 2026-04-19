@@ -82,3 +82,10 @@ Deprecated methods still work in 7.2.x. Migration is recommended but not urgent.
 ## Also deprecated in 7.2.0
 
 - **`FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)` constructors** — replaced by `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
+- **`EntryDataEvent.createCopyBasedOnChanges()`** — renamed to `getChangesAsEntry()` for clarity. The old name still works and delegates to the new method; no behaviour change.
+  ```java
+  // 7.1
+  Entry copy = event.createCopyBasedOnChanges();
+  // 7.2
+  Entry copy = event.getChangesAsEntry();
+  ```

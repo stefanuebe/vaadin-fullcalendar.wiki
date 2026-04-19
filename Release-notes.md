@@ -12,6 +12,7 @@
 ## 7.2.x
 [Details (work in progress)](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2-wip)
 - added auto-assign of DOM ids to rendered entry elements (#202)
+- renamed `EntryDataEvent.createCopyBasedOnChanges()` to `getChangesAsEntry()` (old name deprecated, still works)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
 - fixed `Scheduler.updateResource` to propagate extended props to the client (#230)
