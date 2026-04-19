@@ -82,6 +82,7 @@ Deprecated methods still work in 7.2.x. Migration is recommended but not urgent.
 ## Also deprecated in 7.2.0
 
 - **`FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)` constructors** — replaced by `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
+- **`Delta.getYears()` and `Delta.getMonths()`** — deprecated (see #191). FullCalendar JS normalises any year/month span into `days` before emitting the delta, so both always return zero for drop/resize events. Use `delta.getDays()` plus the time components. No behaviour change.
 - **`EntryDataEvent.createCopyBasedOnChanges()`** — renamed to `getChangesAsEntry()` for clarity. The old name still works and delegates to the new method; no behaviour change.
   ```java
   // 7.1

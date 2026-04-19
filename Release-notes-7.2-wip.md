@@ -115,6 +115,14 @@ See the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullc
 
 Also deprecated: the single-argument constructors `FullCalendar(int entryLimit)` and `FullCalendarScheduler(int entryLimit)`. Replace with the no-arg constructor plus `setOption(Option.MAX_ENTRIES_PER_DAY, n)`.
 
+## Deprecated: `Delta.getYears()` and `Delta.getMonths()` (#191)
+
+FullCalendar JS normalises year/month portions of a drop/resize delta into `days` before sending it to the server — dragging an entry from e.g. 31 March to 29 February produces `days: -31`, not `months: -1`. The `Delta.years` and `Delta.months` fields therefore stay zero for every FC-originated drag/drop event.
+
+The two getters are now `@Deprecated(since = "7.2.0")` to document this. Handlers that react to drag/drop should read `Delta.getDays()` and the time components; the year/month fields remain only for manually-constructed `Delta` instances.
+
+No removal scheduled; deprecated methods continue to work throughout 7.x.
+
 ## Renamed: `EntryDataEvent.createCopyBasedOnChanges()` → `getChangesAsEntry()`
 
 The old name was verbose and did not describe what the method actually returns. From 7.2 the method is called `getChangesAsEntry()`. The old name remains as a `@Deprecated(since = "7.2.0")` delegate — existing code keeps working.
