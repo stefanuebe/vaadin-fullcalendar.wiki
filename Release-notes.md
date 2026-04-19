@@ -1,5 +1,4 @@
 ## Index
-* [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
 * [6.4.x](#64x)
@@ -8,12 +7,6 @@
 * [6.0.x](#60x)
 * [4.1.x](#41x)
 * [4.0.x](#40x)
-
-## 7.2.x
-[Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.2)
-- requires Vaadin 25.1 (up from 25.0)
-- added auto-revert for unapplied entry changes after drop/resize (#225)
-- added signal binding for reactive entry and resource management (experimental, Vaadin 25.1 Signals; requires auto-revert, enabled by default)
 
 ## 7.1.x
 [Details](https://github.com/stefanuebe/vaadin_fullcalendar/wiki/Release-notes-7.1)
