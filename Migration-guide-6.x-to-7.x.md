@@ -1,6 +1,6 @@
 This guide covers the platform switch from the v6 line (Vaadin 24 / Java 17 / elemental JSON) to the v7 line (Vaadin 25 / Java 21 / Jackson 3). It is purely technical — no addon features are added or removed across the jump if you follow the version mapping below.
 
-**Prerequisite:** your application is already on Vaadin 25.
+**Prerequisite:** you are ready to move your application to Vaadin 25 (Java 21, Jackson 3). The Vaadin platform upgrade itself is covered by [Vaadin's own migration docs](https://vaadin.com/docs/latest/upgrading); this guide covers the addon-facing changes you will need to make on top of that.
 
 ## Pick your v7 target
 
@@ -12,7 +12,7 @@ To avoid mixing a platform migration with a feature-delta migration, jump to the
 | 6.4 | **7.1** | same addon feature set on a different platform |
 | 6.3 or older | *go via 6.4 first* | follow [6.3 → 6.4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.3-to-6.4) first to absorb the 6.3→6.4 feature deltas, then continue here |
 
-When new 6.x releases ship, this table gains matching entries (6.6 ↔ 7.3, etc.). Cross-pair jumps work too, but effectively combine two migrations — do the feature-delta hop inside v6 first, then the platform switch via this guide, and you never mix concerns.
+When new 6.x releases ship, this table gains matching entries (6.6 ↔ 7.3, etc.). You can also jump to a different v7.x than your paired target, but that combines a platform migration with a feature-delta migration at once — cleaner to do the feature-delta hop inside v6 first and then use this guide for the platform switch.
 
 Once you're on the paired v7.x, use the [within-7.x migration guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides) to move further forward.
 
@@ -36,7 +36,7 @@ v7 replaces elemental.json with Jackson 3 (`com.fasterxml.jackson`). This only a
 
 ## BusinessHours API
 
-The `BusinessHours` constructors have been replaced with a fluent static factory API:
+*Introduced in 7.0; documented here for readers coming from v6.* The `BusinessHours` constructors have been replaced with a fluent static factory API:
 
 ```java
 // Old (v6)
@@ -55,7 +55,7 @@ BusinessHours.businessWeek().start(LocalTime.of(9, 0)).end(LocalTime.of(17, 0));
 
 ## Theme variant rename
 
-`FullCalendarVariant.LUMO` has been renamed to `FullCalendarVariant.VAADIN`. Update any references.
+*Introduced in 7.0; documented here for readers coming from v6.* `FullCalendarVariant.LUMO` has been renamed to `FullCalendarVariant.VAADIN`. Update any references.
 
 ## CSS design tokens
 

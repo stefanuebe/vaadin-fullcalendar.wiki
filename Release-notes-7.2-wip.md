@@ -5,7 +5,7 @@ This page gives you an overview of the major changes that came with the release 
 
 **Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) for the single binary-compat caveat and migration notes.
 
-### Highlights
+## Highlights
 
 - **[Client-side entry IDs](#client-side-entry-ids-provided-automatically-202)** — default on, no configuration needed.
 - **[Auto-revert for unapplied entry changes](#auto-revert-for-unapplied-entry-changes-225)** — default on; prevents server/client drift when a drop/resize listener rejects the change.

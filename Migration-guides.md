@@ -11,7 +11,7 @@ as smoothly as possible.
 
 ## Upgrading within 7.x
 
-- [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) — auto-revert, `FullCalendarBuilder` deprecation *(work in progress)*
+- [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2-wip) — client-side entry IDs (#202), auto-revert (#225), `FullCalendarBuilder` deprecation (#232), `Entry.setEditable` binary-compat caveat (#212), `Delta.getYears/getMonths` deprecation (#191), `createCopyBasedOnChanges` → `getChangesAsEntry` rename *(work in progress)*
 
 
 ## Upgrading to v7 / Vaadin 25
@@ -20,8 +20,8 @@ as smoothly as possible.
 
 ## Upgrading within 6.x
 
-- [6.4 → 6.5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) — backport of the 7.2 feature set to Vaadin 24 / Java 17 / elemental JSON *(work in progress)*
-- [6.3 → 6.4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.3-to-6.4) — step one only: Vaadin 14 to 24.10 plus v7 feature backports
+- [6.4 → 6.5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) — backport of the 7.2 feature set (auto-revert, client-side entry IDs, `FullCalendarBuilder` deprecation, `setEditable` binary-compat caveat, Delta / `createCopyBasedOnChanges` deprecations) to Vaadin 24 / Java 17 / elemental JSON *(work in progress)*
+- [6.3 → 6.4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.3-to-6.4) — Vaadin 14 to 24.10 plus v7 feature backports. If your target is v7, do this hop first and then continue via the [v6.x → v7.x](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.x-to-7.x) guide.
 
 ## Older upgrades
 

@@ -72,7 +72,7 @@ Backport of the 7.2 feature set to the 6.x line (Vaadin 24 / Java 17 / elemental
 - performance: bounded entry cache, thread-safe refresh, BeanProperties converter caching
 - FullCalendar JS 6.1.9 → 6.1.20
 - deprecated ~30 convenience methods in favour of setOption()
-- see [Migration Guide 6.3 → 6.4](Migration-guide-6.3-to-6.4) for upgrade instructions
+- see [Migration Guide 6.3 → 6.4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.3-to-6.4) for upgrade instructions
 
 ## 6.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.2)
