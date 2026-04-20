@@ -196,4 +196,6 @@ calendar.setEntryProvider(EntryProvider.inMemoryFrom(someEntries));
 
 **Source-level compatibility:** `entry.isEditable()` still returns `boolean` with the same default (true), and `entry.setEditable(true/false)` still works (auto-boxing). `setEditable(null)` is newly allowed — it clears the explicit override and lets the entry inherit the calendar-level setting again.
 
+**Addon-default change:** FullCalendar JS itself defaults the calendar-level `editable` option to `false`. With the per-entry override gone, that would have flipped the out-of-the-box UX to "nothing draggable or resizable". To preserve the pre-7.2 experience (entries are draggable by default unless the dev opts out), the addon now sets `editable: true` as a calendar-level default in every `FullCalendar` constructor. An explicit `setOption(Option.EDITABLE, false)` or a user-supplied `initialOptions` with `editable: false` continues to win.
+
 **Binary compatibility note:** the `setEditable` method descriptor changed from `(Z)V` (primitive boolean) to `(Ljava/lang/Boolean;)V` (boxed). Pre-compiled dependents calling `setEditable(...)` must be recompiled against 7.2 before use. Source recompilation is the normal path when upgrading the addon, so this rarely matters in practice.
