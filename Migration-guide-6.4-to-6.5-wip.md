@@ -16,7 +16,7 @@ This guide covers upgrading from v6.4.x to v6.5.0.
 
 ## Rolling back to 6.4 behaviour
 
-Two new default-on behaviours landed in 6.5. If you hit unexpected issues, switch them off in one place to get the 6.4 defaults back:
+Two new default-on behaviours landed in 6.5. The auto-revert change (#225) is the more behaviourally impactful one — see the upgrade-impact call-out under [#225](#new-auto-revert-for-unapplied-entry-changes-225) below. If you hit unexpected issues with either, switch them off in one place to get the 6.4 defaults back:
 
 ```java
 calendar.setAutoProvideEntryIdOnClient(false);       // revert id propagation (#202)
@@ -41,7 +41,12 @@ calendar.setAutoProvideEntryIdOnClient(false);
 
 Enabled by default. Entries dragged or resized on the client now revert to their original position if `event.applyChangesOnEntry()` is not called on the server. See [Release notes 6.5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5-wip#auto-revert-for-unapplied-entry-changes-225) for details.
 
-No code changes required to benefit. To opt out and restore pre-6.5 behavior:
+**Upgrade impact — check your drop/resize listeners.** In 6.4 a listener that did *not* call `applyChangesOnEntry()` left the client showing the new position while the server kept the old `start`/`end` — visually the drop/resize appeared accepted, but server state diverged. In 6.5 that same listener will instead animate the entry back to its original position. If your 6.4 code relied on the client keeping the new position without calling `applyChangesOnEntry()`, pick one of:
+
+- add `event.applyChangesOnEntry();` in the listener so the server-side entry matches what the client shows, or
+- keep the old divergence by calling `setAutoRevertUnappliedEntryChanges(false)` (not recommended — server and client will be out of sync).
+
+No code changes required if your 6.4 listeners already call `applyChangesOnEntry()` on every accepted drop/resize. To opt out entirely:
 
 ```java
 calendar.setAutoRevertUnappliedEntryChanges(false);

@@ -98,7 +98,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 - Auto-revert works for `EntryDroppedEvent`, `EntryResizedEvent`, and `EntryDroppedSchedulerEvent`.
 - `ExternalEntryDroppedEvent` / `ExternalEntryResizedEvent` (from client-side event sources or draggable external DOM) do **not** participate in auto-revert — those flows create new entries on drop, so the server-side handler typically owns the accept/reject decision explicitly.
 - The revert uses FullCalendar's native revert mechanism, which provides a smooth animation back to the original position.
-- The `isChangesApplied()` method on `EntryDataEvent` indicates whether `applyChangesOnEntry()` was called.
+- If you need to inspect the state from another listener or a downstream component, `EntryDataEvent#isChangesApplied()` returns whether `applyChangesOnEntry()` was called on this event — useful when multiple listeners are chained and a later one needs to know whether the earlier ones already accepted the change.
 
 ## Deprecated: `FullCalendarBuilder` (#232)
 
