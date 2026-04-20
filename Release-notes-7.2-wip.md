@@ -167,18 +167,19 @@ Resource properties that are not part of FC's built-in resource object (anything
 
 ### Scheduler timeline sizing in dense resource layouts (#231)
 
-Previously, when a scheduler timeline was rendered with enough resources to push FC's inner Preact tree past its typical settling window (~2 animation frames), the scrollgrid chunk tables could get stuck at `style="width: 0px; min-width: 930px"` and render at min-width instead of filling the container. Users saw a large empty dead-zone to the right of the timeline.
+Previously, code that registered many resources one at a time — e.g. a `for`-loop calling `scheduler.addResource(...)` per entry — could leave the scrollgrid chunk tables stuck at `style="width: 0px; min-width: 930px"`, rendering at min-width instead of filling the container. Users saw a large empty dead-zone to the right of the timeline.
 
-Root cause: our wrapper's `updateSize()` fired before the scrollgrid layout had settled; `computeScrollerDims()` then wrote `width: 0px`, and nothing re-fired the measurement afterwards (no outer size change, no window resize, no FC-internal observer).
+**Root cause:** every `addResource` / `removeResource` / `updateResource` call on the server fired an immediate `callJsFunction`. N calls → N JS round-trips → N inner FC updates, which pushed FC's internal Preact tree past its double-rAF settling window; `computeScrollerDims()` then wrote `width: 0` and nothing re-measured afterwards.
 
-Fix: after the initial `updateSize()`, a bounded retry loop re-fires on wall-clock intervals (10 ms by default) until the scrollgrid stabilises or a cap of 500 ms is reached. On normal fast-settling timelines the retry stops immediately with zero overhead.
+**Fix:** resource writes on the scheduler now accumulate in a per-request pending state and flush once in a `beforeClientResponse` callback. A request that calls `addResource` 100 times fires exactly one `callJsFunction("addResources", [...100], ...)` at the end of the request. FC sees one inner update and settles correctly.
 
-Both thresholds are overrideable for extreme edge cases (very large resource counts, very slow hardware) via element properties:
+Collapse rules within a single request:
+- `addResource(R)` followed by `removeResource(R)` → no client op (R was never sent).
+- `removeResource(R)` followed by `addResource(R')` (same id) → remove + re-add, in that order.
+- `updateResource(R)` after `addResource(R)` → collapses into the add (the add payload carries the latest state).
+- `removeAllResources()` → supersedes any earlier piecewise ops in the same request.
 
-```java
-calendar.getElement().setProperty("sizingRetryMaxWaitMs", 1000);
-calendar.getElement().setProperty("sizingRetryIntervalMs", 20);
-```
+No API change: `addResource`, `addResources(Iterable)`, `removeResource`, `removeResources(Iterable)`, `updateResource`, and `removeAllResources` keep their existing signatures. The difference is purely in _when_ the client is notified — at the end of the current request, not immediately.
 
 ### Per-entry `editable` default no longer overrides calendar-level `editable: false` (#212)
 
