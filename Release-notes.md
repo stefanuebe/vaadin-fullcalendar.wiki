@@ -2,7 +2,7 @@
 * [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
-* [6.5.x (work in progress)](#65x)
+* [6.5.x](#65x)
 * [6.4.x](#64x)
 * [6.2.x](#62x)
 * [6.1.x](#61x)
@@ -23,7 +23,7 @@
 - fixed per-entry `editable` default overriding calendar-level `editable: false` (#212)
 
 ## 6.5.x
-[Details (work in progress)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5-wip)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5)
 
 Backport of the 7.2 feature set to the 6.x line (Vaadin 24 / Java 17 / elemental JSON):
 - added automatic publishing of entry ids as client-side DOM ids (#202)

@@ -1,9 +1,7 @@
-> **Work in progress** — this page documents the in-development 6.5 release. On release, it will be renamed to `Release-notes-6.5`.
-
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 6.5](https://vaadin.com/directory/component/full-calendar-flow).
 
-**Platform:** FullCalendar JS 6.1.20, Vaadin 24.9.x, Java 17, elemental JSON. 6.5 is a source-compatible minor release **backporting the 7.2 feature set** to the v6 line — designed for teams that want the 7.2 features without the Vaadin 25 / Java 21 upgrade. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) for the single binary-compat caveat and migration notes, or the [7.2 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2) for the original v7-line release.
+**Platform:** FullCalendar JS 6.1.20, Vaadin 24.9.x, Java 17, elemental JSON. 6.5 is a source-compatible minor release **backporting the 7.2 feature set** to the v6 line — designed for teams that want the 7.2 features without the Vaadin 25 / Java 21 upgrade. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5) for the single binary-compat caveat and migration notes, or the [7.2 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2) for the original v7-line release.
 
 ## 6.5 or 7.x?
 
@@ -127,7 +125,7 @@ scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
 scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
 ```
 
-See the [6.4 → 6.5 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip#deprecated-fullcalendarbuilder) for the full mapping table.
+See the [6.4 → 6.5 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5#deprecated-fullcalendarbuilder) for the full mapping table.
 
 **New `Option.INITIAL_VIEW`:** verified that FullCalendar 6.1.20 applies the `initialView` option correctly on first render, so the `withInitialView(view)` replacement is a clean `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` rather than the attach-listener + `changeView()` workaround the builder used to carry. The builder's `build()` method now uses the option directly as well.
 
