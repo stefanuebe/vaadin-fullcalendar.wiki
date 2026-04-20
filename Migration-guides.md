@@ -16,7 +16,7 @@ as smoothly as possible.
 
 ## Upgrading to v7 / Vaadin 25
 
-- [v6.x → v7.x](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.x-to-7.x) — platform switch (Vaadin 24 → 25, Java 17 → 21, elemental JSON → Jackson 3). Includes a 6.x↔7.x version mapping table so you can jump to the v7 release with the same feature set you have today.
+- [v6.x → v7.x](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.x-to-7.x) — Vaadin 24 to 25. Includes a 6 ↔ 7 version mapping table so you can jump to the v7 release with the same feature set you have today.
 
 ## Upgrading within 6.x
 
