@@ -3,7 +3,7 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 6.5](https://vaadin.com/directory/component/full-calendar-flow).
 
-**Platform:** FullCalendar JS 6.1.20, Vaadin 24.9.x, Java 17, elemental JSON. 6.5 is a source-compatible minor release **backporting the 7.2 feature set** to the v6 line — designed for teams that want the 7.2 features without the Vaadin 25 / Java 21 upgrade. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) for the single binary-compat caveat and migration notes, or the [7.2 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip) for the original v7-line release.
+**Platform:** FullCalendar JS 6.1.20, Vaadin 24.9.x, Java 17, elemental JSON. 6.5 is a source-compatible minor release **backporting the 7.2 feature set** to the v6 line — designed for teams that want the 7.2 features without the Vaadin 25 / Java 21 upgrade. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-6.4-to-6.5-wip) for the single binary-compat caveat and migration notes, or the [7.2 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2) for the original v7-line release.
 
 ## 6.5 or 7.x?
 

@@ -1,5 +1,5 @@
 ## Index
-* [7.2.x (work in progress)](#72x)
+* [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
 * [6.5.x (work in progress)](#65x)
@@ -11,7 +11,7 @@
 * [4.0.x](#40x)
 
 ## 7.2.x
-[Details (work in progress)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip)
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)
 - added automatic publishing of entry ids as client-side DOM ids (#202)
 - deprecated `Delta.getYears()` / `getMonths()` — FC never produces a non-zero year/month delta (#191)
 - demo: `DemoDialog` now allows selecting resources for `ResourceEntry` (#164)

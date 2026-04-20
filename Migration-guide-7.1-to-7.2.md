@@ -1,12 +1,10 @@
-> **Work in progress** — this page documents the in-development 7.2 release. On release, it will be renamed to `Migration-guide-7.1-to-7.2`.
-
 This guide covers upgrading from v7.1.x to v7.2.0.
 
 **Platform:** 7.2 keeps the same platform baseline as 7.1 — FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3.
 
 **Source compatibility:** 7.2 is a minor release. Existing source compiles against 7.2 unchanged; all migration steps below are **optional** and deprecated API continues to work throughout 7.x.
 
-**Binary compatibility (one caveat):** `Entry.setEditable(...)`'s JVM descriptor changed from `(Z)V` (primitive) to `(Ljava/lang/Boolean;)V` (boxed) as part of the fix for [#212](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#per-entry-editable-default-no-longer-overrides-calendar-level-editable-false-212). Existing call sites that pass `true`/`false` continue to compile (Java auto-boxes at the call site). A downstream artifact that was compiled against 7.1 and runs unchanged on 7.2 would hit `NoSuchMethodError` on that single method — the normal "rebuild your app with the new addon on the classpath" flow avoids this. No other public method descriptors changed.
+**Binary compatibility (one caveat):** `Entry.setEditable(...)`'s JVM descriptor changed from `(Z)V` (primitive) to `(Ljava/lang/Boolean;)V` (boxed) as part of the fix for [#212](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2#per-entry-editable-default-no-longer-overrides-calendar-level-editable-false-212). Existing call sites that pass `true`/`false` continue to compile (Java auto-boxes at the call site). A downstream artifact that was compiled against 7.1 and runs unchanged on 7.2 would hit `NoSuchMethodError` on that single method — the normal "rebuild your app with the new addon on the classpath" flow avoids this. No other public method descriptors changed.
 
 **Vocabulary used below:**
 - *Start segment* — FullCalendar renders multi-day entries as one DOM element per day-cell; the "start segment" is the one rendered on the entry's first day.
@@ -25,7 +23,7 @@ All other 7.2 changes are either opt-in (new API like `Option.INITIAL_VIEW`) or 
 
 ## New: Client-side entry IDs provided automatically (#202)
 
-Enabled by default. Each rendered entry's start segment receives `id="entry-<entryId>"` on the DOM, so server-side components (e.g. `Popover`) can anchor via `document.getElementById`. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#client-side-entry-ids-provided-automatically-202) for details.
+Enabled by default. Each rendered entry's start segment receives `id="entry-<entryId>"` on the DOM, so server-side components (e.g. `Popover`) can anchor via `document.getElementById`. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2#client-side-entry-ids-provided-automatically-202) for details.
 
 No code changes required to benefit. To opt out:
 
@@ -37,7 +35,7 @@ calendar.setAutoProvideEntryIdOnClient(false);
 
 ## New: Auto-revert for unapplied entry changes (#225)
 
-Enabled by default. Entries dragged or resized on the client now revert to their original position if `event.applyChangesOnEntry()` is not called on the server. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2-wip#auto-revert-for-unapplied-entry-changes-225) for details.
+Enabled by default. Entries dragged or resized on the client now revert to their original position if `event.applyChangesOnEntry()` is not called on the server. See [Release notes 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2#auto-revert-for-unapplied-entry-changes-225) for details.
 
 **Upgrade impact — check your drop/resize listeners.** In 7.1 a listener that did *not* call `applyChangesOnEntry()` left the client showing the new position while the server kept the old `start`/`end` — visually the drop/resize appeared accepted, but server state diverged. In 7.2 that same listener will instead animate the entry back to its original position. If your 7.1 code relied on the client keeping the new position without calling `applyChangesOnEntry()`, pick one of:
 
