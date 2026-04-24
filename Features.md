@@ -36,6 +36,7 @@ The `Entry` class supports the following properties:
 | Recurring duration | `setRecurringDuration(String)` | ISO 8601 duration for multi-day recurring all-day events (e.g. `"P2D"`) |
 | RRule | `setRRule(RRule)` | RFC 5545 recurrence rule for complex patterns |
 | Exclusion dates | `rrule.excludeDates(LocalDate...)` | Dates excluded from an RRule recurrence — set on the `RRule` builder instance, transferred automatically to the entry |
+| Exclusion rules | `rrule.excludeRules(RRule...)` | Sub-RRules that exclude patterns of dates (EXRULE). Must be structured RRules built via the fluent API; passing `RRule.ofRaw(...)` throws `IllegalArgumentException`. Broken in 7.2.0; use 7.2.1 or later. |
 | Custom properties | `setCustomProperty(String, Object)` | Arbitrary data accessible in JS callbacks |
 
 ### RRule — rich recurrence patterns
@@ -68,6 +69,8 @@ custom.setRRule(RRule.ofRaw("FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2"));
 - Use the built-in `recurringDaysOfWeek` / `recurringStartTime` / `recurringEndTime` for simple weekly patterns — less setup, no plugin required.
 - Use `RRule` for richer patterns: bi-weekly, monthly-by-weekday, yearly, exclusion dates, limited counts, etc.
 - The two mechanisms are mutually exclusive per entry: setting an `RRule` overrides built-in recurrence fields.
+
+**DTSTART and the entry's start** (7.2.1+): if the RRule has no explicit `dtstart(...)`, the addon uses the entry's `start` as the recurrence anchor — date-only for all-day entries, local datetime otherwise. An explicit `RRule#dtstart(...)` wins. Without an anchor, rrule-js generates zero occurrences, which is why an explicit `dtstart(...)` was effectively required before 7.2.1.
 
 ### Entry URL behaviour
 

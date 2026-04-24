@@ -12,6 +12,11 @@
 
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)
+
+**7.2.1**
+- fixed `exrule` aborting all event rendering; RRule without `dtstart` now inherits the entry's start; `excludeRules(RRule.ofRaw(...))` fails fast (#237)
+
+**7.2.0**
 - added automatic publishing of entry ids as client-side DOM ids (#202)
 - deprecated `Delta.getYears()` / `getMonths()` — FC never produces a non-zero year/month delta (#191)
 - demo: `DemoDialog` now allows selecting resources for `ResourceEntry` (#164)
