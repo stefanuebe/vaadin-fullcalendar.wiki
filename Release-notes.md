@@ -30,7 +30,10 @@
 ## 6.5.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5)
 
-Backport of the 7.2 feature set to the 6.x line (Vaadin 24 / Java 17 / elemental JSON):
+**6.5.1**
+- fixed `exrule` aborting all event rendering; RRule without `dtstart` now inherits the entry's start; `excludeRules(RRule.ofRaw(...))` fails fast (#237) — backport of the 7.2.1 fix
+
+**6.5.0** — Backport of the 7.2 feature set to the 6.x line (Vaadin 24 / Java 17 / elemental JSON):
 - added automatic publishing of entry ids as client-side DOM ids (#202)
 - added auto-revert for unapplied entry changes after drop/resize (#225)
 - deprecated `FullCalendarBuilder` in favour of direct constructors + `setOption` (#232)
