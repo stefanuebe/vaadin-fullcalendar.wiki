@@ -209,4 +209,4 @@ deadlineCol.getComponent(resource).ifPresent(picker ->
 
 ## Developer Tools
 
-- **[MCP Server](MCP-Server)**: Model Context Protocol server for AI assistants (Claude Code, GitHub Copilot, etc.) providing searchable documentation, Java API reference, code examples, and model schemas.
+- **MCP Server**: discontinued — see [MCP-Server](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/MCP-Server) for why and what to use instead.

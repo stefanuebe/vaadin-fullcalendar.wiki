@@ -70,4 +70,3 @@ calendar.getEntryProvider().asInMemory().addEntry(entry);
 - Check the [Samples](Samples) for more code examples
 - Review [Features](Features) for a full feature overview
 - See the [FAQ](FAQ) for common questions and troubleshooting
-- If you use AI tools like Claude, Cursor, or Copilot, check out our [MCP Server](MCP-Server) for enhanced assistance with the addon
