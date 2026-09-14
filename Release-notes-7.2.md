@@ -3,6 +3,31 @@ This page gives you an overview of the major changes that came with the release 
 
 **Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) for the single binary-compat caveat and migration notes.
 
+## 7.2.3 — Serializable: client-side event sources and Draggable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
+
+Follow-up to the 7.2.2 fix. A field audit of the whole `FullCalendar` component graph surfaced two more reachable types that were still not serializable, so session passivation kept failing with `NotSerializableException` for calendars using them:
+
+- client-side event sources (`JsonFeed`, `ICalendar`, `GoogleCalendar` via `ClientSideEventSource`), held in the client-side event source registry
+- `Draggable`, held in the draggable registry
+
+Both now implement `Serializable`. `SerializationTest` covers both paths, and the scheduler side gained coverage for component-based resource area columns and views.
+
+Upgrade from 7.2.2 if you use external event sources or server-side draggables together with session passivation or cluster replication.
+
+## 7.2.2 — FullCalendar and its model are Java-serializable again ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239), [#240](https://github.com/stefanuebe/vaadin-fullcalendar/pull/240))
+
+Since 7.2.1, views containing a `FullCalendar` failed **session passivation and cluster replication**: a non-serializable `Object refreshLock` field was reachable from the component, so the servlet container could not write the session out.
+
+The lock was removed rather than replaced. All Vaadin component access is already serialized under the `VaadinSession` lock, so the `synchronized`/`volatile` guarding around `refreshAllEntriesRequested` protected a race that cannot occur. The `volatile` modifiers on the component's flag fields went with it.
+
+To make the remainder of the graph serializable, these types now implement `Serializable`:
+
+`EntryProvider`, `ClientSideValue` (which covers all views, enums and timezones), `Entry`, `RRule`, `RecurringTime`, `Resource`, `BusinessHours`, `ResourceAreaColumn`.
+
+If you subclass `Entry` or `Resource`, or write your own `EntryProvider`, make sure your own fields are serializable too (or `transient`) — that is the usual requirement for anything held in a Vaadin view. `SerializationTest` / `SchedulerSerializationTest` guard this from 7.2.2 onwards.
+
+Also in this release: the repository gained an explicit MIT `LICENSE` file, and the test suite moved to a newer Mockito ([#238](https://github.com/stefanuebe/vaadin-fullcalendar/issues/238)).
+
 ## 7.2.1 — RRule exclusion and serialization fixes ([#237](https://github.com/stefanuebe/vaadin-fullcalendar/issues/237))
 
 Two defects in the JSON representation of `RRule` were masking each other. Both are fixed in 7.2.1; no source changes are required for typical use. If you call `RRule#toJson()` directly (e.g. for persistence or logging), read the [return-type change note](#rruletojson-now-returns-an-objectnode-for-structured-rules) at the bottom of this section before upgrading.

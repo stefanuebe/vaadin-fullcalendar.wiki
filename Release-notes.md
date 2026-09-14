@@ -13,6 +13,12 @@
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)
 
+**7.2.3**
+- fixed `ClientSideEventSource` (`JsonFeed`, `ICalendar`, `GoogleCalendar`) and `Draggable` breaking session passivation (#239)
+
+**7.2.2**
+- fixed `FullCalendar` and its model not being Java-serializable, breaking session passivation and cluster replication (#239, #240)
+
 **7.2.1**
 - fixed `exrule` aborting all event rendering; RRule without `dtstart` now inherits the entry's start; `excludeRules(RRule.ofRaw(...))` fails fast (#237)
 
