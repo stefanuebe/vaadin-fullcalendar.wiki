@@ -188,7 +188,7 @@ FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.cr
 ```java
 // 7.2 — direct construction
 FullCalendarScheduler scheduler = new FullCalendarScheduler();
-scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
+scheduler.setOption(SchedulerOption.LICENSE_KEY, licenseKey);
 scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
 ```
 

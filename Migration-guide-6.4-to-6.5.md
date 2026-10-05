@@ -60,7 +60,7 @@ calendar.setAutoRevertUnappliedEntryChanges(false);
 |---|---|
 | `FullCalendarBuilder.create().build()` | `new FullCalendar()` |
 | `.withScheduler().build()` | `new FullCalendarScheduler()` |
-| `.withScheduler(key).build()` | `new FullCalendarScheduler()` + `setOption(Option.SCHEDULER_LICENSE_KEY, key)` |
+| `.withScheduler(key).build()` | `new FullCalendarScheduler()` + `setOption(SchedulerOption.LICENSE_KEY, key)` |
 | `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` / `new FullCalendarScheduler(obj)` |
 | `.withEntryLimit(n).build()` | `new FullCalendar()` + `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
 | `.withEntryProvider(p).build()` | `new FullCalendar()` + `setEntryProvider(p)` |
@@ -96,7 +96,7 @@ FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.cr
 ```java
 // New (6.5)
 FullCalendarScheduler scheduler = new FullCalendarScheduler();
-scheduler.setOption(Option.SCHEDULER_LICENSE_KEY, licenseKey);
+scheduler.setOption(SchedulerOption.LICENSE_KEY, licenseKey);
 scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
 scheduler.setLocale(Locale.GERMAN);
 ```
