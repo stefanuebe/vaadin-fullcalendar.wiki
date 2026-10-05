@@ -9,6 +9,10 @@ to get a detailed insight of what has changed and what needs to be done to get y
 If we missed something or anything is unclear, please ping us on GitHub. We hope, that your upgrade goes through
 as smoothly as possible.
 
+## Upgrading to v8
+
+- [7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) — FullCalendar JS 7.1, FC themes, option renames, removal of all 7.x deprecations, scheduler AGPL license key
+
 ## Upgrading within 7.x
 
 - [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) — client-side entry IDs (#202), auto-revert (#225), `FullCalendarBuilder` deprecation (#232), `Entry.setEditable` binary-compat caveat (#212), `Delta.getYears/getMonths` deprecation (#191), `createCopyBasedOnChanges` → `getChangesAsEntry` rename
