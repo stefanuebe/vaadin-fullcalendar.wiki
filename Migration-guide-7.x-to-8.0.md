@@ -27,6 +27,27 @@ The same applies to constants the addon had named differently from FullCalendar.
 
 | 7.x constant | 8.0 constant | Note |
 |---|---|---|
+| `Option.MAX_ENTRIES_PER_DAY` | `Option.DAY_MAX_ENTRIES` | FullCalendar `dayMaxEvents` |
+| `Option.DAY_MAX_EVENT_ROWS` | `Option.DAY_MAX_ENTRY_ROWS` | |
+| `Option.DISPLAY_EVENT_END` | `Option.DISPLAY_ENTRY_END` | |
+| `Option.FORCE_EVENT_DURATION` | `Option.FORCE_ENTRY_DURATION` | |
+| `Option.PROGRESSIVE_EVENT_RENDERING` | `Option.PROGRESSIVE_ENTRY_RENDERING` | |
+| `Option.EXTERNAL_EVENT_SOURCE_START_PARAM` | `Option.ENTRY_SOURCE_START_PARAM` | |
+| `Option.EXTERNAL_EVENT_SOURCE_END_PARAM` | `Option.ENTRY_SOURCE_END_PARAM` | |
+| `Option.EXTERNAL_EVENT_SOURCE_TIME_ZONE_PARAM` | `Option.ENTRY_SOURCE_TIME_ZONE_PARAM` | |
+| `Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY` | `Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY` | |
+| `Option.NATIVE_TOOLBAR_VIEW_HINT` | `Option.VIEW_HINT` | |
+| `SchedulerOption.ENTRY_RESOURCES_EDITABLE` | `SchedulerOption.ENTRY_RESOURCE_EDITABLE` | |
+
+`Option.INITIAL_DATE` is new and takes a `LocalDate`. Use it instead of the `"initialDate"` string key:
+
+```java
+// 7.x
+calendar.setOption("initialDate", LocalDate.of(2025, 3, 1).toString());
+
+// 8.0
+calendar.setOption(Option.INITIAL_DATE, LocalDate.of(2025, 3, 1));
+```
 
 ## Removed API
 
@@ -59,7 +80,7 @@ FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.cr
 // 8.0
 FullCalendarScheduler scheduler = new FullCalendarScheduler();
 scheduler.setOption(SchedulerOption.LICENSE_KEY, licenseKey);
-scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
+scheduler.setOption(Option.DAY_MAX_ENTRIES, 5);
 scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 ```
 
@@ -69,7 +90,7 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `.withScheduler().build()` | `new FullCalendarScheduler()` |
 | `.withScheduler(key).build()` | `new FullCalendarScheduler()`, then `setOption(SchedulerOption.LICENSE_KEY, key)` |
 | `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)` |
-| `.withEntryLimit(n)` | `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
+| `.withEntryLimit(n)` | `setOption(Option.DAY_MAX_ENTRIES, n)` |
 | `.withEntryProvider(p)` | `setEntryProvider(p)` |
 | `.withInitialEntries(entries)` | `calendar.getEntryProvider().asInMemory().addEntries(entries)`, as long as the default in-memory entry provider is in place |
 | `.withInitialView(view)` | `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
@@ -87,8 +108,8 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 
 | Removed | Replacement |
 |---|---|
-| `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `setOption(Option.MAX_ENTRIES_PER_DAY, …)` |
-| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)`. `getOption` is empty while no locale is set, where `getLocale()` returned `CalendarLocale.getDefaultLocale()` |
+| `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
+| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)`. Both constructors set `CalendarLocale.getDefaultLocale()` when no locale is given, so `getOption` returns it like `getLocale()` did |
 | `setFirstDay(DayOfWeek)` | `setOption(Option.FIRST_DAY, …)` |
 | `setHeight(int)`, `setHeightByParent()`, `setHeightAuto()` | `setHeight(px, Unit.PIXELS)`, `setHeight("100%")`, `setHeight("auto")` |
 | `setTimeslotsSelectable(boolean)` | `setOption(Option.SELECTABLE, …)` |
@@ -135,7 +156,7 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 
 | Removed | Replacement |
 |---|---|
-| `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `setOption(Option.MAX_ENTRIES_PER_DAY, …)` |
+| `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
 | `setSchedulerLicenseKey(String)` | `setOption(SchedulerOption.LICENSE_KEY, …)` |
 | `setResourceAreaHeaderContent(String)` | `setOption(SchedulerOption.RESOURCE_AREA_HEADER_CONTENT, …)` |
 | `setResourceAreaWidth(String)` | `setOption(SchedulerOption.RESOURCE_AREA_WIDTH, …)` |
@@ -143,7 +164,7 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 | `setResourcesInitiallyExpanded(boolean)` | `setOption(SchedulerOption.RESOURCES_INITIALLY_EXPANDED, …)` |
 | `setFilterResourcesWithEvents(boolean)` | `setOption(SchedulerOption.FILTER_RESOURCES_WITH_ENTRIES, …)` |
 | `setResourceOrder(String)` | `setOption(SchedulerOption.RESOURCE_ORDER, …)` |
-| `setEntryResourceEditable(boolean)` | `setOption(SchedulerOption.ENTRY_RESOURCES_EDITABLE, …)`, which controls whether entries can be dragged between resources. Without a value it follows `Option.EDITABLE` |
+| `setEntryResourceEditable(boolean)` | `setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, …)`, which controls whether entries can be dragged between resources. Without a value it follows `Option.EDITABLE` |
 | `setResourceLabelClassNamesCallback(String)`, `setResourceLabelContentCallback(String)`, `setResourceLabelDidMountCallback(String)`, `setResourceLablelWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LABEL_CLASS_NAMES, …)`, `RESOURCE_LABEL_CONTENT`, `RESOURCE_LABEL_DID_MOUNT`, `RESOURCE_LABEL_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
 | `setResourceLaneClassNamesCallback(String)`, `setResourceLaneContentCallback(String)`, `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LANE_CLASS_NAMES, …)`, `RESOURCE_LANE_CONTENT`, `RESOURCE_LANE_DID_MOUNT`, `RESOURCE_LANE_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
 | `Resource.getEvents()` | `getEntries()` |

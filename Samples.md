@@ -524,7 +524,7 @@ parent.removeChild(child);
 ### Making a resource entry draggable between resources
 ```java
 // activate globally — allows all entries to be dragged between resources
-calendar.setOption(SchedulerOption.ENTRY_RESOURCES_EDITABLE, true);
+calendar.setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, true);
 ```
 
 ### Using component resource area columns
@@ -1155,7 +1155,7 @@ for that view; other views are unaffected.
 
 ```java
 // Limit stacked events to 3 only in month view (not in week or day views)
-calendar.setViewSpecificOption("dayGridMonth", FullCalendar.Option.DAY_MAX_EVENT_ROWS, 3);
+calendar.setViewSpecificOption("dayGridMonth", FullCalendar.Option.DAY_MAX_ENTRY_ROWS, 3);
 
 // Custom slot duration for all time-grid variants
 calendar.setViewSpecificOption("timeGrid", FullCalendar.Option.SLOT_DURATION, "00:30:00");
@@ -1232,7 +1232,7 @@ calendar.addClientSideEventSource(jsonFeed);
 
 ```java
 // Set the API key globally (applies to all Google sources on this calendar)
-calendar.setOption(FullCalendar.Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
+calendar.setOption(FullCalendar.Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
 
 GoogleCalendarEventSource holidays = new GoogleCalendarEventSource("en.german#holiday@group.v.calendar.google.com");
 holidays.withId("holidays");

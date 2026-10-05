@@ -82,7 +82,7 @@ Set `setOption(Option.ENTRY_INTERACTIVE, true)` to make all entries keyboard-foc
 
 Additional accessibility options (set via `setOption`):
 - `Option.NATIVE_TOOLBAR_BUTTON_HINTS` — `Map<String, String>` of `aria-label` values for toolbar buttons
-- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.NATIVE_TOOLBAR_VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
+- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
 - `Option.CLOSE_HINT` / `Option.TIME_HINT` / `Option.ENTRY_HINT` — labels for popover close buttons, time displays, and entries
 
 ### Event handling
@@ -121,7 +121,7 @@ calendar.addClientSideEventSource(jsonFeed);
 
 // Google Calendar
 GoogleCalendarEventSource google = new GoogleCalendarEventSource("calendarId@gmail.com");
-google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
+google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
 calendar.addClientSideEventSource(google);
 
 // iCalendar (.ics) feed
@@ -141,7 +141,7 @@ You can also pass a `CalendarView` enum value instead of a raw string.
 
 ```java
 // Limit event rows to 3 in month view, no limit in other views
-calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_EVENT_ROWS, 3);
+calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_ENTRY_ROWS, 3);
 
 // Custom slot duration only in time-grid views
 // All three forms work thanks to the DurationConverter:

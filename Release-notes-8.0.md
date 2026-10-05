@@ -11,9 +11,13 @@ The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar
 
 Option constants follow the FullCalendar 7 option names. Options that FullCalendar renamed one to one keep their 7.x constant as a deprecated alias, so existing code compiles and works. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames) has the complete table.
 
+The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar shows first.
+
 ## Removed API
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
+
+A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`.
 
 ## Theming and CSS
 
