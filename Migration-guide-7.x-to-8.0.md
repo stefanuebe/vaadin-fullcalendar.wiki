@@ -30,13 +30,126 @@ The same applies to constants the addon had named differently from FullCalendar.
 
 ## Removed API
 
-All members that were deprecated in 7.x are removed in 8.0, as is `FullCalendarBuilder`. Construct `FullCalendar` or `FullCalendarScheduler` directly and configure it through `setOption`, as described in the [7.1 → 7.2 migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2).
+All members that were deprecated in 7.x are removed in 8.0, as is `FullCalendarBuilder` with its `ExtensionNotFoundException`.
 
-Most removed members have a direct replacement that the 7.x deprecation note names. The cases below need more than a rename.
+The typed setters and getters give way to the option API. A callback that 7.x took as a `String` is now a `JsCallback` passed to the matching option:
+
+```java
+// 7.x
+calendar.setLocale(Locale.GERMAN);
+calendar.setEntryClassNamesCallback("function(arg) { return ['urgent']; }");
+
+// 8.0
+calendar.setOption(Option.LOCALE, Locale.GERMAN);
+calendar.setOption(Option.ENTRY_CLASS_NAMES, JsCallback.of("function(arg) { return ['urgent']; }"));
+```
+
+### FullCalendarBuilder
+
+Construct `FullCalendar` or `FullCalendarScheduler` directly and call the replacement on the new instance:
+
+```java
+// 7.x
+FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
+    .withScheduler(licenseKey)
+    .withEntryLimit(5)
+    .withLocale(Locale.GERMAN)
+    .build();
+
+// 8.0
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(SchedulerOption.LICENSE_KEY, licenseKey);
+scheduler.setOption(Option.MAX_ENTRIES_PER_DAY, 5);
+scheduler.setOption(Option.LOCALE, Locale.GERMAN);
+```
+
+| Builder call | Replacement |
+|---|---|
+| `FullCalendarBuilder.create().build()` | `new FullCalendar()` |
+| `.withScheduler().build()` | `new FullCalendarScheduler()` |
+| `.withScheduler(key).build()` | `new FullCalendarScheduler()`, then `setOption(SchedulerOption.LICENSE_KEY, key)` |
+| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)` |
+| `.withEntryLimit(n)` | `setOption(Option.MAX_ENTRIES_PER_DAY, n)` |
+| `.withEntryProvider(p)` | `setEntryProvider(p)` |
+| `.withInitialEntries(entries)` | `calendar.getEntryProvider().asInMemory().addEntries(entries)`, as long as the default in-memory entry provider is in place |
+| `.withInitialView(view)` | `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
+| `.withLocale(l)` | `setOption(Option.LOCALE, l)` |
+| `.withTimezone(t)` | `setTimezone(t)` |
+| `.withBusinessHours(h)` | `setOption(Option.BUSINESS_HOURS, h)` |
+| `.withDirection(d)` | `setOption(Option.DIRECTION, d.getClientSideValue())` |
+| `.withEntryContent(js)` | `setOption(Option.ENTRY_CONTENT, JsCallback.of(js))` |
+| `.withAutoBrowserTimezone()` | `calendar.addBrowserTimezoneObtainedListener(e -> calendar.setTimezone(e.getTimezone()))` |
+| `.withAutoBrowserLocale()` | `calendar.setOption(Option.LOCALE, UI.getCurrent().getLocale())`, once a UI is current |
+| `.withCustomCalendarViews(views)` | `setCustomCalendarViews(views)` |
+| `.withCustomType(Cls.class).build()` | `new Cls()` |
+
+### FullCalendar
 
 | Removed | Replacement |
 |---|---|
-| `Delta.getYears()`, `Delta.getMonths()` | none, because FullCalendar never reports a year or month delta |
+| `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `setOption(Option.MAX_ENTRIES_PER_DAY, …)` |
+| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)`. `getOption` is empty while no locale is set, where `getLocale()` returned `CalendarLocale.getDefaultLocale()` |
+| `setFirstDay(DayOfWeek)` | `setOption(Option.FIRST_DAY, …)` |
+| `setHeight(int)`, `setHeightByParent()`, `setHeightAuto()` | `setHeight(px, Unit.PIXELS)`, `setHeight("100%")`, `setHeight("auto")` |
+| `setTimeslotsSelectable(boolean)` | `setOption(Option.SELECTABLE, …)` |
+| `setWeekNumbersVisible(boolean)` | `setOption(Option.WEEK_NUMBERS, …)` |
+| `setWeekNumbersWithinDays(boolean)` | none, because FullCalendar no longer supports it. Remove the call |
+| `setWeekNumberCalculation(WeekNumberCalculation)` | `setOption(Option.WEEK_NUMBER_CALCULATION, …)` |
+| `setNowIndicatorShown(boolean)` | `setOption(Option.NOW_INDICATOR, …)` |
+| `setNumberClickable(boolean)` | `setOption(Option.NAV_LINKS, …)`. The day and week numbers become navigation links, and `addDayNumberClickedListener` / `addWeekNumberClickedListener` fire only while it is `true` |
+| `setBusinessHours(BusinessHours...)`, `removeBusinessHours()` | `setOption(Option.BUSINESS_HOURS, …)` with a `BusinessHours`, a `BusinessHours[]` or a `boolean`. Pass `null` to remove them |
+| `setEntryConstraint(BusinessHours)` | `setOption(Option.ENTRY_CONSTRAINT, …)` |
+| `setSnapDuration(String)` | `setOption(Option.SNAP_DURATION, …)` with a `String` or a `Duration` |
+| `setSlotMinTime(LocalTime)`, `setSlotMaxTime(LocalTime)` | `setOption(Option.SLOT_MIN_TIME, …)`, `setOption(Option.SLOT_MAX_TIME, …)` with a `LocalTime`, a `Duration` or a duration string |
+| `setFixedWeekCount(boolean)`, `getFixedWeekCount()` | `setOption(Option.FIXED_WEEK_COUNT, …)`, `getOption(Option.FIXED_WEEK_COUNT)` |
+| `setEditable(boolean)`, `getEditable()` | `setOption(Option.EDITABLE, …)`, `getOption(Option.EDITABLE)` |
+| `setEntryStartEditable(boolean)`, `getEntryStartEditable()` | `setOption(Option.ENTRY_START_EDITABLE, …)`, `getOption(Option.ENTRY_START_EDITABLE)` |
+| `setEntryDurationEditable(boolean)`, `getEntryDurationEditable()` | `setOption(Option.ENTRY_DURATION_EDITABLE, …)`, `getOption(Option.ENTRY_DURATION_EDITABLE)` |
+| `setEntryResizableFromStart(boolean)`, `getEntryResizableFromStart()` | `setOption(Option.ENTRY_RESIZABLE_FROM_START, …)`, `getOption(Option.ENTRY_RESIZABLE_FROM_START)` |
+| `setWeekends(boolean)`, `getWeekends()` | `setOption(Option.WEEKENDS, …)`, `getOption(Option.WEEKENDS)` |
+| `setColumnHeader(boolean)`, `getColumnHeader()`, `Option.COLUMN_HEADER` | `setOption(Option.DAY_HEADERS, …)`, `getOption(Option.DAY_HEADERS)` |
+| `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `setOption(Option.HEADER_TOOLBAR, …)`, `setOption(Option.FOOTER_TOOLBAR, …)` |
+| `setDragScrollActive(boolean)` | `setOption(Option.DRAG_SCROLL, …)` |
+| `setEntryDisplay(DisplayMode)` | `setOption(Option.ENTRY_DISPLAY, …)` |
+| `setEntryClassNamesCallback(String)` | `setOption(Option.ENTRY_CLASS_NAMES, …)` with `JsCallback.of(…)` |
+| `setEntryContentCallback(String)` | `setOption(Option.ENTRY_CONTENT, …)` with `JsCallback.of(…)` |
+| `setEntryDidMountCallback(String)` | `setOption(Option.ENTRY_DID_MOUNT, …)` with `JsCallback.of(…)`. Listeners from `addEntryNativeEventListener` are still merged into it |
+| `setEntryWillUnmountCallback(String)` | `setOption(Option.ENTRY_WILL_UNMOUNT, …)` with `JsCallback.of(…)` |
+
+### Entries and event classes
+
+| Removed | Replacement |
+|---|---|
+| `Entry.assignClassName(String)`, `assignClassNames(String...)` | `addClassNames(String...)` |
+| `Entry.assignClassNames(Collection)` | `addClassNames(Collection)` |
+| `Entry.unassignClassName(String)`, `unassignClassNames(String...)` | `removeClassNames(String...)` |
+| `Entry.unassignClassNames(Collection)` | `removeClassNames(Collection)` |
+| `Entry.unassignAllClassNames()` | `removeClassNames()` |
+| `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()` |
+| `ViewRenderEvent.getName()` | `getViewName()` |
+| `Delta.getYears()`, `Delta.getMonths()` | none, because FullCalendar never reports a year or month delta. Use `getDays()` |
+
+### Scheduler
+
+The setters are removed from the `Scheduler` interface and from `FullCalendarScheduler` alike.
+
+| Removed | Replacement |
+|---|---|
+| `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `setOption(Option.MAX_ENTRIES_PER_DAY, …)` |
+| `setSchedulerLicenseKey(String)` | `setOption(SchedulerOption.LICENSE_KEY, …)` |
+| `setResourceAreaHeaderContent(String)` | `setOption(SchedulerOption.RESOURCE_AREA_HEADER_CONTENT, …)` |
+| `setResourceAreaWidth(String)` | `setOption(SchedulerOption.RESOURCE_AREA_WIDTH, …)` |
+| `setSlotMinWidth(String)` | `setOption(SchedulerOption.SLOT_MIN_WIDTH, …)` |
+| `setResourcesInitiallyExpanded(boolean)` | `setOption(SchedulerOption.RESOURCES_INITIALLY_EXPANDED, …)` |
+| `setFilterResourcesWithEvents(boolean)` | `setOption(SchedulerOption.FILTER_RESOURCES_WITH_ENTRIES, …)` |
+| `setResourceOrder(String)` | `setOption(SchedulerOption.RESOURCE_ORDER, …)` |
+| `setEntryResourceEditable(boolean)` | `setOption(SchedulerOption.ENTRY_RESOURCES_EDITABLE, …)`, which controls whether entries can be dragged between resources. Without a value it follows `Option.EDITABLE` |
+| `setResourceLabelClassNamesCallback(String)`, `setResourceLabelContentCallback(String)`, `setResourceLabelDidMountCallback(String)`, `setResourceLablelWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LABEL_CLASS_NAMES, …)`, `RESOURCE_LABEL_CONTENT`, `RESOURCE_LABEL_DID_MOUNT`, `RESOURCE_LABEL_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
+| `setResourceLaneClassNamesCallback(String)`, `setResourceLaneContentCallback(String)`, `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LANE_CLASS_NAMES, …)`, `RESOURCE_LANE_CONTENT`, `RESOURCE_LANE_DID_MOUNT`, `RESOURCE_LANE_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
+| `Resource.getEvents()` | `getEntries()` |
+| `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
+| `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
+
 
 ## Theming and CSS
 
