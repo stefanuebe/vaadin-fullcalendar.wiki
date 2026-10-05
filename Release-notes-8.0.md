@@ -17,7 +17,9 @@ The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar show
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
 
-A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`.
+## Behaviour changes
+
+A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
 ## Theming and CSS
 

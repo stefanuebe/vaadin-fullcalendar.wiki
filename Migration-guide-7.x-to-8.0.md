@@ -27,7 +27,7 @@ The same applies to constants the addon had named differently from FullCalendar.
 
 | 7.x constant | 8.0 constant | Note |
 |---|---|---|
-| `Option.MAX_ENTRIES_PER_DAY` | `Option.DAY_MAX_ENTRIES` | FullCalendar `dayMaxEvents` |
+| `Option.MAX_ENTRIES_PER_DAY` | `Option.DAY_MAX_ENTRIES` | |
 | `Option.DAY_MAX_EVENT_ROWS` | `Option.DAY_MAX_ENTRY_ROWS` | |
 | `Option.DISPLAY_EVENT_END` | `Option.DISPLAY_ENTRY_END` | |
 | `Option.FORCE_EVENT_DURATION` | `Option.FORCE_ENTRY_DURATION` | |
@@ -109,7 +109,7 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | Removed | Replacement |
 |---|---|
 | `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
-| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)`. Both constructors set `CalendarLocale.getDefaultLocale()` when no locale is given, so `getOption` returns it like `getLocale()` did |
+| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)`. Every constructor of `FullCalendar` and `FullCalendarScheduler` sets `CalendarLocale.getDefaultLocale()` when no locale is given, so `getOption` returns it like `getLocale()` did |
 | `setFirstDay(DayOfWeek)` | `setOption(Option.FIRST_DAY, …)` |
 | `setHeight(int)`, `setHeightByParent()`, `setHeightAuto()` | `setHeight(px, Unit.PIXELS)`, `setHeight("100%")`, `setHeight("auto")` |
 | `setTimeslotsSelectable(boolean)` | `setOption(Option.SELECTABLE, …)` |
