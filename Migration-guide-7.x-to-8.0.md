@@ -12,7 +12,12 @@ FullCalendar 7 ships as one `fullcalendar` package with subpaths instead of one 
 
 You need to act if your application imports FullCalendar packages in its own frontend code (custom views, own plugins). Replace the `@fullcalendar/*` v6 imports with the v7 subpaths, see the [FullCalendar v7 upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6). The moment, moment-timezone and luxon plugins no longer exist in FullCalendar 7.
 
-The client element's `updateSize()` no longer does anything, because FullCalendar 7 resizes itself. If you call it through `getElement().callJsFunction("updateSize")` or `executeJs`, you can remove the call.
+The client element's `updateSize()` is removed, because FullCalendar 7 resizes itself. If you call it through JavaScript, remove the call:
+
+```java
+// 7.x, remove in 8.0
+calendar.getElement().callJsFunction("updateSize");
+```
 
 ## Option renames
 
