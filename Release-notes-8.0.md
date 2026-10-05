@@ -5,7 +5,7 @@ This page gives you an overview of the major changes that came with the release 
 
 ## FullCalendar 7.1
 
-The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar 7 resizes itself, renders through Preact and ships its styling as themes. See the [FullCalendar v7 changelog](https://fullcalendar.io/docs/upgrading-from-v6) for what changed in the library itself.
+The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar 7 resizes itself, renders through Preact and ships its styling as themes. See the [FullCalendar v7 upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6) for what changed in the library itself.
 
 ## Option renames
 

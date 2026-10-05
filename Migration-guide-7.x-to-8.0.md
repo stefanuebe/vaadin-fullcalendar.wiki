@@ -46,8 +46,10 @@ FullCalendar 7 renders no semantic `fc-*` class names and ships its styling as t
 
 The scheduler moves to FullCalendar Scheduler 7.1 together with the core addon, so both are released as 8.0.
 
-FullCalendar 7 no longer accepts the GPL license key. Use `Scheduler.AGPL_V3_LICENSE_KEY` if your project is open source under the AGPLv3. `GPL_V3_LICENSE_KEY` is deprecated and FullCalendar rejects it. The developer key and commercial keys work unchanged. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
+FullCalendar 7 replaced the GPLv3 license with the AGPLv3 for open-source projects, so it treats the GPL key as invalid and shows its license warning. Use `Scheduler.AGPL_V3_LICENSE_KEY` if your project's frontend and backend are open source under the AGPLv3. `GPL_V3_LICENSE_KEY` is deprecated.
+
+`DEVELOPER_LICENSE_KEY` and `NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` hold the Creative Commons non-commercial key, which FullCalendar 7 still accepts. A commercial key works only if its free upgrade period covers the FullCalendar 7 release. Otherwise FullCalendar shows the outdated license warning, see [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
 
 ## Removed theme variants
 
-`HasTheme` and `FullCalendarVariant` are removed, because FC themes replace theme variants. Replace `addThemeVariants(FullCalendarVariant.VAADIN)` with nothing, since the Vaadin FC theme is the default. Replace any other variant with the matching `setTheme(...)` call.
+`HasTheme` and `FullCalendarVariant` are removed, because FC themes replace theme variants. Replace `addThemeVariants(FullCalendarVariant.VAADIN)` with nothing, since the Vaadin FC theme is the default.
