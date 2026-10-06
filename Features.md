@@ -81,9 +81,9 @@ When `entry.setUrl(url)` is set, FullCalendar renders the entry as an `<a>` tag 
 Set `setOption(Option.ENTRY_INTERACTIVE, true)` to make all entries keyboard-focusable (`tabindex="0"`), enabling keyboard-only users to Tab to entries and activate them with Enter or Space. By default, only entries with a `url` property are focusable. Enabling this globally is recommended for WCAG 2.1 AA, Success Criterion 2.1.1. For per-entry control, use `Entry.setInteractive(Boolean)` (pass `null` to inherit the global setting).
 
 Additional accessibility options (set via `setOption`):
-- `Option.NATIVE_TOOLBAR_BUTTON_HINTS` — `Map<String, String>` of `aria-label` values for toolbar buttons
+- `Option.TODAY_HINT` / `Option.PREV_HINT` / `Option.NEXT_HINT` — `aria-label` values for the today, prev and next toolbar buttons (use `$0` as a placeholder for the unit text of the current view, e.g. `"Previous $0"`)
 - `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
-- `Option.CLOSE_HINT` / `Option.TIME_HINT` / `Option.ENTRY_HINT` — labels for popover close buttons, time displays, and entries
+- `Option.CLOSE_HINT` — label for the popover close button
 
 ### Event handling
 

@@ -11,7 +11,13 @@ The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar
 
 Option constants follow the FullCalendar 7 option names. Options that FullCalendar renamed one to one keep their 7.x constant as a deprecated alias, so existing code compiles and works. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames) has the complete table.
 
+Render hooks that FullCalendar 7 split by view part get one constant per part, for example `NOW_INDICATOR_HEADER_*` and `NOW_INDICATOR_LINE_*`, `INLINE_WEEK_NUMBER_*` and `WEEK_NUMBER_HEADER_*`, `ALL_DAY_HEADER_*`, `DAY_LANE_*` and `LIST_DAY_HEADER_*`. The toolbar button hints are `TODAY_HINT`, `PREV_HINT` and `NEXT_HINT`. Options that FullCalendar 7 removed without a successor are gone from the API. Class name options (`ENTRY_CLASS` and the other `*_CLASS` constants) take a string of space-separated class names instead of an array.
+
 The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar shows first.
+
+## Entry colors
+
+FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `ClientSideEventSource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.
 
 ## Removed API
 
@@ -20,6 +26,8 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 ## Behaviour changes
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
+
+A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
 
 ## Theming and CSS
 

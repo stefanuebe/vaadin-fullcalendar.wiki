@@ -23,7 +23,7 @@ calendar.getElement().callJsFunction("updateSize");
 
 ## Option renames
 
-Option constants follow the FullCalendar 7 option names. Where FullCalendar renamed an option one to one, the 8.0 constant carries the new name and the old constant remains as a deprecated alias for the same option, so your code still compiles. Where FullCalendar split an option or removed it without a successor, the constant is gone and the table below names what to use instead.
+Option constants follow the FullCalendar 7 option names. Where FullCalendar renamed an option one to one, the 8.0 constant carries the new name and the old constant remains as a deprecated alias for the same option, so your code still compiles. Where FullCalendar split an option or removed it without a successor, the constant is gone and the sections below name what to use instead.
 
 The same applies to constants the addon had named differently from FullCalendar. They now carry the FullCalendar name.
 
@@ -40,6 +40,70 @@ The same applies to constants the addon had named differently from FullCalendar.
 | `Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY` | `Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY` | |
 | `Option.NATIVE_TOOLBAR_VIEW_HINT` | `Option.VIEW_HINT` | |
 | `SchedulerOption.ENTRY_RESOURCES_EDITABLE` | `SchedulerOption.ENTRY_RESOURCE_EDITABLE` | |
+| `Option.ENTRY_TEXT_COLOR` | `Option.ENTRY_CONTRAST_COLOR` | |
+| `Option.LIST_DAY_SIDE_FORMAT` | `Option.LIST_DAY_ALT_FORMAT` | |
+| `Option.MULTI_MONTH_MIN_WIDTH` | `Option.SINGLE_MONTH_MIN_WIDTH` | The width now includes the month's padding |
+| `Option.MULTI_MONTH_TITLE_FORMAT` | `Option.SINGLE_MONTH_TITLE_FORMAT` | |
+| `Option.SLOT_LABEL_FORMAT` | `Option.SLOT_HEADER_FORMAT` | |
+| `Option.SLOT_LABEL_INTERVAL` | `Option.SLOT_HEADER_INTERVAL` | |
+| `Option.STICKY_FOOTER_SCROLLBAR` | `Option.FOOTER_SCROLLBAR_STICKY` | |
+| `Option.STICKY_HEADER_DATES` | `Option.TABLE_HEADER_STICKY` | List view day headings are always sticky now |
+| `Option.WEEK_TEXT` | `Option.WEEK_TEXT_SHORT` | |
+| `Option.DAY_POPOVER_FORMAT` | `Option.POPOVER_FORMAT` | |
+| `Option.ENTRY_CLASS_NAMES` | `Option.ENTRY_CLASS` | Class name string, see below |
+| `Option.DAY_CELL_CLASS_NAMES` | `Option.DAY_CELL_CLASS` | Day grid cells and the popover body only. Time grid day columns use `Option.DAY_LANE_CLASS`, see below |
+| `Option.DAY_CELL_CONTENT` | `Option.DAY_CELL_TOP_CONTENT` | Day grid cells only, see below |
+| `Option.DAY_HEADER_CLASS_NAMES` | `Option.DAY_HEADER_CLASS` | Also applies to the popover header |
+| `Option.SLOT_LABEL_CLASS_NAMES` | `Option.SLOT_HEADER_CLASS` | |
+| `Option.SLOT_LABEL_CONTENT` | `Option.SLOT_HEADER_CONTENT` | |
+| `Option.SLOT_LABEL_DID_MOUNT` | `Option.SLOT_HEADER_DID_MOUNT` | |
+| `Option.SLOT_LABEL_WILL_UNMOUNT` | `Option.SLOT_HEADER_WILL_UNMOUNT` | |
+| `Option.SLOT_LANE_CLASS_NAMES` | `Option.SLOT_LANE_CLASS` | |
+| `Option.VIEW_CLASS_NAMES` | `Option.VIEW_CLASS` | |
+| `Option.MORE_LINK_CLASS_NAMES` | `Option.MORE_LINK_CLASS` | |
+| `Option.NO_ENTRIES_CLASS_NAMES` | `Option.NO_ENTRIES_CLASS` | |
+
+### Class name options take a string
+
+FullCalendar 7 renamed every `*ClassNames` option to `*Class` and accepts a single string of space-separated class names, or a callback returning one. It drops an array with a console warning, so a callback that returned `['a', 'b']` in 7.x has to return `'a b'`:
+
+```java
+// 7.x
+calendar.setOption(Option.ENTRY_CLASS_NAMES, JsCallback.of("function(arg) { return ['urgent', 'large']; }"));
+
+// 8.0
+calendar.setOption(Option.ENTRY_CLASS, JsCallback.of("function(arg) { return 'urgent large'; }"));
+calendar.setOption(Option.DAY_HEADER_CLASS, "my-header"); // a plain string needs no callback
+```
+
+The entry hooks (`ENTRY_CLASS`, `ENTRY_CONTENT`, `ENTRY_DID_MOUNT`, `ENTRY_WILL_UNMOUNT`) no longer apply to background entries.
+
+### Split render hooks
+
+FullCalendar 7 split some render hooks by the part of the view they render. The 7.x constants are removed, because each of them now stands for more than one setting. Use the constant for the part you styled:
+
+| 7.x constants | 8.0 constants |
+|---|---|
+| `Option.NOW_INDICATOR_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `Option.NOW_INDICATOR_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` for the arrow in the time axis (7.x: `info.isAxis` true), `Option.NOW_INDICATOR_LINE_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` for the line across the day |
+| `Option.WEEK_NUMBER_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `Option.INLINE_WEEK_NUMBER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` in day grid views, `Option.WEEK_NUMBER_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` in time grid views |
+| `Option.ALL_DAY_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `Option.ALL_DAY_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` for the all-day header in time grid views. In list view, the "all-day" text of an entry is part of the entry hooks (`ENTRY_CONTENT` and the others) |
+| `Option.DAY_CELL_CLASS_NAMES`, `DAY_CELL_DID_MOUNT`, `DAY_CELL_WILL_UNMOUNT` in time grid views | `Option.DAY_LANE_CLASS`, `DAY_LANE_DID_MOUNT`, `DAY_LANE_WILL_UNMOUNT`. The time grid day column has no content hook anymore |
+| `Option.DAY_HEADER_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` in list view | `Option.LIST_DAY_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT`. `LIST_DAY_HEADER_CONTENT` is called once per text of the heading, with `info.level` 0 for the `LIST_DAY_FORMAT` text and 1 for the `LIST_DAY_ALT_FORMAT` text |
+| `Option.NATIVE_TOOLBAR_BUTTON_HINTS` | `Option.TODAY_HINT`, `Option.PREV_HINT`, `Option.NEXT_HINT`, one string each. View buttons keep using `Option.VIEW_HINT`. FullCalendar 7 sets the hint as `aria-label`, not as `title` |
+
+### Removed options
+
+These options have no successor in FullCalendar 7. The constants are removed:
+
+| 7.x constant | What to do |
+|---|---|
+| `Option.ENTRY_BACKGROUND_COLOR`, `Option.ENTRY_BORDER_COLOR` | Use `Option.ENTRY_COLOR`. FullCalendar 7 has one entry color, and the theme decides which parts of the entry it colors |
+| `Option.NATIVE_TOOLBAR_BUTTON_TEXT` | Use FullCalendar's `buttons` option, one map per button: `setOption("buttons", Map.of("today", Map.of("text", "Heute")))`. The locale provides the default texts |
+| `Option.NATIVE_TOOLBAR_DEFAULT_RANGE_SEPARATOR`, `Option.NATIVE_TOOLBAR_TITLE_RANGE_SEPARATOR` | Remove. The browser's `Intl` API formats date ranges now |
+| `Option.FIXED_MIRROR_PARENT` | Remove. The dragged entry is always attached to `<body>` |
+| `Option.SLOT_LANE_CONTENT` | Remove. Slot lanes have no content hook anymore |
+| `Option.TIME_HINT`, `Option.ENTRY_HINT` | Remove. The list view no longer renders the table headers these labelled |
+| `Option.CONTENT_SECURITY_POLICY`, `Option.DRAG_SCROLL_ELS` | Remove. FullCalendar 7 does not read these options |
 
 `Option.INITIAL_DATE` is new and takes a `LocalDate`. Use it instead of the `"initialDate"` string key:
 
@@ -64,7 +128,7 @@ calendar.setEntryClassNamesCallback("function(arg) { return ['urgent']; }");
 
 // 8.0
 calendar.setOption(Option.LOCALE, Locale.GERMAN);
-calendar.setOption(Option.ENTRY_CLASS_NAMES, JsCallback.of("function(arg) { return ['urgent']; }"));
+calendar.setOption(Option.ENTRY_CLASS, JsCallback.of("function(arg) { return 'urgent'; }"));
 ```
 
 ### FullCalendarBuilder
@@ -134,7 +198,7 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `setOption(Option.HEADER_TOOLBAR, …)`, `setOption(Option.FOOTER_TOOLBAR, …)` |
 | `setDragScrollActive(boolean)` | `setOption(Option.DRAG_SCROLL, …)` |
 | `setEntryDisplay(DisplayMode)` | `setOption(Option.ENTRY_DISPLAY, …)` |
-| `setEntryClassNamesCallback(String)` | `setOption(Option.ENTRY_CLASS_NAMES, …)` with `JsCallback.of(…)` |
+| `setEntryClassNamesCallback(String)` | `setOption(Option.ENTRY_CLASS, …)` with `JsCallback.of(…)`, returning a class name string |
 | `setEntryContentCallback(String)` | `setOption(Option.ENTRY_CONTENT, …)` with `JsCallback.of(…)` |
 | `setEntryDidMountCallback(String)` | `setOption(Option.ENTRY_DID_MOUNT, …)` with `JsCallback.of(…)`. Listeners from `addEntryNativeEventListener` are still merged into it |
 | `setEntryWillUnmountCallback(String)` | `setOption(Option.ENTRY_WILL_UNMOUNT, …)` with `JsCallback.of(…)` |
@@ -151,6 +215,21 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()` |
 | `ViewRenderEvent.getName()` | `getViewName()` |
 | `Delta.getYears()`, `Delta.getMonths()` | none, because FullCalendar never reports a year or month delta. Use `getDays()` |
+
+### Entry and entry source colors
+
+FullCalendar 7 knows one entry color and a contrast color for the text on it. The separate background, border and text colors are gone:
+
+| 7.x | 8.0 |
+|---|---|
+| `Entry.setBackgroundColor(String)`, `setBorderColor(String)` and their getters | `setColor(String)` |
+| `Entry.setTextColor(String)`, `getTextColor()` | `setContrastColor(String)`, `getContrastColor()`. The old methods remain as deprecated aliases |
+| `ClientSideEventSource.withBackgroundColor(String)`, `withBorderColor(String)` | `withColor(String)` |
+| `ClientSideEventSource.withTextColor(String)` | `withContrastColor(String)`. The old method remains as a deprecated alias |
+
+If your design used a border color different from the background color, style it with CSS through a class name (`Entry.addClassNames(…)`).
+
+`Entry.getClassNames()` and the other class name methods stay as they are. The addon sends the class names to the client as the single string FullCalendar 7 expects.
 
 ### Scheduler
 

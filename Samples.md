@@ -1177,11 +1177,10 @@ calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH,
 Set `aria-label` values on the prev/next/today toolbar buttons for screen-reader users.
 
 ```java
-calendar.setOption(FullCalendar.Option.NATIVE_TOOLBAR_BUTTON_HINTS, Map.of(
-    "today", "Jump to today",
-    "prev",  "Go to previous period",
-    "next",  "Go to next period"
-));
+// $0 is replaced with the unit text of the current view, e.g. "Month"
+calendar.setOption(FullCalendar.Option.TODAY_HINT, "Jump to today");
+calendar.setOption(FullCalendar.Option.PREV_HINT, "Go to previous $0");
+calendar.setOption(FullCalendar.Option.NEXT_HINT, "Go to next $0");
 
 // Accessible label for the "+N more" overflow link (e.g., "+ 3 more")
 // $0 is replaced with the hidden-event count at runtime
@@ -1484,9 +1483,11 @@ calendar.setOption(FullCalendar.Option.ENTRY_OVERLAP, JsCallback.of("""
 
 ## Render hook callbacks
 
-FullCalendar provides render hooks for almost every visual element: day cells, day headers, slot labels,
-slot lanes, week numbers, now indicator, more-link, no-events, all-day, and view. All follow the same
-pattern: `classNames` / `content` / `didMount` / `willUnmount`.
+FullCalendar provides render hooks for almost every visual element: day cells, time grid day lanes, day headers,
+list day headers, slot headers, slot lanes, inline week numbers, week number headers, now indicator header and
+line, more-link, no-events, all-day header, and view. All follow the same pattern: `*_CLASS` / `*_CONTENT` /
+`*_DID_MOUNT` / `*_WILL_UNMOUNT`. A class hook takes a string of space-separated class names, or a callback that
+returns one. FullCalendar 7 drops arrays.
 
 Use `setOption(Option, JsCallback.of(...))` with the appropriate `Option` constant to set these callbacks.
 This is the recommended approach for all render hook callbacks.
@@ -1494,10 +1495,9 @@ This is the recommended approach for all render hook callbacks.
 ### Highlight weekends in the day grid
 
 ```java
-calendar.setOption(Option.DAY_CELL_CLASS_NAMES, JsCallback.of("""
+calendar.setOption(Option.DAY_CELL_CLASS, JsCallback.of("""
     function(arg) {
-        var dow = arg.date.getUTCDay();
-        return (dow === 0 || dow === 6) ? ['weekend-cell'] : [];
+        return (arg.dow === 0 || arg.dow === 6) ? 'weekend-cell' : '';
     }"""));
 ```
 
@@ -1508,10 +1508,10 @@ Then in your CSS:
 }
 ```
 
-### Custom slot labels in the time grid
+### Custom slot headers in the time grid
 
 ```java
-calendar.setOption(Option.SLOT_LABEL_CONTENT, JsCallback.of("""
+calendar.setOption(Option.SLOT_HEADER_CONTENT, JsCallback.of("""
     function(arg) {
         var h = arg.date.getUTCHours();
         if (h < 9 || h >= 17) return { html: '<span style="color:#999">' + arg.text + '</span>' };
@@ -1536,13 +1536,12 @@ calendar.setOption(Option.DAY_HEADER_CONTENT, JsCallback.of("""
 The same pattern applies to all other hooks. A few examples:
 
 ```java
-// Week numbers — e.g. prefix with "CW "
-calendar.setOption(Option.WEEK_NUMBER_CONTENT, JsCallback.of(
+// Week numbers in the day grid — e.g. prefix with "CW "
+calendar.setOption(Option.INLINE_WEEK_NUMBER_CONTENT, JsCallback.of(
     "function(arg) { return { html: 'CW ' + arg.num }; }"));
 
-// Now indicator — custom styling
-calendar.setOption(Option.NOW_INDICATOR_CLASS_NAMES, JsCallback.of(
-    "function() { return ['my-now-line']; }"));
+// Now indicator line — custom styling, a plain class name needs no callback
+calendar.setOption(Option.NOW_INDICATOR_LINE_CLASS, "my-now-line");
 
 // More-link — custom text
 calendar.setOption(Option.MORE_LINK_CONTENT, JsCallback.of(
@@ -1625,34 +1624,6 @@ you have a nullable string variable:
 ```java
 String userFn = ...; // may be null
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(userFn));  // clears if userFn is null
-```
-
-## fixedMirrorParent — controlling the drag-mirror container
-
-The `fixedMirrorParent` option controls where the drag-mirror element is appended during drag operations.
-Set it via `Option.FIXED_MIRROR_PARENT` with a `JsCallback` that returns a DOM element.
-
-### Simple case — document.body
-
-```java
-// The drag mirror will be appended to document.body
-calendar.setOption(Option.FIXED_MIRROR_PARENT,
-    JsCallback.of("function() { return document.body; }"));
-```
-
-### Dynamic lookup — function evaluated on each drag start
-
-```java
-calendar.setOption(Option.FIXED_MIRROR_PARENT, JsCallback.of("""
-    function() {
-        return document.querySelector('.my-drag-container');
-    }"""));
-```
-
-To clear the option, pass `null`:
-
-```java
-calendar.setOption(Option.FIXED_MIRROR_PARENT, null);
 ```
 
 ## moreLinkClick callback
