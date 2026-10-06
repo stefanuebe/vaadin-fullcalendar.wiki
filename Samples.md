@@ -488,7 +488,7 @@ calendar.changeView(SchedulerView.TIMELINE_DAY);
 
 ### Activate vertical resource view
 ```java
-calendar.setGroupEntriesBy(GroupEntriesBy.RESOURCE_DATE);
+calendar.changeView(SchedulerView.RESOURCE_TIME_GRID_DAY);
 ```
 
 ### Creating a resource based background entry
@@ -528,19 +528,19 @@ parent.removeChild(child);
 calendar.setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, true);
 ```
 
-### Using component resource area columns
+### Using component resource columns
 
-Resource area columns can display interactive Vaadin components (such as DatePicker, TextField, ComboBox, etc.) — one component per resource. This is useful for inline editing or displaying resource-related metadata. Components are created by a callback and support type-safe runtime access.
+Component resource columns can display interactive Vaadin components (such as DatePicker, TextField, ComboBox, etc.) — one component per resource. This is useful for inline editing or displaying resource-related metadata. Components are created by a callback and support type-safe runtime access.
 
 #### Basic component column
 
 ```java
 FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
-    .withScheduler(Scheduler.GPL_V3_LICENSE_KEY)
+    .withScheduler(Scheduler.AGPL_V3_LICENSE_KEY)
     .build();
 
 // Create a DatePicker column that receives a Resource and returns a component
-ComponentResourceAreaColumn<DatePicker> deadlineCol = new ComponentResourceAreaColumn<>(
+ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
     "deadline",  // unique field key
     "Deadline",  // column header
     resource -> {
@@ -557,8 +557,8 @@ ComponentResourceAreaColumn<DatePicker> deadlineCol = new ComponentResourceAreaC
 );
 
 // Combine with regular text columns
-scheduler.setResourceAreaColumns(
-    new ResourceAreaColumn("title", "Name").withWidth("200px"),
+scheduler.setResourceColumns(
+    new ResourceColumn("title", "Name").withWidth("200px"),
     deadlineCol.withWidth("160px")
 );
 ```
@@ -588,7 +588,7 @@ deadlineCol.refresh(resource);
 Components and entries can be kept in sync — for example, a DatePicker showing entry start/end dates that updates when the entry is dragged or resized:
 
 ```java
-ComponentResourceAreaColumn<DatePicker> startCol = new ComponentResourceAreaColumn<>(
+ComponentResourceColumn<DatePicker> startCol = new ComponentResourceColumn<>(
     "start", "Start",
     resource -> new DatePicker()
 );
@@ -1380,7 +1380,7 @@ calendar.addEntryDroppedListener(event -> {
 });
 ```
 
-## Resource area columns (Scheduler)
+## Resource columns (Scheduler)
 
 Define multiple columns in the resource area of timeline views. Each column can display a different
 resource property.
@@ -1389,17 +1389,17 @@ resource property.
 Scheduler scheduler = (Scheduler) calendar;
 
 // Define columns — the field name must match a key in Resource.extendedProps or a standard property
-ResourceAreaColumn nameCol = new ResourceAreaColumn("title", "Name");
+ResourceColumn nameCol = new ResourceColumn("title", "Name");
 nameCol.withWidth("150px");
 
-ResourceAreaColumn roleCol = new ResourceAreaColumn("role", "Role");
+ResourceColumn roleCol = new ResourceColumn("role", "Role");
 roleCol.withWidth("100px");
 
-ResourceAreaColumn deptCol = new ResourceAreaColumn("department", "Dept");
+ResourceColumn deptCol = new ResourceColumn("department", "Dept");
 deptCol.withWidth("80px");
 deptCol.withGroup(true);  // group resources by this column's values
 
-scheduler.setResourceAreaColumns(List.of(nameCol, roleCol, deptCol));
+scheduler.setResourceColumns(List.of(nameCol, roleCol, deptCol));
 
 // IMPORTANT: grouping requires both withGroup(true) on the column AND setOption(SchedulerOption.RESOURCE_GROUP_FIELD, ...)
 scheduler.setOption(SchedulerOption.RESOURCE_GROUP_FIELD, "department");
@@ -1420,15 +1420,15 @@ scheduler.addResources(dev1, dev2);
 
 ```java
 // Customize how cells in a column are rendered — pass JsCallback for function values
-ResourceAreaColumn statusCol = new ResourceAreaColumn("status", "Status");
+ResourceColumn statusCol = new ResourceColumn("status", "Status");
 statusCol.withCellContent(JsCallback.of("""
     function(arg) {
         var val = arg.resource.extendedProps.status || 'unknown';
         return { html: '<span class="status-' + val + '">' + val + '</span>' };
     }"""));
-statusCol.withCellClassNames(JsCallback.of("""
+statusCol.withCellClass(JsCallback.of("""
     function(arg) {
-        return arg.resource.extendedProps.status === 'active' ? ['active-cell'] : [];
+        return arg.resource.extendedProps.status === 'active' ? 'active-cell' : '';
     }"""));
 
 // Static content is also supported — pass a plain String instead
@@ -1560,13 +1560,13 @@ Resources can define default display properties for all entries assigned to them
 ```java
 // Room A: all its entries are green by default
 Resource roomA = new Resource("room-a", "Room A", null);
-roomA.setEntryBackgroundColor("#4caf50");
-roomA.setEntryBorderColor("#388e3c");
+roomA.setColor("#4caf50");  // FullCalendar 7 has one entry color, the theme decides which parts it colors
+roomA.setEntryContrastColor("#ffffff");  // text on the entry color
 
 // Room B: entries cannot overlap each other on this resource
 Resource roomB = new Resource("room-b", "Room B", null);
 roomB.setEntryOverlap(false);
-roomB.setEntryBackgroundColor("#2196f3");
+roomB.setColor("#2196f3");
 
 // Room C: restrict entries to business hours on this resource
 Resource roomC = new Resource("room-c", "Room C", null);
@@ -1578,6 +1578,8 @@ roomA.setEntryClassNames(Set.of("room-a-entry", "highlight"));
 Scheduler scheduler = (Scheduler) calendar;
 scheduler.addResources(roomA, roomB, roomC);
 ```
+
+FullCalendar does not re-derive the styles of entries that are already shown when a resource's color or class changes. Those entries keep their old colors and classes. Title and extended props update normally.
 
 ## JsCallback usage
 

@@ -166,7 +166,7 @@ A valid license key is required for production use (see [Scheduler license](Sche
 - Adding and removing resources (including hierarchical resource trees)
 - Linking one or multiple resources to entries (`ResourceEntry`)
 - Resource grouping by field value (`setOption(SchedulerOption.RESOURCE_GROUP_FIELD, ...)`) with customisable group headers
-- Multiple resource area columns with support for static text and interactive Vaadin components (`setResourceAreaColumns`)
+- Multiple resource columns with support for static text and interactive Vaadin components (`setResourceColumns`)
 - Timeline views and vertical resource views (`SchedulerView`)
 - Filtering and ordering resources on the server side
 
@@ -174,9 +174,9 @@ Event handling:
 - Timeslot clicked / selected
 - Entry dropped (including the resource assignment after drop)
 
-### Component Resource Area Columns
+### Component Resource Columns
 
-In addition to static text columns, the resource area sidebar can display interactive Vaadin components (DatePicker, TextField, ComboBox, etc.) — one component instance per resource. This pattern mirrors Vaadin Grid's `ComponentColumn` and is useful for:
+In addition to static text columns, the resource columns (the sidebar of timeline views) can display interactive Vaadin components (DatePicker, TextField, ComboBox, etc.) — one component instance per resource. This pattern mirrors Vaadin Grid's `ComponentColumn` and is useful for:
 
 - Inline editing of resource metadata (deadlines, priority, owner, notes)
 - One-way binding to entry properties (display entry start/end dates, duration)
@@ -186,7 +186,7 @@ Components are created by a callback that receives the `Resource` and returns a 
 
 ```java
 // Define a component column with a callback
-ComponentResourceAreaColumn<DatePicker> deadlineCol = new ComponentResourceAreaColumn<>(
+ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
     "deadline", "Deadline",
     resource -> {
         DatePicker picker = new DatePicker();
@@ -196,8 +196,8 @@ ComponentResourceAreaColumn<DatePicker> deadlineCol = new ComponentResourceAreaC
 );
 
 // Mix with regular text columns
-scheduler.setResourceAreaColumns(
-    new ResourceAreaColumn("title", "Name").withWidth("200px"),
+scheduler.setResourceColumns(
+    new ResourceColumn("title", "Name").withWidth("200px"),
     deadlineCol.withWidth("160px")
 );
 

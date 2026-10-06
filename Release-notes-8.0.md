@@ -39,6 +39,14 @@ A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier 
 
 The scheduler is released together with the core addon as 8.0. `Scheduler.AGPL_V3_LICENSE_KEY` is new, because FullCalendar 7 replaced the GPL key with an AGPLv3 key. `GPL_V3_LICENSE_KEY` is deprecated.
 
+Further scheduler changes:
+
+- `SchedulerOption` constants follow the FullCalendar 7 names, for example `RESOURCE_COLUMNS` and `RESOURCE_COLUMNS_WIDTH`. The former names stay as deprecated aliases. Hooks that FullCalendar split by view part get one constant per part (`RESOURCE_CELL_*`, `RESOURCE_DAY_HEADER_*`, `RESOURCE_LANE_TOP_*`, `RESOURCE_LANE_BOTTOM_*`). The group header constants send the correct option key now. They never worked before.
+- `ResourceColumn` and `ComponentResourceColumn` replace `ResourceAreaColumn` and `ComponentResourceAreaColumn`. `Scheduler.setResourceColumns(...)` replaces `setResourceAreaColumns(...)`.
+- `Resource.setEntryContrastColor` replaces `setEntryTextColor`. `setEntryBackgroundColor` and `setEntryBorderColor` are removed, use `Resource.setColor`.
+- `Scheduler.setGroupEntriesBy`, `GroupEntriesBy`, `GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE` are removed, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
+- Component columns render again with FullCalendar 7.
+
 ## Removed theme variants
 
 `HasTheme` and `FullCalendarVariant` are removed. FC themes replace them.

@@ -45,7 +45,7 @@ calendar.changeView(SchedulerView.TIMELINE_DAY);
 
 # Activate vertical resource view
 ```java
-calendar.setGroupEntriesBy(GroupEntriesBy.RESOURCE_DATE);
+calendar.changeView(SchedulerView.RESOURCE_TIME_GRID_DAY);
 ```
 
 # Creating a resource bases background event

@@ -239,18 +239,76 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 |---|---|
 | `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
 | `setSchedulerLicenseKey(String)` | `setOption(SchedulerOption.LICENSE_KEY, …)` |
-| `setResourceAreaHeaderContent(String)` | `setOption(SchedulerOption.RESOURCE_AREA_HEADER_CONTENT, …)` |
-| `setResourceAreaWidth(String)` | `setOption(SchedulerOption.RESOURCE_AREA_WIDTH, …)` |
+| `setResourceAreaHeaderContent(String)` | `setOption(SchedulerOption.RESOURCE_COLUMN_HEADER_CONTENT, …)` |
+| `setResourceAreaWidth(String)` | `setOption(SchedulerOption.RESOURCE_COLUMNS_WIDTH, …)` |
 | `setSlotMinWidth(String)` | `setOption(SchedulerOption.SLOT_MIN_WIDTH, …)` |
 | `setResourcesInitiallyExpanded(boolean)` | `setOption(SchedulerOption.RESOURCES_INITIALLY_EXPANDED, …)` |
 | `setFilterResourcesWithEvents(boolean)` | `setOption(SchedulerOption.FILTER_RESOURCES_WITH_ENTRIES, …)` |
 | `setResourceOrder(String)` | `setOption(SchedulerOption.RESOURCE_ORDER, …)` |
 | `setEntryResourceEditable(boolean)` | `setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, …)`, which controls whether entries can be dragged between resources. Without a value it follows `Option.EDITABLE` |
-| `setResourceLabelClassNamesCallback(String)`, `setResourceLabelContentCallback(String)`, `setResourceLabelDidMountCallback(String)`, `setResourceLablelWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LABEL_CLASS_NAMES, …)`, `RESOURCE_LABEL_CONTENT`, `RESOURCE_LABEL_DID_MOUNT`, `RESOURCE_LABEL_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
-| `setResourceLaneClassNamesCallback(String)`, `setResourceLaneContentCallback(String)`, `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LANE_CLASS_NAMES, …)`, `RESOURCE_LANE_CONTENT`, `RESOURCE_LANE_DID_MOUNT`, `RESOURCE_LANE_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
+| `setResourceLabelClassNamesCallback(String)`, `setResourceLabelContentCallback(String)`, `setResourceLabelDidMountCallback(String)`, `setResourceLablelWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_CELL_CLASS, …)`, `RESOURCE_CELL_CONTENT`, `RESOURCE_CELL_DID_MOUNT`, `RESOURCE_CELL_WILL_UNMOUNT`, each with `JsCallback.of(…)`. In resource time grid and day grid views the resource name headers use `RESOURCE_DAY_HEADER_*`, see below |
+| `setResourceLaneClassNamesCallback(String)`, `setResourceLaneContentCallback(String)`, `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LANE_CLASS, …)`, `RESOURCE_LANE_TOP_CONTENT` and `RESOURCE_LANE_BOTTOM_CONTENT` (the former `RESOURCE_LANE_CONTENT` is split), `RESOURCE_LANE_DID_MOUNT`, `RESOURCE_LANE_WILL_UNMOUNT`, each with `JsCallback.of(…)` |
 | `Resource.getEvents()` | `getEntries()` |
 | `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
+
+#### Scheduler options
+
+The `SchedulerOption` constants follow the FullCalendar 7 option names. A renamed constant keeps its old name as a deprecated alias that sends the same option key. It will be removed in a later release.
+
+| Deprecated | Replacement |
+|---|---|
+| `RESOURCE_AREA_COLUMNS` | `RESOURCE_COLUMNS` |
+| `RESOURCE_AREA_WIDTH` | `RESOURCE_COLUMNS_WIDTH` |
+| `RESOURCE_AREA_HEADER_CONTENT` | `RESOURCE_COLUMN_HEADER_CONTENT` |
+| `RESOURCE_AREA_HEADER_CLASS_NAMES` | `RESOURCE_COLUMN_HEADER_CLASS` |
+| `RESOURCE_AREA_HEADER_DID_MOUNT`, `_WILL_UNMOUNT` | `RESOURCE_COLUMN_HEADER_DID_MOUNT`, `_WILL_UNMOUNT` |
+| `RESOURCE_LANE_CLASS_NAMES` | `RESOURCE_LANE_CLASS` |
+| `RESOURCE_GROUP_LANE_CLASS_NAMES` | `RESOURCE_GROUP_LANE_CLASS` |
+| `RESOURCE_GROUP_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `RESOURCE_GROUP_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` |
+
+The group header hooks need a closer look. The old constants sent the key `resourceGroupClassNames`, which FullCalendar does not read, so they never had an effect. The new constants send `resourceGroupHeader*`. In the callbacks the group value is `info.fieldValue` (formerly `groupValue`).
+
+FullCalendar 7 split some hooks by view part. These constants are removed:
+
+| Removed | Replacement |
+|---|---|
+| `RESOURCE_LABEL_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `RESOURCE_CELL_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` for the cells of the resource columns in timeline views. Check `info.field === 'title'` to address only the title cell. The hooks fire for group cells too, then `info.resource` is absent. |
+| `RESOURCE_LABEL_CLASS_NAMES`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` | `RESOURCE_DAY_HEADER_CLASS`, `_CONTENT`, `_DID_MOUNT`, `_WILL_UNMOUNT` for the resource name headers in resource time grid and resource day grid views |
+| `RESOURCE_LANE_CONTENT` | `RESOURCE_LANE_TOP_CONTENT` and `RESOURCE_LANE_BOTTOM_CONTENT`. `RESOURCE_LANE_TOP_CLASS` and `RESOURCE_LANE_BOTTOM_CLASS` are new. |
+| `GROUP_BY_RESOURCE`, `GROUP_BY_DATE_AND_RESOURCE` | None. They are FullCalendar 3 options and had no effect since FullCalendar 4. |
+| `Scheduler.setGroupEntriesBy(GroupEntriesBy)`, `GroupEntriesBy` | `SchedulerOption.DATES_ABOVE_RESOURCES`. `true` replaces `DATE_RESOURCE`, `false` (the default) replaces `RESOURCE_DATE`. `NONE` has no equivalent. `setGroupEntriesBy` never switched the view. Resources show as columns in a vertical resource view, for example `SchedulerView.RESOURCE_TIME_GRID_DAY`. |
+
+Every `*_CLASS` hook takes a class name string or a callback returning one. FullCalendar 7 drops arrays.
+
+`setOption(SchedulerOption.RESOURCE_COLUMNS, List<ResourceColumn>)` is forwarded to `setResourceColumns`, so component columns get bound. Raw JSON is sent as it is.
+
+#### Resource columns
+
+| Deprecated | Replacement |
+|---|---|
+| `ResourceAreaColumn` | `ResourceColumn` |
+| `ComponentResourceAreaColumn<T>` | `ComponentResourceColumn<T>` |
+| `Scheduler.setResourceAreaColumns(...)` | `setResourceColumns(...)` |
+| `withHeaderClassNames(...)`, `withCellClassNames(...)`, `getHeaderClassNames()`, `getCellClassNames()` | `withHeaderClass(...)`, `withCellClass(...)`, `getHeaderClass()`, `getCellClass()`, each with a class name string or a `JsCallback` returning one |
+
+The deprecated column classes extend the new ones, and their fluent methods return their own type. `ComponentResourceAreaColumn` is not a `ResourceAreaColumn` anymore, because both extend `ResourceColumn`. Code that stores a component column in a `ResourceAreaColumn` variable has to use `ResourceColumn`.
+
+#### Resource entry colors
+
+FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the entry color with `Resource.setColor(...)` or the constructor. The theme decides which parts of an entry it colors.
+
+| Removed or deprecated | Replacement |
+|---|---|
+| `Resource.setEntryBackgroundColor(...)`, `getEntryBackgroundColor()` (removed) | `setColor(...)` |
+| `Resource.setEntryBorderColor(...)`, `getEntryBorderColor()` (removed) | `setColor(...)`, or CSS through `setEntryClassNames(...)` |
+| `Resource.setEntryTextColor(...)`, `getEntryTextColor()` (deprecated) | `setEntryContrastColor(...)`, `getEntryContrastColor()` |
+
+`setEntryClassNames(Set<String>)` stays. The addon sends it as one space-separated `eventClass` string.
+
+#### Known limitation
+
+`Resource.setColor(...)` and `Scheduler.updateResource(resource)` send `eventColor`, `eventContrastColor` and `eventClass` to the client. FullCalendar does not re-derive the styles of entries that are already shown, so those entries keep their old colors and classes. Title and extended props update normally.
 
 
 ## Theming and CSS
