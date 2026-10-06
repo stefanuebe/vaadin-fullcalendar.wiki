@@ -328,8 +328,9 @@ calendar.removeThemeVariants(FullCalendarVariant.VAADIN);
 
 ### Global / custom styles
 
-The FullCalendar client element is part of the light dom and thus can be styles via plain css. For any details
-on styling the FullCalendar please refer to the FC docs (regarding css properties, classes, etc.).
+The FullCalendar client element is part of the light dom and thus can be styled via plain css. The class names
+you can rely on are listed on [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
+For CSS properties and FullCalendar's own class name options, refer to the FC docs.
 
 The styles can be defined as you are used to using the Vaadin theme mechanism.
 
@@ -347,19 +348,19 @@ Sample styles.css, that utilizes custom css properties from Lumo.
 }
 
 /* change the appearance of the week and day number to a more button like style when hovering */
-.fc a:is(.fc-daygrid-week-number, .fc-daygrid-day-number) {
+.fc :is(.fc-daygrid-week-number, .fc-daygrid-day-number) {
     background: transparent;
     font-size: 12px;
     transition: background 200ms ;
     border-radius: 3px;
 }
 
-.fc a:is(.fc-daygrid-week-number, .fc-daygrid-day-number):hover {
+.fc :is(.fc-daygrid-week-number, .fc-daygrid-day-number):hover {
     background: var(--lumo-primary-color-10pct);
     text-decoration: none;
 }
 
-.fc a.fc-daygrid-day-number {
+.fc .fc-daygrid-day-number {
     padding-left: 6px;
     padding-right: 6px;
 }
@@ -1169,25 +1170,6 @@ calendar.setViewSpecificOptions("listWeek", Map.of(
 // Use CalendarView enum instead of a raw string
 calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH,
     FullCalendar.Option.NOW_INDICATOR, true);
-```
-
-## Force calendar to recalculate its size
-
-If a calendar is rendered inside a hidden container (e.g., a `Dialog`), it may have zero dimensions
-on first render. A `ResizeObserver` on the client side handles most cases automatically, but in some
-edge cases you may need to trigger a resize manually:
-
-```java
-Dialog dialog = new Dialog();
-FullCalendar calendar = FullCalendarBuilder.create().build();
-dialog.add(calendar);
-
-dialog.addOpenedChangeListener(event -> {
-    if (event.isOpened()) {
-        // Force recalculation now that the dialog is visible
-        calendar.getElement().callJsFunction("updateSize");
-    }
-});
 ```
 
 ## Accessibility hints for toolbar buttons

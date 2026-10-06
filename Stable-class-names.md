@@ -1,0 +1,132 @@
+FullCalendar 7 renders only build-generated class names, so the semantic `fc-*` class names of FullCalendar 6 are gone from its DOM. The addon adds the class names on this page back to the same elements. They are public API: they stay stable across FullCalendar upgrades within a major version of the addon. Class names that are not on this page do not exist anymore.
+
+The classes are joined with the classes of the FC theme and with your own class name options, so they never replace them.
+
+## What still breaks
+
+Only the class names themselves survive. Selectors that depend on the FullCalendar 6 DOM structure do not work anymore, because FullCalendar 7 renders a different structure (flex layout instead of nested tables):
+
+```css
+/* does not work anymore */
+.fc-daygrid-day-frame { }
+.fc td.fc-daygrid-day > div { }
+.fc a.fc-daygrid-day-number { }
+
+/* works */
+.fc-daygrid-day { }
+.fc-daygrid-day-number { }
+```
+
+For browser tests, use the stable classes together with the `data-date`, `data-time` and `data-resource-id` attributes and the ARIA roles FullCalendar renders.
+
+## Calendar and views
+
+| Class | Element |
+|---|---|
+| `fc` | calendar root (the `vaadin-full-calendar` element) |
+| `fc-view` | view container |
+| `fc-<viewType>-view` | view container, e.g. `fc-dayGridMonth-view`, `fc-timeGridWeek-view` |
+| `fc-daygrid`, `fc-timegrid`, `fc-list`, `fc-multimonth` | view container of a view of that type |
+
+## Toolbar
+
+| Class | Element |
+|---|---|
+| `fc-toolbar` | header and footer toolbar |
+| `fc-header-toolbar`, `fc-footer-toolbar` | the respective toolbar |
+| `fc-toolbar-title` | title |
+| `fc-button` | every toolbar button |
+| `fc-<name>-button` | button by name, e.g. `fc-prev-button`, `fc-today-button`, `fc-dayGridMonth-button` |
+| `fc-button-active` | selected view button |
+
+## Entries
+
+| Class | Element |
+|---|---|
+| `fc-event` | every entry |
+| `fc-event-start`, `fc-event-end` | segment that holds the entry's start / end |
+| `fc-event-past`, `fc-event-today`, `fc-event-future` | entry relative to today |
+| `fc-event-selected` | selected entry |
+| `fc-event-draggable`, `fc-event-dragging` | draggable entry / entry being dragged (also the element that follows the pointer) |
+| `fc-event-resizable`, `fc-event-resizing` | resizable entry / entry being resized |
+| `fc-event-mirror` | mirror rendered while resizing |
+| `fc-event-main` | inner content |
+| `fc-event-time`, `fc-event-title` | time and title |
+| `fc-event-resizer`, `fc-event-resizer-start`, `fc-event-resizer-end` | resize handles |
+| `fc-bg-event` | background entry |
+| `fc-h-event` | horizontal entry (day grid, timeline) |
+| `fc-v-event`, `fc-timegrid-event` | entry in the time grid |
+| `fc-daygrid-event` | entry in the day grid |
+| `fc-daygrid-block-event`, `fc-daygrid-dot-event`, `fc-daygrid-event-dot` | block entry / dot entry and its dot in the day grid |
+| `fc-list-event`, `fc-list-event-dot`, `fc-list-event-time`, `fc-list-event-title` | entry in the list view |
+
+## Days
+
+| Class | Element |
+|---|---|
+| `fc-day` | day header cell, day cell, time grid column |
+| `fc-day-today`, `fc-day-past`, `fc-day-future`, `fc-day-other` | day relative to today, day outside the current month |
+| `fc-day-sun` … `fc-day-sat` | weekday |
+| `fc-col-header-cell`, `fc-col-header-cell-cushion` | day header cell and its content |
+| `fc-daygrid-day` | day cell in the day grid |
+| `fc-daygrid-day-top`, `fc-daygrid-day-number` | top area of the day cell and the day number |
+| `fc-daygrid-day-events` | entry area of the day cell |
+| `fc-daygrid-week-number` | week number in the day grid |
+
+## Time grid
+
+| Class | Element |
+|---|---|
+| `fc-timegrid-axis` | time axis cells |
+| `fc-timegrid-slot` | slot label and slot lane |
+| `fc-timegrid-slot-label`, `fc-timegrid-slot-lane` | slot label / slot lane |
+| `fc-timegrid-slot-minor` | slot without a label |
+| `fc-timegrid-col` | day column |
+| `fc-timegrid-now-indicator-line`, `fc-timegrid-now-indicator-arrow` | now indicator |
+
+## More-links and popover
+
+| Class | Element |
+|---|---|
+| `fc-more-link` | every "+N more" link |
+| `fc-daygrid-more-link`, `fc-timegrid-more-link` | the link in the day grid / time grid |
+| `fc-popover`, `fc-more-popover` | popover |
+| `fc-popover-header`, `fc-popover-title`, `fc-popover-close`, `fc-popover-body` | parts of the popover |
+
+## List view
+
+| Class | Element |
+|---|---|
+| `fc-list-day` | day heading |
+| `fc-list-day-cushion`, `fc-list-day-text`, `fc-list-day-side-text` | texts of the day heading |
+| `fc-list-empty` | "no entries" message |
+
+## Multi-month view
+
+| Class | Element |
+|---|---|
+| `fc-multimonth-month` | one month |
+| `fc-multimonth-title` | month title |
+
+## Other
+
+| Class | Element |
+|---|---|
+| `fc-highlight` | selected date range |
+| `fc-non-business` | non-business hours |
+
+## Scheduler
+
+| Class | Element |
+|---|---|
+| `fc-timeline`, `fc-resource-timeline` | view container of a timeline / resource timeline view |
+| `fc-timeline-slot`, `fc-timeline-slot-label`, `fc-timeline-slot-lane`, `fc-timeline-slot-minor` | timeline slots |
+| `fc-timeline-header-row` | row of slot labels |
+| `fc-timeline-event` | entry in the timeline |
+| `fc-timeline-lane` | resource lane and resource group lane |
+| `fc-timeline-more-link` | "+N more" link in the timeline |
+| `fc-timeline-now-indicator-line`, `fc-timeline-now-indicator-arrow` | now indicator |
+| `fc-datagrid-cell`, `fc-datagrid-cell-cushion` | resource area cells and their content |
+| `fc-resource` | resource cell, resource lane, resource day header, and day cells and columns of a resource |
+| `fc-resource-group` | resource group header and group lane |
+| `fc-resource-timeline-divider` | divider between resource area and timeline |

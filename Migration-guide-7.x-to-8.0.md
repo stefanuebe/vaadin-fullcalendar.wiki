@@ -19,6 +19,8 @@ The client element's `updateSize()` is removed, because FullCalendar 7 resizes i
 calendar.getElement().callJsFunction("updateSize");
 ```
 
+7.x suppressed the browser message `ResizeObserver loop completed with undelivered notifications` on the whole page. 8.0 no longer does. FullCalendar 7 can trigger the message with its own size observers when the layout around the calendar changes. It is harmless. If your error tracking reports it, filter it there.
+
 ## Option renames
 
 Option constants follow the FullCalendar 7 option names. Where FullCalendar renamed an option one to one, the 8.0 constant carries the new name and the old constant remains as a deprecated alias for the same option, so your code still compiles. Where FullCalendar split an option or removed it without a successor, the constant is gone and the table below names what to use instead.
@@ -178,7 +180,7 @@ FullCalendar 7 renders no semantic `fc-*` class names and ships its styling as t
 
 - **FC themes:** choose a theme per calendar with `setTheme(String)`. `FullCalendarTheme` holds the names of the themes the addon ships: `VAADIN` (the default), `CLASSIC`, `MONARCH`, `BREEZY`, `FORMA` and `PULSE`.
 - **Vaadin FC theme:** the default theme takes its look from the Vaadin application theme (Lumo or Aura) and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides the color scheme per calendar.
-- **Stable class names:** the addon adds a documented set of the former v6 class names to the elements FullCalendar renders, the popover and the drag mirror included. CSS that targets these classes keeps working. CSS that targets any other `fc-*` class has to move to these classes or to FullCalendar's class name options.
+- **Stable class names:** the addon adds a documented set of the former v6 class names to the elements FullCalendar renders, the popover and the dragged entry included. CSS that targets these classes keeps working. CSS that targets any other `fc-*` class, or that depends on the v6 DOM structure (`td`, `.fc-daygrid-day-frame`, `> a`), has to move to these classes or to FullCalendar's class name options. The list is on [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 - **Palettes:** each stock theme brings its default palette. Your own palette or CSS variable overrides take precedence over it without any extra specificity.
 
 ## Scheduler and license

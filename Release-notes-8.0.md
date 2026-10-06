@@ -25,7 +25,7 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 - `setTheme(String)` selects an FC theme per calendar. The addon ships the Vaadin FC theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. Stock themes load only when a calendar uses them.
 - The Vaadin FC theme takes its look from Lumo or Aura and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides it per calendar.
-- A documented set of the former v6 class names stays on the rendered elements, so CSS written against these classes keeps working.
+- A documented set of the former v6 class names stays on the rendered elements, so CSS written against these classes keeps working. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
 ## Scheduler and license
 
