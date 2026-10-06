@@ -113,7 +113,7 @@ These options have no successor in FullCalendar 7. The constants are removed:
 
 | 7.x constant | What to do |
 |---|---|
-| `Option.ENTRY_BACKGROUND_COLOR`, `Option.ENTRY_BORDER_COLOR` | Use `Option.ENTRY_COLOR`. FullCalendar 7 has one entry color, and the theme decides which parts of the entry it colors |
+| `Option.ENTRY_BACKGROUND_COLOR`, `Option.ENTRY_BORDER_COLOR` | Use `Option.ENTRY_COLOR`. FullCalendar 7 has one entry color, see [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors) |
 | `Option.NATIVE_TOOLBAR_BUTTON_TEXT` | Use FullCalendar's `buttons` option, one map per button: `setOption("buttons", Map.of("today", Map.of("text", "Heute")))`. The locale provides the default texts |
 | `Option.NATIVE_TOOLBAR_DEFAULT_RANGE_SEPARATOR`, `Option.NATIVE_TOOLBAR_TITLE_RANGE_SEPARATOR` | Remove. The browser's `Intl` API formats date ranges now |
 | `Option.FIXED_MIRROR_PARENT` | Remove. The dragged entry is always attached to `<body>` |
@@ -243,7 +243,15 @@ FullCalendar 7 knows one entry color and a contrast color for the text on it. Th
 | `ClientSideEventSource.withBackgroundColor(String)`, `withBorderColor(String)` | `withColor(String)` |
 | `ClientSideEventSource.withTextColor(String)` | `withContrastColor(String)`. The old method remains as a deprecated alias |
 
-If your design used a border color different from the background color, style it with CSS through a class name (`Entry.addClassNames(…)`).
+FullCalendar sets both colors on each entry's element as the CSS variables `--fc-event-color` and `--fc-event-contrast-color`. The theme's styles read them, so where the color shows depends on the theme. Your own styles can read them as well. If your design used a border color different from the background color, style it with CSS through a class name (`Entry.addClassNames(…)`):
+
+```css
+.fc-event.important {
+    border-left: 4px solid var(--fc-event-color);
+}
+```
+
+The class `fc-event` marks foreground entries, background entries carry `fc-bg-event`. See [Custom themes: event colors](https://fullcalendar.io/docs/custom-themes#event-colors) in the FullCalendar docs.
 
 `Entry.getClassNames()` and the other class name methods stay as they are. The addon sends the class names to the client as the single string FullCalendar 7 expects.
 
@@ -312,7 +320,7 @@ The deprecated column classes extend the new ones, and their fluent methods retu
 
 #### Resource entry colors
 
-FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the entry color with `Resource.setColor(...)` or the constructor. The theme decides which parts of an entry it colors.
+FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the entry color with `Resource.setColor(...)` or the constructor. Where the color shows depends on the theme, see [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors).
 
 | Removed or deprecated | Replacement |
 |---|---|

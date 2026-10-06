@@ -1560,7 +1560,7 @@ Resources can define default display properties for all entries assigned to them
 ```java
 // Room A: all its entries are green by default
 Resource roomA = new Resource("room-a", "Room A", null);
-roomA.setColor("#4caf50");  // FullCalendar 7 has one entry color, the theme decides which parts it colors
+roomA.setColor("#4caf50");  // one entry color, the theme's styles read it from the CSS variable --fc-event-color
 roomA.setEntryContrastColor("#ffffff");  // text on the entry color
 
 // Room B: entries cannot overlap each other on this resource

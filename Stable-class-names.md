@@ -43,7 +43,7 @@ For browser tests, use the stable classes together with the `data-date`, `data-t
 
 | Class | Element |
 |---|---|
-| `fc-event` | every entry |
+| `fc-event` | every foreground entry |
 | `fc-event-start`, `fc-event-end` | segment that holds the entry's start / end |
 | `fc-event-past`, `fc-event-today`, `fc-event-future` | entry relative to today |
 | `fc-event-selected` | selected entry |
