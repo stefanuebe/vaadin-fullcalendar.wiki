@@ -6,7 +6,7 @@ For more details please visit https://fullcalendar.io/license and https://fullca
 
 ## License keys
 
-Set the key with `FullCalendarScheduler.SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`) or pass it to `withScheduler(...)`.
+Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`) or pass it to `withScheduler(...)`.
 
 | Case | Key |
 |---|---|

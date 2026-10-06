@@ -21,9 +21,25 @@ calendar.getElement().callJsFunction("updateSize");
 
 7.x suppressed the browser message `ResizeObserver loop completed with undelivered notifications` on the whole page. 8.0 no longer does. FullCalendar 7 can trigger the message with its own size observers when the layout around the calendar changes. It is harmless. If your error tracking reports it, filter it there.
 
+## Option enums are top-level types
+
+`Option` and `SchedulerOption` are top-level enums in `org.vaadin.stefan.fullcalendar`. They are no longer nested in `FullCalendar` and `FullCalendarScheduler`. Change the imports, static imports included:
+
+```java
+// 7.x
+import org.vaadin.stefan.fullcalendar.FullCalendar.Option;
+import org.vaadin.stefan.fullcalendar.FullCalendarScheduler.SchedulerOption;
+
+// 8.0
+import org.vaadin.stefan.fullcalendar.Option;
+import org.vaadin.stefan.fullcalendar.SchedulerOption;
+```
+
+Qualified uses change the same way: `FullCalendar.Option.LOCALE` becomes `Option.LOCALE`, `FullCalendarScheduler.SchedulerOption.LICENSE_KEY` becomes `SchedulerOption.LICENSE_KEY`.
+
 ## Option renames
 
-Option constants follow the FullCalendar 7 option names. Where FullCalendar renamed an option one to one, the 8.0 constant carries the new name and the old constant remains as a deprecated alias for the same option, so your code still compiles. Where FullCalendar split an option or removed it without a successor, the constant is gone and the sections below name what to use instead.
+Option constants follow the FullCalendar 7 option names. Where FullCalendar renamed an option one to one, the 8.0 constant carries the new name and the old constant remains as a deprecated alias for the same option, so your code still compiles once the imports are changed. Where FullCalendar split an option or removed it without a successor, the constant is gone and the sections below name what to use instead.
 
 The same applies to constants the addon had named differently from FullCalendar. They now carry the FullCalendar name.
 

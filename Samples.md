@@ -1116,7 +1116,7 @@ keyboardEntry.setAllDay(true);
 keyboardEntry.setInteractive(true); // per-entry override
 
 // Or make ALL entries keyboard-accessible globally:
-calendar.setOption(FullCalendar.Option.ENTRY_INTERACTIVE, true);
+calendar.setOption(Option.ENTRY_INTERACTIVE, true);
 // Then per-entry override is still possible (e.g., to opt out):
 keyboardEntry.setInteractive(false);
 
@@ -1156,10 +1156,10 @@ for that view; other views are unaffected.
 
 ```java
 // Limit stacked events to 3 only in month view (not in week or day views)
-calendar.setViewSpecificOption("dayGridMonth", FullCalendar.Option.DAY_MAX_ENTRY_ROWS, 3);
+calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_ENTRY_ROWS, 3);
 
 // Custom slot duration for all time-grid variants
-calendar.setViewSpecificOption("timeGrid", FullCalendar.Option.SLOT_DURATION, "00:30:00");
+calendar.setViewSpecificOption("timeGrid", Option.SLOT_DURATION, "00:30:00");
 
 // Multiple options at once for the same view.
 // Keys here are raw FullCalendar option names (camelCase strings), not Java Option enum values.
@@ -1169,7 +1169,7 @@ calendar.setViewSpecificOptions("listWeek", Map.of(
 
 // Use CalendarView enum instead of a raw string
 calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH,
-    FullCalendar.Option.NOW_INDICATOR, true);
+    Option.NOW_INDICATOR, true);
 ```
 
 ## Accessibility hints for toolbar buttons
@@ -1178,9 +1178,9 @@ Set `aria-label` values on the prev/next/today toolbar buttons for screen-reader
 
 ```java
 // $0 is replaced with the unit text of the current view, e.g. "Month"
-calendar.setOption(FullCalendar.Option.TODAY_HINT, "Jump to today");
-calendar.setOption(FullCalendar.Option.PREV_HINT, "Go to previous $0");
-calendar.setOption(FullCalendar.Option.NEXT_HINT, "Go to next $0");
+calendar.setOption(Option.TODAY_HINT, "Jump to today");
+calendar.setOption(Option.PREV_HINT, "Go to previous $0");
+calendar.setOption(Option.NEXT_HINT, "Go to next $0");
 
 // Accessible label for the "+N more" overflow link (e.g., "+ 3 more")
 // $0 is replaced with the hidden-event count at runtime
@@ -1213,7 +1213,7 @@ calendar.addClientSideEventSource(jsonFeed);
 
 ```java
 // Set the API key globally (applies to all Google sources on this calendar)
-calendar.setOption(FullCalendar.Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
+calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
 
 GoogleCalendarEventSource holidays = new GoogleCalendarEventSource("en.german#holiday@group.v.calendar.google.com");
 holidays.withId("holidays");
@@ -1466,7 +1466,7 @@ the global setting.
 
 ```java
 // Prevent all entries from overlapping each other
-calendar.setOption(FullCalendar.Option.ENTRY_OVERLAP, false);
+calendar.setOption(Option.ENTRY_OVERLAP, false);
 
 // Individual entries can still opt in
 Entry flexible = new Entry();
@@ -1474,7 +1474,7 @@ flexible.setTitle("Flexible");
 flexible.setOverlap(true);  // overrides the global false
 
 // For more complex logic, use a JS callback
-calendar.setOption(FullCalendar.Option.ENTRY_OVERLAP, JsCallback.of("""
+calendar.setOption(Option.ENTRY_OVERLAP, JsCallback.of("""
     function(stillEvent, movingEvent) {
         // Allow overlap only with background events
         return stillEvent.display === 'background';
@@ -1640,7 +1640,7 @@ You can control what happens when the user clicks it.
 calendar.setMoreLinkClickAction(MoreLinkClickAction.POPUP);
 
 // Or navigate to the day view
-calendar.setOption(FullCalendar.Option.MORE_LINK_CLICK, "day");
+calendar.setOption(Option.MORE_LINK_CLICK, "day");
 ```
 
 ### Function callback — use JsCallback
