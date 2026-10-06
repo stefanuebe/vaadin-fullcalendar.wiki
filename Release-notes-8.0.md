@@ -7,9 +7,11 @@ This page gives you an overview of the major changes that came with the release 
 
 The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar 7 resizes itself, renders through Preact and ships its styling as themes. See the [FullCalendar v7 upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6) for what changed in the library itself.
 
-## Option renames
+## Option enums are top-level types
 
-`Option` and `SchedulerOption` are top-level enums now, no longer nested in `FullCalendar` and `FullCalendarScheduler`, so their imports change.
+`Option` and `SchedulerOption` are top-level enums now, no longer nested in `FullCalendar` and `FullCalendarScheduler`, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types).
+
+## Option renames
 
 Option constants follow the FullCalendar 7 option names. Options that FullCalendar renamed one to one keep their 7.x constant as a deprecated alias, so existing code keeps working once the imports are changed. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames) has the complete table.
 
