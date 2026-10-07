@@ -255,6 +255,44 @@ The class `fc-event` marks foreground entries, background entries carry `fc-bg-e
 
 `Entry.getClassNames()` and the other class name methods stay as they are. The addon sends the class names to the client as the single string FullCalendar 7 expects.
 
+### Custom properties become extended props
+
+Custom properties are now sent to the client as FullCalendar's own `extendedProps`. A JavaScript callback reads them as `info.event.extendedProps.<key>`, in every entry render hook and plugin, including the split class hooks of FullCalendar 7. The add-on no longer injects `getCustomProperty` into the event objects.
+
+The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed without deprecated aliases:
+
+| Removed | Replacement |
+|---|---|
+| `Entry.setCustomProperty(String, Object)` | `setExtendedProp(String, Object)` |
+| `Entry.getCustomProperty(String)` | `getExtendedProp(String)`, which returns `Object`, or `getExtendedProp(String, T defaultValue)` for a typed value. The default is returned only when the key is not set. A key set to `null` returns `null` |
+| `Entry.removeCustomProperty(String)` | `removeExtendedProp(String)` |
+| `Entry.removeCustomProperty(String, Object)` | none. Check the value with `getExtendedProp`, then call `removeExtendedProp` |
+| `Entry.setCustomProperties(Map)` | `setExtendedProps(Map)`, which copies the map. `null` clears the extended props |
+| `Entry.getCustomProperties()`, `getCustomPropertiesOrEmpty()`, `getOrCreateCustomProperties()` | `getExtendedProps()`, which never returns `null` and is mutable |
+| `Entry.EntryCustomProperties` | `Entry.EntryExtendedProps` |
+| `Resource.addExtendedProps(String, Object)` | `setExtendedProp(String, Object)` |
+| `Resource.removeExtendedProps(String)` | `removeExtendedProp(String)` |
+| `Resource.removeExtendedProps(String, Object)` | none, see `Entry.removeCustomProperty(String, Object)` |
+| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key`, with `??` for a default value |
+| JS: `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key]` |
+| JS: `FullCalendar.setCustomProperty(event, key, value)` | FullCalendar's `event.setExtendedProp(key, value)`, which also re-renders the entry |
+
+```java
+// 7.x
+entry.setCustomProperty("department", "Engineering");
+calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+        "info => info.el.title = info.event.getCustomProperty('department', '')"));
+
+// 8.0
+entry.setExtendedProp("department", "Engineering");
+calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+        "info => info.el.title = info.event.extendedProps.department ?? ''"));
+```
+
+To inject `getCustomProperty`, 7.x wrapped the entry render hooks, `ENTRY_OVERLAP`, `ENTRY_ALLOW` and `SELECT_OVERLAP` and called some of them with `this` set to the FullCalendar calendar object. 8.0 passes your callbacks to FullCalendar unwrapped. A render hook that reached the calendar through `this` can use `info.view.calendar` instead. `ENTRY_OVERLAP`, `ENTRY_ALLOW` and `SELECT_OVERLAP` get no view object.
+
+A value that is not a string, number, boolean, map, collection, array or `JsonNode` is now serialized with Jackson. 7.x sent its `toString()`, so a POJO arrived as `"User@1a2b"`. Entries the client sends back (`EntryReceiveEvent`, `DropEvent`) carry the values as parsed from JSON, so an object arrives as a `Map`.
+
 ### Scheduler
 
 The setters are removed from the `Scheduler` interface and from `FullCalendarScheduler` alike.

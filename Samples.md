@@ -651,7 +651,7 @@ export class FullCalendarWithTooltip extends FullCalendarScheduler {
     initTooltip(e: any) {
         if (e.event.title && !e.isMirror) {
             e.el.addEventListener("mouseenter", () => {
-                let tooltip = e.event.getCustomProperty("description", e.event.title);
+                let tooltip = e.event.extendedProps.description ?? e.event.title;
 
                 e.el._tippy = tippy(e.el, {
                     theme: 'light',
@@ -719,18 +719,17 @@ calendar.setOption(Option.ENTRY_CONTENT,
         JsCallback.of("function(info) { return { html: '<b>' + info.event.title + '</b>' }; }"));
 ```
 
-Inside entry callbacks you may access the entry's default properties or custom ones set via
-`entry.setCustomProperty(String, Object)`. The `getCustomProperty(key)` and
-`getCustomProperty(key, defaultValue)` methods are injected automatically onto the event object:
+Inside entry callbacks you may access the entry's default properties or extended props set via
+`entry.setExtendedProp(String, Object)`. They are FullCalendar's `extendedProps` of the event object:
 
 ```java
-// set the custom property beforehand
-entry.setCustomProperty(Entry.EntryCustomProperties.DESCRIPTION, "some description");
+// set the extended prop beforehand
+entry.setExtendedProp(Entry.EntryExtendedProps.DESCRIPTION, "some description");
 
 // access it inside the callback
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(
         "function(info) {" +
-        "   let desc = info.event.getCustomProperty('" + Entry.EntryCustomProperties.DESCRIPTION + "', '');" +
+        "   let desc = info.event.extendedProps." + Entry.EntryExtendedProps.DESCRIPTION + " ?? '';" +
         "   return { html: '<b>' + info.event.title + '</b><br>' + desc };" +
         "}"));
 ```
@@ -1025,7 +1024,7 @@ can easily create temporary instances for an edit dialog without needing to writ
 useful, when your binders work with the `setBean` api
 
 Please be aware, that this api is considered "experimental" and might not work in every special use case or with every
-custom property key.
+extended prop key.
 
 ```java
 Entry tmpEntry = entry.copy(); // create a temporary copy
@@ -1406,12 +1405,12 @@ scheduler.setOption(SchedulerOption.RESOURCE_GROUP_FIELD, "department");
 
 // Create resources with matching extendedProps
 Resource dev1 = new Resource("1", "Alice", null);
-dev1.addExtendedProps("role", "Developer");
-dev1.addExtendedProps("department", "Engineering");
+dev1.setExtendedProp("role", "Developer");
+dev1.setExtendedProp("department", "Engineering");
 
 Resource dev2 = new Resource("2", "Bob", null);
-dev2.addExtendedProps("role", "Designer");
-dev2.addExtendedProps("department", "Design");
+dev2.setExtendedProp("role", "Designer");
+dev2.setExtendedProp("department", "Design");
 
 scheduler.addResources(dev1, dev2);
 ```
@@ -1590,12 +1589,12 @@ This works for render hooks, interaction guards, and any other FC option that ex
 ### Render hook example — custom entry content with an icon
 
 ```java
-// Use a render hook to prepend an icon based on a custom property
-entry.setCustomProperty("category", "meeting");
+// Use a render hook to prepend an icon based on an extended prop
+entry.setExtendedProp("category", "meeting");
 
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of("""
     function(info) {
-        var cat = info.event.getCustomProperty('category', '');
+        var cat = info.event.extendedProps.category ?? '';
         var icon = cat === 'meeting' ? '\u{1F4C5} ' : '';
         return { html: icon + '<b>' + info.event.title + '</b>' };
     }"""));

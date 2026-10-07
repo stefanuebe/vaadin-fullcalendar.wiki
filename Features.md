@@ -37,7 +37,7 @@ The `Entry` class supports the following properties:
 | RRule | `setRRule(RRule)` | RFC 5545 recurrence rule for complex patterns |
 | Exclusion dates | `rrule.excludeDates(LocalDate...)` | Dates excluded from an RRule recurrence — set on the `RRule` builder instance, transferred automatically to the entry |
 | Exclusion rules | `rrule.excludeRules(RRule...)` | Sub-RRules that exclude patterns of dates (EXRULE). Must be structured RRules built via the fluent API; passing `RRule.ofRaw(...)` throws `IllegalArgumentException`. Broken in 7.2.0 / 6.5.0; use 7.2.1 / 6.5.1 or later. |
-| Custom properties | `setCustomProperty(String, Object)` | Arbitrary data accessible in JS callbacks |
+| Extended props | `setExtendedProp(String, Object)` | Arbitrary data, read in JS callbacks as `info.event.extendedProps.<key>` |
 
 ### RRule — rich recurrence patterns
 

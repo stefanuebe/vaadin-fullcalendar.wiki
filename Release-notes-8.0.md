@@ -23,6 +23,10 @@ The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar show
 
 FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `ClientSideEventSource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.
 
+## Extended props
+
+Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp(key, value)` on the server, `info.event.extendedProps.key` in every JavaScript callback, including the split class hooks of FullCalendar 7. The `*CustomProperty*` API and the injected `getCustomProperty` are removed. `Resource` uses the same method names. Objects are serialized with Jackson instead of being sent as their `toString()`. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0).
+
 ## Removed API
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
