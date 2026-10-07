@@ -274,7 +274,7 @@ The server API is named after `extendedProps` as well. The `*CustomProperty*` me
 | `Resource.removeExtendedProps(String)` | `removeExtendedProp(String)` |
 | `Resource.removeExtendedProps(String, Object)` | none, see `Entry.removeCustomProperty(String, Object)` |
 | `Resource.getExtendedProps()`, returning a modifiable `HashMap` | `getExtendedProps()`, returning a read-only `Map`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or the new `setExtendedProps(Map)` |
-| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. The old helper also returned the default for `0`, `false` and `""`. Use `\|\|` to keep that |
+| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. Before 7.2.5 the helper also returned the default for `0`, `false` and `""`. Use `\|\|` if your code relied on that |
 | JS: `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key]` |
 | JS: `FullCalendar.setCustomProperty(event, key, value)` | FullCalendar's `event.setExtendedProp(key, value)`, which also re-renders the entry |
 
