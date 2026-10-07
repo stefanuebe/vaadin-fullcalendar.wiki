@@ -1,6 +1,8 @@
 ## [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki)
 ### [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started)
 ### [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features)
+### [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
+### [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names)
 ### [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples)
 ### [Release Notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes)
 ### [Migration Guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides)

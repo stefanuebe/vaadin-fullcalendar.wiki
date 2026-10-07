@@ -95,7 +95,7 @@ Removing an extended prop of a shown `Resource` now reaches the client. Earlier 
 
 ## Theming and CSS
 
-- `setTheme(String)` selects an FC theme per calendar. The addon ships the Vaadin FC theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. Stock themes load only when a calendar uses them.
+- `setTheme(String)` selects an FC theme per calendar. The addon ships the Vaadin FC theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. Stock themes load only when a calendar uses them. Custom themes are registered in the browser with `FullCalendar.registerTheme(name, loader)`. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
 - The Vaadin FC theme takes its look from Lumo or Aura and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides it per calendar.
 - A documented set of the former v6 class names stays on the rendered elements, so CSS written against these classes keeps working. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
@@ -113,4 +113,4 @@ Further scheduler changes:
 
 ## Removed theme variants
 
-`HasTheme` and `FullCalendarVariant` are removed. FC themes replace them.
+`HasTheme` and `FullCalendarVariant` are removed. FC themes replace them, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
