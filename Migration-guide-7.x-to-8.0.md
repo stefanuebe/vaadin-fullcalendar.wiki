@@ -232,6 +232,8 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `ViewRenderEvent.getName()` | `getViewName()` |
 | `Delta.getYears()`, `Delta.getMonths()` | none, because FullCalendar never reports a year or month delta. Use `getDays()` |
 
+`InMemoryEntryProvider.onEntryUpdate` is `protected` now, like `onEntryAdd` and `onEntryRemove`. A subclass that overrides it declares it `protected` or `public`. Code that called it from outside the provider calls `updateEntries` instead, which refreshes the entries on the client and then calls the hook.
+
 ### Entry and entry source colors
 
 FullCalendar 7 knows one entry color and a contrast color for the text on it. The separate background, border and text colors are gone:
@@ -315,6 +317,8 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 | `Resource.getEvents()` | `getEntries()` |
 | `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
+
+`ResourceEntry` sends `resourceEditable` only when it is set. 7.x sent `true` for every entry, so a draggable entry could always be moved between resources, whatever the calendar-level options said. An entry that does not set the flag now follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, which FullCalendar inherits from `Option.EDITABLE`. The add-on sets `Option.EDITABLE` to `true` by default. A calendar that turns it off but makes single entries draggable is affected. If those entries should still move between resources, set `SchedulerOption.ENTRY_RESOURCE_EDITABLE` to `true` or call `setResourceEditable(true)` per entry. `setResourceEditable` takes a `Boolean` now, so code compiled against 7.x needs a recompile.
 
 #### Scheduler options
 
