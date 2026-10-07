@@ -252,7 +252,7 @@ calendar entries in a form have to be configured respectively.
 Timezone tzBerlinGermany = new Timezone(ZoneId.of("Europe/Berlin"));
 calendar.setOption(Option.TIMEZONE, tzBerlinGermany); // will rerender the client side and show all times 1-2 hours "later".
 
-// A time zone id works as well, the calendar stores it as Timezone.
+// A time zone id works as well. The calendar stores it as Timezone.
 calendar.setOption(Option.TIMEZONE, "Europe/Berlin");
 
 // We can also reset the timezone to default.

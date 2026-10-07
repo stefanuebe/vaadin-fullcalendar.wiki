@@ -380,7 +380,7 @@ FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the 
 
 ### Entry source events
 
-The events for a dragged or resized entry from a client-side event source are renamed, because the entry does not come from outside the calendar, as the former names suggested.
+The events for a dragged or resized entry from an entry source (a `ClientSideEventSource` such as a JSON feed) are renamed, because the entry does not come from outside the calendar, as the former names suggested.
 
 | Deprecated | Replacement |
 |---|---|
@@ -391,13 +391,14 @@ The deprecated event classes extend the new ones, so listeners registered with t
 
 `getEntry().getId()` returns the id the entry has in its source. 7.x returned a generated id there.
 
-### Typed setters that duplicate an option
+### Typed setters and getters that duplicate an option
 
-These setters are deprecated, because the option API is the one way to configure a calendar. They set the option, so `getOption` returns the same value whichever way you use.
+These setters and getters are deprecated, because the option API is the one way to configure a calendar. They set the option, so `getOption` returns the same value whichever way you use.
 
 | Deprecated | Replacement |
 |---|---|
-| `setTimezone(Timezone)` | `setOption(Option.TIMEZONE, …)` with a `Timezone` or a zone id such as `"Europe/Berlin"`. `getTimezone()` stays |
+| `setTimezone(Timezone)` | `setOption(Option.TIMEZONE, …)` with a `Timezone` or a zone id such as `"Europe/Berlin"`. The deprecated `setTimezone` now always sets the option, also for the zone already in effect, so `setTimezone(Timezone.UTC)` makes `getOption(Option.TIMEZONE)` return UTC |
+| `getTimezone()` | `getOption(Option.TIMEZONE)`. It is empty while the option is not set, where `getTimezone()` assumed UTC |
 | `setMaxEntriesPerDay(int)`, `setMaxEntriesPerDayFitToCell()`, `setMaxEntriesPerDayUnlimited()` | `setOption(Option.DAY_MAX_ENTRIES, …)` with the number, `true` or `false` |
 | `setValidRange(start, end)`, `setValidRangeStart(start)`, `setValidRangeEnd(end)`, `clearValidRange()` | `setOption(Option.VALID_RANGE, …)` with a `DateRange`, or `null` to remove it |
 | `setMoreLinkClickAction(MoreLinkClickAction)` | `setOption(Option.MORE_LINK_CLICK, …)` with the `MoreLinkClickAction` |
@@ -414,7 +415,9 @@ calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 1, 1), L
 calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.DAY);
 ```
 
-`Option.TIMEZONE` stores a zone id as `Timezone`, so `getTimezone()` works with both. The id `"local"` is rejected with an `IllegalArgumentException`, because the server needs the real zone to compute entry offsets.
+`Option.MORE_LINK_CLICK` keeps the client handler that informs the server, so `MoreLinkClickedEvent` now also fires when the option is a `JsCallback`, and a value set before the calendar is attached takes effect. If your listener did not expect the event together with a callback, check it.
+
+`Option.TIMEZONE` stores a zone id as `Timezone`, so `getOption(Option.TIMEZONE)` returns a `Timezone` for both. The id `"local"` is rejected with an `IllegalArgumentException`, because the server needs the real zone to compute entry offsets.
 
 ### Options with a separate server-side value
 
@@ -432,7 +435,7 @@ For an option without a constant, `setOption(String, Object, JsonItemPropertyCon
 
 ### Toolbar model
 
-`Header`, `Footer`, `AbstractHeaderFooter`, `HeaderFooterPart`, `HeaderFooterItem`, `HeaderFooterPartPosition` and `ToolbarConverter` are deprecated. The model knows only some of FullCalendar's buttons, view buttons and custom buttons cannot be expressed with it. Set the toolbar options with a `Map` of the positions to FullCalendar's button string instead:
+`Header`, `Footer`, `AbstractHeaderFooter`, `HeaderFooterPart`, `HeaderFooterItem`, `HeaderFooterPartPosition` and `ToolbarConverter` are deprecated. The model knows only some of FullCalendar's buttons. View buttons and custom buttons cannot be expressed with it. Set the toolbar options with a `Map` of the positions to FullCalendar's button string instead:
 
 ```java
 // 7.x
