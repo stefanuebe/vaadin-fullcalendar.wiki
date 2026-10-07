@@ -27,6 +27,10 @@ FullCalendar 7 has one entry color and a contrast color for the text on it. `Ent
 
 Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp(key, value)` on the server, `info.event.extendedProps.key` in every entry callback, including the split class hooks of FullCalendar 7. `Resource` uses the same method names. `hasExtendedProp(key)` tells a key set to `null` apart from an absent one. The `*CustomProperty*` API, the injected `getCustomProperty` and `Entry.getDescription()` / `setDescription(String)` are removed. Objects are serialized with Jackson instead of being sent as their `toString()`. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0).
 
+## Browser time zone and UI locale
+
+`withAutoBrowserTimezone()` lets a calendar follow the time zone the browser reports, `withAutoUiLocale()` sets the UI locale and follows `UI.setLocale`. Both return the calendar for chaining, for example `new FullCalendar().withAutoBrowserTimezone().withAutoUiLocale()`. They replace the builder methods of 7.x.
+
 ## Removed API
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.

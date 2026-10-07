@@ -262,9 +262,9 @@ calendar.setOption(Option.TIMEZONE, Timezone.UTC);
 // There are other ways to obtain the browser's timezone, so you are not obliged to use the listener.
 calendar.addBrowserTimezoneObtainedListener(event -> calendar.setOption(Option.TIMEZONE, event.getTimezone()));
 
-// If you want to let the calendar obtain the browser time zone automatically, you may simply use the builder.
-// In that case as soon as the client connected, it will set it's timezone in the server side instance.
-FullCalendarBuilder.create().withAutoBrowserTimezone().build();
+// If you want to let the calendar follow the browser time zone, enable it in one line.
+// As soon as the client has reported its time zone, the calendar sets it as its time zone option.
+calendar.withAutoBrowserTimezone();
 
 // Entries use internally utc to define times. The LocalDateTime and Instant methods setStart/End have the same effect.
 entry.setStart(Instant.now()); // UTC

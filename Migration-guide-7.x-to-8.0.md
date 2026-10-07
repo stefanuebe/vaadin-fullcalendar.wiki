@@ -181,8 +181,8 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `.withBusinessHours(h)` | `setOption(Option.BUSINESS_HOURS, h)` |
 | `.withDirection(d)` | `setOption(Option.DIRECTION, d.getClientSideValue())` |
 | `.withEntryContent(js)` | `setOption(Option.ENTRY_CONTENT, JsCallback.of(js))` |
-| `.withAutoBrowserTimezone()` | `calendar.addBrowserTimezoneObtainedListener(e -> calendar.setTimezone(e.getTimezone()))` |
-| `.withAutoBrowserLocale()` | `calendar.setOption(Option.LOCALE, UI.getCurrent().getLocale())`, once a UI is current |
+| `.withAutoBrowserTimezone()` | `calendar.withAutoBrowserTimezone()` |
+| `.withAutoBrowserLocale()` | `calendar.withAutoUiLocale()`. It sets the UI locale on attach and follows `UI.setLocale` |
 | `.withCustomCalendarViews(views)` | `setCustomCalendarViews(views)` |
 | `.withCustomType(Cls.class).build()` | `new Cls()` |
 

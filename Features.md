@@ -6,13 +6,13 @@ not a full list of all features. If you find any library features missing, pleas
 - Switching between displayed intervals (next month, previous month, etc.)
 - Navigating to a specific date or today
 - Switching the calendar view (month, basic day/week, agenda day/week, list views, multi-month)
-- Setting a locale for week days, number formatting, and first-day-of-week calculation
+- Setting a locale for week days, number formatting, and first-day-of-week calculation, or following the UI locale with `withAutoUiLocale()`
 - Overriding the first day of the week independently of the locale
 - Limiting the maximum number of stacked entries per day (except basic views)
 - Activating day/week numbers as navigation links
 - Setting business hours with multiple time ranges per week
 - Creating recurring events (simple recurrence and RFC 5545 RRule)
-- Setting a client-side timezone
+- Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
 - Optional Vaadin/Lumo theme
 - Custom native JS event handlers for entries
 - Client-side event sources (JSON feeds, Google Calendar, iCalendar)
