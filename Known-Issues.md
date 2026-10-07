@@ -24,6 +24,9 @@ The calendar maintains an internal cache of entries limited to 10,000 items (LRU
 ### Server-defined JavaScript callbacks
 The addon uses `new Function()` to evaluate server-defined JavaScript callbacks (e.g., for entry render hooks). This is intentional and allows the server to define client-side behavior dynamically. See [FullCalendar Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature.
 
+### Single-month mount hooks in multi-month views
+FullCalendar 7.1.0 never calls `singleMonthDidMount` (`Option.SINGLE_MONTH_DID_MOUNT`), and `singleMonthWillUnmount` (`Option.SINGLE_MONTH_WILL_UNMOUNT`) receives no element. The multi-month view of FullCalendar does not wire the month element to these hooks. `Option.SINGLE_MONTH_CLASS` works and can mark the month elements instead.
+
 ### TypeScript errors in `jsx-dev-runtime.ts` with Vaadin 25.3+ (custom client-side subclasses)
 When running Vaadin 25.3 or newer in development mode, the frontend type check may report these errors:
 

@@ -17,6 +17,7 @@ Supported features are
 - setting a client side timezone
 - optional Lumo theme
 - custom native js event handlers for entries
+- every FullCalendar 7.1 option and render hook through the `Option` constants, toolbar buttons (`Option.BUTTONS`), see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features)
 
 - Event handling for
     - clicking an empty time spot in the calendar,

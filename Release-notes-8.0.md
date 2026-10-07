@@ -21,6 +21,30 @@ The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar show
 
 `getOptionOrDefault(option, defaultValue)` returns an option's value or the given default, for example `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)`.
 
+## New options and render hooks
+
+Every option and render hook that FullCalendar 7.1.0 documents has a constant in `Option` or `SchedulerOption` now, about 140 new ones. The Javadoc of each constant has its type, default, an example and a link to the FullCalendar docs, so the list is not repeated here. The families:
+
+- **Render hooks** (`*_CLASS`, `*_INNER_CLASS`, `*_CONTENT`, `*_DID_MOUNT`, `*_WILL_UNMOUNT`) for block, row, column, list item and background entries, "+more" links and their popover, day cells, day headers, day rows and lanes, slot headers, tables, list days, single months, the toolbar and its buttons, and in the scheduler for resource cells, headers, lanes, groups, rows, the expander and the timeline. Some hooks take a class name string only, the Javadoc says which.
+- **Texts and hints**: `TODAY_TEXT`, `NO_ENTRIES_TEXT` (FullCalendar's `noEventsText`), `MORE_LINK_TEXT` and the other texts and accessibility hints a locale defines.
+- **Appearance**: `BORDERLESS`, `BORDERLESS_TOP`, `BORDERLESS_BOTTOM` and `BORDERLESS_X`, `COLOR_SCHEME` (per calendar), `HEADING_LEVEL`, `DAY_NARROW_WIDTH`, `SLOT_MIN_HEIGHT`, `ENTRY_SLICING`, sticky entry titles, table headers and footer scrollbar.
+- **Formats and view range**: `DAY_CELL_FORMAT`, `TITLE_FORMAT`, `DAY_COUNT`, `DURATION`, `VISIBLE_RANGE`, `NOW`, `DEFAULT_ALL_DAY_ENTRY_DURATION` and `DEFAULT_TIMED_ENTRY_DURATION`.
+- **New value types**: `ButtonDisplay` (`BUTTON_DISPLAY` and a button's `display`), `HeaderAlign` (`DAY_HEADER_ALIGN`, `SLOT_HEADER_ALIGN`, `SchedulerOption.RESOURCE_DAY_HEADER_ALIGN`) and, in the scheduler, `EntryPrintLayout`.
+
+A few FullCalendar options deliberately have no constant: listeners the add-on wires itself, entry and resource data, plugins, locales and views, options that only exist inside a custom view, and the internals of FullCalendar's framework integrations. A test lists them with the reason. Each can still be set with `setOption(String, Object)`.
+
+### Toolbar buttons
+
+`Option.BUTTONS` takes a `Map` of button name to a `Map` of button properties: text, hint, icon, class, `display`, and the callbacks `click`, `didMount` and `willUnmount`. It overrides the built-in buttons (the names are the `ToolbarParts` constants) and defines custom ones. A custom button shows up when its name is part of `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. `Option.TOOLBAR_ELEMENTS` does the same for custom content that is not a button. Callbacks run in the browser only. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#toolbar-buttons) for an example.
+
+A `JsCallback` inside a `Map` or `Collection` option value is sent as a callback now, set before or after the calendar is attached. Earlier versions sent it as text.
+
+### Printing and virtualization in the scheduler
+
+`FullCalendarScheduler` loads FullCalendar's `adaptive` premium plugin. Printing a scheduler uses FullCalendar's printer-friendly rendering because of it. `SchedulerOption.ENTRY_PRINT_LAYOUT` (`EntryPrintLayout`) sets how time grid views lay out entries when printing, `SchedulerOption.PRINT_MAX_ROWS` limits the rows of a printout.
+
+`SchedulerOption.VIRTUALIZATION` renders only the rows that are visible in a timeline view with resources, which helps with many resources.
+
 ## Entry colors
 
 FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `RemoteEntrySource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.

@@ -7,6 +7,7 @@ a feature in the FC library, that this addon not yet supports, please create an 
 - Activation of the Scheduler by method in the FullCalendarBuilder.
 - List of possible Scheduler based views (timeline).
 - List of possible Scheduler entries grouping.
+- Virtualization of timeline rows and printing with FullCalendar's printer-friendly rendering, see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#scheduler-features)
 
 - Event handling for
     - Timeslot clicked

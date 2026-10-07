@@ -463,7 +463,9 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
     "end", "dayGridMonth,timeGridWeek"));
 ```
 
-Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar. `ToolbarParts` has constants for the positions (`START`, `CENTER`, `END`) and the built-in items (`TITLE`, `PREV`, `NEXT`, `PREV_YEAR`, `NEXT_YEAR`, `TODAY`). A view button is the view's name, for example `CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue()`.
+Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar. `ToolbarParts` has constants for the positions (`START`, `CENTER`, `END`) and the built-in items (`TITLE`, `PREV`, `NEXT`, `PREV_YEAR`, `NEXT_YEAR`, `TODAY`). A view button is the view's name, for example `CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue()`. Custom buttons and button texts are set with `Option.BUTTONS`.
+
+A `JsCallback` nested in a `Map` or `Collection` option value, such as a button's `click` in `Option.BUTTONS`, is sent as a callback now. Earlier versions sent it as text.
 
 ### JsonPropertyConverter
 
@@ -485,6 +487,10 @@ The scheduler moves to FullCalendar Scheduler 7.1 together with the core addon, 
 FullCalendar 7 replaced the GPLv3 license with the AGPLv3 for open-source projects, so it treats the GPL key as invalid and shows its license warning. Use `Scheduler.AGPL_V3_LICENSE_KEY` if your project's frontend and backend are open source under the AGPLv3. `GPL_V3_LICENSE_KEY` is deprecated.
 
 `DEVELOPER_LICENSE_KEY` and `NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` hold the Creative Commons non-commercial key, which FullCalendar 7 still accepts. A commercial key works only if its free upgrade period covers the FullCalendar 7 release. Otherwise FullCalendar shows the outdated license warning, see [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
+
+### Printing
+
+`FullCalendarScheduler` loads FullCalendar's `adaptive` premium plugin now. Printing a scheduler uses FullCalendar's printer-friendly rendering instead of the screen layout. Check your printouts. `SchedulerOption.ENTRY_PRINT_LAYOUT` and `SchedulerOption.PRINT_MAX_ROWS` adjust it.
 
 ## Removed theme variants
 

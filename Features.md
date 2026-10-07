@@ -159,6 +159,37 @@ calendar.today();          // jump to today
 calendar.gotoDate(date);   // jump to a specific date
 ```
 
+### Options, toolbar buttons and render hooks
+
+Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the add-on wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
+
+Render hooks come as `*_CLASS` / `*_INNER_CLASS` (a class name string or a `JsCallback` returning one), `*_CONTENT`, `*_DID_MOUNT` and `*_WILL_UNMOUNT` for entries, "+more" links, day cells, headers, slots, list views, the toolbar and more.
+
+```java
+calendar.setOption(Option.DAY_CELL_CLASS,
+    JsCallback.of("function(info) { return info.isToday ? 'my-today' : ''; }"));
+```
+
+#### Toolbar buttons
+
+`Option.BUTTONS` overrides built-in buttons and defines custom ones. A custom button shows up when its name is used in `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. The `click` callback runs in the browser, it cannot call server code by itself.
+
+```java
+calendar.setOption(Option.BUTTONS, Map.of(
+    // override the text of a built-in button
+    ToolbarParts.TODAY, Map.<String, Object>of("text", "Go to today", "display", ButtonDisplay.TEXT),
+    // custom button with a click handler
+    "refresh", Map.<String, Object>of(
+        "text", "Refresh",
+        "click", JsCallback.of("function(ev) { console.log('refresh clicked'); }"))));
+
+calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
+    ToolbarParts.START, ToolbarParts.PREV + "," + ToolbarParts.NEXT + " " + ToolbarParts.TODAY + " refresh",
+    ToolbarParts.CENTER, ToolbarParts.TITLE));
+```
+
+`Option.BUTTON_DISPLAY` (`ButtonDisplay`) sets icon, text or both for all buttons, `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
+
 ## Scheduler features
 The scheduler extension integrates the features of the commercial FullCalendar Scheduler plugin.
 A valid license key is required for production use (see [Scheduler license](Scheduler-license)).
@@ -169,6 +200,8 @@ A valid license key is required for production use (see [Scheduler license](Sche
 - Multiple resource columns with support for static text and interactive Vaadin components (`setResourceColumns`)
 - Timeline views and vertical resource views (`SchedulerView`)
 - Filtering and ordering resources on the server side
+- `SchedulerOption.VIRTUALIZATION`: render only the visible rows of a timeline view with many resources
+- Printing with FullCalendar's printer-friendly rendering (the `adaptive` plugin is loaded by the scheduler), with `SchedulerOption.ENTRY_PRINT_LAYOUT` and `SchedulerOption.PRINT_MAX_ROWS`
 
 Event handling:
 - Timeslot clicked / selected
