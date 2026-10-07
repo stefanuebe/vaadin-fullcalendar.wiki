@@ -259,7 +259,7 @@ The class `fc-event` marks foreground entries, background entries carry `fc-bg-e
 
 Custom properties are now sent to the client as FullCalendar's own `extendedProps`. A JavaScript callback reads them as `info.event.extendedProps.<key>`, in every entry render hook and plugin, including the split class hooks of FullCalendar 7. The add-on no longer injects `getCustomProperty` into the event objects.
 
-The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed without deprecated aliases:
+The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed without deprecated aliases. The description getter and setter go too, because the description was not a FullCalendar property but a custom property under a fixed key. New is `hasExtendedProp(String)` on `Entry` and `Resource`, which tells a key set to `null` apart from an absent key.
 
 | Removed | Replacement |
 |---|---|
@@ -269,7 +269,8 @@ The server API is named after `extendedProps` as well. The `*CustomProperty*` me
 | `Entry.removeCustomProperty(String, Object)` | none. Check the value with `getExtendedProp`, then call `removeExtendedProp` |
 | `Entry.setCustomProperties(Map)` | `setExtendedProps(Map)`, which copies the map. `null` clears the extended props |
 | `Entry.getCustomProperties()`, `getCustomPropertiesOrEmpty()`, `getOrCreateCustomProperties()` | `getExtendedProps()`, which never returns `null` and is read-only. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps` |
-| `Entry.EntryCustomProperties` | `Entry.EntryExtendedProps` |
+| `Entry.getDescription()`, `setDescription(String)` | none. The description was a plain custom property under the key `"description"`: use `getExtendedProp("description", null)` and `setExtendedProp("description", value)` |
+| `Entry.EntryCustomProperties` with its `DESCRIPTION` key | none, use the key `"description"` directly |
 | `Resource.addExtendedProps(String, Object)` | `setExtendedProp(String, Object)` |
 | `Resource.removeExtendedProps(String)` | `removeExtendedProp(String)` |
 | `Resource.removeExtendedProps(String, Object)` | none, see `Entry.removeCustomProperty(String, Object)` |

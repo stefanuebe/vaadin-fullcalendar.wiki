@@ -460,7 +460,7 @@ entry.setStart(start.atStartOfDay());
 entry.setEnd(start.plusDays(days).atStartOfDay());
 entry.setAllDay(true);
 entry.setColor(color);
-entry.setDescription("Some description...");
+entry.setExtendedProp("description", "Some description...");
 entry.addResources(resource);
 calendar.getEntryProvider().asInMemory().addEntry(entry);
 ```
@@ -724,12 +724,12 @@ Inside entry callbacks you may access the entry's default properties or extended
 
 ```java
 // set the extended prop beforehand
-entry.setExtendedProp(Entry.EntryExtendedProps.DESCRIPTION, "some description");
+entry.setExtendedProp("description", "some description");
 
 // access it inside the callback
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(
         "function(info) {" +
-        "   let desc = info.event.extendedProps." + Entry.EntryExtendedProps.DESCRIPTION + " ?? '';" +
+        "   let desc = info.event.extendedProps.description ?? '';" +
         "   return { html: '<b>' + info.event.title + '</b><br>' + desc };" +
         "}"));
 ```
