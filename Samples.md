@@ -1192,23 +1192,23 @@ calendar.setOption(Option.MORE_LINK_HINT, "$0 more events — click to expand");
 calendar.setOption(Option.NAV_LINK_HINT, "Go to $0");  // $0 = full date text
 ```
 
-## Client-side event sources
+## Remote entry sources
 
-Client-side event sources let the **browser** fetch events directly from an external URL — bypassing the Vaadin server.
-This is useful when events come from third-party services (Google Calendar, iCal feeds, REST APIs).
+Remote entry sources let the **browser** fetch entries directly from an external URL, bypassing the Vaadin server.
+This is useful when entries come from third-party services (Google Calendar, iCal feeds, REST APIs).
 
-Client-side sources coexist with the server-side `EntryProvider`. Entries from both appear on the same calendar.
+Remote entry sources coexist with the server-side `EntryProvider`. Entries from both appear on the same calendar.
 
 ### JSON feed
 
 ```java
 // The browser will GET this URL whenever the visible date range changes.
-JsonFeedEventSource jsonFeed = new JsonFeedEventSource("https://example.com/api/events");
+JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/api/events");
 jsonFeed.withId("company-events");
 jsonFeed.withColor("#3788d8");
 jsonFeed.withExtraParams(Map.of("department", "engineering"));  // appended as query params
 
-calendar.addClientSideEventSource(jsonFeed);
+calendar.addRemoteEntrySource(jsonFeed);
 ```
 
 ### Google Calendar
@@ -1217,34 +1217,34 @@ calendar.addClientSideEventSource(jsonFeed);
 // Set the API key globally (applies to all Google sources on this calendar)
 calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
 
-GoogleCalendarEventSource holidays = new GoogleCalendarEventSource("en.german#holiday@group.v.calendar.google.com");
+GoogleCalendarEntrySource holidays = new GoogleCalendarEntrySource("en.german#holiday@group.v.calendar.google.com");
 holidays.withId("holidays");
 holidays.withColor("#4caf50");
 
-calendar.addClientSideEventSource(holidays);
+calendar.addRemoteEntrySource(holidays);
 ```
 
 ### iCalendar (ICS)
 
 ```java
-ICalendarEventSource ical = new ICalendarEventSource("https://example.com/calendar.ics");
+ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calendar.ics");
 ical.withId("team-calendar");
 ical.withColor("#ff9800");
 
-calendar.addClientSideEventSource(ical);
+calendar.addRemoteEntrySource(ical);
 ```
 
 ### Error handling and per-source refresh
 
 ```java
 // React to fetch failures on the server side
-calendar.addEventSourceFailureListener(event -> {
+calendar.addRemoteEntrySourceFailureListener(event -> {
     Notification.show("Failed to load source '" + event.getSourceId() + "': " + event.getMessage(),
             3000, Notification.Position.BOTTOM_START);
 });
 
 // Refresh only a specific source (e.g. after the user changed a filter)
-calendar.refetchClientSideEventSource("company-events");
+calendar.refetchRemoteEntrySource("company-events");
 
 // Or refresh all sources at once
 calendar.refetchEvents();
@@ -1254,7 +1254,7 @@ calendar.refetchEvents();
 
 ```java
 // Event sources support the same display options as entries
-JsonFeedEventSource feed = new JsonFeedEventSource("https://example.com/api/events");
+JsonFeedEntrySource feed = new JsonFeedEntrySource("https://example.com/api/events");
 feed.withId("external");
 feed.withEditable(false);          // entries from this source are read-only
 feed.withColor("#888");
@@ -1268,7 +1268,7 @@ feed.withEventDataTransform(JsCallback.of("""
         return eventData;
     }"""));
 
-calendar.addClientSideEventSource(feed);
+calendar.addRemoteEntrySource(feed);
 ```
 
 ## External drag and drop

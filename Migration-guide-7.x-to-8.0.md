@@ -131,6 +131,25 @@ calendar.setOption("initialDate", LocalDate.of(2025, 3, 1).toString());
 calendar.setOption(Option.INITIAL_DATE, LocalDate.of(2025, 3, 1));
 ```
 
+## Remote entry sources
+
+Entry sources that the browser loads itself (a JSON feed, Google Calendar, an iCalendar URL) are renamed to remote entry sources, and their events with them. The old names said "client side", "external" or "event" and did not say that the entries come from outside the server. FullCalendar itself calls these sources event sources. The old names are removed without deprecated aliases, so rename them in your code:
+
+| 7.x | 8.0 |
+|---|---|
+| `ClientSideEventSource` | `RemoteEntrySource` |
+| `JsonFeedEventSource` | `JsonFeedEntrySource` |
+| `GoogleCalendarEventSource` | `GoogleCalendarEntrySource` |
+| `ICalendarEventSource` | `ICalendarEntrySource` |
+| `addClientSideEventSource(...)`, `removeClientSideEventSource(...)`, `setClientSideEventSources(...)` | `addRemoteEntrySource(...)`, `removeRemoteEntrySource(...)`, `setRemoteEntrySources(...)` |
+| `getClientSideEventSources()`, `getClientSideEventSourceById(...)`, `refetchClientSideEventSource(...)` | `getRemoteEntrySources()`, `getRemoteEntrySourceById(...)`, `refetchRemoteEntrySource(...)` |
+| `EventSourceFailureEvent`, `addEventSourceFailureListener(...)` | `RemoteEntrySourceFailureEvent`, `addRemoteEntrySourceFailureListener(...)` |
+| `ExternalEntryDroppedEvent`, `addExternalEntryDroppedListener(...)` | `RemoteEntryDroppedEvent`, `addRemoteEntryDroppedListener(...)` |
+| `ExternalEntryResizedEvent`, `addExternalEntryResizedListener(...)` | `RemoteEntryResizedEvent`, `addRemoteEntryResizedListener(...)` |
+| `ExternalEntryEvent` | `RemoteEntryEvent` |
+
+`getEntry().getId()` of the drop and resize events returns the id the entry has in its source. 7.x returned a generated id there.
+
 ## Removed API
 
 All members that were deprecated in 7.x are removed in 8.0, as is `FullCalendarBuilder` with its `ExtensionNotFoundException`.
@@ -242,8 +261,8 @@ FullCalendar 7 knows one entry color and a contrast color for the text on it. Th
 |---|---|
 | `Entry.setBackgroundColor(String)`, `setBorderColor(String)` and their getters | `setColor(String)` |
 | `Entry.setTextColor(String)`, `getTextColor()` | `setContrastColor(String)`, `getContrastColor()`. The old methods remain as deprecated aliases |
-| `ClientSideEventSource.withBackgroundColor(String)`, `withBorderColor(String)` | `withColor(String)` |
-| `ClientSideEventSource.withTextColor(String)` | `withContrastColor(String)`. The old method remains as a deprecated alias |
+| `ClientSideEventSource.withBackgroundColor(String)`, `withBorderColor(String)` | `RemoteEntrySource.withColor(String)` |
+| `ClientSideEventSource.withTextColor(String)` | `RemoteEntrySource.withContrastColor(String)`. `withTextColor` remains as a deprecated alias |
 
 FullCalendar sets both colors on each entry's element as the CSS variables `--fc-event-color` and `--fc-event-contrast-color`. The theme's styles read them, so where the color shows depends on the theme. Your own styles can read them as well. If your design used a border color different from the background color, style it with CSS through a class name (`Entry.addClassNames(…)`):
 
@@ -381,19 +400,6 @@ FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the 
 ## Deprecated API
 
 8.0 deprecates the following API. It keeps working in 8.0 and will be removed in a later major version. The deprecation notes in the Javadoc name the replacement as well.
-
-### Entry source events
-
-The events for a dragged or resized entry from an entry source (a `ClientSideEventSource` such as a JSON feed) are renamed, because the entry does not come from outside the calendar, as the former names suggested.
-
-| Deprecated | Replacement |
-|---|---|
-| `ExternalEntryDroppedEvent`, `addExternalEntryDroppedListener(...)` | `ClientSideEntryDroppedEvent`, `addClientSideEntryDroppedListener(...)` |
-| `ExternalEntryResizedEvent`, `addExternalEntryResizedListener(...)` | `ClientSideEntryResizedEvent`, `addClientSideEntryResizedListener(...)` |
-
-The deprecated event classes extend the new ones, so listeners registered with the former methods keep receiving the events. The abstract base class `ExternalEntryEvent` is removed. Use `ClientSideEntryEvent` instead.
-
-`getEntry().getId()` returns the id the entry has in its source. 7.x returned a generated id there.
 
 ### Typed setters and getters that duplicate an option
 

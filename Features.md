@@ -15,7 +15,7 @@ not a full list of all features. If you find any library features missing, pleas
 - Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
 - Optional Vaadin/Lumo theme
 - Custom native JS event handlers for entries
-- Client-side event sources (JSON feeds, Google Calendar, iCalendar)
+- Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
 ### Entry model
 The `Entry` class supports the following properties:
@@ -105,31 +105,31 @@ Server-side events fired by the calendar:
 | `MoreLinkClickedEvent` | User clicks the "+N more" overflow link |
 | `DayNumberClickedEvent` / `WeekNumberClickedEvent` | User clicks a day/week number (when `navLinks` is enabled) |
 | `BrowserTimezoneObtainedEvent` | The client's local timezone is detected on first load |
-| `EventSourceFailureEvent` | A client-side event source (JSON feed, Google Calendar, iCal) failed to load |
-| `ClientSideEntryDroppedEvent` | An entry from an entry source (`ClientSideEventSource`) is dragged to a new time slot. Named `ExternalEntryDroppedEvent` before 8.0 |
-| `ClientSideEntryResizedEvent` | An entry from an entry source (`ClientSideEventSource`) is resized. Named `ExternalEntryResizedEvent` before 8.0 |
+| `RemoteEntrySourceFailureEvent` | A remote entry source (JSON feed, Google Calendar, iCal) failed to load |
+| `RemoteEntryDroppedEvent` | An entry from a remote entry source (`RemoteEntrySource`) is dragged to a new time slot |
+| `RemoteEntryResizedEvent` | An entry from a remote entry source (`RemoteEntrySource`) is resized |
 
-### Event sources (client-side)
+### Remote entry sources
 
-In addition to the server-managed `EntryProvider`, the calendar supports client-side event sources that load data directly in the browser:
+In addition to the server-managed `EntryProvider`, the calendar supports remote entry sources that load data directly in the browser:
 
 ```java
 // JSON feed — FC fetches from your REST endpoint with start/end query parameters
-JsonFeedEventSource jsonFeed = new JsonFeedEventSource("https://example.com/events");
+JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/events");
 // .withEditable(true)  // optional: enable drag/drop for entries from this source
-calendar.addClientSideEventSource(jsonFeed);
+calendar.addRemoteEntrySource(jsonFeed);
 
 // Google Calendar
-GoogleCalendarEventSource google = new GoogleCalendarEventSource("calendarId@gmail.com");
+GoogleCalendarEntrySource google = new GoogleCalendarEntrySource("calendarId@gmail.com");
 google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
-calendar.addClientSideEventSource(google);
+calendar.addRemoteEntrySource(google);
 
 // iCalendar (.ics) feed
-ICalendarEventSource ical = new ICalendarEventSource("https://example.com/calendar.ics");
-calendar.addClientSideEventSource(ical);
+ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calendar.ics");
+calendar.addRemoteEntrySource(ical);
 ```
 
-Entries of an entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, a `ClientSideEntryDroppedEvent` is fired; when a resize occurs, a `ClientSideEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
+Entries of a remote entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, a `RemoteEntryDroppedEvent` is fired; when a resize occurs, a `RemoteEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
 
 
 ### View-specific options

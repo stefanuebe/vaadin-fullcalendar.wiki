@@ -23,11 +23,15 @@ The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar show
 
 ## Entry colors
 
-FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `ClientSideEventSource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.
+FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `RemoteEntrySource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.
 
 ## Extended props
 
 Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp(key, value)` on the server, `info.event.extendedProps.key` in every entry callback, including the split class hooks of FullCalendar 7. `Resource` uses the same method names. `hasExtendedProp(key)` tells a key set to `null` apart from an absent one. The `*CustomProperty*` API, the injected `getCustomProperty` and `Entry.getDescription()` / `setDescription(String)` are removed. Objects are serialized with Jackson instead of being sent as their `toString()`. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0).
+
+## Remote entry sources
+
+Entry sources that the browser loads itself, such as a JSON feed, Google Calendar or an iCalendar URL, are called remote entry sources now: `RemoteEntrySource` with `JsonFeedEntrySource`, `GoogleCalendarEntrySource` and `ICalendarEntrySource`. The calendar methods follow (`addRemoteEntrySource`, `setRemoteEntrySources` and so on), and so do the events: `RemoteEntryDroppedEvent`, `RemoteEntryResizedEvent` and `RemoteEntrySourceFailureEvent`. The former `ClientSideEventSource` and `ExternalEntry*` names are removed without aliases. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#remote-entry-sources).
 
 ## Browser time zone and UI locale
 
@@ -41,7 +45,6 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 
 8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.
 
-- The events for dragged and resized entries of entry sources (`ClientSideEventSource`) are `ClientSideEntryDroppedEvent` and `ClientSideEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
 - The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons. `ToolbarParts` has constants for the positions and the built-in buttons.
 - Typed setters and getters that duplicate an option are deprecated: `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*`, `setValidRange*` / `clearValidRange` and `setMoreLinkClickAction`. The new `DateRange` is the typed value of `Option.VALID_RANGE`.
 - The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
@@ -50,9 +53,9 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
-A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
+A callback set with `RemoteEntrySource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
 
-`ClientSideEntryDroppedEvent.getEntry().getId()` and `ClientSideEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
+`RemoteEntryDroppedEvent.getEntry().getId()` and `RemoteEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
 
 `Option.TIMEZONE` set as zone id is stored as `Timezone`, so `getOption(Option.TIMEZONE)` returns a `Timezone` for it. The id `"local"` is rejected.
 
