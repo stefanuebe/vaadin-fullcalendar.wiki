@@ -58,7 +58,7 @@ A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier 
 
 In `Entry.isStartEditable()` and `isDurationEditable()`, an explicitly set `startEditable` or `durationEditable` wins over `editable`, as in FullCalendar. Earlier versions returned `true` whenever the entry was editable.
 
-`ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. On a calendar with `Option.EDITABLE` set to `false`, entries made draggable one by one no longer move between resources, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
+`ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. In resource views, entries of a calendar with `Option.EDITABLE` set to `false` can no longer be dragged, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
 
 `InMemoryEntryProvider.updateEntries` refreshes the given entries on the client. Earlier versions did nothing.
 
