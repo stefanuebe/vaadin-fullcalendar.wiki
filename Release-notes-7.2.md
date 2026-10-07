@@ -3,6 +3,14 @@ This page gives you an overview of the major changes that came with the release 
 
 **Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) for the single binary-compat caveat and migration notes.
 
+## 7.2.5 — Custom properties on external drop, resource extended props ([#278](https://github.com/stefanuebe/vaadin-fullcalendar/issues/278), [#279](https://github.com/stefanuebe/vaadin-fullcalendar/issues/279))
+
+- **Custom properties survive an external drop.** An entry created from a dropped `Draggable` lost the custom properties of the dragged entry data, so `EntryReceiveEvent.getEntry()` had none. The client now sends them under the key the server reads.
+- **`getCustomProperty` on the client returns falsy values.** It returned the default value for a stored `0`, `false` or `""`. It now returns the default only when the key is absent.
+- **Removing a resource extended prop reaches the client.** `Resource.removeExtendedProps`, or changing the map from `getExtendedProps()` before `Scheduler.updateResource`, did not remove the key on the client, which kept the old value. FullCalendar cannot delete an extended prop of a shown resource, so the key now stays with the value `undefined`.
+
+Also in this release: FullCalendar JS 6.1.21 (the scheduler stays on 6.1.9), Vaadin 25.3.0, and the add-on's frontend files moved from `META-INF/resources/frontend` to `META-INF/frontend`, as Vaadin 25.2 asks for add-ons ([#252](https://github.com/stefanuebe/vaadin-fullcalendar/issues/252)). The import paths stay the same.
+
 ## 7.2.3 — Serializable: client-side event sources and Draggable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
 Follow-up to the 7.2.2 fix. A field audit of the whole `FullCalendar` component graph surfaced two more reachable types that were still not serializable, so session passivation kept failing with `NotSerializableException` for calendars using them:
