@@ -268,12 +268,13 @@ The server API is named after `extendedProps` as well. The `*CustomProperty*` me
 | `Entry.removeCustomProperty(String)` | `removeExtendedProp(String)` |
 | `Entry.removeCustomProperty(String, Object)` | none. Check the value with `getExtendedProp`, then call `removeExtendedProp` |
 | `Entry.setCustomProperties(Map)` | `setExtendedProps(Map)`, which copies the map. `null` clears the extended props |
-| `Entry.getCustomProperties()`, `getCustomPropertiesOrEmpty()`, `getOrCreateCustomProperties()` | `getExtendedProps()`, which never returns `null` and is mutable |
+| `Entry.getCustomProperties()`, `getCustomPropertiesOrEmpty()`, `getOrCreateCustomProperties()` | `getExtendedProps()`, which never returns `null` and is read-only. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps` |
 | `Entry.EntryCustomProperties` | `Entry.EntryExtendedProps` |
 | `Resource.addExtendedProps(String, Object)` | `setExtendedProp(String, Object)` |
 | `Resource.removeExtendedProps(String)` | `removeExtendedProp(String)` |
 | `Resource.removeExtendedProps(String, Object)` | none, see `Entry.removeCustomProperty(String, Object)` |
-| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. The old helper also returned the default for `0`, `false` and `""`; use `\|\|` to keep that |
+| `Resource.getExtendedProps()`, returning a modifiable `HashMap` | `getExtendedProps()`, returning a read-only `Map`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or the new `setExtendedProps(Map)` |
+| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. The old helper also returned the default for `0`, `false` and `""`. Use `\|\|` to keep that |
 | JS: `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key]` |
 | JS: `FullCalendar.setCustomProperty(event, key, value)` | FullCalendar's `event.setExtendedProp(key, value)`, which also re-renders the entry |
 

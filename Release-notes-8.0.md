@@ -37,6 +37,8 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
 
+Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
+
 ## Theming and CSS
 
 - `setTheme(String)` selects an FC theme per calendar. The addon ships the Vaadin FC theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. Stock themes load only when a calendar uses them.

@@ -1,6 +1,9 @@
+> **Deprecated:** this page is no longer maintained and parts of it describe API that has since been removed
+> (for example the custom property API). See [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples)
+> for samples of the current version.
+
 # Introduction
-This page contains some samples to get you started with the FullCalendar addon. The samples are always based on the
-latest version of the addon.
+This page contains some samples to get you started with the FullCalendar addon.
 
 Some samples use an in-memory entry provider when modifiying the calendar data to keep things simple. You may
 need to adapt those parts, if you use a different entry provider.
