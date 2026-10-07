@@ -31,11 +31,20 @@ Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
 
+## Deprecated API
+
+8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.
+
+- The events for dragged and resized entries of client-side event sources are `EntrySourceEntryDroppedEvent` and `EntrySourceEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
+- The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
+
 ## Behaviour changes
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
 A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
+
+`EntrySourceEntryDroppedEvent.getEntry().getId()` and `EntrySourceEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
 
 Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
 

@@ -374,6 +374,40 @@ FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the 
 
 `Resource.setColor(...)` and `Scheduler.updateResource(resource)` send `eventColor`, `eventContrastColor` and `eventClass` to the client. FullCalendar does not re-derive the styles of entries that are already shown, so those entries keep their old colors and classes. Title and extended props update normally.
 
+## Deprecated API
+
+8.0 deprecates the following API. It keeps working in 8.0 and will be removed in a later major version. The deprecation notes in the Javadoc name the replacement as well.
+
+### Entry source events
+
+The events for a dragged or resized entry from a client-side event source are renamed, because the entry does not come from outside the calendar, as the former names suggested.
+
+| Deprecated | Replacement |
+|---|---|
+| `ExternalEntryDroppedEvent`, `addExternalEntryDroppedListener(...)` | `EntrySourceEntryDroppedEvent`, `addEntrySourceEntryDroppedListener(...)` |
+| `ExternalEntryResizedEvent`, `addExternalEntryResizedListener(...)` | `EntrySourceEntryResizedEvent`, `addEntrySourceEntryResizedListener(...)` |
+
+The deprecated event classes extend the new ones, so listeners registered with the former methods keep receiving the events. The abstract base class `ExternalEntryEvent` is removed. Use `EntrySourceEntryEvent` instead.
+
+`getEntry().getId()` returns the id the entry has in its source. 7.x returned a generated id there.
+
+### Options with a separate server-side value
+
+The `setOption` overloads that take a separate value for the server side are deprecated: `FullCalendar.setOption(String, Object, Object, JsonItemPropertyConverter...)`, `FullCalendar.setOption(Option, Object, Object)` and `FullCalendarScheduler.setOption(SchedulerOption, Object, Object)`. They stored two values per option that nothing kept in line. Pass the typed value instead. The option's converter creates the client-side value from it, and `getOption` returns the typed value:
+
+```java
+// 7.x
+calendar.setOption(Option.LOCALE, locale.toLanguageTag().toLowerCase(), locale);
+
+// 8.0
+calendar.setOption(Option.LOCALE, locale);
+```
+
+For an option without a constant, `setOption(String, Object, JsonItemPropertyConverter...)` takes your own converter.
+
+### JsonPropertyConverter
+
+`JsonPropertyConverter` is deprecated. No method of the addon accepts it. Use `JsonItemPropertyConverter`, which `setOption` takes.
 
 ## Theming and CSS
 
