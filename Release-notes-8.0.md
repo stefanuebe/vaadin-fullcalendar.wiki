@@ -58,7 +58,7 @@ A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier 
 
 `Option.MORE_LINK_CLICK` keeps the server informed: `MoreLinkClickedEvent` now also fires when the option is a `JsCallback`, and a value set before the calendar is attached takes effect. Earlier versions replaced the client handler in both cases.
 
-In `Entry.isStartEditable()` and `isDurationEditable()`, an explicitly set `startEditable` or `durationEditable` wins over `editable`, as in FullCalendar. Earlier versions returned `true` whenever the entry was editable.
+In `Entry.isStartEditable()` and `isDurationEditable()`, an explicitly set `startEditable` or `durationEditable` wins over `editable`. The client already treated them this way. Earlier versions returned `true` whenever the entry was editable.
 
 `ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. In resource views, entries of a calendar with `Option.EDITABLE` set to `false` can no longer be dragged, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
 
