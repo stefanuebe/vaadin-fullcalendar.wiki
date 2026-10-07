@@ -25,7 +25,7 @@ FullCalendar 7 has one entry color and a contrast color for the text on it. `Ent
 
 ## Extended props
 
-Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp(key, value)` on the server, `info.event.extendedProps.key` in every JavaScript callback, including the split class hooks of FullCalendar 7. The `*CustomProperty*` API and the injected `getCustomProperty` are removed. `Resource` uses the same method names. Objects are serialized with Jackson instead of being sent as their `toString()`. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0).
+Custom properties are now FullCalendar's `extendedProps`: `Entry.setExtendedProp(key, value)` on the server, `info.event.extendedProps.key` in every entry callback, including the split class hooks of FullCalendar 7. The `*CustomProperty*` API and the injected `getCustomProperty` are removed. `Resource` uses the same method names. Objects are serialized with Jackson instead of being sent as their `toString()`. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0).
 
 ## Removed API
 
