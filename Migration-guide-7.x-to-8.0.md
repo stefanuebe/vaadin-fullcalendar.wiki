@@ -467,6 +467,8 @@ Comma-separated buttons are shown as a group, space-separated ones with a gap. `
 
 A `JsCallback` nested in a `Map` or `Collection` option value, such as a button's `click` in `Option.BUTTONS`, is sent as a callback now. Earlier versions sent it as text.
 
+Option values are converted to JSON the same way before attach, after attach, on re-attach and in view-specific options. A value without its own converter is serialized with Jackson, as the attached path already did. Values set before attach, restored on re-attach or set per view change where earlier versions sent their `toString()` text: an object or record becomes a JSON object, a raw `LocalTime` or `LocalDateTime` keeps its seconds (`"10:00:00"`), a raw `Locale` uses a hyphen (`"de-DE"`). Options with a converter, such as `Option.LOCALE` or `Option.SCROLL_TIME`, are not affected. An object that only relied on its `toString()` and has no getters now arrives as an empty JSON object `{}`. Pass the `String` instead, or let the class implement `ClientSideValue`.
+
 ### JsonPropertyConverter
 
 `JsonPropertyConverter` is deprecated. No method of the addon accepts it. Use `JsonItemPropertyConverter`, which `setOption` takes.
