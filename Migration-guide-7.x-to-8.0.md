@@ -211,7 +211,7 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `setEntryResizableFromStart(boolean)`, `getEntryResizableFromStart()` | `setOption(Option.ENTRY_RESIZABLE_FROM_START, …)`, `getOption(Option.ENTRY_RESIZABLE_FROM_START)` |
 | `setWeekends(boolean)`, `getWeekends()` | `setOption(Option.WEEKENDS, …)`, `getOption(Option.WEEKENDS)` |
 | `setColumnHeader(boolean)`, `getColumnHeader()`, `Option.COLUMN_HEADER` | `setOption(Option.DAY_HEADERS, …)`, `getOption(Option.DAY_HEADERS)` |
-| `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `setOption(Option.HEADER_TOOLBAR, …)`, `setOption(Option.FOOTER_TOOLBAR, …)` |
+| `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `setOption(Option.HEADER_TOOLBAR, …)`, `setOption(Option.FOOTER_TOOLBAR, …)` with a `Map`, see [Toolbar model](#toolbar-model) |
 | `setDragScrollActive(boolean)` | `setOption(Option.DRAG_SCROLL, …)` |
 | `setEntryDisplay(DisplayMode)` | `setOption(Option.ENTRY_DISPLAY, …)` |
 | `setEntryClassNamesCallback(String)` | `setOption(Option.ENTRY_CLASS, …)` with `JsCallback.of(…)`, returning a class name string |
@@ -404,6 +404,28 @@ calendar.setOption(Option.LOCALE, locale);
 ```
 
 For an option without a constant, `setOption(String, Object, JsonItemPropertyConverter...)` takes your own converter.
+
+### Toolbar model
+
+`Header`, `Footer`, `AbstractHeaderFooter`, `HeaderFooterPart`, `HeaderFooterItem`, `HeaderFooterPartPosition` and `ToolbarConverter` are deprecated. The model knows only some of FullCalendar's buttons, view buttons and custom buttons cannot be expressed with it. Set the toolbar options with a `Map` of the positions to FullCalendar's button string instead:
+
+```java
+// 7.x
+HeaderFooterPart start = new HeaderFooterPart(HeaderFooterPartPosition.START);
+start.addItem(HeaderFooterItem.BUTTON_PREVIOUS);
+start.addItem(HeaderFooterItem.BUTTON_NEXT);
+HeaderFooterPart center = new HeaderFooterPart(HeaderFooterPartPosition.CENTER);
+center.addItem(HeaderFooterItem.TITLE);
+calendar.setOption(Option.HEADER_TOOLBAR, new Header(List.of(start, center)));
+
+// 8.0
+calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
+    "start", "prev,next",
+    "center", "title",
+    "end", "dayGridMonth,timeGridWeek"));
+```
+
+Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar.
 
 ### JsonPropertyConverter
 

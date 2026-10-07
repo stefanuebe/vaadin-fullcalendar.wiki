@@ -36,6 +36,7 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.
 
 - The events for dragged and resized entries of client-side event sources are `EntrySourceEntryDroppedEvent` and `EntrySourceEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
+- The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons.
 - The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
 
 ## Behaviour changes
