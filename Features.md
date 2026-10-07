@@ -106,8 +106,8 @@ Server-side events fired by the calendar:
 | `DayNumberClickedEvent` / `WeekNumberClickedEvent` | User clicks a day/week number (when `navLinks` is enabled) |
 | `BrowserTimezoneObtainedEvent` | The client's local timezone is detected on first load |
 | `EventSourceFailureEvent` | A client-side event source (JSON feed, Google Calendar, iCal) failed to load |
-| `EntrySourceEntryDroppedEvent` | An entry from an entry source (`ClientSideEventSource`) is dragged to a new time slot. Named `ExternalEntryDroppedEvent` before 8.0 |
-| `EntrySourceEntryResizedEvent` | An entry from an entry source (`ClientSideEventSource`) is resized. Named `ExternalEntryResizedEvent` before 8.0 |
+| `ClientSideEntryDroppedEvent` | An entry from an entry source (`ClientSideEventSource`) is dragged to a new time slot. Named `ExternalEntryDroppedEvent` before 8.0 |
+| `ClientSideEntryResizedEvent` | An entry from an entry source (`ClientSideEventSource`) is resized. Named `ExternalEntryResizedEvent` before 8.0 |
 
 ### Event sources (client-side)
 
@@ -129,7 +129,7 @@ ICalendarEventSource ical = new ICalendarEventSource("https://example.com/calend
 calendar.addClientSideEventSource(ical);
 ```
 
-Entries of an entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, an `EntrySourceEntryDroppedEvent` is fired; when a resize occurs, an `EntrySourceEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
+Entries of an entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, a `ClientSideEntryDroppedEvent` is fired; when a resize occurs, a `ClientSideEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
 
 
 ### View-specific options

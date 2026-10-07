@@ -388,10 +388,10 @@ The events for a dragged or resized entry from an entry source (a `ClientSideEve
 
 | Deprecated | Replacement |
 |---|---|
-| `ExternalEntryDroppedEvent`, `addExternalEntryDroppedListener(...)` | `EntrySourceEntryDroppedEvent`, `addEntrySourceEntryDroppedListener(...)` |
-| `ExternalEntryResizedEvent`, `addExternalEntryResizedListener(...)` | `EntrySourceEntryResizedEvent`, `addEntrySourceEntryResizedListener(...)` |
+| `ExternalEntryDroppedEvent`, `addExternalEntryDroppedListener(...)` | `ClientSideEntryDroppedEvent`, `addClientSideEntryDroppedListener(...)` |
+| `ExternalEntryResizedEvent`, `addExternalEntryResizedListener(...)` | `ClientSideEntryResizedEvent`, `addClientSideEntryResizedListener(...)` |
 
-The deprecated event classes extend the new ones, so listeners registered with the former methods keep receiving the events. The abstract base class `ExternalEntryEvent` is removed. Use `EntrySourceEntryEvent` instead.
+The deprecated event classes extend the new ones, so listeners registered with the former methods keep receiving the events. The abstract base class `ExternalEntryEvent` is removed. Use `ClientSideEntryEvent` instead.
 
 `getEntry().getId()` returns the id the entry has in its source. 7.x returned a generated id there.
 
@@ -402,7 +402,7 @@ These setters and getters are deprecated, because the option API is the one way 
 | Deprecated | Replacement |
 |---|---|
 | `setTimezone(Timezone)` | `setOption(Option.TIMEZONE, …)` with a `Timezone` or a zone id such as `"Europe/Berlin"`. The deprecated `setTimezone` now always sets the option, also for the zone already in effect, so `setTimezone(Timezone.UTC)` makes `getOption(Option.TIMEZONE)` return UTC |
-| `getTimezone()` | `getOption(Option.TIMEZONE)`. It is empty while the option is not set, where `getTimezone()` assumed UTC |
+| `getTimezone()` | `getOption(Option.TIMEZONE)`. It is empty while the option is not set, where `getTimezone()` assumed UTC. `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)` returns what `getTimezone()` returned |
 | `setMaxEntriesPerDay(int)`, `setMaxEntriesPerDayFitToCell()`, `setMaxEntriesPerDayUnlimited()` | `setOption(Option.DAY_MAX_ENTRIES, …)` with the number, `true` or `false` |
 | `setValidRange(start, end)`, `setValidRangeStart(start)`, `setValidRangeEnd(end)`, `clearValidRange()` | `setOption(Option.VALID_RANGE, …)` with a `DateRange`, or `null` to remove it |
 | `setMoreLinkClickAction(MoreLinkClickAction)` | `setOption(Option.MORE_LINK_CLICK, …)` with the `MoreLinkClickAction` |
@@ -457,7 +457,7 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
     "end", "dayGridMonth,timeGridWeek"));
 ```
 
-Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar.
+Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar. `ToolbarParts` has constants for the positions (`START`, `CENTER`, `END`) and the built-in items (`TITLE`, `PREV`, `NEXT`, `PREV_YEAR`, `NEXT_YEAR`, `TODAY`). A view button is the view's name, for example `CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue()`.
 
 ### JsonPropertyConverter
 

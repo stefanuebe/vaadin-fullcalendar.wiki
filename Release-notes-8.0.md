@@ -19,6 +19,8 @@ Render hooks that FullCalendar 7 split by view part get one constant per part, f
 
 The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar shows first.
 
+`getOptionOrDefault(option, defaultValue)` returns an option's value or the given default, for example `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)`.
+
 ## Entry colors
 
 FullCalendar 7 has one entry color and a contrast color for the text on it. `Entry.setContrastColor` and `ClientSideEventSource.withContrastColor` replace the text color methods, which remain as deprecated aliases. The separate background and border colors are removed, `setColor` covers both.
@@ -39,8 +41,8 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 
 8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.
 
-- The events for dragged and resized entries of entry sources (`ClientSideEventSource`) are `EntrySourceEntryDroppedEvent` and `EntrySourceEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
-- The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons.
+- The events for dragged and resized entries of entry sources (`ClientSideEventSource`) are `ClientSideEntryDroppedEvent` and `ClientSideEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
+- The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons. `ToolbarParts` has constants for the positions and the built-in buttons.
 - Typed setters and getters that duplicate an option are deprecated: `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*`, `setValidRange*` / `clearValidRange` and `setMoreLinkClickAction`. The new `DateRange` is the typed value of `Option.VALID_RANGE`.
 - The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
 
@@ -50,7 +52,7 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
 
-`EntrySourceEntryDroppedEvent.getEntry().getId()` and `EntrySourceEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
+`ClientSideEntryDroppedEvent.getEntry().getId()` and `ClientSideEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
 
 `Option.TIMEZONE` set as zone id is stored as `Timezone`, so `getOption(Option.TIMEZONE)` returns a `Timezone` for it. The id `"local"` is rejected.
 
