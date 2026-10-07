@@ -250,14 +250,17 @@ calendar entries in a form have to be configured respectively.
 // and might be interesting, when editing those entries in some kind of edit form
 
 Timezone tzBerlinGermany = new Timezone(ZoneId.of("Europe/Berlin"));
-calendar.setTimezone(tzBerlinGermany); // will rerender the client side and show all times 1-2 hours "later".
+calendar.setOption(Option.TIMEZONE, tzBerlinGermany); // will rerender the client side and show all times 1-2 hours "later".
+
+// A time zone id works as well, the calendar stores it as Timezone.
+calendar.setOption(Option.TIMEZONE, "Europe/Berlin");
 
 // We can also reset the timezone to default.
-calendar.setTimezone(Timezone.UTC);
+calendar.setOption(Option.TIMEZONE, Timezone.UTC);
 
 // We can also read the browsers timezone, after the component has been attached to the client side.
 // There are other ways to obtain the browser's timezone, so you are not obliged to use the listener.
-calendar.addBrowserTimezoneObtainedListener(event -> calendar.setTimezone(event.getTimezone()));
+calendar.addBrowserTimezoneObtainedListener(event -> calendar.setOption(Option.TIMEZONE, event.getTimezone()));
 
 // If you want to let the calendar obtain the browser time zone automatically, you may simply use the builder.
 // In that case as soon as the client connected, it will set it's timezone in the server side instance.
@@ -269,7 +272,7 @@ entry.setEnd(LocalDateTime.now()); // treated as UTC — LocalDateTime carries n
 
 // Entry provides some additional convenience methods to handle the current calendar's timezone's offset, e.g. to allow easy
 // integration into edit forms.
-calendar.setTimezone(tzBerlinGermany); // times are now 1-2 hours "ahead" (depending on daylight saving)
+calendar.setOption(Option.TIMEZONE, tzBerlinGermany); // times are now 1-2 hours "ahead" (depending on daylight saving)
 entry.setStart(LocalDate.of(2000, 1, 1).atStartOfDay());
 
 LocalDateTime utcStart = entry.getStart(); // will be 2000-01-01, 00:00
@@ -1632,15 +1635,17 @@ calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(userFn));  // clears if u
 When the number of visible entries exceeds the row limit, FullCalendar shows a "+N more" link.
 You can control what happens when the user clicks it.
 
-### Static value — use Option or the convenience method
+### Static value
 
 ```java
 // Show a popover with the hidden entries (default behaviour)
-calendar.setMoreLinkClickAction(MoreLinkClickAction.POPUP);
+calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.POPUP);
 
 // Or navigate to the day view
-calendar.setOption(Option.MORE_LINK_CLICK, "day");
+calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.DAY);
 ```
+
+`addMoreLinkClickedListener` receives the click with every value, also with a callback.
 
 ### Function callback — use JsCallback
 
@@ -1661,13 +1666,12 @@ Limit which dates the user can navigate to. Dates outside the range are greyed o
 prev/next buttons are automatically disabled when the edge is reached.
 
 ```java
-// Only allow navigation within the current year
-calendar.setValidRange(
-    LocalDate.of(2025, 1, 1),
-    LocalDate.of(2025, 12, 31)
-);
+// Only allow navigation within 2025 (the end is exclusive)
+calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 1, 1), LocalDate.of(2026, 1, 1)));
 
 // Or set only one boundary
-calendar.setValidRangeStart(LocalDate.now());  // no past navigation
-calendar.setValidRangeEnd(null);               // no future limit
+calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.now(), null));  // no past navigation
+
+// Remove the restriction
+calendar.setOption(Option.VALID_RANGE, null);
 ```

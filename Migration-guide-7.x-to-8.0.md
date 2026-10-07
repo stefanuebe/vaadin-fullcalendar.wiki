@@ -177,7 +177,7 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `.withInitialEntries(entries)` | `calendar.getEntryProvider().asInMemory().addEntries(entries)`, as long as the default in-memory entry provider is in place |
 | `.withInitialView(view)` | `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
 | `.withLocale(l)` | `setOption(Option.LOCALE, l)` |
-| `.withTimezone(t)` | `setTimezone(t)` |
+| `.withTimezone(t)` | `setOption(Option.TIMEZONE, t)` |
 | `.withBusinessHours(h)` | `setOption(Option.BUSINESS_HOURS, h)` |
 | `.withDirection(d)` | `setOption(Option.DIRECTION, d.getClientSideValue())` |
 | `.withEntryContent(js)` | `setOption(Option.ENTRY_CONTENT, JsCallback.of(js))` |
@@ -390,6 +390,31 @@ The events for a dragged or resized entry from a client-side event source are re
 The deprecated event classes extend the new ones, so listeners registered with the former methods keep receiving the events. The abstract base class `ExternalEntryEvent` is removed. Use `EntrySourceEntryEvent` instead.
 
 `getEntry().getId()` returns the id the entry has in its source. 7.x returned a generated id there.
+
+### Typed setters that duplicate an option
+
+These setters are deprecated, because the option API is the one way to configure a calendar. They set the option, so `getOption` returns the same value whichever way you use.
+
+| Deprecated | Replacement |
+|---|---|
+| `setTimezone(Timezone)` | `setOption(Option.TIMEZONE, …)` with a `Timezone` or a zone id such as `"Europe/Berlin"`. `getTimezone()` stays |
+| `setMaxEntriesPerDay(int)`, `setMaxEntriesPerDayFitToCell()`, `setMaxEntriesPerDayUnlimited()` | `setOption(Option.DAY_MAX_ENTRIES, …)` with the number, `true` or `false` |
+| `setValidRange(start, end)`, `setValidRangeStart(start)`, `setValidRangeEnd(end)`, `clearValidRange()` | `setOption(Option.VALID_RANGE, …)` with a `DateRange`, or `null` to remove it |
+| `setMoreLinkClickAction(MoreLinkClickAction)` | `setOption(Option.MORE_LINK_CLICK, …)` with the `MoreLinkClickAction` |
+
+```java
+// 7.x
+calendar.setTimezone(new Timezone(ZoneId.of("Europe/Berlin")));
+calendar.setValidRange(LocalDate.of(2025, 1, 1), LocalDate.of(2026, 1, 1));
+calendar.setMoreLinkClickAction(MoreLinkClickAction.DAY);
+
+// 8.0
+calendar.setOption(Option.TIMEZONE, "Europe/Berlin");
+calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 1, 1), LocalDate.of(2026, 1, 1)));
+calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.DAY);
+```
+
+`Option.TIMEZONE` stores a zone id as `Timezone`, so `getTimezone()` works with both. The id `"local"` is rejected with an `IllegalArgumentException`, because the server needs the real zone to compute entry offsets.
 
 ### Options with a separate server-side value
 

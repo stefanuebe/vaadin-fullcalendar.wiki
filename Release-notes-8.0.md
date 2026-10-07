@@ -37,6 +37,7 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 
 - The events for dragged and resized entries of client-side event sources are `EntrySourceEntryDroppedEvent` and `EntrySourceEntryResizedEvent`. The former `ExternalEntry*` classes remain as deprecated subclasses.
 - The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons.
+- Typed setters that duplicate an option are deprecated: `setTimezone`, `setMaxEntriesPerDay*`, `setValidRange*` / `clearValidRange` and `setMoreLinkClickAction`. The new `DateRange` is the typed value of `Option.VALID_RANGE`.
 - The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
 
 ## Behaviour changes
@@ -46,6 +47,10 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 A callback set with `ClientSideEventSource.withAllow` now takes effect. Earlier versions sent it under a key FullCalendar does not read for entry sources.
 
 `EntrySourceEntryDroppedEvent.getEntry().getId()` and `EntrySourceEntryResizedEvent.getEntry().getId()` return the id the entry has in its source. Earlier versions returned a generated id.
+
+`Option.TIMEZONE` set as zone id is stored as `Timezone`, so `getTimezone()` no longer throws a `ClassCastException` for it. The id `"local"` is rejected.
+
+`Option.MORE_LINK_CLICK` keeps the server informed: `MoreLinkClickedEvent` now also fires when the option is a `JsCallback`, and a value set before the calendar is attached takes effect. Earlier versions replaced the client handler in both cases.
 
 Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
 
