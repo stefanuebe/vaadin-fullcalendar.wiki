@@ -473,8 +473,8 @@ Option values are converted to JSON the same way before attach, after attach, on
 
 FullCalendar 7 renders no semantic `fc-*` class names and ships its styling as themes. This is the largest change in 8.0 if your application styles the calendar.
 
-- **FC themes:** choose a theme per calendar with `setTheme(String)`. `FullCalendarTheme` holds the names of the themes the addon ships: `VAADIN` (the default), `CLASSIC`, `MONARCH`, `BREEZY`, `FORMA` and `PULSE`.
-- **Vaadin FC theme:** the default theme takes its look from the Vaadin application theme (Lumo or Aura) and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides the color scheme per calendar.
+- **FullCalendar themes:** choose a theme per calendar with `setTheme(String)`. `FullCalendarTheme` holds the names of the themes the addon ships: `VAADIN` (the default), `CLASSIC`, `MONARCH`, `BREEZY`, `FORMA` and `PULSE`.
+- **Vaadin FullCalendar theme:** the default theme takes its look from the Vaadin application theme (Lumo or Aura) and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides the color scheme per calendar.
 - **Stable class names:** the addon adds a documented set of the former v6 class names to the elements FullCalendar renders, the popover and the dragged entry included. CSS that targets these classes keeps working. CSS that targets any other `fc-*` class, or that depends on the v6 DOM structure (`td`, `.fc-daygrid-day-frame`, `> a`), has to move to these classes or to FullCalendar's class name options. The list is on [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 - **Palettes:** each stock theme brings its default palette, loaded inside the CSS cascade layer `fc-palette`. Your own palette or CSS variable overrides take precedence over it without any extra specificity. Palettes act page-wide. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
 
@@ -492,11 +492,11 @@ FullCalendar 7 replaced the GPLv3 license with the AGPLv3 for open-source projec
 
 ## Removed theme variants
 
-`HasTheme` and `FullCalendarVariant` are removed, because FC themes replace theme variants. `FullCalendar` no longer has `addThemeVariants`, `removeThemeVariants`, `hasThemeVariant` or the `HasTheme` methods (`addThemeName`, `setThemeName`, `getThemeNames`, …).
+`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace theme variants. `FullCalendar` no longer has `addThemeVariants`, `removeThemeVariants`, `hasThemeVariant` or the `HasTheme` methods (`addThemeName`, `setThemeName`, `getThemeNames`, …).
 
 | 7.x | 8.0 |
 |---|---|
-| `addThemeVariants(FullCalendarVariant.VAADIN)` | nothing, the Vaadin FC theme is the default |
+| `addThemeVariants(FullCalendarVariant.VAADIN)` | nothing, the Vaadin FullCalendar theme is the default |
 | `removeThemeVariants(FullCalendarVariant.VAADIN)` | `setTheme(FullCalendarTheme.CLASSIC)` for the FullCalendar look, or another theme |
 | `hasThemeVariant(FullCalendarVariant.VAADIN)` | `FullCalendarTheme.VAADIN.equals(getTheme())` |
 | `addThemeName("my-look")` and CSS on `[theme~="my-look"]` | `addClassName("my-look")` and CSS on `.my-look` |

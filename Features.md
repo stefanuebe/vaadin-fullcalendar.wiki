@@ -13,7 +13,7 @@ not a full list of all features. If you find any library features missing, pleas
 - Setting business hours with multiple time ranges per week
 - Creating recurring events (simple recurrence and RFC 5545 RRule)
 - Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
-- FC themes per calendar: the Vaadin FC theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own, see [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
+- FullCalendar themes per calendar: the Vaadin FullCalendar theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own, see [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
 - Custom native JS event handlers for entries
 - Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
@@ -26,7 +26,7 @@ The `Entry` class supports the following properties:
 | Start / End | `setStart(LocalDate)` / `setStart(LocalDateTime)` / `setStart(Instant)` and equivalently `setEnd(LocalDate)` / `setEnd(LocalDateTime)` / `setEnd(Instant)` | `LocalDate`, `LocalDateTime`, or `Instant`; `LocalDate` implies all-day. `setEnd` is optional — omitting it creates a single-day (or point-in-time) entry |
 | All-day | `setAllDay(boolean)` | Force all-day rendering regardless of time part |
 | Color | `setColor(String)` | HTML color string (`"#ff3333"`, `"red"`) |
-| URL | `setUrl(String)` | FC renders the entry as an `<a>` tag and navigates on click |
+| URL | `setUrl(String)` | FullCalendar renders the entry as an `<a>` tag and navigates on click |
 | Interactive | `setInteractive(Boolean)` | Per-entry keyboard-focusability; `null` = inherit global `eventInteractive` |
 | Editable | `setEditable(boolean)` | Enable/disable drag and resize for this entry |
 | Display mode | `setDisplayMode(DisplayMode)` | `AUTO`, `BLOCK`, `LIST_ITEM`, `BACKGROUND`, `INVERSE_BACKGROUND`, `NONE` |
@@ -114,7 +114,7 @@ Server-side events fired by the calendar:
 In addition to the server-managed `EntryProvider`, the calendar supports remote entry sources that load data directly in the browser:
 
 ```java
-// JSON feed — FC fetches from your REST endpoint with start/end query parameters
+// JSON feed — FullCalendar fetches from your REST endpoint with start/end query parameters
 JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/events");
 // .withEditable(true)  // optional: enable drag/drop for entries from this source
 calendar.addRemoteEntrySource(jsonFeed);

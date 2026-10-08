@@ -1,6 +1,6 @@
 FullCalendar 7 renders only build-generated class names, so the semantic `fc-*` class names of FullCalendar 6 are gone from its DOM. The addon adds the class names on this page back to the same elements. They are public API: they stay stable across FullCalendar upgrades within a major version of the addon. Class names that are not on this page do not exist anymore.
 
-The classes are joined with the classes of the FC theme and with your own class name options, so they never replace them.
+The classes are joined with the classes of the FullCalendar theme and with your own class name options, so they never replace them.
 
 ## What still breaks
 

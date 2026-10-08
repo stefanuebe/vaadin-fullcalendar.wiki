@@ -11,7 +11,7 @@ as smoothly as possible.
 
 ## Upgrading to v8
 
-- [7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) — FullCalendar JS 7.1, FC themes, option renames, removal of all 7.x deprecations, scheduler AGPL license key
+- [7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) — FullCalendar JS 7.1, FullCalendar themes, option renames, removal of all 7.x deprecations, scheduler AGPL license key
 
 ## Upgrading within 7.x
 

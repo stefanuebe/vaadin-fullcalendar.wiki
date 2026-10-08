@@ -1,9 +1,13 @@
-The look of a calendar comes from its FC theme. Every calendar has one, chosen per calendar. The addon ships the Vaadin FC theme, which is the default, and FullCalendar's five stock themes. You can register your own.
+The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the Vaadin FullCalendar theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette, see [Colors and palettes](#colors-and-palettes).
+
+A FullCalendar theme is FullCalendar's own theme mechanism and styles the calendar only: its grid, its entries and its toolbar. It is separate from the Vaadin application theme (Lumo or Aura), which styles the page and the Vaadin components. The calendar has no theme variants.
+
+The Vaadin FullCalendar theme is a FullCalendar theme, not a Lumo or Aura variant. It takes its look from the Vaadin application theme, so with it the calendar matches the other Vaadin components.
 
 ## Selecting a theme
 
 ```java
-FullCalendar calendar = new FullCalendar();       // Vaadin FC theme
+FullCalendar calendar = new FullCalendar();       // Vaadin FullCalendar theme
 calendar.setTheme(FullCalendarTheme.MONARCH);
 String theme = calendar.getTheme();               // "monarch"
 ```
@@ -12,7 +16,7 @@ The theme can be changed at any time, also while the calendar is shown. View, da
 
 | Constant | Theme | Default palette |
 |---|---|---|
-| `FullCalendarTheme.VAADIN` | The addon's own theme, built on Lumo and Aura. The default. | follows the Vaadin application theme |
+| `FullCalendarTheme.VAADIN` | The addon's own theme, which follows the Vaadin application theme (Lumo or Aura). The default. | follows the Vaadin application theme |
 | `FullCalendarTheme.CLASSIC` | The look of FullCalendar 6 | its only palette |
 | `FullCalendarTheme.MONARCH` | Inspired by Material Design 3 | purple |
 | `FullCalendarTheme.BREEZY` | Inspired by Tailwind Plus | indigo |
@@ -25,7 +29,7 @@ See all stock themes in every palette on the [FullCalendar demos page](https://f
 
 The browser loads a theme the first time a calendar on the page selects it, and only then. An application that uses one theme does not download the others.
 
-Until its first theme has loaded, the calendar is rendered but invisible (`visibility: hidden`), so it never shows unstyled. When you change the theme later, the calendar keeps the previous theme until the new one has loaded. Do not set `visibility` on the calendar element yourself: the addon removes that style once the theme is there.
+Until its first theme has loaded, the calendar is rendered but invisible (`visibility: hidden`), so it never shows unstyled. When you change the theme later, the calendar keeps the previous theme until the new one has loaded. Do not set `visibility` on the calendar element yourself, because the addon removes that style once the theme is there.
 
 If a theme fails to load, for example because its file cannot be fetched, the browser console shows `FullCalendar: could not load theme "<name>"` and a calendar that was waiting for it shows without a theme. Selecting the theme again tries again.
 
@@ -33,7 +37,7 @@ Each theme change re-renders the calendar. Like other option changes it fires no
 
 ## Colors and palettes
 
-Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. CSS that you put into a cascade layer of your own loses against it, so keep color overrides unlayered:
+Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
 ```css
 /* application stylesheet */
@@ -49,7 +53,9 @@ To use another palette of a stock theme, import its stylesheet in your applicati
 import 'fullcalendar/themes/monarch/palettes/green.css';
 ```
 
-Palettes act page-wide, not per calendar: the variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same theme therefore always share its colors. Overriding a variable on one calendar element (`#my-calendar { --fc-monarch-primary: … }`) reaches the calendar, but not its popover or dragged entries.
+Palettes act page-wide, not per calendar. The variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same theme therefore always share its colors.
+
+Overriding a variable on one calendar element (`#my-calendar { --fc-monarch-primary: … }`) reaches the calendar, but not its popover or dragged entries.
 
 For the palette files and the variables of each theme see [Color palettes](https://fullcalendar.io/docs/color-palettes) in the FullCalendar docs.
 
