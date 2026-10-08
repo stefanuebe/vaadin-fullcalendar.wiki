@@ -1581,8 +1581,6 @@ Scheduler scheduler = (Scheduler) calendar;
 scheduler.addResources(roomA, roomB, roomC);
 ```
 
-FullCalendar does not re-derive the styles of entries that are already shown when a resource's color or class changes. Those entries keep their old colors and classes. Title and extended props update normally.
-
 ## JsCallback usage
 
 `JsCallback` wraps a JavaScript function string so that FullCalendar evaluates it in the browser.

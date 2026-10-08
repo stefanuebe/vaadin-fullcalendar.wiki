@@ -393,10 +393,6 @@ FullCalendar 7 has one entry color (`eventColor`) and a contrast color. Set the 
 
 `setEntryClassNames(Set<String>)` stays. The addon sends it as one space-separated `eventClass` string.
 
-#### Known limitation
-
-`Resource.setColor(...)` and `Scheduler.updateResource(resource)` send `eventColor`, `eventContrastColor` and `eventClass` to the client. FullCalendar does not re-derive the styles of entries that are already shown, so those entries keep their old colors and classes. Title and extended props update normally.
-
 ## Deprecated API
 
 8.0 deprecates the following API. It keeps working in 8.0 and will be removed in a later major version. The deprecation notes in the Javadoc name the replacement as well.
