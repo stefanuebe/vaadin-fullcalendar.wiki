@@ -65,6 +65,8 @@ Entry sources that the browser loads itself, such as a JSON feed, Google Calenda
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
 
+`Delta` has no years and months parts anymore. Its constructor and builder take days, hours, minutes and seconds, and `Delta.fromLocalDates` returns the span in days, which fixes a wrong delta across a month end. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entries-and-event-classes).
+
 ## Deprecated API
 
 8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.

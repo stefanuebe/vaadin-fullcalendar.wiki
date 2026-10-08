@@ -249,7 +249,9 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 | `Entry.unassignAllClassNames()` | `removeClassNames()` |
 | `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()` |
 | `ViewRenderEvent.getName()` | `getViewName()` |
-| `Delta.getYears()`, `Delta.getMonths()` | none, because FullCalendar never reports a year or month delta. Use `getDays()` |
+| `Delta.getYears()`, `Delta.getMonths()` | none, because in practice FullCalendar never reports a year or month delta. Use `getDays()` |
+
+`Delta` has no years and months parts anymore, because in practice FullCalendar reports the date part of a drop or resize delta in days. The constructor takes `(days, hours, minutes, seconds)` instead of `(years, months, days, hours, minutes, seconds)`, and the builder has no `years(…)` and `months(…)`. Code that built a delta with years or months converts that span to days itself. `Delta.fromLocalDates` returns the span in days as well, which also fixes a wrong delta across a month end: from 31 January to 1 February 2025 it returned `months: 1, days: -30`, which `applyOn(31 January)` turned into 29 January.
 
 `InMemoryEntryProvider.onEntryUpdate` is `protected` now, like `onEntryAdd` and `onEntryRemove`. A subclass that overrides it declares it `protected` or `public`. Code that called it from outside the provider calls `updateEntries` instead, which refreshes the entries on the client and then calls the hook.
 
