@@ -177,18 +177,18 @@ calendar.setOption(Option.DAY_CELL_CLASS,
 ```java
 calendar.setOption(Option.BUTTONS, Map.of(
     // override the text of a built-in button
-    ToolbarParts.TODAY, Map.<String, Object>of("text", "Go to today", "display", ButtonDisplay.TEXT),
+    NativeToolbarParts.TODAY, Map.<String, Object>of("text", "Go to today", "display", NativeToolbarButtonDisplay.TEXT),
     // custom button with a click handler
     "refresh", Map.<String, Object>of(
         "text", "Refresh",
         "click", JsCallback.of("function(ev) { console.log('refresh clicked'); }"))));
 
 calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
-    ToolbarParts.START, ToolbarParts.PREV + "," + ToolbarParts.NEXT + " " + ToolbarParts.TODAY + " refresh",
-    ToolbarParts.CENTER, ToolbarParts.TITLE));
+    NativeToolbarParts.START, NativeToolbarParts.PREV + "," + NativeToolbarParts.NEXT + " " + NativeToolbarParts.TODAY + " refresh",
+    NativeToolbarParts.CENTER, NativeToolbarParts.TITLE));
 ```
 
-`Option.BUTTON_DISPLAY` (`ButtonDisplay`) sets icon, text or both for all buttons, `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
+`Option.BUTTON_DISPLAY` (`NativeToolbarButtonDisplay`) sets icon, text or both for all buttons, `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
 
 ## Scheduler features
 The scheduler extension integrates the features of the commercial FullCalendar Scheduler plugin.

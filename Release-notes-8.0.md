@@ -29,13 +29,13 @@ Every option and render hook that FullCalendar 7.1.0 documents has a constant in
 - **Texts and hints**: `TODAY_TEXT`, `NO_ENTRIES_TEXT` (FullCalendar's `noEventsText`), `MORE_LINK_TEXT` and the other texts and accessibility hints a locale defines.
 - **Appearance**: `BORDERLESS`, `BORDERLESS_TOP`, `BORDERLESS_BOTTOM` and `BORDERLESS_X`, `COLOR_SCHEME` (per calendar), `HEADING_LEVEL`, `DAY_NARROW_WIDTH`, `SLOT_MIN_HEIGHT`, `ENTRY_SLICING`, sticky entry titles, table headers and footer scrollbar.
 - **Formats and view range**: `DAY_CELL_FORMAT`, `TITLE_FORMAT`, `DAY_COUNT`, `DURATION`, `VISIBLE_RANGE`, `NOW`, `DEFAULT_ALL_DAY_ENTRY_DURATION` and `DEFAULT_TIMED_ENTRY_DURATION`.
-- **New value types**: `ButtonDisplay` (`BUTTON_DISPLAY` and a button's `display`), `HeaderAlign` (`DAY_HEADER_ALIGN`, `SLOT_HEADER_ALIGN`, `SchedulerOption.RESOURCE_DAY_HEADER_ALIGN`) and, in the scheduler, `EntryPrintLayout`.
+- **New value types**: `NativeToolbarButtonDisplay` (`BUTTON_DISPLAY` and a button's `display`), `HeaderAlign` (`DAY_HEADER_ALIGN`, `SLOT_HEADER_ALIGN`, `SchedulerOption.RESOURCE_DAY_HEADER_ALIGN`) and, in the scheduler, `EntryPrintLayout`.
 
 A few FullCalendar options deliberately have no constant: listeners the add-on wires itself, entry and resource data, plugins, locales and views, options that only exist inside a custom view, and the internals of FullCalendar's framework integrations. A test lists them with the reason. Each can still be set with `setOption(String, Object)`.
 
 ### Toolbar buttons
 
-`Option.BUTTONS` takes a `Map` of button name to a `Map` of button properties: text, hint, icon, class, `display`, and the callbacks `click`, `didMount` and `willUnmount`. It overrides the built-in buttons (the names are the `ToolbarParts` constants) and defines custom ones. A custom button shows up when its name is part of `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. `Option.TOOLBAR_ELEMENTS` does the same for custom content that is not a button. Callbacks run in the browser only. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#toolbar-buttons) for an example.
+`Option.BUTTONS` takes a `Map` of button name to a `Map` of button properties: text, hint, icon, class, `display`, and the callbacks `click`, `didMount` and `willUnmount`. It overrides the built-in buttons (the names are the `NativeToolbarParts` constants) and defines custom ones. A custom button shows up when its name is part of `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. `Option.TOOLBAR_ELEMENTS` does the same for custom content that is not a button. Callbacks run in the browser only. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#toolbar-buttons) for an example.
 
 A `JsCallback` inside a `Map` or `Collection` option value is sent as a callback now, set before or after the calendar is attached. Earlier versions sent it as text.
 
@@ -69,7 +69,7 @@ Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The op
 
 8.0 deprecates API that duplicates the option API or carries a misleading name. It keeps working and will be removed in a later major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) lists each replacement.
 
-- The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons. `ToolbarParts` has constants for the positions and the built-in buttons.
+- The toolbar model (`Header`, `Footer` and their parts) is deprecated. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` take a `Map` of the positions to FullCalendar's button string, which also covers view buttons. `NativeToolbarParts` has constants for the positions and the built-in buttons.
 - Typed setters and getters that duplicate an option are deprecated: `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*`, `setValidRange*` / `clearValidRange` and `setMoreLinkClickAction`. The new `DateRange` is the typed value of `Option.VALID_RANGE`.
 - The `setOption` overloads with a separate server-side value and `JsonPropertyConverter` are deprecated.
 

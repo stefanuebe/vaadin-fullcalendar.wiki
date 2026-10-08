@@ -459,7 +459,7 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
     "end", "dayGridMonth,timeGridWeek"));
 ```
 
-Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar. `ToolbarParts` has constants for the positions (`START`, `CENTER`, `END`) and the built-in items (`TITLE`, `PREV`, `NEXT`, `PREV_YEAR`, `NEXT_YEAR`, `TODAY`). A view button is the view's name, for example `CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue()`. Custom buttons and button texts are set with `Option.BUTTONS`.
+Comma-separated buttons are shown as a group, space-separated ones with a gap. `false` hides the toolbar. `NativeToolbarParts` has constants for the positions (`START`, `CENTER`, `END`) and the built-in items (`TITLE`, `PREV`, `NEXT`, `PREV_YEAR`, `NEXT_YEAR`, `TODAY`). A view button is the view's name, for example `CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue()`. Custom buttons and button texts are set with `Option.BUTTONS`.
 
 A `JsCallback` nested in a `Map` or `Collection` option value, such as a button's `click` in `Option.BUTTONS`, is sent as a callback now. Earlier versions sent it as text.
 
