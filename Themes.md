@@ -47,10 +47,13 @@ Each stock theme comes with its default palette, a stylesheet that sets the them
 }
 ```
 
-To use another palette of a stock theme, import its stylesheet in your application, for example in a frontend module loaded with `@JsModule`:
+To use another palette of a stock theme, import its stylesheet with `@CssImport`:
 
-```ts
-import 'fullcalendar/themes/monarch/palettes/green.css';
+```java
+@CssImport("fullcalendar/themes/monarch/palettes/green.css")
+public class MyView extends VerticalLayout {
+    // ...
+}
 ```
 
 Palettes act page-wide, not per calendar. The variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same theme therefore always share its colors.
