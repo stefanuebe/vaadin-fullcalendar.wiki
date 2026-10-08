@@ -78,6 +78,7 @@ UI.getCurrent().getPage().setColorScheme(ColorScheme.Value.DARK);
 
 ```java
 calendar.setOption(Option.COLOR_SCHEME, "dark");   // dark calendar in a light application
+calendar.setOption(Option.COLOR_SCHEME, null);     // follows the application again
 ```
 
 With Lumo, the option cannot make a calendar light while the application is dark. Lumo's dark mode sets fixed dark colors on the page, and the calendar inherits them. A dark calendar in a light Lumo application works, and with Aura both directions work.
