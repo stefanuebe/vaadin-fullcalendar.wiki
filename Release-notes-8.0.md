@@ -95,10 +95,10 @@ Removing an extended prop of a shown `Resource` now reaches the client. Earlier 
 
 ## Theming and CSS
 
-- `setTheme(String)` selects a FullCalendar theme per calendar. The addon ships the Vaadin FullCalendar theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. The Vaadin FullCalendar theme is part of the main module. The other themes load only when a calendar uses them. Custom themes are registered in the browser with `FullCalendar.registerTheme(name, loader)`. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
+- `setTheme(String)` selects a FullCalendar theme per calendar. The addon ships the FullCalendar Vaadin theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. The FullCalendar Vaadin theme is part of the main module. The other themes load only when a calendar uses them. Custom themes are registered in the browser with `FullCalendar.registerTheme(name, loader)`. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
 - `FullCalendarPalette.availablePalettesFor(String)` lists the palettes of a stock theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
-- The Vaadin FullCalendar theme takes its look from Lumo or Aura and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides it per calendar, except that with Lumo a calendar cannot be made light in a dark application.
-- The `--vaadin-fc-*` CSS variables of the 7.x Vaadin theme variant are removed. Restyle the theme with the `--fc-classic-*` variables. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#vaadin-fullcalendar-theme).
+- The FullCalendar Vaadin theme takes its look from Lumo or Aura and follows the application's light or dark color scheme. `Option.COLOR_SCHEME` overrides it per calendar, except that with Lumo a calendar cannot be made light in a dark application.
+- The `--vaadin-fc-*` CSS variables of the 7.x Vaadin theme variant are removed. Restyle the theme with the `--fc-classic-*` variables. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme).
 - A documented set of the former v6 class names stays on the rendered elements, so CSS written against these classes keeps working. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
 ## Scheduler and license

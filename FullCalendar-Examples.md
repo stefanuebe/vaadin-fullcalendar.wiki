@@ -324,10 +324,10 @@ on styling the FC please refer to the FC docs (regarding css properties, classes
 
 The styles can be defined as you are used to using the Vaadin theme mechanism or `@CssImport`s.
 
-Sample styles.css. The first rule sets a color variable of the Vaadin FullCalendar theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#vaadin-fullcalendar-theme) for the variables.
+Sample styles.css. The first rule sets a color variable of the FullCalendar Vaadin theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme) for the variables.
 
 ```css
-/* change the border color of the Vaadin FullCalendar theme. light-dark() follows the color scheme */
+/* change the border color of the FullCalendar Vaadin theme. light-dark() follows the color scheme */
 .fc-vaadin {
    --fc-classic-border: light-dark(#ddd, #333);
 }

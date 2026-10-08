@@ -1,13 +1,13 @@
-The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the Vaadin FullCalendar theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette, see [Colors and palettes](#colors-and-palettes).
+The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the FullCalendar Vaadin theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette, see [Colors and palettes](#colors-and-palettes).
 
 A FullCalendar theme is FullCalendar's own theme mechanism and styles the calendar only: its grid, its entries and its toolbar. It is separate from the Vaadin application theme (Lumo or Aura), which styles the page and the Vaadin components. The calendar has no theme variants.
 
-The Vaadin FullCalendar theme is a FullCalendar theme, not a Lumo or Aura variant. It takes its look from the Vaadin application theme, so with it the calendar matches the other Vaadin components.
+The FullCalendar Vaadin theme is a FullCalendar theme, not a Lumo or Aura variant. It takes its look from the Vaadin application theme, so with it the calendar matches the other Vaadin components.
 
 ## Selecting a theme
 
 ```java
-FullCalendar calendar = new FullCalendar();       // Vaadin FullCalendar theme
+FullCalendar calendar = new FullCalendar();       // FullCalendar Vaadin theme
 calendar.setTheme(FullCalendarTheme.MONARCH);
 String theme = calendar.getTheme();               // "monarch"
 ```
@@ -25,9 +25,9 @@ The theme can be changed at any time, also while the calendar is shown. View, da
 
 See all stock themes in every palette on the [FullCalendar demos page](https://fullcalendar.io/demos).
 
-## Vaadin FullCalendar theme
+## FullCalendar Vaadin theme
 
-The Vaadin FullCalendar theme is FullCalendar's classic theme, colored and sized by the Vaadin application theme (Lumo or Aura). It puts the class `fc-vaadin` on the calendar element, on its "+n more" popover and on its entries, also on the entry shown while dragging.
+The FullCalendar Vaadin theme is FullCalendar's classic theme, colored and sized by the Vaadin application theme (Lumo or Aura). It puts the class `fc-vaadin` on the calendar element, on its "+n more" popover and on its entries, also on the entry shown while dragging.
 
 The calendar inherits the font size and line height of your application. Day headers, day numbers, time slot labels and week numbers use the application theme's small font size. Today's day number and day header are shown as a badge in the accent color.
 
@@ -82,11 +82,11 @@ calendar.setOption(Option.COLOR_SCHEME, "dark");   // dark calendar in a light a
 
 With Lumo, the option cannot make a calendar light while the application is dark. Lumo's dark mode sets fixed dark colors on the page, and the calendar inherits them. A dark calendar in a light Lumo application works, and with Aura both directions work.
 
-Calendars with the Vaadin FullCalendar theme and calendars with the classic theme can share a page. Each keeps its own colors.
+Calendars with the FullCalendar Vaadin theme and calendars with the classic theme can share a page. Each keeps its own colors.
 
 ## Loading
 
-The Vaadin FullCalendar theme is part of the add-on's main module. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
+The FullCalendar Vaadin theme is part of the add-on's main module. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
 
 The other themes load on demand. The browser loads them the first time a calendar on the page selects them, and only then. An application that uses the default theme only does not download the others.
 
@@ -98,7 +98,7 @@ Each theme change re-renders the calendar. Like other option changes it fires no
 
 ## Colors and palettes
 
-The Vaadin FullCalendar theme takes its colors from Lumo or Aura instead of a palette, see [Vaadin FullCalendar theme](#vaadin-fullcalendar-theme). Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
+The FullCalendar Vaadin theme takes its colors from Lumo or Aura instead of a palette, see [FullCalendar Vaadin theme](#fullcalendar-vaadin-theme). Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
 ```css
 /* application stylesheet */
@@ -117,7 +117,7 @@ public class MyView extends VerticalLayout {
 }
 ```
 
-`FullCalendarPalette.availablePalettesFor(themeName)` returns the palette names of a stock theme, the default palette first, e.g. to offer them in a menu. It returns an empty list for the Vaadin FullCalendar theme, for classic, whose only palette has no name, and for custom themes.
+`FullCalendarPalette.availablePalettesFor(themeName)` returns the palette names of a stock theme, the default palette first, e.g. to offer them in a menu. It returns an empty list for the FullCalendar Vaadin theme, for classic, whose only palette has no name, and for custom themes.
 
 A stock theme switches to its dark colors only through a `data-color-scheme="dark"` attribute, set on the calendar with `Option.COLOR_SCHEME` or on a parent element. `Page#setColorScheme` does not switch it.
 

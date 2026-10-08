@@ -314,8 +314,8 @@ calendar = FullCalendarBuilder.create().withInitialOptions(initialOptions).build
 
 ## Style the calendar
 
-### Vaadin FullCalendar theme
-The calendar uses the Vaadin FullCalendar theme by default. It takes its colors and sizes from Lumo or Aura and follows
+### FullCalendar Vaadin theme
+The calendar uses the FullCalendar Vaadin theme by default. It takes its colors and sizes from Lumo or Aura and follows
 the application's light or dark color scheme. To use another FullCalendar theme, select it with `setTheme`:
 
 ```java
@@ -332,10 +332,10 @@ For CSS properties and FullCalendar's own class name options, refer to the FC do
 
 The styles can be defined as you are used to using the Vaadin theme mechanism.
 
-Sample styles.css. The first rule sets a color variable of the Vaadin FullCalendar theme. The others restyle the week and day numbers through their stable class names. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#vaadin-fullcalendar-theme) for the variables.
+Sample styles.css. The first rule sets a color variable of the FullCalendar Vaadin theme. The others restyle the week and day numbers through their stable class names. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme) for the variables.
 
 ```css
-/* change the border color of the Vaadin FullCalendar theme. light-dark() follows the color scheme */
+/* change the border color of the FullCalendar Vaadin theme. light-dark() follows the color scheme */
 .fc-vaadin {
     --fc-classic-border: light-dark(#ddd, #333);
 }
