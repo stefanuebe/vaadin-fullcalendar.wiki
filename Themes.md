@@ -98,7 +98,7 @@ Each theme change re-renders the calendar. Like other option changes it fires no
 
 ## Colors and palettes
 
-The Vaadin FullCalendar theme needs no palette. See [Vaadin FullCalendar theme](#vaadin-fullcalendar-theme). Each of the other stock themes comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
+The Vaadin FullCalendar theme takes its colors from Lumo or Aura instead of a palette, see [Vaadin FullCalendar theme](#vaadin-fullcalendar-theme). Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
 ```css
 /* application stylesheet */
@@ -117,7 +117,11 @@ public class MyView extends VerticalLayout {
 }
 ```
 
-Palettes act page-wide, not per calendar. The variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same theme therefore always share its colors.
+`FullCalendarPalette.availablePalettesFor(themeName)` returns the palette names of a stock theme, the default palette first, e.g. to offer them in a menu. It returns an empty list for the Vaadin FullCalendar theme, for classic, whose only palette has no name, and for custom themes.
+
+A stock theme switches to its dark colors only through a `data-color-scheme="dark"` attribute, set on the calendar with `Option.COLOR_SCHEME` or on a parent element. `Page#setColorScheme` does not switch it.
+
+Palettes act page-wide, not per calendar. The variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same stock theme therefore always share its colors.
 
 Overriding a variable on one calendar element (`#my-calendar { --fc-monarch-primary: … }`) reaches the calendar, but not its popover or dragged entries.
 
