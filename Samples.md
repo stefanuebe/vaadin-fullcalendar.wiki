@@ -314,20 +314,15 @@ calendar = FullCalendarBuilder.create().withInitialOptions(initialOptions).build
 
 ## Style the calendar
 
-### Vaadin Theming
-The calendar provides a built-in Vaadin theme variant, that applies some styling from the current Vaadin theme, like
-sizes, colors, etc. It is active by default. 
-
-Please note, that there might be parts, that have been forgotten or not looking as expected. 
-Also any additional custom stylings may override the Vaadin stylings. If you find anything, that looks suspicious,
-please create an issue. 
-
-To remove the Vaadin theme, simply remove the theme variant, as you would do with other Vaadin components. Please note,
-that the overall styling still may affect your calendar component in some ways.
+### Vaadin FullCalendar theme
+The calendar uses the Vaadin FullCalendar theme by default. It takes its colors and sizes from Lumo or Aura and follows
+the application's light or dark color scheme. To use another FullCalendar theme, select it with `setTheme`:
 
 ```java
-calendar.removeThemeVariants(FullCalendarVariant.VAADIN);
+calendar.setTheme(FullCalendarTheme.CLASSIC);
 ```
+
+See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) for all themes and how to change colors.
 
 ### Global / custom styles
 
@@ -337,17 +332,12 @@ For CSS properties and FullCalendar's own class name options, refer to the FC do
 
 The styles can be defined as you are used to using the Vaadin theme mechanism.
 
-Sample styles.css, that utilizes custom css properties from Lumo.
+Sample styles.css. The first rule sets a color variable of the Vaadin FullCalendar theme. The others restyle the week and day numbers through their stable class names. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#vaadin-fullcalendar-theme) for the variables.
 
 ```css
-/* change the border color of the fc in a global way*/
-.fc {
-    --fc-border-color: #ddd;
-}
-
-/* change the border color of the fc for dark themes*/
-[theme~="dark"] .fc {
-    --fc-border-color: #333;
+/* change the border color of the Vaadin FullCalendar theme. light-dark() follows the color scheme */
+.fc-vaadin {
+    --fc-classic-border: light-dark(#ddd, #333);
 }
 
 /* change the appearance of the week and day number to a more button like style when hovering */

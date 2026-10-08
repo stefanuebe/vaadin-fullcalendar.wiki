@@ -25,11 +25,72 @@ The theme can be changed at any time, also while the calendar is shown. View, da
 
 See all stock themes in every palette on the [FullCalendar demos page](https://fullcalendar.io/demos).
 
+## Vaadin FullCalendar theme
+
+The Vaadin FullCalendar theme is FullCalendar's classic theme, colored and sized by the Vaadin application theme (Lumo or Aura). It puts the class `fc-vaadin` on the calendar element, on its "+n more" popover and on its entries, also on the entry shown while dragging.
+
+The calendar inherits the font size and line height of your application. Day headers, day numbers, time slot labels and week numbers use the application theme's small font size. Today's day number and day header are shown as a badge in the accent color.
+
+The theme derives its colors from three base colors of the application theme:
+
+| Base color | Lumo | Aura |
+|---|---|---|
+| Background | `--lumo-base-color` | `--aura-surface-color-solid` |
+| Text | `--lumo-body-text-color` | `--aura-neutral` |
+| Accent | `--lumo-primary-color` | `--aura-accent-color` |
+
+Entries take the accent color. The color of an entry or a resource still wins. Neutral backgrounds, borders and secondary text are mixed from the text color. An application without Lumo and Aura falls back to the `--vaadin-*` base colors.
+
+To change the colors of the calendar only, set the color variables of FullCalendar's classic theme (`--fc-classic-*`) on `.fc-vaadin`. The theme sets them inside the CSS cascade layer `fc-palette`, so CSS of yours that is not in a cascade layer wins without extra specificity:
+
+```css
+/* application stylesheet */
+.fc-vaadin {
+    --fc-classic-event: #2e7d32;
+}
+```
+
+For one calendar, give it a class name and set the variables on that class and on the elements with `fc-vaadin` inside it. The entries carry `fc-vaadin` too, so the second selector lets the class win over a rule on `.fc-vaadin` for all calendars:
+
+```java
+calendar.addClassName("team-calendar");
+```
+
+```css
+.team-calendar, .team-calendar .fc-vaadin {
+    --fc-classic-event: #6a1b9a;
+}
+```
+
+The "+n more" popover and a dragged entry are rendered outside the calendar element, so they do not get the variables of such a class.
+
+To change the colors of the whole application, change the Lumo or Aura variables instead. This also changes the other Vaadin components.
+
+### Color scheme
+
+The calendar follows the color scheme of your application:
+
+```java
+UI.getCurrent().getPage().setColorScheme(ColorScheme.Value.DARK);
+```
+
+`Option.COLOR_SCHEME` overrides the color scheme for one calendar. FullCalendar sets it on the calendar, its popover and a dragged entry, so all three change:
+
+```java
+calendar.setOption(Option.COLOR_SCHEME, "dark");   // dark calendar in a light application
+```
+
+With Lumo, the option cannot make a calendar light while the application is dark. Lumo's dark mode sets fixed dark colors on the page, and the calendar inherits them. A dark calendar in a light Lumo application works, and with Aura both directions work.
+
+Calendars with the Vaadin FullCalendar theme and calendars with the classic theme can share a page. Each keeps its own colors.
+
 ## Loading
 
-The browser loads a theme the first time a calendar on the page selects it, and only then. An application that uses one theme does not download the others.
+The Vaadin FullCalendar theme is part of the add-on's main module. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
 
-Until its first theme has loaded, the calendar is rendered but invisible (`visibility: hidden`), so it never shows unstyled. When you change the theme later, the calendar keeps the previous theme until the new one has loaded. Do not set `visibility` on the calendar element yourself, because the addon removes that style once the theme is there.
+The other themes load on demand. The browser loads them the first time a calendar on the page selects them, and only then. An application that uses the default theme only does not download the others.
+
+Until its first theme has loaded, such a calendar is rendered but invisible (`visibility: hidden`), so it never shows unstyled. When you change the theme later, the calendar keeps the previous theme until the new one has loaded. Do not set `visibility` on the calendar element yourself, because the addon removes that style once the theme is there.
 
 If a theme fails to load, for example because its file cannot be fetched, the browser console shows `FullCalendar: could not load theme "<name>"` and a calendar that was waiting for it shows without a theme. Selecting the theme again tries again.
 
@@ -37,7 +98,7 @@ Each theme change re-renders the calendar. Like other option changes it fires no
 
 ## Colors and palettes
 
-Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
+The Vaadin FullCalendar theme needs no palette. See [Vaadin FullCalendar theme](#vaadin-fullcalendar-theme). Each of the other stock themes comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
 ```css
 /* application stylesheet */

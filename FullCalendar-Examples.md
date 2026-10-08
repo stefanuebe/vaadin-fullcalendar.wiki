@@ -324,19 +324,13 @@ on styling the FC please refer to the FC docs (regarding css properties, classes
 
 The styles can be defined as you are used to using the Vaadin theme mechanism or `@CssImport`s.
 
-Sample styles.css
+Sample styles.css. The first rule sets a color variable of the Vaadin FullCalendar theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#vaadin-fullcalendar-theme) for the variables.
 
 ```css
-/* change the border color of the fc in a global way*/
-.fc {
-   --fc-border-color: #ddd;
+/* change the border color of the Vaadin FullCalendar theme. light-dark() follows the color scheme */
+.fc-vaadin {
+   --fc-classic-border: light-dark(#ddd, #333);
 }
-
-/* change the border color of the fc for dark themes*/
-[theme~="dark"] .fc {
-   --fc-border-color: #333;
-}
-
 
 /* change the appearance of the week and day number to a more button like style when hovering */
 .fc :is(.fc-daygrid-week-number, .fc-daygrid-day-number) {
