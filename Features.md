@@ -163,6 +163,15 @@ calendar.gotoDate(date);   // jump to a specific date
 
 Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the add-on wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
 
+`setOption(option, null)` removes an option. The calendar then behaves as if the option had never been set. The value of the initial JSON options or the add-on's own setting applies again, else the FullCalendar default. A removed `Option.HEIGHT` returns to the height set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`. On an attached calendar a few options behave differently:
+
+- `Option.NOW` has no effect, also not when the calendar is attached again. Set it before the calendar is attached.
+- `Option.INITIAL_DATE` and `Option.INITIAL_VIEW` have no effect. Use `gotoDate` and `changeView` instead.
+- The `*_DID_MOUNT` options apply only to elements rendered afterwards, for example after navigating.
+- A few options take effect later, for example `Option.SCROLL_TIME` from the next change of the date range. The Javadoc of the option says when.
+
+View-specific options of the initial JSON options and those set with `setViewSpecificOption` apply together. For the same option of the same view, the value set with `setViewSpecificOption` wins.
+
 Render hooks come as `*_CLASS` / `*_INNER_CLASS` (a class name string or a `JsCallback` returning one), `*_CONTENT`, `*_DID_MOUNT` and `*_WILL_UNMOUNT` for entries, "+more" links, day cells, headers, slots, list views, the toolbar and more.
 
 ```java
