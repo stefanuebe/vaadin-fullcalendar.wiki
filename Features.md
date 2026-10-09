@@ -163,11 +163,13 @@ calendar.gotoDate(date);   // jump to a specific date
 
 Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the add-on wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
 
-`setOption(option, null)` removes an option. The calendar then behaves as if the option had never been set. The value of the initial JSON options or the add-on's own setting applies again, else the FullCalendar default. A removed `Option.HEIGHT` returns to the height set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`. On an attached calendar a few options behave differently:
+`removeOption(option)` removes an option. `setOption(option, null)` does the same. The calendar then behaves as if the option had never been set. The value from the initial JSON options applies again, or the add-on's own value. If there is neither, the FullCalendar default applies. A removed `Option.HEIGHT` gets the height that was last set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`.
 
-- `Option.NOW` has no effect, also not when the calendar is attached again. Set it before the calendar is attached.
+On an attached calendar, a change takes effect at once. These are the exceptions:
+
+- `Option.NOW` has no effect, also not after a detach and attach. Set it before the first attach.
 - `Option.INITIAL_DATE` and `Option.INITIAL_VIEW` have no effect. Use `gotoDate` and `changeView` instead.
-- The `*_DID_MOUNT` options apply only to elements rendered afterwards, for example after navigating.
+- The `*_DID_MOUNT` options only apply to newly rendered elements, for example after navigating to another view or period. Existing elements are not updated.
 - A few options take effect later, for example `Option.SCROLL_TIME` from the next change of the date range. The Javadoc of the option says when.
 
 View-specific options of the initial JSON options and those set with `setViewSpecificOption` apply together. For the same option of the same view, the value set with `setViewSpecificOption` wins.

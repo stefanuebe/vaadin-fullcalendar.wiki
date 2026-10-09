@@ -93,7 +93,7 @@ In `Entry.isStartEditable()` and `isDurationEditable()`, an explicitly set `star
 
 `InMemoryEntryProvider.updateEntries` refreshes the given entries on the client. Earlier versions did nothing.
 
-`setOption(option, null)` removes the option from an attached calendar, which then behaves as if the option had never been set. An option the add-on sets itself, for example `Option.EDITABLE`, returns to the add-on's value. Earlier versions passed `null` to FullCalendar, which turned it into a value, for example the text "null" or `false`. A few options behave differently on an attached calendar, see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
+`setOption(option, null)` now also removes an option from an attached calendar. The new `removeOption(option)` does the same. The calendar then behaves as if the option had never been set. The add-on sets some options itself, for example `Option.EDITABLE`. Such an option gets the add-on's value again. Earlier versions passed `null` to FullCalendar, which turned it into a value, for example the text "null" or `false`. A few options behave differently on an attached calendar, see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
 
 View-specific options of the initial JSON options and those set with `setViewSpecificOption` now apply together. Earlier versions dropped one of them for a view that had both.
 
