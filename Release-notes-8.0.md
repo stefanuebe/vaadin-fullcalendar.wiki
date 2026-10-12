@@ -65,7 +65,7 @@ calendar.removeOption(Option.WEEKENDS); // weekends are shown again
 
 The add-on sets some options itself, for example `Option.EDITABLE`. Such an option falls back to the add-on's value, not to the default of the library.
 
-A few options have no effect or take effect later on an attached calendar, for example `Option.INITIAL_DATE`. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
+Some options have no effect on an attached calendar, such as `Option.INITIAL_DATE`. Others apply only from the next change of the date range, such as `Option.SCROLL_TIME`. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
 
 ## Scheduler
 
@@ -127,7 +127,7 @@ The toolbar `Map` with `NativeToolbarParts` came with 7.3, see its [release note
 
 The changes in this section had no deprecation in 7.x. Most of them follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
 
-### Client packages
+### Client API and packages
 
 The library 7.1 ships as one package, `fullcalendar`, which is split into subpaths. The scheduler ships as `fullcalendar-scheduler`. The add-on declares these packages itself, so an application that only uses the Java API needs no change.
 
@@ -231,7 +231,7 @@ The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/R
 
 8.0 deprecates the following API. It keeps working and will be removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) names the replacement of each.
 
-- **Typed setters and getters that duplicate an option**, because the option API is the one way to configure a calendar. These are `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*` and `setMoreLinkClickAction`.
+- **Typed setters and getters that duplicate an option**, because the option API is the one way to configure a calendar. These are `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*` and `setMoreLinkClickAction`. Note that `getTimezone` returns UTC when no time zone is set, which is not necessarily the zone the client uses. `getOption(Option.TIMEZONE)` is empty in that case, and `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)` returns what `getTimezone` returns.
 - **The `setOption` overloads with a separate server-side value**, because the value on the client and the value `getOption` returns can get out of step. Pass the typed value and let a converter create the client-side value.
 - **`JsonPropertyConverter`**, because no method of the add-on accepts it.
 - **The text color methods**, because the library 7.1 calls this color the contrast color. `Entry.setContrastColor`, `RemoteEntrySource.withContrastColor` and `Resource.setEntryContrastColor` replace them.
