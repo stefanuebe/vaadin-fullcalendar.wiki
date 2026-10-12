@@ -73,7 +73,7 @@ See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#o
 
 ### Printing
 
-The scheduler now comes with better built-in support for printing. It uses the [adaptive plugin](https://fullcalendar.io/docs/print) of the library, a premium plugin that is part of the FullCalendar Scheduler and covered by its license. `FullCalendarScheduler` loads it, so printing works without any setup.
+The scheduler now comes with better built-in support for printing. It uses the [plugin of the library for printer-friendly rendering](https://fullcalendar.io/docs/print) (`adaptive`), which is part of the FullCalendar Scheduler. `FullCalendarScheduler` loads it, so printing works without any setup.
 
 Two options adjust the printout:
 
@@ -159,7 +159,7 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 ### JavaScript callbacks
 
-The add-on passes JavaScript callbacks to the library as they are. Earlier versions wrapped them, so `this` was the calendar. A callback that used `this` uses `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
+The add-on passes JavaScript callbacks to the library as they are. Earlier versions wrapped them, so `this` was the calendar. A callback that used `this` for the calendar has to be changed by hand to use `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
 
 ### Extended props of resources
 
