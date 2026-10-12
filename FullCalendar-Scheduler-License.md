@@ -6,7 +6,7 @@ For more details please visit https://fullcalendar.io/license and https://fullca
 
 ## License keys
 
-Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`) or pass it to `withScheduler(...)`.
+Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`).
 
 | Case | Key |
 |---|---|
@@ -16,10 +16,8 @@ Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`) or pass i
 
 FullCalendar 7 no longer accepts the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 
-# Activating the Scheduler - [Example](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Scheduler-Examples#activating-the-scheduler)
+# Activating the Scheduler - [Example](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#activating-the-scheduler)
 
-By default the scheduler is not active, when you use a FullCalendar instance. To have an instance with scheduler activated, use the `.withScheduler(...)` method of the `FullCalendarBuilder`.
-
-This method will throw an exception, if the scheduler extension is not on the class path.
+A `FullCalendar` has no scheduler features. To use them, add the `fullcalendar2-scheduler` dependency and create a `FullCalendarScheduler` instead.
 
 To link a resource with entries, use the Entry subclass `ResourceEntry`.

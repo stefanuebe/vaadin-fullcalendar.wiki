@@ -1,4 +1,4 @@
-The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the FullCalendar Vaadin theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette, see [Colors and palettes](#colors-and-palettes).
+The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the FullCalendar Vaadin theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette, see [Colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
 
 A FullCalendar theme is FullCalendar's own theme mechanism and styles the calendar only: its grid, its entries and its toolbar. It is separate from the Vaadin application theme (Lumo or Aura), which styles the page and the Vaadin components. The calendar has no theme variants.
 
@@ -87,7 +87,7 @@ Calendars with the FullCalendar Vaadin theme and calendars with the classic them
 
 ## Loading
 
-The FullCalendar Vaadin theme is part of the add-on's main module. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
+The FullCalendar Vaadin theme is part of the addon's main module. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
 
 The other themes load on demand. The browser loads them the first time a calendar on the page selects them, and only then. An application that uses the default theme only does not download the others.
 
@@ -99,7 +99,7 @@ Each theme change re-renders the calendar. Like other option changes it fires no
 
 ## Colors and palettes
 
-The FullCalendar Vaadin theme takes its colors from Lumo or Aura instead of a palette, see [FullCalendar Vaadin theme](#fullcalendar-vaadin-theme). Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
+The FullCalendar Vaadin theme takes its colors from Lumo or Aura instead of a palette, see [FullCalendar Vaadin theme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme). Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`. The addon loads it inside the CSS cascade layer `fc-palette`. Any CSS of yours that is not in a cascade layer wins over it, whatever the load order, so overriding a color needs no extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
 ```css
 /* application stylesheet */

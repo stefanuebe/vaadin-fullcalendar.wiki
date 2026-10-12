@@ -50,7 +50,7 @@ Create a simple calendar and add it to your view:
 
 ```java
 // Create the calendar
-FullCalendar calendar = FullCalendarBuilder.create().build();
+FullCalendar calendar = new FullCalendar();
 calendar.setSizeFull();
 
 // Add it to your layout

@@ -13,9 +13,9 @@ Supported features are
 - activating day / week numbers / names to be links
 - setting a eventRender JS function from server side
 - setting business hours information (multiple entries possible)
-- creating recurring events
+- creating recurring entries
 - setting a client side timezone
-- optional Lumo theme
+- FullCalendar themes per calendar (`setTheme`), with the FullCalendar Vaadin theme as default
 - custom native js event handlers for entries
 - every FullCalendar 7.1 option and render hook through the `Option` constants, toolbar buttons (`Option.BUTTONS`), see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features)
 
@@ -33,7 +33,7 @@ Supported features are
     - title,
     - start / end / all day flag,
     - color (html colors, like "#f00" or "red"),
-    - description (not shown via FC),
+    - extended props (custom data for your own render hooks),
     - editable / read only
     - rendering mode (normal, background, inversed background)
     - recurring data (day of week, start / end date and time)

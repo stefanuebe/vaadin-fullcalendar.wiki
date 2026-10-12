@@ -1,3 +1,7 @@
+> **Deprecated:** this page is no longer maintained and parts of it describe API that has since been removed
+> (for example the scheduler builder). See [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#using-the-scheduler)
+> for samples of the current version.
+
 # Activating the scheduler
 **using the builder**
 ```java

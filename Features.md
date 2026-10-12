@@ -82,7 +82,7 @@ Set `setOption(Option.ENTRY_INTERACTIVE, true)` to make all entries keyboard-foc
 
 Additional accessibility options (set via `setOption`):
 - `Option.TODAY_HINT` / `Option.PREV_HINT` / `Option.NEXT_HINT` — `aria-label` values for the today, prev and next toolbar buttons (use `$0` as a placeholder for the unit text of the current view, e.g. `"Previous $0"`)
-- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
+- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more entries"`)
 - `Option.CLOSE_HINT` — label for the popover close button
 
 ### Event handling
@@ -129,7 +129,7 @@ ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calend
 calendar.addRemoteEntrySource(ical);
 ```
 
-Entries of a remote entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, a `RemoteEntryDroppedEvent` is fired; when a resize occurs, a `RemoteEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
+Entries of a remote entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. A drag-drop fires a `RemoteEntryDroppedEvent`, and a resize fires a `RemoteEntryResizedEvent` (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
 
 
 ### View-specific options
@@ -161,9 +161,9 @@ calendar.gotoDate(date);   // jump to a specific date
 
 ### Options, toolbar buttons and render hooks
 
-Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the add-on wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
+Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the addon wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
 
-`removeOption(option)` removes an option. `setOption(option, null)` does the same. The calendar then behaves as if the option had never been set. The value from the initial JSON options applies again, or the add-on's own value. If there is neither, the FullCalendar default applies. A removed `Option.HEIGHT` gets the height that was last set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`.
+`removeOption(option)` removes an option. `setOption(option, null)` does the same. The calendar then behaves as if the option had never been set. The value from the initial JSON options applies again, or the addon's own value. If there is neither, the FullCalendar default applies. A removed `Option.HEIGHT` gets the height that was last set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`.
 
 On an attached calendar, a change takes effect at once. These are the exceptions:
 
@@ -183,7 +183,7 @@ calendar.setOption(Option.DAY_CELL_CLASS,
 
 #### Toolbar buttons
 
-`Option.BUTTONS` overrides built-in buttons and defines custom ones. A custom button shows up when its name is used in `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. The `click` callback runs in the browser, it cannot call server code by itself.
+`Option.BUTTONS` overrides built-in buttons and defines custom ones. A custom button shows up when its name is used in `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. The `click` callback runs in the browser, so it cannot call server code by itself.
 
 ```java
 calendar.setOption(Option.BUTTONS, Map.of(
@@ -199,7 +199,7 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
     NativeToolbarParts.CENTER, NativeToolbarParts.TITLE));
 ```
 
-`Option.BUTTON_DISPLAY` (`NativeToolbarButtonDisplay`) sets icon, text or both for all buttons, `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
+`Option.BUTTON_DISPLAY` (`NativeToolbarButtonDisplay`) sets icon, text or both for all buttons. `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
 
 ## Scheduler features
 The scheduler extension integrates the features of the commercial FullCalendar Scheduler plugin.
@@ -220,7 +220,7 @@ Event handling:
 
 ### Component Resource Columns
 
-In addition to static text columns, the resource columns (the sidebar of timeline views) can display interactive Vaadin components (DatePicker, TextField, ComboBox, etc.) — one component instance per resource. This pattern mirrors Vaadin Grid's `ComponentColumn` and is useful for:
+In addition to static text columns, the resource columns (the sidebar of timeline views) can display interactive Vaadin components (DatePicker, TextField, ComboBox, etc.), one component instance per resource. This pattern mirrors Vaadin Grid's `ComponentColumn` and is useful for:
 
 - Inline editing of resource metadata (deadlines, priority, owner, notes)
 - One-way binding to entry properties (display entry start/end dates, duration)

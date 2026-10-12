@@ -7,12 +7,6 @@ need to adapt those parts, if you use a different entry provider.
 Also we tried to keep things short. So you may see variables like `calendar`, `entry` or `entryProvider`
 without any declaration. In those cases these represent the basic types `FullCalendar`, `Entry` or `EntryProvider`.
 
-> **Note for 7.2.x readers:** several samples below still use the pre-7.2 API
-> (`FullCalendarBuilder.create()`, `event.createCopyBasedOnChanges()`). Both
-> remain functional in 7.2 as `@Deprecated(since = "7.2.0")` with no removal
-> scheduled for 7.x. For the equivalents, see
-> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2).
-
 If you find an outdated sample, please create an issue for that.
 
 ## Creating a basic calendar instance and add an entry
@@ -22,7 +16,7 @@ an eager loading in memory entry provider, with which you simply can add, update
 
 ```java
 // Create a new calendar instance and attach it to our layout
-FullCalendar calendar = FullCalendarBuilder.create().build();
+FullCalendar calendar = new FullCalendar();
 calendar.setSizeFull();
 container.add(calendar);
 
@@ -291,7 +285,7 @@ offsetStart = entry.getStartWithOffset(); // will be 2000-01-01, 05:00
 
 You can fully customize the client side options in Java by passing a json object when creating the FullCalendar.
 Please be aware, that some options are always set, regardless of the values you set. Please check the
-ApiDocs of the `withInitialOptions` method (or respective constructors) for details
+ApiDocs of the constructor `FullCalendar(ObjectNode)` for details.
 
 The following example shows the default initial options as they are set internally by the web component.
 
@@ -309,7 +303,7 @@ initialOptions.put("dayMaxEvents", false); // pass an int value to limit the ent
 initialOptions.put("navLinks", true); 
 initialOptions.put("selectable", true);
 
-calendar = FullCalendarBuilder.create().withInitialOptions(initialOptions).build();
+calendar = new FullCalendar(initialOptions);
 ```
 
 ## Style the calendar
@@ -326,9 +320,9 @@ See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) for 
 
 ### Global / custom styles
 
-The FullCalendar client element is part of the light dom and thus can be styled via plain css. The class names
+The FullCalendar client element is part of the light DOM and thus can be styled via plain CSS. The class names
 you can rely on are listed on [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
-For CSS properties and FullCalendar's own class name options, refer to the FC docs.
+For CSS properties and FullCalendar's own class name options, refer to the FullCalendar docs.
 
 The styles can be defined as you are used to using the Vaadin theme mechanism.
 
@@ -432,8 +426,7 @@ resource related calendar entries and additional views.
 ### Activating the Scheduler
 
 ```java
-FullCalendar calendar = FullCalendarBuilder.create().withScheduler().build();
-// scheduler options
+FullCalendarScheduler calendar = new FullCalendarScheduler();
 calendar.setOption(SchedulerOption.LICENSE_KEY, "YourFullCalendarSchedulerKey");
 ```
 
@@ -523,14 +516,13 @@ calendar.setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, true);
 
 ### Using component resource columns
 
-Component resource columns can display interactive Vaadin components (such as DatePicker, TextField, ComboBox, etc.) — one component per resource. This is useful for inline editing or displaying resource-related metadata. Components are created by a callback and support type-safe runtime access.
+Component resource columns can display interactive Vaadin components (such as DatePicker, TextField, ComboBox, etc.), one component per resource. This is useful for inline editing or displaying resource-related metadata. Components are created by a callback and support type-safe runtime access.
 
 #### Basic component column
 
 ```java
-FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
-    .withScheduler(Scheduler.AGPL_V3_LICENSE_KEY)
-    .build();
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(SchedulerOption.LICENSE_KEY, Scheduler.AGPL_V3_LICENSE_KEY);
 
 // Create a DatePicker column that receives a Resource and returns a component
 ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
@@ -682,16 +674,11 @@ public class FullCalendarWithTooltip extends FullCalendarScheduler {
 }
 ```
 
-As shown in the subclass sample, you may also use the FullCalendarBuilder to create your custom class.
-
 ## Customize entry rendering (render hooks)
 
 FC allows you to hook into the rendering of entries using `setOption` with a `JsCallback` value
 and an `Option` constant (see [FullCalendar render hook docs](https://fullcalendar.io/docs/event-render-hooks)
 for callback arguments). The function string is evaluated in the browser — no server round-trip occurs.
-
-> **Note for `FullCalendarBuilder` users:** `withEntryContent(String)` on the builder is deprecated.
-> Use `setOption(Option.ENTRY_CONTENT, JsCallback.of(...))` after building instead.
 
 **`Option.ENTRY_DID_MOUNT`** — called after an entry element is added to the DOM. Use it for setup, e.g.
 setting element attributes:
@@ -965,13 +952,6 @@ public class MyFullCalendar extends FullCalendar {
 calendar = new MyFullCalendar();
 ```
 
-You can even use the FullCalendarBuilder to create your custom class. Be aware, that your
-custom class needs to provide all constructors, that the extended FullCalendar has.
-
-```java
-calendar = FullCalendarBuilder.create().withCustomType(MyFullCalendar.class).build();
-```   
-
 ## Entry data utilities
 
 ### Handling data changes in events
@@ -984,7 +964,7 @@ You may either do this manually or use the provided utility functions, that are 
 It might come in handy, that you get changes from an event in form of an `Entry` object instead of the different
 changed values of the event itself.
 
-To do so, you can simply call `createCopyBasedOnChanges()`, that the `EntryDataEvent` provides.
+To do so, you can simply call `getChangesAsEntry()`, that the `EntryDataEvent` provides.
 This will create complete copy of the entry but with the changes of the event applied. This copy will not be added to
 the calendar and is simply intended for data checks.
 
@@ -1001,7 +981,7 @@ calendar.addEntryDroppedListener(event -> {
 
 // create a copy to do some business logic checks
 calendar.addEntryDroppedListener(event -> {
-    Entry copy = event.createCopyBasedOnChanges();
+    Entry copy = event.getChangesAsEntry();
 
     if(copy.getStartAsLocalDate().isBefore(someRequiredMinimalDate) /* do some background checks on the changed data */) {
         event.applyChangesOnEntry();
@@ -1627,10 +1607,10 @@ You can control what happens when the user clicks it.
 
 ```java
 // Show a popover with the hidden entries (default behaviour)
-calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.POPUP);
+calendar.setOption(Option.MORE_LINK_CLICK, FullCalendar.MoreLinkClickAction.POPUP);
 
 // Or navigate to the day view
-calendar.setOption(Option.MORE_LINK_CLICK, MoreLinkClickAction.DAY);
+calendar.setOption(Option.MORE_LINK_CLICK, FullCalendar.MoreLinkClickAction.DAY);
 ```
 
 `addMoreLinkClickedListener` receives the click with every value, also with a callback.
