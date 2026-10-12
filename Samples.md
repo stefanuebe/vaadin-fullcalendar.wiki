@@ -1050,7 +1050,7 @@ return tmpEntry.copy();
 
 ## RRule — RFC 5545 recurrence rules
 
-Use `RRule` for recurrence patterns that the built-in `recurringDaysOfWeek` / `recurringStartTime` approach cannot express.
+Use `RRule` for recurrence patterns that the built-in recurrence (`recurringDaysOfWeek`, recurring start and end date and time) cannot express.
 The `@fullcalendar/rrule` plugin is bundled automatically; no extra dependency is needed.
 
 ```java

@@ -257,6 +257,33 @@ scheduler.setOption(Option.LOCALE, Locale.GERMAN);
 
 `InMemoryEntryProvider.onEntryUpdate` is `protected` now, like `onEntryAdd` and `onEntryRemove`. A subclass that overrides it declares it `protected` or `public`. Code that called it from outside the provider calls `updateEntries` instead, which refreshes the entries on the client and then calls the hook.
 
+### Entry recurrence
+
+An entry repeats either through the built-in recurrence (days of week, recurring start and end date, recurring start and end time) or through an `RRule`. The two must not be combined, and 8.0 enforces it. `setRRule` with a non-null rule removes the built-in recurrence. Each built-in recurrence setter called with a non-null value removes the `RRule`, including its excluded dates and rules. Setting `null` removes nothing on the other side. The recurring duration applies to both and is kept.
+
+The methods that combined the recurrence date and time into a `LocalDateTime` are removed, because the date and the time apply independently. "1 to 31 March, each 9:00 to 10:00" is a start date, an end date, a start time and an end time, not two points in time.
+
+| Removed | Replacement |
+|---|---|
+| `Entry.setRecurringStart(LocalDateTime)` | `setRecurringStartDate(LocalDate)` and `setRecurringStartTime(LocalTime)` |
+| `Entry.setRecurringEnd(LocalDateTime)` | `setRecurringEndDate(LocalDate)` and `setRecurringEndTime(LocalTime)` |
+| `Entry.getRecurringStart()` | `getRecurringStartDate()` and `getRecurringStartTime()` |
+| `Entry.getRecurringEnd()` | `getRecurringEndDate()` and `getRecurringEndTime()`. The removed method returned 23:59:59 when no end time was set |
+| `Entry.clearRecurringStart()` | `setRecurringStartDate(null)` and `setRecurringStartTime((LocalTime) null)` |
+| `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
+
+`setRecurringDuration` takes a `java.time.Duration` instead of a `String`, and `getRecurringDuration` returns one. The ISO 8601 strings that the 7.x Javadoc suggested, such as `"P3D"`, never worked. FullCalendar does not parse them and silently uses the default duration instead.
+
+```java
+// 7.x
+entry.setRecurringDuration("P3D"); // ignored by FullCalendar
+
+// 8.0
+entry.setRecurringDuration(Duration.ofDays(3));
+```
+
+The duration is sent in hours, minutes and seconds, for example `"72:00:00"`. FullCalendar adds it in wall-clock time, so an occurrence ends at the same wall-clock time across a daylight saving change.
+
 ### Entry and entry source colors
 
 FullCalendar 7 knows one entry color and a contrast color for the text on it. The separate background, border and text colors are gone:

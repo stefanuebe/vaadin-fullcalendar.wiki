@@ -32,8 +32,8 @@ The `Entry` class supports the following properties:
 | Display mode | `setDisplayMode(DisplayMode)` | `AUTO`, `BLOCK`, `LIST_ITEM`, `BACKGROUND`, `INVERSE_BACKGROUND`, `NONE` |
 | Overlap | `setOverlap(Boolean)` | Whether this entry may overlap others; `null` = inherit global setting |
 | Constraint | `setConstraint(String)` | Group id or `"businessHours"` restricting when this entry may be placed |
-| Recurring (simple) | `setRecurringDaysOfWeek` / `setRecurringStartTime` / `setRecurringEndTime` | Built-in day-of-week recurrence |
-| Recurring duration | `setRecurringDuration(String)` | ISO 8601 duration for multi-day recurring all-day events (e.g. `"P2D"`) |
+| Recurring (simple) | `setRecurringDaysOfWeek` / `setRecurringStartDate` / `setRecurringEndDate` / `setRecurringStartTime` / `setRecurringEndTime` | Built-in day-of-week recurrence. The end date is exclusive |
+| Recurring duration | `setRecurringDuration(Duration)` | Length of each occurrence, for example `Duration.ofHours(48)` for a two-day occurrence. Applies to the built-in recurrence and to an RRule |
 | RRule | `setRRule(RRule)` | RFC 5545 recurrence rule for complex patterns |
 | Exclusion dates | `rrule.excludeDates(LocalDate...)` | Dates excluded from an RRule recurrence — set on the `RRule` builder instance, transferred automatically to the entry |
 | Exclusion rules | `rrule.excludeRules(RRule...)` | Sub-RRules that exclude patterns of dates (EXRULE). Must be structured RRules built via the fluent API; passing `RRule.ofRaw(...)` throws `IllegalArgumentException`. Broken in 7.2.0 / 6.5.0; use 7.2.1 / 6.5.1 or later. |
@@ -66,9 +66,9 @@ custom.setRRule(RRule.ofRaw("FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2"));
 ```
 
 **When to use RRule vs. built-in recurrence:**
-- Use the built-in `recurringDaysOfWeek` / `recurringStartTime` / `recurringEndTime` for simple weekly patterns — less setup, no plugin required.
+- Use the built-in `recurringDaysOfWeek` / `recurringStartDate` / `recurringEndDate` / `recurringStartTime` / `recurringEndTime` for simple weekly patterns. They need less setup and no plugin.
 - Use `RRule` for richer patterns: bi-weekly, monthly-by-weekday, yearly, exclusion dates, limited counts, etc.
-- The two mechanisms are mutually exclusive per entry: setting an `RRule` overrides built-in recurrence fields.
+- The two mechanisms are mutually exclusive per entry. `setRRule` removes the built-in recurrence fields, and setting a built-in recurrence field removes the `RRule`. The recurring duration is kept in both cases.
 
 **DTSTART and the entry's start** (7.2.1+ / 6.5.1+): if the RRule has no explicit `dtstart(...)`, the addon uses the entry's `start` as the recurrence anchor — date-only for all-day entries, local datetime otherwise. An explicit `RRule#dtstart(...)` wins. Without an anchor, rrule-js generates zero occurrences, which is why an explicit `dtstart(...)` was effectively required in the earlier patch versions.
 

@@ -61,6 +61,10 @@ Entry sources that the browser loads itself, such as a JSON feed, Google Calenda
 
 `withAutoBrowserTimezone()` lets a calendar follow the time zone the browser reports, `withAutoUiLocale()` sets the UI locale and follows `UI.setLocale`. Both return the calendar for chaining, for example `new FullCalendar().withAutoBrowserTimezone().withAutoUiLocale()`. They replace the builder methods of 7.x.
 
+## Entry recurrence
+
+The built-in recurrence of an entry and an `RRule` now exclude each other. Setting one removes the other, while the recurring duration is kept for both. `setRecurringDuration` takes a `java.time.Duration`, which FullCalendar actually reads. The ISO 8601 strings that earlier versions suggested were silently ignored. The methods that combined the recurrence date and time into a `LocalDateTime` (`setRecurringStart`, `getRecurringEnd` and the like) are removed. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence).
+
 ## Removed API
 
 Everything deprecated in 7.x is removed, including `FullCalendarBuilder`. The option API (`setOption` with the `Option` constants and their converters) is the central way to configure a calendar.
@@ -92,6 +96,8 @@ In `Entry.isStartEditable()` and `isDurationEditable()`, an explicitly set `star
 `ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. In resource views, entries of a calendar with `Option.EDITABLE` set to `false` can no longer be dragged, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
 
 `InMemoryEntryProvider.updateEntries` refreshes the given entries on the client. Earlier versions did nothing.
+
+A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION`, or to `Entry.setRecurringDuration` is sent with one leading sign, and milliseconds are kept. Earlier versions sent a value like `"00:-30:00"`, which FullCalendar ignored without an error, and dropped the milliseconds.
 
 `setOption(option, null)` now also removes an option from an attached calendar. The new `removeOption(option)` does the same. The calendar then behaves as if the option had never been set. The add-on sets some options itself, for example `Option.EDITABLE`. Such an option gets the add-on's value again. Earlier versions passed `null` to FullCalendar, which turned it into a value, for example the text "null" or `false`. A few options behave differently on an attached calendar, see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
 
