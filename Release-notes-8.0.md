@@ -109,6 +109,8 @@ Attaching a calendar again no longer reloads its entries once per option set on 
 
 Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
 
+`InMemoryEntryProvider` returns a recurring entry for a range as long as its last occurrence lasts into that range. Earlier versions ignored the recurring duration, so an occurrence that lasted beyond the recurring end date was missing in a view that started after that date.
+
 On a `FullCalendarScheduler`, a listener added with `addEntryDroppedListener` receives an `EntryDroppedSchedulerEvent`. One drop reaches each drop listener once, and the auto-revert is decided once per drop. The entry stays when any listener applied the changes. Earlier versions created a separate event for a listener added with `addEntryDroppedSchedulerListener`, and a listener that did not apply the changes could revert a drop that another listener had applied.
 
 `FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for the scheduler event on a plain `FullCalendar`, where it failed at runtime.
