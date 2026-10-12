@@ -2,7 +2,7 @@ This guide covers upgrading from v7.2.x to v7.3.0.
 
 **Platform:** FullCalendar JS 6.1.21 (the scheduler stays on 6.1.9), Vaadin 25.3.0, Java 21, Jackson 3.
 
-**Source compatibility:** 7.3 is a minor release. Existing source compiles against 7.3 unchanged. The API that 7.3 deprecates keeps working throughout 7.x.
+**Source compatibility:** 7.3 is a minor release. Existing source compiles against 7.3 unchanged, except a `switch` that uses a renamed option constant as `case` label. The API that 7.3 deprecates keeps working throughout 7.x.
 
 **Binary compatibility (one caveat):** `ResourceEntry.setResourceEditable(...)` takes a `Boolean` now. Its JVM descriptor changed from `(Z)V` to `(Ljava/lang/Boolean;)V` as part of the fix for [#269](https://github.com/stefanuebe/vaadin-fullcalendar/issues/269). Call sites that pass `true` or `false` still compile. An artifact compiled against 7.2 that calls this method needs a recompile.
 
@@ -15,4 +15,4 @@ This guide covers upgrading from v7.2.x to v7.3.0.
 
 ## Move to the 8.0 API (optional)
 
-7.3 has the parts of the 8.0 API that work with the used FullCalendar library version, and deprecates the 7.x API they replace. Moving to them on 7.x means fewer changes at once when you upgrade to 8.0. The [release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#the-80-api-on-7x-295) list each replaced API with its replacement and what to know when switching.
+7.3 has the parts of the 8.0 API that work with the used FullCalendar library version, and deprecates the 7.x API they replace. Moving to them on 7.x means fewer changes at once when you upgrade to 8.0. The [release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#the-80-api-on-7x) list each replaced API with its replacement and what to know when switching.
