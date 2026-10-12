@@ -4,11 +4,11 @@ The terms this documentation and the Java API use, and what they mean.
 
 ### Add-on
 
-This project, FullCalendar for Flow. A version number on its own, such as 8.0 or 7.x, always means a version of the add-on.
+FullCalendar for Flow, the Vaadin Flow component this wiki documents. A version number on its own, such as 8.0 or 7.x, always means a version of the add-on.
 
 ### FullCalendar library
 
-The FullCalendar JavaScript library the add-on wraps. The pages also call it "the library", or "the client" where it is set apart from the server side. A version of the library always carries the word library, for example "the FullCalendar library 7.1" or "the 7.x library".
+The FullCalendar JavaScript library the add-on wraps. This wiki also calls it "the library", or "the client" where it is set apart from the server side. A version of the library always carries the word library, for example "the FullCalendar library 7.1" or "the 7.x library".
 
 The version numbers of the two overlap. The add-on 7.x wraps the FullCalendar library 6.1, and the add-on 8.0 wraps the FullCalendar library 7.1.
 
@@ -20,11 +20,11 @@ A single item shown on the calendar, such as a meeting, a booking or a holiday. 
 
 ### Entry provider
 
-The server-side source of a calendar's entries. The calendar asks it for the entries of the shown period.
+The server-side source of a calendar's entries, an `EntryProvider`. The calendar asks it for the entries of the shown period.
 
 ### Entry source
 
-A source of entries that the browser loads itself, outside the entry provider, for example a JSON feed, a Google Calendar or an iCalendar URL. Where it is set apart from the entry provider it is called a remote entry source, and its classes are named that way, for example `RemoteEntrySource`. The FullCalendar library calls it an "event source".
+A source of entries that the browser loads on its own, outside the entry provider, for example a JSON feed, a Google Calendar or an iCalendar URL. Where it is set apart from the entry provider it is called a remote entry source, and its classes are named that way, for example `RemoteEntrySource`. The FullCalendar library calls it an "event source".
 
 ### Resource
 
@@ -32,7 +32,7 @@ Something entries can be assigned to in the scheduler views, such as a room, a p
 
 ### Extended prop
 
-A value you attach to an entry or a resource that the FullCalendar library does not know itself. JavaScript callbacks read it as `extendedProps`.
+A value of your own that you attach to an entry or a resource with `setExtendedProp`, such as an id from your backend. The FullCalendar library does not use it. JavaScript callbacks read it as `extendedProps`.
 
 ## Configuration
 
@@ -48,7 +48,7 @@ A complete visual design for the calendar, chosen per calendar. The FullCalendar
 
 ### FullCalendar Vaadin theme
 
-The add-on's own FullCalendar theme and the default. It takes its look from the Vaadin application theme.
+The add-on's own FullCalendar theme and the default, `FullCalendarTheme.VAADIN`. It takes its look from the Vaadin application theme.
 
 ### Vaadin application theme
 
@@ -56,8 +56,8 @@ The Vaadin theme of the surrounding application, Lumo or Aura. It is not part of
 
 ### Palette
 
-A color set of a FullCalendar theme. One theme can offer several palettes.
+A color set of a FullCalendar theme. One theme can offer several palettes. See [Colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
 
 ### Color scheme
 
-Light or dark rendering of a calendar's palette.
+Light or dark rendering of a calendar's palette. See [Color scheme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#color-scheme).
