@@ -9,15 +9,13 @@ This page gives you an overview of the major changes that came with the release 
 - `DateRange` for the valid range
 - `withAutoBrowserTimezone()` and `withAutoUiLocale()` on the calendar
 - `getOptionOrDefault`, which returns the value of an option or a default
-- renamed option constants that follow the FullCalendar option they set
+- renamed option constants, most of them named after the FullCalendar option they set
 
 7.3 deprecates the API these features replace, and API that has no effect.
 
 7.3 also fixes bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler.
 
-7.3 is source-compatible with 7.2, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles.
-
-Code compiled against an earlier 7.x has to be compiled again, because `setResourceEditable` changed its signature.
+7.3 is source-compatible with 7.2, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles. Already compiled code has one exception as well. A jar compiled against an earlier 7.x that calls `ResourceEntry.setResourceEditable` has to be compiled again, because the method takes a `Boolean` now.
 
 Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
@@ -57,22 +55,13 @@ After you change the extended props of an entry that is already shown, call `ref
 
 Extended props replace the custom properties of an entry, which are deprecated now. Extended props are the field FullCalendar itself has for your own data, while custom properties are a mechanism of the add-on only. The deprecated methods keep working.
 
-The two keep separate keys. `getExtendedProp("x")` does not find a value set with `setCustomProperty("x", …)`. On the client, a custom property is read as `event.getCustomProperty('x')`, an extended prop as `event.extendedProps.x`.
-
-When you move a value from one to the other, change the Java call and the JavaScript that reads it together:
-
-```java
-// was: entry.setCustomProperty("department", "Engineering"), read as event.getCustomProperty('department')
-entry.setExtendedProp("department", "Engineering");   // read as event.extendedProps.department
-```
+The two keep separate keys. `getExtendedProp("x")` does not find a value set with `setCustomProperty("x", …)`. On the client, you read a custom property as `event.getCustomProperty('x')` and an extended prop as `event.extendedProps.x`.
 
 The custom properties are stored as the extended prop `customProperties`. So `getExtendedProps()` contains them under that key. `setExtendedProps(map)` replaces them, and so does an extended prop set under the key `customProperties`.
 
-For the same reason, `Entry.toJson()` puts them at `extendedProps.customProperties`, not at a top-level `customProperties` key. The browser receives the same data as before, so `event.getCustomProperty('x')` keeps working. Only code that reads `toJson()` itself has to look in the new place.
+`setDescription` and `getDescription` are deprecated as well, in favor of the extended prop `description`.
 
-The deprecated custom property methods send an object as its `toString()`. Extended props serialize it with Jackson.
-
-`setDescription` and `getDescription` are deprecated as well. Use the extended prop `description` instead. A description set with `setDescription` stays a custom property, so `getExtendedProp("description")` does not find it.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#custom-properties-to-extended-props) shows how to move from custom properties to extended props.
 
 ## Extended props of resources
 
@@ -85,11 +74,11 @@ resource.removeExtendedProp("floor");
 
 `hasExtendedProp` and `setExtendedProps` are new as well. When the resource has been added to a scheduler, each of these methods sends the change to the client immediately.
 
-`addExtendedProps` and the two `removeExtendedProps` methods are deprecated.
-
 Unlike `addExtendedProps`, the new methods send an object as JSON instead of its `toString()`.
 
 `getExtendedProps()` of a resource returns a modifiable map. A change to that map reaches the client only with `Scheduler.updateResource`, so change the extended props with the methods above instead.
+
+`addExtendedProps` and the two `removeExtendedProps` methods are deprecated.
 
 ## Remote entry sources
 
@@ -120,7 +109,7 @@ calendar.addRemoteEntryDroppedListener(event -> {
 
 When a source fails to load, the calendar fires a `RemoteEntrySourceFailureEvent`, received with `addRemoteEntrySourceFailureListener`.
 
-Sources of the old and the new types work side by side. Both are kept in the same list. The old and the new listener methods receive the events of all sources. `getClientSideEventSources()` returns only the sources of the old types.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#client-side-event-sources-to-remote-entry-sources) shows how to move from the client-side event sources to remote entry sources.
 
 ## Built-in toolbar
 
@@ -136,7 +125,7 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
 
 Items separated by a comma are shown as one group. Items separated by a space are shown with a gap between them. A view button is the name of the view, as `CalendarView.getClientSideValue()` returns it.
 
-The `Header` and `Footer` classes and their helper classes are deprecated. The table under [Replaced API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#replaced-api) lists them.
+The `Header` and `Footer` classes and their helper classes are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#header-and-footer-to-the-toolbar-option) shows how to replace them.
 
 ## Valid range
 
@@ -149,7 +138,7 @@ calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 3, 1), n
 
 Either bound can be `null` for an open range. The end is exclusive, and the start must be before the end.
 
-`setValidRange` and the other valid range methods are deprecated. The table under [Replaced API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#replaced-api) lists them.
+`setValidRange` and the other valid range methods are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#valid-range) shows how to replace them.
 
 ## Browser time zone and UI locale
 
@@ -175,7 +164,7 @@ Timezone timezone = calendar.getOptionOrDefault(Option.TIMEZONE, Timezone.UTC);
 
 ## Renamed option constants
 
-Several option constants have new names. Most follow the FullCalendar option they set, with entry in place of event. For example, `Option.DAY_MAX_ENTRIES` sets the FullCalendar option `dayMaxEvents`. Its old name was `MAX_ENTRIES_PER_DAY`. The constants for remote entry sources start with `ENTRY_SOURCE_` now. The table under [Replaced API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#replaced-api) lists all renamed constants.
+Several option constants have new names. Most follow the FullCalendar option they set, with entry in place of event. For example, `Option.DAY_MAX_ENTRIES` sets the FullCalendar option `dayMaxEvents`. Its old name was `MAX_ENTRIES_PER_DAY`. The constants for remote entry sources start with `ENTRY_SOURCE_` now. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists all renamed constants.
 
 The old names keep working. They are aliases of the new ones, so both set the same option:
 
@@ -184,50 +173,19 @@ calendar.setOption(Option.MAX_ENTRIES_PER_DAY, 3);   // old name
 calendar.setOption(Option.DAY_MAX_ENTRIES, 3);       // new name, same option
 ```
 
-Because the old names are aliases and not constants of the enum, a `switch` that uses an old name as a `case` label no longer compiles. Use the new name there:
-
-```java
-switch (option) {
-    case DAY_MAX_ENTRIES -> …   // was MAX_ENTRIES_PER_DAY
-}
-```
-
-`Option.valueOf` does not know the old names, and `name()` returns the new name.
+Because the old names are aliases and not constants of the enum, a `switch`, `valueOf` and `name()` behave differently than before. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#old-option-names-in-name-and-valueof) shows what to change.
 
 ## Deprecated API
 
-7.3 deprecates the API that the new features replace, and API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The deprecated API keeps working as before and is removed in a future major version.
-
-### Replaced API
-
-`FullCalendarBuilder` and its methods were deprecated before 7.3, as were `setHeaderToolbar` and `setFooterToolbar`. Their Javadoc names the replacement.
-
-| Deprecated API | Replacement |
-|---|---|
-| `Entry.setCustomProperty`, `getCustomProperty`, `removeCustomProperty`, `setCustomProperties`, `getCustomProperties`, `getCustomPropertiesOrEmpty`, `getOrCreateCustomProperties` | `Entry.setExtendedProp`, `getExtendedProp`, `removeExtendedProp`, `hasExtendedProp`, `setExtendedProps`, `getExtendedProps` |
-| `Entry.getDescription`, `setDescription`, `Entry.EntryCustomProperties` | `getExtendedProp("description")`, `setExtendedProp("description", …)` |
-| `Resource.addExtendedProps`, `removeExtendedProps(key)`, `removeExtendedProps(key, value)` | `Resource.setExtendedProp`, `removeExtendedProp`, `setExtendedProps`, `hasExtendedProp` |
-| `FullCalendarBuilder.withAutoBrowserTimezone()`, `withAutoBrowserLocale()` | `calendar.withAutoBrowserTimezone()`, `calendar.withAutoUiLocale()` on a calendar constructed directly (the other builder methods name their replacement in their Javadoc) |
-| `ClientSideEventSource`, `JsonFeedEventSource`, `GoogleCalendarEventSource`, `ICalendarEventSource` | `RemoteEntrySource`, `JsonFeedEntrySource`, `GoogleCalendarEntrySource`, `ICalendarEntrySource` |
-| `addClientSideEventSource`, `removeClientSideEventSource`, `setClientSideEventSources`, `getClientSideEventSources`, `getClientSideEventSourceById`, `refetchClientSideEventSource` | `addRemoteEntrySource`, `removeRemoteEntrySource`, `setRemoteEntrySources`, `getRemoteEntrySources`, `getRemoteEntrySourceById`, `refetchRemoteEntrySource` |
-| `EventSourceFailureEvent`, `ExternalEntryEvent`, `ExternalEntryDroppedEvent`, `ExternalEntryResizedEvent` and their listener methods | `RemoteEntrySourceFailureEvent`, `RemoteEntryEvent`, `RemoteEntryDroppedEvent`, `RemoteEntryResizedEvent`, `addRemoteEntrySourceFailureListener`, `addRemoteEntryDroppedListener`, `addRemoteEntryResizedListener` |
-| `Header`, `Footer`, `AbstractHeaderFooter`, `HeaderFooterPart`, `HeaderFooterItem`, `HeaderFooterPartPosition`, `ToolbarConverter`, `setHeaderToolbar`, `setFooterToolbar` | `setOption(Option.HEADER_TOOLBAR, …)` and `setOption(Option.FOOTER_TOOLBAR, …)` with a `Map` and the constants of `NativeToolbarParts` |
-| `setValidRange`, `setValidRangeStart`, `setValidRangeEnd`, `clearValidRange` | `setOption(Option.VALID_RANGE, new DateRange(start, end))`, with `null` for an open bound |
-| `Option.MAX_ENTRIES_PER_DAY`, `DAY_MAX_EVENT_ROWS`, `DISPLAY_EVENT_END`, `FORCE_EVENT_DURATION`, `PROGRESSIVE_EVENT_RENDERING` | `Option.DAY_MAX_ENTRIES`, `DAY_MAX_ENTRY_ROWS`, `DISPLAY_ENTRY_END`, `FORCE_ENTRY_DURATION`, `PROGRESSIVE_ENTRY_RENDERING` |
-| `Option.EXTERNAL_EVENT_SOURCE_START_PARAM`, `_END_PARAM`, `_TIME_ZONE_PARAM`, `_GOOGLE_CALENDAR_API_KEY`, `Option.NATIVE_TOOLBAR_VIEW_HINT` | `Option.ENTRY_SOURCE_START_PARAM`, `_END_PARAM`, `_TIME_ZONE_PARAM`, `_GOOGLE_CALENDAR_API_KEY`, `Option.VIEW_HINT` |
-| `SchedulerOption.ENTRY_RESOURCES_EDITABLE` | `SchedulerOption.ENTRY_RESOURCE_EDITABLE` |
+7.3 deprecates the API that the new features replace, and API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The deprecated API keeps working as before and is removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
 
 ### Scheduler grouping
 
-`Scheduler.setGroupEntriesBy` and its enum `GroupEntriesBy` set options the FullCalendar library 6.1 does not support. The same goes for `SchedulerOption.GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE`. They have no effect, so remove them from your code.
-
-To show the dates above the resources in a vertical resource view, use `SchedulerOption.DATES_ABOVE_RESOURCES`.
+`Scheduler.setGroupEntriesBy` and its enum `GroupEntriesBy` set options the FullCalendar library 6.1 does not support. The same goes for `SchedulerOption.GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE`. So they have no effect, and 7.3 deprecates them. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#scheduler-grouping) shows what to use instead.
 
 ### Years and months of a `Delta`
 
-The deltas the FullCalendar library sends always have zero years and months. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated.
-
-Build a `Delta` with `Delta.builder()` and leave out `years(…)` and `months(…)`. To shift a date by years or months, use `java.time`, for example `date.plusMonths(1)` or a `Period`.
+The deltas the FullCalendar library sends always have zero years and months. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) shows what to use instead.
 
 A related fix is described under [Deltas across a month end](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#deltas-across-a-month-end).
 
@@ -241,7 +199,7 @@ A related fix is described under [Deltas across a month end](https://github.com/
 
 A copy of an entry keeps its `RRule` ([#307](https://github.com/stefanuebe/vaadin-fullcalendar/issues/307)). Before, a copy made with `copy`, `copyAsType` or `copyFrom` lost the recurrence rule, including its excluded dates and rules. The same happened to the entry that `getChangesAsEntry()` of a drop or resize event returns.
 
-The entry of a `DropEvent` or `EntryReceiveEvent` still has no `RRule`. To get it, take the `Draggable` from `getDraggable()` and read the `RRule` from the entry that its `getEntryData()` returns. Both methods return an `Optional`.
+The entry of a `DropEvent` or `EntryReceiveEvent` still has no `RRule`. To get it, take the `Draggable` from `getDraggable()`. Its `getEntryData()` returns the entry the draggable was created with, including its `RRule`. Both methods return an `Optional`.
 
 ### All-day entries without end
 
@@ -272,7 +230,7 @@ A string that names no zone, like `"local"`, still reaches the client. `getTimez
 
 ## Fixes for remote entry sources
 
-The following fixes apply to the remote entry sources and to the deprecated `ClientSideEventSource` types. The fixes to the server-side event classes apply to the old and the new classes.
+The following fixes apply to the remote entry sources and to the deprecated `ClientSideEventSource` types. A fix to a server-side event applies to the old and the new event class alike.
 
 - **Dropped and resized entries keep the id from the source** ([#284](https://github.com/stefanuebe/vaadin-fullcalendar/issues/284)). The entry of a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent` had a generated id. The same was true for the deprecated `ExternalEntryDroppedEvent` and `ExternalEntryResizedEvent`. `getEntry().getId()` now returns the id the entry has in its source.
 - **The `withFailure` callback runs** ([#275](https://github.com/stefanuebe/vaadin-fullcalendar/issues/275)). Before, the add-on replaced it with its own handler, which only informed the server. The callback now runs first, and then the server receives the failure event. The server-side event is `RemoteEntrySourceFailureEvent`, or the deprecated `EventSourceFailureEvent`.
@@ -292,9 +250,9 @@ The FullCalendar library cannot delete an extended prop of a shown resource. So 
 
 The flag is now sent only when it is set. An entry that does not set it follows `ENTRY_RESOURCE_EDITABLE` (named `ENTRY_RESOURCES_EDITABLE` before 7.3), which defaults to `Option.EDITABLE` in the FullCalendar library. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before.
 
-Calendars that set `Option.EDITABLE` or `ENTRY_RESOURCE_EDITABLE` to `false` now keep their entries in place in resource views. Call `setResourceEditable(true)` on the entries that should still move between resources.
+Calendars that set `Option.EDITABLE` or `ENTRY_RESOURCE_EDITABLE` to `false` now keep their entries in place in resource views. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#moving-entries-between-resources) shows how to let single entries move.
 
-`setResourceEditable` now takes a `Boolean` instead of a `boolean`, so code compiled against an earlier 7.x has to be compiled again.
+`setResourceEditable` now takes a `Boolean` instead of a `boolean`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#compiling-against-73) says which code has to be compiled again.
 
 ### Updating a resource
 

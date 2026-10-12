@@ -15,7 +15,7 @@ as smoothly as possible.
 
 ## Upgrading within 7.x
 
-- [7.2 → 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) — renamed option constants in a `switch` and in `valueOf`, `setResourceEditable` recompile (#269), changed exception for a time zone that names no zone, callbacks of remote entry sources that now run, `ResourceEntry` editability in resource views, optional move to the 8.0 API (#295)
+- [7.2 → 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) — renamed option constants in a `switch` and in `valueOf`, `setResourceEditable` recompile (#269), changed exception for a time zone that names no zone, callbacks of remote entry sources that now run, `ResourceEntry` editability in resource views, replacements for the deprecated API (#295)
 - [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) — client-side entry IDs (#202), auto-revert (#225), `FullCalendarBuilder` deprecation (#232), `Entry.setEditable` binary-compat caveat (#212), `Delta.getYears/getMonths` deprecation (#191), `createCopyBasedOnChanges` → `getChangesAsEntry` rename
 
 
