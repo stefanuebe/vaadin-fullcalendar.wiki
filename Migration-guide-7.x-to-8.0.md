@@ -13,11 +13,11 @@ The 7.x line stays available and keeps receiving fixes. Upgrade when the new Ful
    - the remote entry sources and their event classes
    - the toolbar as a `Map` with `NativeToolbarParts`
    - `DateRange` for `Option.VALID_RANGE`
-   - the renamed option constants that keep their option key, such as `Option.DAY_MAX_ENTRIES`
+   - the renamed option constants that keep their option key, such as `Option.DAY_MAX_ENTRIES`. 8.0 keeps the old names as deprecated aliases. See step 5.
 2. **Raise the addon dependency to 8.0 and fix the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages).
 3. **Fix the remaining compile errors** with the tables in [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames), [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#remote-entry-sources), [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) and [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
 4. **Check what compiles but behaves differently.**
-   - All calendars: [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client), [Timezone and more link options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#timezone-and-more-link-options), the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props), [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence), [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped) and [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css)
+   - All calendars: [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client), [Time zone and more link options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-and-more-link-options), the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props), [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence), [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped) and [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css)
    - Scheduler only: [Dragging between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources), the [license key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-and-license) and [Printing](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#printing)
 
    Also read the [behavior changes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#behavior-changes) in the release notes. They list further changes that need no code change but may affect your application, for example `setOption(option, null)` and re-attaching a calendar.
@@ -171,7 +171,7 @@ calendar.setOption("myOption", new RoomLabel("Room 4").toString());
 
 A `JsCallback` nested in a `Map` or `Collection` option value, such as a button's `click` in `Option.BUTTONS`, is sent as a callback now. Earlier versions sent it as text.
 
-## Timezone and more link options
+## Time zone and more link options
 
 `MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. A value of the option set before the calendar is attached takes effect as well.
 
@@ -319,7 +319,7 @@ The removed getters defaulted to `true` for `getFixedWeekCount`, `getEntryStartE
 
 An entry repeats either through the built-in recurrence (days of week, recurring start and end date, recurring start and end time) or through an `RRule`. The two must not be combined, and 8.0 enforces it. `setRRule` with a non-null rule removes the built-in recurrence. Each built-in recurrence setter called with a non-null value removes the `RRule`, including its excluded dates and rules. Setting `null` removes nothing on the other side. The recurring duration applies to both and is kept.
 
-The methods that combined the recurrence date and time into a `LocalDateTime` are removed, because the date and the time apply independently. "1 to 31 March, each 9:00 to 10:00" is a start date, an end date, a start time and an end time, not two points in time.
+The methods that combined the recurrence date and time into a `LocalDateTime` are removed, because the date and the time apply independently. "Every day in March, each 9:00 to 10:00" is a start date (1 March), an end date (1 April, because the end date is exclusive), a start time and an end time, not two points in time.
 
 | Removed | Replacement |
 |---|---|
@@ -369,7 +369,7 @@ The class `fc-event` marks foreground entries. Background entries carry `fc-bg-e
 
 **Change the Java calls and the JavaScript that reads the values together.** On 7.x the two APIs are separate. `getExtendedProp` does not find a value set with `setCustomProperty`, and the client reads a custom property with `getCustomProperty`. Search your Java code for `CustomProperty` and your JavaScript callbacks for `getCustomProperty`.
 
-Custom properties are now sent to the client as FullCalendar's own `extendedProps`. A JavaScript callback reads them as `info.event.extendedProps.<key>`, in every entry render hook and plugin, including the split class hooks of FullCalendar 7. The addon no longer injects `getCustomProperty` into the event objects.
+Custom properties are now sent to the client as FullCalendar's own `extendedProps`. A JavaScript callback reads them as `info.event.extendedProps.<key>`, in every entry render hook and plugin, including the split class hooks of FullCalendar 7. The addon no longer injects `getCustomProperty` into FullCalendar's event objects.
 
 The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed. 7.3 already has the extended prop methods and deprecates the custom property methods. The description getter and setter go too, because the description was not a FullCalendar property but a custom property under a fixed key. New is `hasExtendedProp(String)` on `Entry` and `Resource`, which tells a key set to `null` apart from an absent key.
 
@@ -449,13 +449,15 @@ entry.setResourceEditable(true); // this entry can still be dragged to another r
 
 #### Scheduler listener types
 
+A listener added with `addEntryDroppedSchedulerListener` keeps working. `addEntryDroppedListener` now delivers the same event type on the scheduler.
+
 `EntryDroppedSchedulerEvent` extends `EntryDroppedEvent` now and is still an `EntryTimeChangedEvent`. On the scheduler, `addEntryDroppedListener` registers the listener for `EntryDroppedSchedulerEvent`, so the listener receives the scheduler event and can cast to it.
 
 `addTimeslotClickedListener` and `addTimeslotsSelectedListener` take `ComponentEventListener<TimeslotClickedEvent>` and `ComponentEventListener<TimeslotsSelectedEvent>` instead of `ComponentEventListener<? extends …>`. Lambdas and method references compile as before. A listener variable typed for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` no longer compiles there. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`.
 
 #### Scheduler options
 
-The `SchedulerOption` constants follow the FullCalendar 7 option names. A renamed constant keeps its old name as a deprecated alias that sends the same option key. It will be removed in a later major version.
+The `SchedulerOption` constants follow the FullCalendar 7 option names. A renamed constant keeps its old name as a deprecated alias that sends the same option key. It will be removed in a later major version. Replacing the aliases in the first table is optional (step 5). The constants in the second table are removed.
 
 | Deprecated | Replacement |
 |---|---|
@@ -485,6 +487,8 @@ Every `*_CLASS` hook takes a class name string or a callback returning one. Full
 `setOption(SchedulerOption.RESOURCE_COLUMNS, List<ResourceColumn>)` is forwarded to `setResourceColumns`, so component columns get bound. Raw JSON is sent as it is.
 
 #### Resource columns
+
+The column classes and methods below are deprecated and keep working. Replacing them is optional (step 5).
 
 | Deprecated | Replacement |
 |---|---|
@@ -522,7 +526,7 @@ FullCalendar 7 renders no semantic `fc-*` class names and ships its styling as t
 
 | 7.x | 8.0 |
 |---|---|
-| `addThemeVariants(FullCalendarVariant.VAADIN)` | nothing, the FullCalendar Vaadin theme is the default |
+| `addThemeVariants(FullCalendarVariant.VAADIN)` | nothing. The FullCalendar Vaadin theme is the default |
 | `removeThemeVariants(FullCalendarVariant.VAADIN)` | `setTheme(FullCalendarTheme.CLASSIC)` for the FullCalendar look, or another theme |
 | `hasThemeVariant(FullCalendarVariant.VAADIN)` | `FullCalendarTheme.VAADIN.equals(getTheme())` |
 | `addThemeName("my-look")` and CSS on `[theme~="my-look"]` | `addClassName("my-look")` and CSS on `.my-look` |

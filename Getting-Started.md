@@ -58,7 +58,7 @@ add(calendar);
 
 // Create and add an entry
 Entry entry = new Entry();
-entry.setTitle("My Event");
+entry.setTitle("My Entry");
 entry.setStart(LocalDate.now().atTime(10, 0));
 entry.setEnd(LocalDate.now().atTime(12, 0));
 

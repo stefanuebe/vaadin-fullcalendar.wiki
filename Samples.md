@@ -39,7 +39,7 @@ calendar.getEntryProvider().asInMemory().addEntry(entry); // use addEntries(e1, 
 This sample shows some basic CRUD functions using the in memory entry provider.
 When you use a callback entry provider, the add/remove methods are not available. Instead
 you need to update your data structure and call the refresh methods. See details
-in the [EntryProvider](#Entry-providers) section.
+in the [EntryProvider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#entry-providers) section.
 
 ```java
 // ... create a form and binder to provide editable components to the user

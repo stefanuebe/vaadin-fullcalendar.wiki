@@ -1,4 +1,4 @@
-The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the FullCalendar Vaadin theme, which is the default, and FullCalendar's five stock themes, the themes that come with FullCalendar itself. You can register your own. Stock themes take their colors from a palette. See [Colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
+The look of a calendar comes from its FullCalendar theme. Every calendar has one, chosen per calendar. The addon ships the FullCalendar Vaadin theme, which is the default, and the five stock themes that come with FullCalendar itself (classic, monarch, breezy, forma and pulse). You can register your own. Stock themes take their colors from a palette. See [Colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
 
 A FullCalendar theme is FullCalendar's own theme mechanism and styles the calendar only: its grid, its entries and its toolbar. It is separate from the Vaadin application theme (Lumo or Aura), which styles the page and the Vaadin components. The calendar has no theme variants.
 
@@ -126,7 +126,7 @@ Palettes act page-wide, not per calendar. The variables sit on `:root`, and Full
 
 Overriding a variable on one calendar element (`#my-calendar { --fc-monarch-primary: … }`) reaches the calendar, but not its popover or dragged entries.
 
-For the palette files and the variables of each theme see [Color palettes](https://fullcalendar.io/docs/color-palettes) in the FullCalendar docs.
+For the palette files and the variables of each theme, see [Color palettes](https://fullcalendar.io/docs/color-palettes) in the FullCalendar docs.
 
 ## Custom themes
 
