@@ -73,7 +73,7 @@ See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#o
 
 ### Printing
 
-The scheduler now comes with better built-in support for printing. It uses the built-in plugin of the FullCalendar Scheduler for [printer-friendly rendering](https://fullcalendar.io/docs/print) (`adaptive`). It is active by default and can be customized with these options:
+The scheduler now comes with better built-in support for printing ([adaptive](https://fullcalendar.io/docs/print)). It is active by default and can be customized with these options:
 
 ```java
 calendar.setOption(SchedulerOption.ENTRY_PRINT_LAYOUT, EntryPrintLayout.STACK);
