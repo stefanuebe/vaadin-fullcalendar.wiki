@@ -1,27 +1,33 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 8.0](https://vaadin.com/directory/component/full-calendar-flow).
 
-**Platform:** FullCalendar JS 7.1, Vaadin 25.x, Java 21, Jackson 3. 8.0 is a major release with breaking changes. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) lists every step. The 7.x line stays available and keeps receiving fixes.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) lists every step. The 7.x line stays available and keeps receiving fixes.
+
+## FullCalendar library, v7.1
+
+The addon <!-- CR: add-on --> version 8.0 ships with the [FullCalendar library v7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release). 
+For additional info beside our release notes and migration guide, see the [FullCalendar v7 upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6) for what changed in the library itself.
+
+### Glossar
+
+Plese note, that we list two different types of versions in here. **FullCalendar** or **FullCalendar for Flow 7.x** means the previous version of this addon, 8.0 the new one. **FullCalendar library 7(.1)** means the wrapped javascript library, this add-on wraps.
 
 ## Breaking changes at a glance
 
 - `Option` and `SchedulerOption` are top-level enums, so their imports change. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types).
 - JavaScript callbacks read custom properties as `info.event.extendedProps.<key>`. `info.event.getCustomProperty(...)` no longer exists. See [Custom properties become extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props).
-- Callbacks are passed to FullCalendar unwrapped. A render hook that used `this` for the calendar uses `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
-- Everything deprecated in 7.x is removed, including `FullCalendarBuilder`, the custom property API and the theme variants. See [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) and [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+- Callbacks are passed to the client unwrapped. A render hook that used `this` for the calendar uses `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
+- Everything deprecated in FullCalendar for Flow 7.x is removed, including `FullCalendarBuilder`, the custom property API and the theme variants. See [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) and [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
 - More API changes beyond the 7.x deprecations:
   - The recurrence methods that combine date and time are removed. See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence).
   - `Delta` has no years and months. See [Entries and event classes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entries-and-event-classes).
   - `addTimeslotClickedListener` and `addTimeslotsSelectedListener` take listeners for exactly their event type. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-listener-types).
   - `ResourceEntry.setResourceEditable` takes a `Boolean`, so code compiled against 7.2 or older needs a recompile. See [Dragging between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources).
-- Options that FullCalendar 7 removed or split have no constant of their own anymore, and class name options take a string instead of an array. See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames).
+- Options that the FullCalendar library, v7 removed or split have no constant of their own anymore, and class name options take a string instead of an array. See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames).
 - FullCalendar 7 renders different HTML and ships its styling as themes. CSS written for the calendar may have to move to the stable class names. See [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css).
 - FullCalendar 7 treats the GPL scheduler license key as invalid. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-and-license).
 - In resource views, entries of a calendar with editing turned off can no longer be dragged between resources. See [Dragging between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources).
 
-## FullCalendar 7.1
-
-The addon wraps FullCalendar JS 7.1 and FullCalendar Scheduler 7.1. FullCalendar 7 resizes itself, renders through Preact and ships its styling as themes. See the [FullCalendar v7 upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6) for what changed in the library itself.
 
 ## Option enums are top-level types
 

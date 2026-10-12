@@ -13,11 +13,12 @@
 
 ## 8.0.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
-- updated to FullCalendar 7.1 and FullCalendar Scheduler 7.1
-- added FullCalendar themes via `setTheme(String)`, with the FullCalendar Vaadin theme as default following light and dark color scheme
+- updated to [FullCalendar 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release)
 - renamed option constants to the FullCalendar 7 names, with deprecated aliases for one-to-one renames
-- removed all API deprecated in 7.x, including `FullCalendarBuilder`, `HasTheme` and `FullCalendarVariant`
+- removed all API deprecated in 7.x
+- added FullCalendar themes via `setTheme(String)`
 - added `Scheduler.AGPL_V3_LICENSE_KEY` and deprecated `GPL_V3_LICENSE_KEY`
+- bugfixes
 - see [Migration Guide 7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) for upgrade instructions
 
 ## 7.2.x
