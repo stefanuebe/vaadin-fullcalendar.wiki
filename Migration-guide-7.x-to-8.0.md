@@ -4,7 +4,9 @@ This guide covers upgrading from any 7.x release to 8.0.
 
 **No forced upgrade:** the 7.x line stays available and keeps receiving fixes. Upgrade when the new FullCalendar version or the new themes are worth the migration to you.
 
-**Before you start:** remove every use of API that is deprecated in your current 7.x version. 8.0 removes all of it, and the deprecation notes in 7.x name the replacement. Compiling against 7.2 with deprecation warnings enabled gives you the complete list.
+**Before you start:** remove every use of API that is deprecated in your current 7.x version. 8.0 removes all of it, and the deprecation notes in 7.x name the replacement. Compiling against 7.3 with deprecation warnings enabled gives you the complete list.
+
+**Move to the 8.0 API on 7.x first:** 7.3 already has the parts of the 8.0 API that do not need FullCalendar 7, and deprecates the 7.x API they replace. These are the extended props of `Entry` and `Resource`, `withAutoBrowserTimezone()` and `withAutoUiLocale()` instead of `FullCalendarBuilder`, `getOptionOrDefault`, the remote entry sources and their events, the toolbar as a `Map` with `NativeToolbarParts`, `DateRange` for `Option.VALID_RANGE`, and the renamed option constants that keep their option key, such as `Option.DAY_MAX_ENTRIES`. Code moved to them on 7.x needs no change for these parts when you upgrade. The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3) list them.
 
 ## Platform and client packages
 
@@ -133,7 +135,7 @@ calendar.setOption(Option.INITIAL_DATE, LocalDate.of(2025, 3, 1));
 
 ## Remote entry sources
 
-Entry sources that the browser loads itself (a JSON feed, Google Calendar, an iCalendar URL) are renamed to remote entry sources, and their events with them. The old names said "client side", "external" or "event" and did not say that the entries come from outside the server. FullCalendar itself calls these sources event sources. The old names are removed without deprecated aliases, so rename them in your code:
+Entry sources that the browser loads itself (a JSON feed, Google Calendar, an iCalendar URL) are renamed to remote entry sources, and their events with them. The old names said "client side", "external" or "event" and did not say that the entries come from outside the server. FullCalendar itself calls these sources event sources. 8.0 removes the old names. 7.3 already has the new names and deprecates the old ones, so you can rename them on 7.x:
 
 | 7.x | 8.0 |
 |---|---|
@@ -282,7 +284,7 @@ The class `fc-event` marks foreground entries, background entries carry `fc-bg-e
 
 Custom properties are now sent to the client as FullCalendar's own `extendedProps`. A JavaScript callback reads them as `info.event.extendedProps.<key>`, in every entry render hook and plugin, including the split class hooks of FullCalendar 7. The add-on no longer injects `getCustomProperty` into the event objects.
 
-The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed without deprecated aliases. The description getter and setter go too, because the description was not a FullCalendar property but a custom property under a fixed key. New is `hasExtendedProp(String)` on `Entry` and `Resource`, which tells a key set to `null` apart from an absent key.
+The server API is named after `extendedProps` as well. The `*CustomProperty*` methods are removed. 7.3 already has the extended prop methods and deprecates the custom property methods. On 7.x the two are separate: `getExtendedProp` does not find a value set with `setCustomProperty`, and the client reads a custom property with `getCustomProperty`. Switch the Java calls and the JavaScript that reads the values together. The description getter and setter go too, because the description was not a FullCalendar property but a custom property under a fixed key. New is `hasExtendedProp(String)` on `Entry` and `Resource`, which tells a key set to `null` apart from an absent key.
 
 | Removed | Replacement |
 |---|---|
@@ -298,7 +300,7 @@ The server API is named after `extendedProps` as well. The `*CustomProperty*` me
 | `Resource.removeExtendedProps(String)` | `removeExtendedProp(String)` |
 | `Resource.removeExtendedProps(String, Object)` | none, see `Entry.removeCustomProperty(String, Object)` |
 | `Resource.getExtendedProps()`, returning a modifiable `HashMap` | `getExtendedProps()`, returning a read-only `Map`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or the new `setExtendedProps(Map)` |
-| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. Before 7.2.5 the helper also returned the default for `0`, `false` and `""`. Use `\|\|` if your code relied on that |
+| JS: `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps.key ?? defaultValue`. Before 7.3 the helper also returned the default for `0`, `false` and `""`. Use `\|\|` if your code relied on that |
 | JS: `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key]` |
 | JS: `FullCalendar.setCustomProperty(event, key, value)` | FullCalendar's `event.setExtendedProp(key, value)`, which also re-renders the entry |
 
@@ -339,7 +341,7 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 | `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
 
-`ResourceEntry` sends `resourceEditable` only when it is set. Up to 7.2.4 every entry sent `true`. In resource views FullCalendar makes an entry draggable as soon as it may change its resource, so every entry there could be dragged, even with `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCE_EDITABLE` set to `false`. An entry that does not set the flag now follows `ENTRY_RESOURCE_EDITABLE`, which FullCalendar inherits from `Option.EDITABLE`. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before. Calendars that turn these options off now keep their entries in place in resource views. Call `setResourceEditable(true)` on entries that should still move between resources. `setResourceEditable` takes a `Boolean` now, so code compiled against an earlier 7.x needs a recompile.
+`ResourceEntry` sends `resourceEditable` only when it is set. Up to 7.2 every entry sent `true`. In resource views FullCalendar makes an entry draggable as soon as it may change its resource, so every entry there could be dragged, even with `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCE_EDITABLE` set to `false`. An entry that does not set the flag now follows `ENTRY_RESOURCE_EDITABLE`, which FullCalendar inherits from `Option.EDITABLE`. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before. Calendars that turn these options off now keep their entries in place in resource views. Call `setResourceEditable(true)` on entries that should still move between resources. `setResourceEditable` takes a `Boolean` now, so code compiled against an earlier 7.x needs a recompile.
 
 #### Scheduler options
 
