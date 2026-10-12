@@ -7,7 +7,12 @@ This page gives you an overview of the major changes that came with the release 
 
 - `Option` and `SchedulerOption` are top-level enums, so their imports change. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types).
 - JavaScript callbacks read custom properties as `info.event.extendedProps.<key>`. `info.event.getCustomProperty(...)` no longer exists. See [Custom properties become extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props).
-- Everything deprecated in 7.x is removed, including `FullCalendarBuilder`, the custom property API and the theme variants. See [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api).
+- Everything deprecated in 7.x is removed, including `FullCalendarBuilder`, the custom property API and the theme variants. See [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) and [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+- More API changes beyond the 7.x deprecations:
+  - The recurrence methods that combine date and time are removed. See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence).
+  - `Delta` has no years and months. See [Entries and event classes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entries-and-event-classes).
+  - `addTimeslotClickedListener` and `addTimeslotsSelectedListener` take listeners for exactly their event type. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-listener-types).
+  - `ResourceEntry.setResourceEditable` takes a `Boolean`, so code compiled against 7.2 or older needs a recompile. See [Dragging between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources).
 - Options that FullCalendar 7 removed or split have no constant of their own anymore, and class name options take a string instead of an array. See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames).
 - FullCalendar 7 renders different HTML and ships its styling as themes. CSS written for the calendar may have to move to the stable class names. See [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css).
 - FullCalendar 7 treats the GPL scheduler license key as invalid. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-and-license).
@@ -27,21 +32,21 @@ Option constants follow the FullCalendar 7 option names. Options that FullCalend
 
 Render hooks that FullCalendar 7 split by view part get one constant per part, for example `NOW_INDICATOR_HEADER_*` and `NOW_INDICATOR_LINE_*`, `INLINE_WEEK_NUMBER_*` and `WEEK_NUMBER_HEADER_*`, `ALL_DAY_HEADER_*`, `DAY_LANE_*` and `LIST_DAY_HEADER_*`. The toolbar button hints are `TODAY_HINT`, `PREV_HINT` and `NEXT_HINT`. Options that FullCalendar 7 removed without a successor are gone from the API. Class name options (`ENTRY_CLASS` and the other `*_CLASS` constants) take a string of space-separated class names instead of an array.
 
-The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar shows first.
-
-`getOptionOrDefault(option, defaultValue)` returns an option's value or the given default, for example `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)`.
-
 ## New options and render hooks
 
 Every option and render hook that FullCalendar 7.1.0 documents has a constant in `Option` or `SchedulerOption` now, about 140 new ones. The Javadoc of each constant has its type, default, an example and a link to the FullCalendar docs, so the list is not repeated here. The families:
 
-- **Render hooks** (`*_CLASS`, `*_INNER_CLASS`, `*_CONTENT`, `*_DID_MOUNT`, `*_WILL_UNMOUNT`) for block, row, column, list item and background entries, "+more" links and their popover, day cells, day headers, day rows and lanes, slot headers, tables, list days, single months, the toolbar and its buttons, and in the scheduler for resource cells, headers, lanes, groups, rows, the expander and the timeline. Some hooks take a class name string only, the Javadoc says which.
-- **Texts and hints**: `TODAY_TEXT`, `NO_ENTRIES_TEXT` (FullCalendar's `noEventsText`), `MORE_LINK_TEXT` and the other texts and accessibility hints a locale defines.
-- **Appearance**: `BORDERLESS`, `BORDERLESS_TOP`, `BORDERLESS_BOTTOM` and `BORDERLESS_X`, `COLOR_SCHEME` (per calendar), `HEADING_LEVEL`, `DAY_NARROW_WIDTH`, `SLOT_MIN_HEIGHT`, `ENTRY_SLICING`, sticky entry titles, table headers and footer scrollbar.
-- **Formats and view range**: `DAY_CELL_FORMAT`, `TITLE_FORMAT`, `DAY_COUNT`, `DURATION`, `VISIBLE_RANGE`, `NOW`, `DEFAULT_ALL_DAY_ENTRY_DURATION` and `DEFAULT_TIMED_ENTRY_DURATION`.
-- **New value types**: `NativeToolbarButtonDisplay` (`BUTTON_DISPLAY` and a button's `display`), `HeaderAlign` (`DAY_HEADER_ALIGN`, `SLOT_HEADER_ALIGN`, `SchedulerOption.RESOURCE_DAY_HEADER_ALIGN`) and, in the scheduler, `EntryPrintLayout`.
+- **Render hooks** (`*_CLASS`, `*_INNER_CLASS`, `*_CONTENT`, `*_DID_MOUNT`, `*_WILL_UNMOUNT`) for block, row, column, list item and background entries, "+more" links and their popover, day cells, day headers, day rows and lanes, slot headers, tables, list days, single months, the toolbar and its buttons, and in the scheduler for resource cells, headers, lanes, groups, rows, the expander and the timeline. Some hooks take a class name string only. The Javadoc says which.
+- **Texts and hints:** `TODAY_TEXT`, `NO_ENTRIES_TEXT` (FullCalendar's `noEventsText`), `MORE_LINK_TEXT` and the other texts and accessibility hints a locale defines.
+- **Appearance:** `BORDERLESS`, `BORDERLESS_TOP`, `BORDERLESS_BOTTOM` and `BORDERLESS_X`, `COLOR_SCHEME` (per calendar), `HEADING_LEVEL`, `DAY_NARROW_WIDTH`, `SLOT_MIN_HEIGHT`, `ENTRY_SLICING`, sticky entry titles, table headers and footer scrollbar.
+- **Formats and view range:** `DAY_CELL_FORMAT`, `TITLE_FORMAT`, `DAY_COUNT`, `DURATION`, `VISIBLE_RANGE`, `NOW`, `DEFAULT_ALL_DAY_ENTRY_DURATION` and `DEFAULT_TIMED_ENTRY_DURATION`.
+- **New value types:** `NativeToolbarButtonDisplay` (`BUTTON_DISPLAY` and a button's `display`), `HeaderAlign` (`DAY_HEADER_ALIGN`, `SLOT_HEADER_ALIGN`, `SchedulerOption.RESOURCE_DAY_HEADER_ALIGN`) and, in the scheduler, `EntryPrintLayout`.
 
 A few FullCalendar options deliberately have no constant: listeners the addon wires itself, entry and resource data, plugins, locales and views, options that only exist inside a custom view, and the internals of FullCalendar's framework integrations. Each can still be set with `setOption(String, Object)`.
+
+The new `Option.INITIAL_DATE` takes a `LocalDate` for the date the calendar shows first.
+
+`getOptionOrDefault(option, defaultValue)` returns an option's value or the given default, for example `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)`.
 
 ### Toolbar buttons
 
@@ -101,7 +106,7 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION`, or to `Entry.setRecurringDuration` is sent with one leading sign, and milliseconds are kept. Earlier versions sent a value like `"00:-30:00"`, which FullCalendar ignored without an error, and dropped the milliseconds.
 
-`setOption(option, null)` now also removes an option from an attached calendar. The new `removeOption(option)` does the same. The calendar then behaves as if the option had never been set. The addon sets some options itself, for example `Option.EDITABLE`. Such an option gets the addon's value again. Earlier versions passed `null` to FullCalendar, which turned it into a value, for example the text "null" or `false`. A few options behave differently on an attached calendar, see [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
+`setOption(option, null)` now also removes an option from an attached calendar. The new `removeOption(option)` does the same. The calendar then behaves as if the option had never been set. The addon sets some options itself, for example `Option.EDITABLE`. Such an option gets the addon's value again. Earlier versions passed `null` to FullCalendar, which turned it into a value, for example the text "null" or `false`. A few options behave differently on an attached calendar. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
 
 View-specific options of the initial JSON options and those set with `setViewSpecificOption` now apply together. Earlier versions dropped one of them for a view that had both.
 
@@ -129,7 +134,7 @@ A callback set with `RemoteEntrySource.withAllow` now takes effect. Earlier vers
 
 ### Scheduler and listeners
 
-`ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. In resource views, entries of a calendar with `Option.EDITABLE` set to `false` can no longer be dragged, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources).
+`ResourceEntry` no longer sends `resourceEditable: true` by default. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCE_EDITABLE`, so a calendar-level `false` takes effect. In resource views, entries of a calendar with `Option.EDITABLE` set to `false` can no longer be dragged. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#dragging-between-resources).
 
 Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
 
@@ -154,9 +159,9 @@ Further scheduler changes:
 - `SchedulerOption` constants follow the FullCalendar 7 names, for example `RESOURCE_COLUMNS` and `RESOURCE_COLUMNS_WIDTH`. The former names stay as deprecated aliases. Hooks that FullCalendar split by view part get one constant per part (`RESOURCE_CELL_*`, `RESOURCE_DAY_HEADER_*`, `RESOURCE_LANE_TOP_*`, `RESOURCE_LANE_BOTTOM_*`). The group header constants send the correct option key now. They never worked before.
 - `ResourceColumn` and `ComponentResourceColumn` replace `ResourceAreaColumn` and `ComponentResourceAreaColumn`. `Scheduler.setResourceColumns(...)` replaces `setResourceAreaColumns(...)`.
 - `Resource.setEntryContrastColor` replaces `setEntryTextColor`. `setEntryBackgroundColor` and `setEntryBorderColor` are removed. Use `Resource.setColor` instead.
-- `Scheduler.setGroupEntriesBy`, `GroupEntriesBy`, `GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE` are removed, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
+- `Scheduler.setGroupEntriesBy`, `GroupEntriesBy`, `GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE` are removed. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler).
 - Component columns render again with FullCalendar 7.
 
 ## Removed theme variants
 
-`HasTheme` and `FullCalendarVariant` are removed. FullCalendar themes replace them, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+`HasTheme` and `FullCalendarVariant` are removed. FullCalendar themes replace them. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).

@@ -12,7 +12,7 @@ Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`).
 |---|---|
 | Open source project (frontend and backend under the AGPLv3), FullCalendar 7 | `Scheduler.AGPL_V3_LICENSE_KEY` |
 | Non-commercial use under the Creative Commons license, development | `Scheduler.NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` or `Scheduler.DEVELOPER_LICENSE_KEY` |
-| Commercial use | The key you bought from FullCalendar. It works only if its free upgrade period covers the FullCalendar 7 release, see [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
+| Commercial use | The key you bought from FullCalendar. It works only if its free upgrade period covers the FullCalendar 7 release. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
 
 FullCalendar 7 no longer accepts the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 

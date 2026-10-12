@@ -7,5 +7,5 @@
 ### [Release Notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes)
 ### [Migration Guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides)
 ### [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ)
-### [Known Issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-issues)
+### [Known Issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues)
 ### [Scheduler License Info](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license)

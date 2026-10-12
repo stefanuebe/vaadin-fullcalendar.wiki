@@ -67,6 +67,6 @@ calendar.getEntryProvider().asInMemory().addEntry(entry);
 
 ## Next Steps
 
-- Check the [Samples](Samples) for more code examples
-- Review [Features](Features) for a full feature overview
-- See the [FAQ](FAQ) for common questions and troubleshooting
+- Check the [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples) for more code examples
+- Review [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features) for a full feature overview
+- See the [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) for common questions and troubleshooting

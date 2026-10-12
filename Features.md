@@ -13,7 +13,7 @@ not a full list of all features. If you find any library features missing, pleas
 - Setting business hours with multiple time ranges per week
 - Creating recurring events (simple recurrence and RFC 5545 RRule)
 - Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
-- FullCalendar themes per calendar: the FullCalendar Vaadin theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own, see [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
+- FullCalendar themes per calendar: the FullCalendar Vaadin theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
 - Custom native JS event handlers for entries
 - Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
@@ -203,7 +203,7 @@ calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
 
 ## Scheduler features
 The scheduler extension integrates the features of the commercial FullCalendar Scheduler plugin.
-A valid license key is required for production use (see [Scheduler license](Scheduler-license)).
+A valid license key is required for production use. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
 
 - Adding and removing resources (including hierarchical resource trees)
 - Linking one or multiple resources to entries (`ResourceEntry`)

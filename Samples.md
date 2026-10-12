@@ -961,11 +961,11 @@ When an event occurs, you may want to check or apply the event's changes against
 You may either do this manually or use the provided utility functions, that are part of the `EntryDataEvent` class
 (and subclasses).
 
-It might come in handy, that you get changes from an event in form of an `Entry` object instead of the different
+It might come in handy that you get changes from an event in form of an `Entry` object instead of the different
 changed values of the event itself.
 
-To do so, you can simply call `getChangesAsEntry()`, that the `EntryDataEvent` provides.
-This will create complete copy of the entry but with the changes of the event applied. This copy will not be added to
+To do so, you can simply call `getChangesAsEntry()`, which the `EntryDataEvent` provides.
+This will create a complete copy of the entry but with the changes of the event applied. This copy will not be added to
 the calendar and is simply intended for data checks.
 
 To apply any incoming changes to the related `Entry`, the event class provides the method `applyChangesOnEntry()`.
@@ -1458,7 +1458,9 @@ calendar.setOption(Option.ENTRY_OVERLAP, JsCallback.of("""
 FullCalendar provides render hooks for almost every visual element: day cells, time grid day lanes, day headers,
 list day headers, slot headers, slot lanes, inline week numbers, week number headers, now indicator header and
 line, more-link, no-events, all-day header, and view. All follow the same pattern: `*_CLASS` / `*_CONTENT` /
-`*_DID_MOUNT` / `*_WILL_UNMOUNT`. A class hook takes a string of space-separated class names, or a callback that
+`*_DID_MOUNT` / `*_WILL_UNMOUNT`.
+
+A class hook takes a string of space-separated class names, or a callback that
 returns one. FullCalendar 7 drops arrays.
 
 Use `setOption(Option, JsCallback.of(...))` with the appropriate `Option` constant to set these callbacks.
