@@ -16,7 +16,7 @@
 
 **7.3.0**
 - added the parts of the 8.0 API that work on 7.x: extended props, `withAutoBrowserTimezone()` / `withAutoUiLocale()`, `getOptionOrDefault`, remote entry sources, toolbar `Map` with `NativeToolbarParts`, `DateRange`, renamed option constants; the replaced API is deprecated (#295)
-- fixed custom properties on external drop, resource extended props, entry editability, `Delta` across a month end, all-day end on the DST day, `withFailure` callback, `updateResource` repaint (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284)
+- fixed custom properties on external drop, resource extended props, entry editability, `Delta` across a month end, all-day end on the DST day, `withFailure` and `withAllow` callbacks, `updateResource` repaint, scheduler drop listeners, `RRule` lost on entry copy (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284, #303, #306, #307)
 - deprecated scheduler grouping API without effect and the years/months of a self-built `Delta` (#282)
 
 ## 7.2.x
