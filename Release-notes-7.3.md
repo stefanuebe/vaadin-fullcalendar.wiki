@@ -8,11 +8,10 @@ This page gives you an overview of the major changes that came with the release 
 - `DateRange` for the valid range
 - `withAutoBrowserTimezone()` and `withAutoUiLocale()` on the calendar
 - `getOptionOrDefault`, which returns the value of an option or a default
-- renamed option constants, most of them named after the FullCalendar option they set
 
-7.3 also renames the client-side event sources to remote entry sources. Only the names change.
+7.3 also renames the client-side event sources to remote entry sources, and several option constants, most of them after the FullCalendar option they set. Only the names change. For the option constants, a few details differ, as described under [Renamed option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#renamed-option-constants).
 
-7.3 deprecates the API that these features replace, the old names of the client-side event sources, and API that has no effect.
+7.3 deprecates the API that these features replace, the old names, and API that has no effect.
 
 7.3 fixes bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler.
 
