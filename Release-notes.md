@@ -1,5 +1,6 @@
 ## Index
 * [8.0.x](#80x)
+* [7.3.x](#73x)
 * [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
@@ -20,6 +21,14 @@
 - added `Scheduler.AGPL_V3_LICENSE_KEY` and deprecated `GPL_V3_LICENSE_KEY`
 - bugfixes
 - see [Migration Guide 7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) for upgrade instructions
+
+## 7.3.x
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
+
+**7.3.0**
+- added the parts of the 8.0 API that work on 7.x: extended props, `withAutoBrowserTimezone()` / `withAutoUiLocale()`, `getOptionOrDefault`, remote entry sources, toolbar `Map` with `NativeToolbarParts`, `DateRange`, renamed option constants; the replaced API is deprecated (#295)
+- fixed custom properties on external drop, resource extended props, entry editability, `Delta` across a month end, all-day end on the DST day, `withFailure` and `withAllow` callbacks, `updateResource` repaint, scheduler drop listeners, `RRule` lost on entry copy (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284, #303, #306, #307)
+- deprecated scheduler grouping API without effect and the years/months of a self-built `Delta` (#282)
 
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)

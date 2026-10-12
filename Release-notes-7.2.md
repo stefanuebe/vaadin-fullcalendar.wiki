@@ -1,7 +1,7 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.2](https://vaadin.com/directory/component/full-calendar-flow).
 
-**Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) for the single binary-compat caveat and migration notes.
+**Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) for the binary-compat caveats and migration notes.
 
 ## 7.2.3 — Serializable: client-side event sources and Draggable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
