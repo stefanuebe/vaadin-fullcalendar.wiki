@@ -6,6 +6,7 @@
 ### [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples)
 ### [Release Notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes)
 ### [Migration Guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides)
+### [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary)
 ### [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ)
 ### [Known Issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues)
 ### [Scheduler License Info](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license)
