@@ -9,6 +9,10 @@ This page gives you an overview of the major changes that came with the release 
 - **Upgrade to 7.1/7.2** if you can move to Vaadin 25 / Java 21. That's the forward line; 6.x is maintenance-track.
 - 6.5 and 7.2 share the same feature set; the choice is about platform, not functionality.
 
+## 6.5.3 — All-day entry end on the DST day ([#274](https://github.com/stefanuebe/vaadin-fullcalendar/issues/274))
+
+- **An all-day entry without end gets the next day as end, also on the DST day.** The client added 24 hours to the start. On the 25-hour day at the end of daylight saving time that stays on the same date, so the server received an end equal to the start. The end is now the start date plus one calendar day. This is the backport of the fix in 7.3.0.
+
 ## 6.5.1 — RRule exclusion and serialization fixes ([#237](https://github.com/stefanuebe/vaadin-fullcalendar/issues/237))
 
 Two defects in the JSON representation of `RRule` were masking each other. Both are fixed in 6.5.1; no source changes are required for typical use. If you call `RRule#toJson()` directly (e.g. for persistence or logging), read the [return-type change note](#rruletojson-now-returns-a-jsonobject-for-structured-rules) at the bottom of this section before upgrading.
