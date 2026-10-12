@@ -15,7 +15,7 @@ not a full list of all features. If you find any library features missing, pleas
 - Setting a client-side timezone
 - Optional Vaadin/Lumo theme
 - Custom native JS event handlers for entries
-- Client-side event sources (JSON feeds, Google Calendar, iCalendar)
+- Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
 ### Entry model
 The `Entry` class supports the following properties:
@@ -37,7 +37,7 @@ The `Entry` class supports the following properties:
 | RRule | `setRRule(RRule)` | RFC 5545 recurrence rule for complex patterns |
 | Exclusion dates | `rrule.excludeDates(LocalDate...)` | Dates excluded from an RRule recurrence — set on the `RRule` builder instance, transferred automatically to the entry |
 | Exclusion rules | `rrule.excludeRules(RRule...)` | Sub-RRules that exclude patterns of dates (EXRULE). Must be structured RRules built via the fluent API; passing `RRule.ofRaw(...)` throws `IllegalArgumentException`. Broken in 7.2.0 / 6.5.0; use 7.2.1 / 6.5.1 or later. |
-| Custom properties | `setCustomProperty(String, Object)` | Arbitrary data accessible in JS callbacks |
+| Extended props | `setExtendedProp(String, Object)` | Arbitrary data accessible in JS callbacks as `event.extendedProps.<key>` |
 
 ### RRule — rich recurrence patterns
 
@@ -82,7 +82,7 @@ Set `setOption(Option.ENTRY_INTERACTIVE, true)` to make all entries keyboard-foc
 
 Additional accessibility options (set via `setOption`):
 - `Option.NATIVE_TOOLBAR_BUTTON_HINTS` — `Map<String, String>` of `aria-label` values for toolbar buttons
-- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.NATIVE_TOOLBAR_VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
+- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more events"`)
 - `Option.CLOSE_HINT` / `Option.TIME_HINT` / `Option.ENTRY_HINT` — labels for popover close buttons, time displays, and entries
 
 ### Event handling
@@ -105,31 +105,31 @@ Server-side events fired by the calendar:
 | `MoreLinkClickedEvent` | User clicks the "+N more" overflow link |
 | `DayNumberClickedEvent` / `WeekNumberClickedEvent` | User clicks a day/week number (when `navLinks` is enabled) |
 | `BrowserTimezoneObtainedEvent` | The client's local timezone is detected on first load |
-| `EventSourceFailureEvent` | A client-side event source (JSON feed, Google Calendar, iCal) failed to load |
-| `ExternalEntryDroppedEvent` | An entry from a client-side event source is dropped into the calendar |
-| `ExternalEntryResizedEvent` | An entry from a client-side event source is resized |
+| `RemoteEntrySourceFailureEvent` | A remote entry source (JSON feed, Google Calendar, iCal) failed to load |
+| `RemoteEntryDroppedEvent` | An entry from a remote entry source is dropped into the calendar |
+| `RemoteEntryResizedEvent` | An entry from a remote entry source is resized |
 
-### Event sources (client-side)
+### Remote entry sources
 
-In addition to the server-managed `EntryProvider`, the calendar supports client-side event sources that load data directly in the browser:
+In addition to the server-managed `EntryProvider`, the calendar supports remote entry sources that load data directly in the browser:
 
 ```java
 // JSON feed — FC fetches from your REST endpoint with start/end query parameters
-JsonFeedEventSource jsonFeed = new JsonFeedEventSource("https://example.com/events");
+JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/events");
 // .withEditable(true)  // optional: enable drag/drop for entries from this source
-calendar.addClientSideEventSource(jsonFeed);
+calendar.addRemoteEntrySource(jsonFeed);
 
 // Google Calendar
-GoogleCalendarEventSource google = new GoogleCalendarEventSource("calendarId@gmail.com");
-google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
-calendar.addClientSideEventSource(google);
+GoogleCalendarEntrySource google = new GoogleCalendarEntrySource("calendarId@gmail.com");
+google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
+calendar.addRemoteEntrySource(google);
 
 // iCalendar (.ics) feed
-ICalendarEventSource ical = new ICalendarEventSource("https://example.com/calendar.ics");
-calendar.addClientSideEventSource(ical);
+ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calendar.ics");
+calendar.addRemoteEntrySource(ical);
 ```
 
-Client-side event source entries are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, an `ExternalEntryDroppedEvent` is fired; when a resize occurs, an `ExternalEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`).
+Remote entry source entries are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. When a drag-drop occurs, a `RemoteEntryDroppedEvent` is fired; when a resize occurs, a `RemoteEntryResizedEvent` is fired (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`).
 
 
 ### View-specific options
@@ -141,7 +141,7 @@ You can also pass a `CalendarView` enum value instead of a raw string.
 
 ```java
 // Limit event rows to 3 in month view, no limit in other views
-calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_EVENT_ROWS, 3);
+calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_ENTRY_ROWS, 3);
 
 // Custom slot duration only in time-grid views
 // All three forms work thanks to the DurationConverter:

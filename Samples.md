@@ -7,11 +7,12 @@ need to adapt those parts, if you use a different entry provider.
 Also we tried to keep things short. So you may see variables like `calendar`, `entry` or `entryProvider`
 without any declaration. In those cases these represent the basic types `FullCalendar`, `Entry` or `EntryProvider`.
 
-> **Note for 7.2.x readers:** several samples below still use the pre-7.2 API
-> (`FullCalendarBuilder.create()`, `event.createCopyBasedOnChanges()`). Both
-> remain functional in 7.2 as `@Deprecated(since = "7.2.0")` with no removal
-> scheduled for 7.x. For the equivalents, see
-> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2).
+> **Note for readers of older code:** `FullCalendarBuilder`, `event.createCopyBasedOnChanges()` and the API
+> replaced in 7.3 (custom properties, `*ClientSideEventSource`, `Header` / `Footer`, `setValidRange`, renamed
+> options and others) remain functional and are deprecated. The samples below use the replacements. For the
+> equivalents, see
+> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) and
+> [Release notes 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3).
 
 If you find an outdated sample, please create an issue for that.
 
@@ -22,7 +23,7 @@ an eager loading in memory entry provider, with which you simply can add, update
 
 ```java
 // Create a new calendar instance and attach it to our layout
-FullCalendar calendar = FullCalendarBuilder.create().build();
+FullCalendar calendar = new FullCalendar();
 calendar.setSizeFull();
 container.add(calendar);
 
@@ -259,9 +260,9 @@ calendar.setTimezone(Timezone.UTC);
 // There are other ways to obtain the browser's timezone, so you are not obliged to use the listener.
 calendar.addBrowserTimezoneObtainedListener(event -> calendar.setTimezone(event.getTimezone()));
 
-// If you want to let the calendar obtain the browser time zone automatically, you may simply use the builder.
+// If you want to let the calendar obtain the browser time zone automatically, you may simply call withAutoBrowserTimezone().
 // In that case as soon as the client connected, it will set it's timezone in the server side instance.
-FullCalendarBuilder.create().withAutoBrowserTimezone().build();
+new FullCalendar().withAutoBrowserTimezone();
 
 // Entries use internally utc to define times. The LocalDateTime and Instant methods setStart/End have the same effect.
 entry.setStart(Instant.now()); // UTC
@@ -306,7 +307,7 @@ initialOptions.put("dayMaxEvents", false); // pass an int value to limit the ent
 initialOptions.put("navLinks", true); 
 initialOptions.put("selectable", true);
 
-calendar = FullCalendarBuilder.create().withInitialOptions(initialOptions).build();
+calendar = new FullCalendar(initialOptions);
 ```
 
 ## Style the calendar
@@ -438,7 +439,7 @@ resource related calendar entries and additional views.
 ### Activating the Scheduler
 
 ```java
-FullCalendar calendar = FullCalendarBuilder.create().withScheduler().build();
+FullCalendarScheduler calendar = new FullCalendarScheduler();
 // scheduler options
 calendar.setOption(SchedulerOption.LICENSE_KEY, "YourFullCalendarSchedulerKey");
 ```
@@ -459,7 +460,7 @@ entry.setStart(start.atStartOfDay());
 entry.setEnd(start.plusDays(days).atStartOfDay());
 entry.setAllDay(true);
 entry.setColor(color);
-entry.setDescription("Some description...");
+entry.setExtendedProp("description", "Some description...");
 entry.addResources(resource);
 calendar.getEntryProvider().asInMemory().addEntry(entry);
 ```
@@ -524,7 +525,7 @@ parent.removeChild(child);
 ### Making a resource entry draggable between resources
 ```java
 // activate globally — allows all entries to be dragged between resources
-calendar.setOption(SchedulerOption.ENTRY_RESOURCES_EDITABLE, true);
+calendar.setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, true);
 ```
 
 ### Using component resource area columns
@@ -534,9 +535,8 @@ Resource area columns can display interactive Vaadin components (such as DatePic
 #### Basic component column
 
 ```java
-FullCalendarScheduler scheduler = (FullCalendarScheduler) FullCalendarBuilder.create()
-    .withScheduler(Scheduler.GPL_V3_LICENSE_KEY)
-    .build();
+FullCalendarScheduler scheduler = new FullCalendarScheduler();
+scheduler.setOption(SchedulerOption.LICENSE_KEY, Scheduler.GPL_V3_LICENSE_KEY);
 
 // Create a DatePicker column that receives a Resource and returns a component
 ComponentResourceAreaColumn<DatePicker> deadlineCol = new ComponentResourceAreaColumn<>(
@@ -650,7 +650,7 @@ export class FullCalendarWithTooltip extends FullCalendarScheduler {
     initTooltip(e: any) {
         if (e.event.title && !e.isMirror) {
             e.el.addEventListener("mouseenter", () => {
-                let tooltip = e.event.getCustomProperty("description", e.event.title);
+                let tooltip = e.event.extendedProps.description ?? e.event.title;
 
                 e.el._tippy = tippy(e.el, {
                     theme: 'light',
@@ -688,16 +688,11 @@ public class FullCalendarWithTooltip extends FullCalendarScheduler {
 }
 ```
 
-As shown in the subclass sample, you may also use the FullCalendarBuilder to create your custom class.
-
 ## Customize entry rendering (render hooks)
 
 FC allows you to hook into the rendering of entries using `setOption` with a `JsCallback` value
 and an `Option` constant (see [FullCalendar render hook docs](https://fullcalendar.io/docs/event-render-hooks)
 for callback arguments). The function string is evaluated in the browser — no server round-trip occurs.
-
-> **Note for `FullCalendarBuilder` users:** `withEntryContent(String)` on the builder is deprecated.
-> Use `setOption(Option.ENTRY_CONTENT, JsCallback.of(...))` after building instead.
 
 **`Option.ENTRY_DID_MOUNT`** — called after an entry element is added to the DOM. Use it for setup, e.g.
 setting element attributes:
@@ -718,18 +713,17 @@ calendar.setOption(Option.ENTRY_CONTENT,
         JsCallback.of("function(info) { return { html: '<b>' + info.event.title + '</b>' }; }"));
 ```
 
-Inside entry callbacks you may access the entry's default properties or custom ones set via
-`entry.setCustomProperty(String, Object)`. The `getCustomProperty(key)` and
-`getCustomProperty(key, defaultValue)` methods are injected automatically onto the event object:
+Inside entry callbacks you may access the entry's default properties or extended props set via
+`entry.setExtendedProp(String, Object)`. They are available as `info.event.extendedProps.<key>`:
 
 ```java
 // set the custom property beforehand
-entry.setCustomProperty(Entry.EntryCustomProperties.DESCRIPTION, "some description");
+entry.setExtendedProp("description", "some description");
 
 // access it inside the callback
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(
         "function(info) {" +
-        "   let desc = info.event.getCustomProperty('" + Entry.EntryCustomProperties.DESCRIPTION + "', '');" +
+        "   let desc = info.event.extendedProps.description || '';" +
         "   return { html: '<b>' + info.event.title + '</b><br>' + desc };" +
         "}"));
 ```
@@ -972,12 +966,6 @@ public class MyFullCalendar extends FullCalendar {
 calendar = new MyFullCalendar();
 ```
 
-You can even use the FullCalendarBuilder to create your custom class. Be aware, that your
-custom class needs to provide all constructors, that the extended FullCalendar has.
-
-```java
-calendar = FullCalendarBuilder.create().withCustomType(MyFullCalendar.class).build();
-```   
 
 ## Entry data utilities
 
@@ -1155,7 +1143,7 @@ for that view; other views are unaffected.
 
 ```java
 // Limit stacked events to 3 only in month view (not in week or day views)
-calendar.setViewSpecificOption("dayGridMonth", FullCalendar.Option.DAY_MAX_EVENT_ROWS, 3);
+calendar.setViewSpecificOption("dayGridMonth", FullCalendar.Option.DAY_MAX_ENTRY_ROWS, 3);
 
 // Custom slot duration for all time-grid variants
 calendar.setViewSpecificOption("timeGrid", FullCalendar.Option.SLOT_DURATION, "00:30:00");
@@ -1179,7 +1167,7 @@ edge cases you may need to trigger a resize manually:
 
 ```java
 Dialog dialog = new Dialog();
-FullCalendar calendar = FullCalendarBuilder.create().build();
+FullCalendar calendar = new FullCalendar();
 dialog.add(calendar);
 
 dialog.addOpenedChangeListener(event -> {
@@ -1220,48 +1208,48 @@ Client-side sources coexist with the server-side `EntryProvider`. Entries from b
 
 ```java
 // The browser will GET this URL whenever the visible date range changes.
-JsonFeedEventSource jsonFeed = new JsonFeedEventSource("https://example.com/api/events");
+JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/api/events");
 jsonFeed.withId("company-events");
 jsonFeed.withColor("#3788d8");
 jsonFeed.withExtraParams(Map.of("department", "engineering"));  // appended as query params
 
-calendar.addClientSideEventSource(jsonFeed);
+calendar.addRemoteEntrySource(jsonFeed);
 ```
 
 ### Google Calendar
 
 ```java
 // Set the API key globally (applies to all Google sources on this calendar)
-calendar.setOption(FullCalendar.Option.EXTERNAL_EVENT_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
+calendar.setOption(FullCalendar.Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, "YOUR_GOOGLE_API_KEY");
 
-GoogleCalendarEventSource holidays = new GoogleCalendarEventSource("en.german#holiday@group.v.calendar.google.com");
+GoogleCalendarEntrySource holidays = new GoogleCalendarEntrySource("en.german#holiday@group.v.calendar.google.com");
 holidays.withId("holidays");
 holidays.withColor("#4caf50");
 
-calendar.addClientSideEventSource(holidays);
+calendar.addRemoteEntrySource(holidays);
 ```
 
 ### iCalendar (ICS)
 
 ```java
-ICalendarEventSource ical = new ICalendarEventSource("https://example.com/calendar.ics");
+ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calendar.ics");
 ical.withId("team-calendar");
 ical.withColor("#ff9800");
 
-calendar.addClientSideEventSource(ical);
+calendar.addRemoteEntrySource(ical);
 ```
 
 ### Error handling and per-source refresh
 
 ```java
 // React to fetch failures on the server side
-calendar.addEventSourceFailureListener(event -> {
+calendar.addRemoteEntrySourceFailureListener(event -> {
     Notification.show("Failed to load source '" + event.getSourceId() + "': " + event.getMessage(),
             3000, Notification.Position.BOTTOM_START);
 });
 
 // Refresh only a specific source (e.g. after the user changed a filter)
-calendar.refetchClientSideEventSource("company-events");
+calendar.refetchRemoteEntrySource("company-events");
 
 // Or refresh all sources at once
 calendar.refetchEvents();
@@ -1271,7 +1259,7 @@ calendar.refetchEvents();
 
 ```java
 // Event sources support the same display options as entries
-JsonFeedEventSource feed = new JsonFeedEventSource("https://example.com/api/events");
+JsonFeedEntrySource feed = new JsonFeedEntrySource("https://example.com/api/events");
 feed.withId("external");
 feed.withEditable(false);          // entries from this source are read-only
 feed.withColor("#888");
@@ -1285,7 +1273,7 @@ feed.withEventDataTransform(JsCallback.of("""
         return eventData;
     }"""));
 
-calendar.addClientSideEventSource(feed);
+calendar.addRemoteEntrySource(feed);
 ```
 
 ## External drag and drop
@@ -1425,12 +1413,12 @@ scheduler.setOption(SchedulerOption.RESOURCE_GROUP_FIELD, "department");
 
 // Create resources with matching extendedProps
 Resource dev1 = new Resource("1", "Alice", null);
-dev1.addExtendedProps("role", "Developer");
-dev1.addExtendedProps("department", "Engineering");
+dev1.setExtendedProp("role", "Developer");
+dev1.setExtendedProp("department", "Engineering");
 
 Resource dev2 = new Resource("2", "Bob", null);
-dev2.addExtendedProps("role", "Designer");
-dev2.addExtendedProps("department", "Design");
+dev2.setExtendedProp("role", "Designer");
+dev2.setExtendedProp("department", "Design");
 
 scheduler.addResources(dev1, dev2);
 ```
@@ -1607,12 +1595,12 @@ This works for render hooks, interaction guards, and any other FC option that ex
 ### Render hook example — custom entry content with an icon
 
 ```java
-// Use a render hook to prepend an icon based on a custom property
-entry.setCustomProperty("category", "meeting");
+// Use a render hook to prepend an icon based on an extended prop
+entry.setExtendedProp("category", "meeting");
 
 calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of("""
     function(info) {
-        var cat = info.event.getCustomProperty('category', '');
+        var cat = info.event.extendedProps.category || '';
         var icon = cat === 'meeting' ? '\u{1F4C5} ' : '';
         return { html: icon + '<b>' + info.event.title + '</b>' };
     }"""));
@@ -1708,12 +1696,11 @@ prev/next buttons are automatically disabled when the edge is reached.
 
 ```java
 // Only allow navigation within the current year
-calendar.setValidRange(
+calendar.setOption(Option.VALID_RANGE, new DateRange(
     LocalDate.of(2025, 1, 1),
     LocalDate.of(2025, 12, 31)
-);
+));
 
-// Or set only one boundary
-calendar.setValidRangeStart(LocalDate.now());  // no past navigation
-calendar.setValidRangeEnd(null);               // no future limit
+// Or set only one boundary (null = open bound)
+calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.now(), null));  // no past navigation
 ```

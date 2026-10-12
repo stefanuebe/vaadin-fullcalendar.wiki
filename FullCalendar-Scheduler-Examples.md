@@ -1,13 +1,11 @@
 # Activating the scheduler
-**using the builder**
 ```java
-FullCalendar calendar = FullCalendarBuilder.create().withScheduler().build();
+FullCalendarScheduler calendar = new FullCalendarScheduler();
 ```
 
-**setSchedulerLicenseKey*
+**License key**
 ```java
-// scheduler options
-((Scheduler) calendar).setSchedulerLicenseKey(...);
+calendar.setOption(SchedulerOption.LICENSE_KEY, "YourFullCalendarSchedulerKey");
 ```
 
 # Adding a resource to a calendar and link it with entries

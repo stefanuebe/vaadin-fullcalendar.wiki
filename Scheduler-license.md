@@ -6,8 +6,6 @@ For more details please visit https://fullcalendar.io/license and https://fullca
 
 ## Activating the Scheduler - [Example](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Scheduler-Examples#activating-the-scheduler)
 
-By default the scheduler is not active, when you use a FullCalendar instance. To have an instance with scheduler activated, use the `.withScheduler(...)` method of the `FullCalendarBuilder`.
-
-This method will throw an exception, if the scheduler extension is not on the class path.
+A plain `FullCalendar` has no scheduler features. To use them, create a `FullCalendarScheduler` from the scheduler extension and set the license key with `setOption(SchedulerOption.LICENSE_KEY, ...)`.
 
 To link a resource with entries, use the Entry subclass `ResourceEntry`.

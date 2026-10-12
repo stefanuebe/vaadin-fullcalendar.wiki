@@ -4,7 +4,7 @@ a feature in the FC library, that this addon not yet supports, please create an 
 
 - adding / removing resources (hierarchies of resources are supported)
 - Link one or multiple resources with entries.
-- Activation of the Scheduler by method in the FullCalendarBuilder.
+- Creation of the Scheduler calendar by constructing a `FullCalendarScheduler`.
 - List of possible Scheduler based views (timeline).
 - List of possible Scheduler entries grouping.
 

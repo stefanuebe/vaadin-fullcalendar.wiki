@@ -1,4 +1,5 @@
 ## Index
+* [7.3.x](#73x)
 * [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
@@ -9,6 +10,14 @@
 * [6.0.x](#60x)
 * [4.1.x](#41x)
 * [4.0.x](#40x)
+
+## 7.3.x
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
+
+**7.3.0**
+- added the parts of the 8.0 API that work on 7.x: extended props, `withAutoBrowserTimezone()` / `withAutoUiLocale()`, `getOptionOrDefault`, remote entry sources, toolbar `Map` with `NativeToolbarParts`, `DateRange`, renamed option constants; the replaced API is deprecated (#295)
+- fixed custom properties on external drop, resource extended props, entry editability, `Delta` across a month end, all-day end on the DST day, `withFailure` callback, `updateResource` repaint (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284)
+- deprecated scheduler grouping API without effect and the years/months of a self-built `Delta` (#282)
 
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)

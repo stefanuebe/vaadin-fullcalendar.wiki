@@ -8,11 +8,11 @@ need to adapt those parts, if you use a different entry provider.
 Also we tried to keep things short. So you may see variables like `calendar`, `entry` or `entryProvider`
 without any declaration. In those cases these represent the basic types `FullCalendar`, `Entry` or `EntryProvider`.
 
-> **Note for 7.2.x readers:** several samples below still use the pre-7.2 API
-> (`FullCalendarBuilder.create()`, `event.createCopyBasedOnChanges()`). Both
-> remain functional in 7.2 as `@Deprecated(since = "7.2.0")` with no removal
-> scheduled for 7.x. For the equivalents, see
-> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2).
+> **Note for readers of older code:** `FullCalendarBuilder`, `event.createCopyBasedOnChanges()` and the API
+> replaced in 7.3 (custom properties and others) remain functional and are deprecated. The samples below use the
+> replacements. For the equivalents, see
+> [Migration guide 7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) and
+> [Release notes 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3).
 
 If you find an outdated sample, please create an issue for that.
 
@@ -23,7 +23,7 @@ an eager loading in memory entry provider, with which you simply can add, update
 
 ```java
 // Create a new calendar instance and attach it to our layout
-FullCalendar calendar = FullCalendarBuilder.create().build();
+FullCalendar calendar = new FullCalendar();
 container.add(calendar);
 container.setFlexGrow(1, calendar);
 
@@ -254,9 +254,9 @@ calendar.setTimezone(Timezone.UTC);
 // There are other ways to obtain the browser's timezone, so you are not obliged to use the listener.
 calendar.addBrowserTimezoneObtainedListener(event -> calendar.setTimezone(event.getTimezone()));
 
-// If you want to let the calendar obtain the browser time zone automatically, you may simply use the builder.
+// If you want to let the calendar obtain the browser time zone automatically, you may simply call withAutoBrowserTimezone().
 // In that case as soon as the client connected, it will set it's timezone in the server side instance.
-        FullCalendarBuilder.create().withAutoBrowserTimezone().build();
+new FullCalendar().withAutoBrowserTimezone();
 
 // Entries use internally utc to define times. The LocalDateTime and Instant methods setStart/End have the same effect.
 entry.setStart(Instant.now()); // UTC
@@ -296,7 +296,7 @@ initialOptions.put("weekNumbers", true);
 initialOptions.put("eventLimit", false); // pass an int value to limit the entries per day
 initialOptions.put("navLinks", true); 
 initialOptions.put("selectable", true);
-calendar = FullCalendarBuilder.create().withScheduler().withInitialOptions(initialOptions).build();
+calendar = new FullCalendarScheduler(initialOptions);
 ```
 
 # Style the calendar
@@ -449,7 +449,7 @@ export class FullCalendarWithTooltip extends FullCalendarScheduler {
    initTooltip(e: any) {
       if (e.event.title && !e.isMirror) {
          e.el.addEventListener("mouseenter", () => {
-            let tooltip = e.event.getCustomProperty("description", e.event.title);
+            let tooltip = e.event.extendedProps.description ?? e.event.title;
 
             e.el._tippy = tippy(e.el, {
                theme: 'light',
@@ -487,8 +487,6 @@ public class FullCalendarWithTooltip extends FullCalendarScheduler {
 }
 ```
 
-As shown in the subclass sample, you may also use the FullCalendarBuilder to create your custom class.
-
 # Customize the entry content
 
 FC allows you to modify the content of an entry. The given string will be interpreted as js function on client side
@@ -505,10 +503,9 @@ calendar.setEntryDidMountCallback(
 
 ```
 
-Inside the javascript callback you may access the entry's default properties or custom ones, that
-you can set beforehand, using the custom property api (e. g.`setCustomProperty(String, Object)`).
-In the callback you can access the custom property in a similar way, using `getCustomProperty(key)`
-or `getCustomProperty(key, defaultValue)`.
+Inside the javascript callback you may access the entry's default properties or extended props, that
+you can set beforehand, using the extended props api (e. g.`setExtendedProp(String, Object)`).
+In the callback you can access the extended prop as `info.event.extendedProps.<key>`.
 
 Please be aware, that the entry content callback has to be set before the client side is attached. Setting it afterwards
 has no effect.
@@ -516,24 +513,22 @@ has no effect.
 Also make sure, that your callback function does not contain any harmful code or allow cross side scripting.
 
 ```java
-// set the custom property beforehand
-entry.setCustomProperty(Entry.EntryCustomProperties.DESCRIPTION, "some description");
+// set the extended prop beforehand
+entry.setExtendedProp("description", "some description");
 
-// use the custom property
-calendar = FullCalendarBuilder.create()
-        .withEntryContent(
+// use the extended prop
+calendar = new FullCalendar();
+calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(
                 "function(info) {" +
                         "   let entry = info.event;" +
                         "   console.log(entry.title);" + // standard property
-                        "   console.log(entry.getCustomProperty('" + Entry.EntryCustomProperties.DESCRIPTION+ "'));" + // custom property
+                        "   console.log(entry.extendedProps.description);" + // extended prop
                         "   /* ... do something with the event content ...*/" +
                         "   return info.el; " +
                         "}"
-)
-// ... other settings
-        .build();
+));
 
-// or use the custom property in the entryDidMountCallback
+// or use the extended prop in the entryDidMountCallback
 ```
 
 # Use native javascript events for entries
@@ -766,13 +761,6 @@ public class MyFullCalendar extends FullCalendar {
 ```java
 calendar = new MyFullCalendar();
 ```
-
-You can even use the FullCalendarBuilder to create your custom class. Be aware, that in the current version your
-custom class needs to provide all constructors, that the extended FC class has. This will be fixed in future versions.
-
-```java
-calendar = FullCalendarBuilder.create().withCustomType(MyFullCalendar.class).build();
-```   
 
 
 # Entry data utilities
