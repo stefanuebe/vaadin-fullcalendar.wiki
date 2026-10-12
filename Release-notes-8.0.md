@@ -61,7 +61,7 @@ calendar.setOption(Option.WEEKENDS, false);
 calendar.removeOption(Option.WEEKENDS); // weekends are shown again
 ```
 
-> **Note:** `removeOption` calls `setOption(option, null)` internally, which now removes the value on the client as well. Earlier versions passed `null` on to the library as the value of the option.
+> **Note:** `removeOption` calls `setOption(option, null)` internally, which now removes the value on the client as well. Earlier versions passed `null` on to the library as the value of the option, which the library may read differently than an option that is not set.
 
 The add-on sets some options itself, for example `Option.EDITABLE`. Such an option falls back to the add-on's value, not to the default of the library.
 
@@ -73,9 +73,7 @@ See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#o
 
 ### Printing
 
-The scheduler now comes with better built-in support for printing. It uses the [plugin of the library for printer-friendly rendering](https://fullcalendar.io/docs/print) (`adaptive`), which is part of the FullCalendar Scheduler. `FullCalendarScheduler` loads it, so printing works without any setup.
-
-Two options adjust the printout:
+The scheduler now comes with better built-in support for printing. It uses the built-in plugin of the FullCalendar Scheduler for [printer-friendly rendering](https://fullcalendar.io/docs/print) (`adaptive`). It is active by default and can be customized with these options:
 
 ```java
 calendar.setOption(SchedulerOption.ENTRY_PRINT_LAYOUT, EntryPrintLayout.STACK);
