@@ -4,16 +4,17 @@ This page gives you an overview of the major changes that came with the release 
 7.3 brings these new features:
 
 - extended props for entries, and new methods for the extended props of resources
-- remote entry sources, which replace the client-side event sources
 - `NativeToolbarParts` for the built-in toolbar
 - `DateRange` for the valid range
 - `withAutoBrowserTimezone()` and `withAutoUiLocale()` on the calendar
 - `getOptionOrDefault`, which returns the value of an option or a default
 - renamed option constants, most of them named after the FullCalendar option they set
 
-7.3 deprecates the API these features replace, and API that has no effect.
+7.3 also renames the client-side event sources to remote entry sources. Only the names change.
 
-7.3 also fixes bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler.
+7.3 deprecates the API that these features replace, the old names of the client-side event sources, and API that has no effect.
+
+7.3 fixes bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler.
 
 7.3 is source-compatible with 7.2, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles. Already compiled code has one exception as well. A jar compiled against an earlier 7.x that calls `ResourceEntry.setResourceEditable` has to be compiled again, because the method takes a `Boolean` now.
 
@@ -30,7 +31,9 @@ The add-on's frontend files moved from `META-INF/resources/frontend` to `META-IN
 
 ## Extended props of entries
 
-An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). An extended prop is a value of your own under a key of your choice, such as a department or a booking number. FullCalendar does not use it itself. Your JavaScript callbacks read it as `event.extendedProps.<key>`:
+An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). Extended props are a built-in feature of the FullCalendar library, which the add-on supports directly instead of relying on the custom property workaround.
+
+An extended prop is a value of your own under a key of your choice, such as a department or a booking number. FullCalendar does not use it itself. Your JavaScript callbacks read it as `event.extendedProps.<key>`:
 
 ```java
 entry.setExtendedProp("department", "Engineering");
@@ -53,7 +56,7 @@ After you change the extended props of an entry that is already shown, call `ref
 
 ### Extended props and custom properties
 
-Extended props replace the custom properties of an entry, which are deprecated now. Extended props are the field FullCalendar itself has for your own data, while custom properties are a mechanism of the add-on only. The deprecated methods keep working.
+Extended props replace the custom properties of an entry, which are deprecated now. The deprecated methods keep working.
 
 The two keep separate keys. `getExtendedProp("x")` does not find a value set with `setCustomProperty("x", …)`. On the client, you read a custom property as `event.getCustomProperty('x')` and an extended prop as `event.extendedProps.x`.
 
@@ -82,15 +85,17 @@ Unlike `addExtendedProps`, the new methods send an object as JSON instead of its
 
 ## Remote entry sources
 
-A remote entry source loads entries in the browser, straight from a JSON feed, a Google calendar or an iCalendar feed. These entries do not go through the entry provider.
+7.3 renames the client-side event sources to remote entry sources. The new names use the term entry, like the rest of the add-on, and "remote" makes clear that the entries come from outside the application. Only the names change. The new classes have the same methods and behavior as the old ones, which are deprecated now.
 
-Remote entry sources replace the client-side event sources, such as `ClientSideEventSource` and `JsonFeedEventSource`, which are deprecated now. They work the same way, but their names use the term entry, like the rest of the add-on. These are the classes:
+As before, a remote entry source loads entries in the browser, straight from a JSON feed, a Google calendar or an iCalendar feed. These entries do not go through the entry provider.
 
-- `JsonFeedEntrySource` loads entries from a URL that returns JSON.
-- `GoogleCalendarEntrySource` loads a public Google calendar.
-- `ICalendarEntrySource` loads entries from an iCalendar feed.
+Each new class replaces an old one:
 
-All three extend `RemoteEntrySource`, which holds the settings they share, such as the color, the editability and the callbacks. The calendar methods use the new name as well, for example `addRemoteEntrySource` and `refetchRemoteEntrySource`.
+- `JsonFeedEntrySource`, formerly `JsonFeedEventSource`, loads entries from a URL that returns JSON.
+- `GoogleCalendarEntrySource`, formerly `GoogleCalendarEventSource`, loads a public Google calendar.
+- `ICalendarEntrySource`, formerly `ICalendarEventSource`, loads entries from an iCalendar feed.
+
+All three extend `RemoteEntrySource`, formerly `ClientSideEventSource`. It holds the settings they share, such as the color, whether their entries are editable, and the callbacks. The calendar methods use the new name as well, for example `addRemoteEntrySource` and `refetchRemoteEntrySource`.
 
 Entries of a remote entry source are read-only unless you call `withEditable(true)`. When the user then drops or resizes such an entry, the calendar fires a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent`:
 
@@ -105,9 +110,9 @@ calendar.addRemoteEntryDroppedListener(event -> {
 });
 ```
 
-`event.getSourceId()` returns the id of the source the entry came from.
+`event.getSourceId()` returns the id of the source the entry came from. The two events replace `ExternalEntryDroppedEvent` and `ExternalEntryResizedEvent`.
 
-When a source fails to load, the calendar fires a `RemoteEntrySourceFailureEvent`, received with `addRemoteEntrySourceFailureListener`.
+When a source fails to load, the calendar fires a `RemoteEntrySourceFailureEvent`, formerly `EventSourceFailureEvent`. You receive it with `addRemoteEntrySourceFailureListener`.
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#client-side-event-sources-to-remote-entry-sources) shows how to move from the client-side event sources to remote entry sources.
 
@@ -115,17 +120,27 @@ The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mig
 
 FullCalendar has a built-in toolbar above the calendar and one below it. By default, neither is shown. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` show them, with a `Map` from each position to its items.
 
-The new class `NativeToolbarParts` has constants for the positions and the built-in items, so you no longer need a `Header` or `Footer` object:
+7.3 adds the class `NativeToolbarParts` with constants for the positions and the built-in items. It deprecates the `Header` and `Footer` classes.
+
+> **Note:** The add-on focuses on toolbars built from Vaadin components. A Java model of its own for the built-in toolbar would add more maintenance than benefit, so `Header` and `Footer` get no new features. They keep working.
+
+The map can hold every item the FullCalendar library allows in a toolbar. `Header` and `Footer` know only six items. They cannot show a view button, and they cannot put a gap between items.
+
+The map also keeps the API lean. It needs no model classes of its own, it uses the syntax of the FullCalendar documentation, and you set the toolbar like any other option. The price is that the compiler no longer checks the items. The constants of `NativeToolbarParts` cover the built-in ones.
+
+This toolbar shows the navigation buttons, the title and two view buttons:
 
 ```java
 calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
         NativeToolbarParts.START, NativeToolbarParts.PREV + "," + NativeToolbarParts.NEXT + " " + NativeToolbarParts.TODAY,
-        NativeToolbarParts.CENTER, NativeToolbarParts.TITLE));
+        NativeToolbarParts.CENTER, NativeToolbarParts.TITLE,
+        NativeToolbarParts.END, CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue() + ","
+                + CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue()));
 ```
 
-Items separated by a comma are shown as one group. Items separated by a space are shown with a gap between them. A view button is the name of the view, as `CalendarView.getClientSideValue()` returns it.
+Items separated by a comma are shown as one group. Items separated by a space are shown with a gap between them. A view button is written as the name of the view, as `CalendarView.getClientSideValue()` returns it.
 
-The `Header` and `Footer` classes and their helper classes are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#header-and-footer-to-the-toolbar-option) shows how to replace them.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#header-and-footer-to-the-toolbar-option) shows how to replace `Header` and `Footer`.
 
 ## Valid range
 
