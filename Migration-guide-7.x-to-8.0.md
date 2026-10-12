@@ -370,6 +370,10 @@ The setters are removed from the `Scheduler` interface and from `FullCalendarSch
 
 `ResourceEntry` sends `resourceEditable` only when it is set. Up to 7.2 every entry sent `true`. In resource views FullCalendar makes an entry draggable as soon as it may change its resource, so every entry there could be dragged, even with `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCE_EDITABLE` set to `false`. An entry that does not set the flag now follows `ENTRY_RESOURCE_EDITABLE`, which FullCalendar inherits from `Option.EDITABLE`. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before. Calendars that turn these options off now keep their entries in place in resource views. Call `setResourceEditable(true)` on entries that should still move between resources. `setResourceEditable` takes a `Boolean` now, so code compiled against an earlier 7.x needs a recompile.
 
+`EntryDroppedSchedulerEvent` extends `EntryDroppedEvent` now and is still an `EntryTimeChangedEvent`. On the scheduler, `addEntryDroppedListener` registers the listener for `EntryDroppedSchedulerEvent`, so the listener receives the scheduler event and can cast to it.
+
+`addTimeslotClickedListener` and `addTimeslotsSelectedListener` take `ComponentEventListener<TimeslotClickedEvent>` and `ComponentEventListener<TimeslotsSelectedEvent>` instead of `ComponentEventListener<? extends …>`. Lambdas and method references compile as before. A listener variable typed for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` no longer compiles there. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`.
+
 #### Scheduler options
 
 The `SchedulerOption` constants follow the FullCalendar 7 option names. A renamed constant keeps its old name as a deprecated alias that sends the same option key. It will be removed in a later release.

@@ -109,6 +109,10 @@ Attaching a calendar again no longer reloads its entries once per option set on 
 
 Removing an extended prop of a shown `Resource` now reaches the client. Earlier versions kept the old value there. FullCalendar cannot delete the key, so it stays with the value `undefined`.
 
+On a `FullCalendarScheduler`, a listener added with `addEntryDroppedListener` receives an `EntryDroppedSchedulerEvent`. One drop reaches each drop listener once, and the auto-revert is decided once per drop. The entry stays when any listener applied the changes. Earlier versions created a separate event for a listener added with `addEntryDroppedSchedulerListener`, and a listener that did not apply the changes could revert a drop that another listener had applied.
+
+`FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for the scheduler event on a plain `FullCalendar`, where it failed at runtime.
+
 ## Theming and CSS
 
 - `setTheme(String)` selects a FullCalendar theme per calendar. The addon ships the FullCalendar Vaadin theme as the default and FullCalendar's stock themes classic, monarch, breezy, forma and pulse. The FullCalendar Vaadin theme is part of the main module. The other themes load only when a calendar uses them. Custom themes are registered in the browser with `FullCalendar.registerTheme(name, loader)`. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
