@@ -39,6 +39,9 @@
 **6.5.3**
 - fixed the end of an all-day entry without end on the 25-hour DST day (#274) — backport of the 7.3.0 fix
 
+**6.5.2**
+- fixed `FullCalendar` and its model not being Java-serializable, breaking session passivation and cluster replication (#239) — backport of the 7.2.2 and 7.2.3 fixes
+
 **6.5.1**
 - fixed `exrule` aborting all event rendering; RRule without `dtstart` now inherits the entry's start; `excludeRules(RRule.ofRaw(...))` fails fast (#237) — backport of the 7.2.1 fix
 

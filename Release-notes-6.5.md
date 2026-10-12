@@ -13,6 +13,10 @@ This page gives you an overview of the major changes that came with the release 
 
 - **An all-day entry without end gets the next day as end, also on the DST day.** The client added 24 hours to the start. On the 25-hour day at the end of daylight saving time that stays on the same date, so the server received an end equal to the start. The end is now the start date plus one calendar day. This is the backport of the fix in 7.3.0.
 
+## 6.5.2 — FullCalendar and its model are Java-serializable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
+
+- **Views with a `FullCalendar` survive session passivation and cluster replication.** Since 6.5.0 the component held a lock object that is not serializable, so the servlet container could not write the session out and failed with a `NotSerializableException`. The lock is removed: all access to a Vaadin component already runs under the `VaadinSession` lock. These types now implement `Serializable`: `EntryProvider`, `ClientSideValue` (which covers all views, enums and time zones), `Entry`, `RRule`, `RecurringTime`, `Resource`, `BusinessHours`, `ResourceAreaColumn`, `ClientSideEventSource` (`JsonFeed`, `ICalendar`, `GoogleCalendar`) and `Draggable`. If you subclass `Entry` or `Resource`, or write your own `EntryProvider`, your own fields must be serializable or `transient`. This is the backport of the fixes in 7.2.2 and 7.2.3.
+
 ## 6.5.1 — RRule exclusion and serialization fixes ([#237](https://github.com/stefanuebe/vaadin-fullcalendar/issues/237))
 
 Two defects in the JSON representation of `RRule` were masking each other. Both are fixed in 6.5.1; no source changes are required for typical use. If you call `RRule#toJson()` directly (e.g. for persistence or logging), read the [return-type change note](#rruletojson-now-returns-a-jsonobject-for-structured-rules) at the bottom of this section before upgrading.
