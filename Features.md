@@ -193,7 +193,7 @@ calendar.setOption(Option.BUTTONS, Map.of(
     "refresh", Map.<String, Object>of(
         "text", "Refresh",
         "click", JsCallback.of("function(ev) { console.log('refresh clicked'); }"))));
-
+<!-- CR: these samples should be swapped or is it just me? -->
 calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
     NativeToolbarParts.START, NativeToolbarParts.PREV + "," + NativeToolbarParts.NEXT + " " + NativeToolbarParts.TODAY + " refresh",
     NativeToolbarParts.CENTER, NativeToolbarParts.TITLE));
