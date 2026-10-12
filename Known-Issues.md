@@ -18,9 +18,6 @@ If the annotation is not added or added without any parameter and the issue occu
 
 This should enable Spring to analyze all relevant npm dependencies at runtime. Other CDI versions should work the same.
 
-### Entry cache limits
-The calendar maintains an internal cache of entries limited to 10,000 items (LRU eviction). This is to prevent unbounded memory growth when using lazy-loaded entry providers with large datasets. If you need more entries cached, consider implementing a custom caching strategy.
-
 ### Server-defined JavaScript callbacks
 The addon uses `new Function()` to evaluate server-defined JavaScript callbacks (e.g., for entry render hooks). This is intentional and allows the server to define client-side behavior dynamically. See [FullCalendar Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature.
 
