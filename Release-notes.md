@@ -26,9 +26,9 @@
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
 
 **7.3.0**
-- added the parts of the 8.0 API that work on 7.x, such as extended props, remote entry sources and the toolbar as a `Map` (#295)
-- deprecated the 7.x API these replace, the scheduler grouping API and the years and months of a `Delta` (#282, #295)
-- fixed bugs around entries, entry providers, the time zone option, remote entry sources and resources (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284, #303, #306, #307)
+- added extended props for entries, remote entry sources, `NativeToolbarParts`, `DateRange` and `getOptionOrDefault`, and renamed option constants after their FullCalendar option (#295)
+- deprecated the API these replace, the scheduler grouping API and the years and months of a `Delta` (#282, #295)
+- fixed bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284, #303, #306, #307)
 - updated to the FullCalendar library 6.1.21 and Vaadin 25.3.0
 - moved the frontend files to `META-INF/frontend` (#252)
 
