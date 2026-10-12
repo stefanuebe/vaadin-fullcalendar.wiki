@@ -11,7 +11,7 @@ This page gives you an overview of the major changes that came with the release 
 
 8.0 is a major version. It changes API where the library changed, and removes API that 7.x deprecated. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. 8.0 also deprecates some API and fixes bugs around options, entry providers and the scheduler.
 
-This page describes the changes from 7.3. 7.3 already brings parts of the 8.0 API, such as extended props and remote entry sources. If you upgrade from 7.2 or earlier, also read the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
+This page describes the changes from 7.3. If you upgrade from 7.2 or earlier, we recommend to read the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
 The 7.x line stays available and keeps receiving fixes.
 
@@ -19,9 +19,9 @@ The 7.x line stays available and keeps receiving fixes.
 
 8.0 wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release). For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
 
-Vaadin 25 and Java 21 stay the same as in 7.x.
+Vaadin 25.3 and Java 21 stay the same as in 7.3.
 
-The version numbers of the add-on and the library overlap. On this page, a version number on its own, such as 8.0 or 7.3, means the add-on. A version of the library always carries the word "library", for example "the FullCalendar library 7.1". The [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary) defines these and the other terms of this wiki.
+The version numbers of the add-on and the library sometimes overlap. On this page, a version number on its own, such as 8.0 or 7.3, means the add-on. A version of the library always carries the word "library", for example "the FullCalendar library 7.1". The [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary) defines these and the other terms of this wiki.
 
 ## New options and render hooks
 
@@ -61,19 +61,21 @@ calendar.setOption(Option.WEEKENDS, false);
 calendar.removeOption(Option.WEEKENDS); // weekends are shown again
 ```
 
-`setOption(option, null)` does the same now. Earlier versions passed `null` to the library on an attached calendar.
+> **Note:** `removeOption` calls `setOption(option, null)` internally, which now removes the value on the client as well. Earlier versions passed `null` on to the library as the value of the option.
 
 The add-on sets some options itself, for example `Option.EDITABLE`. Such an option falls back to the add-on's value, not to the default of the library.
 
-Some options have no effect on an attached calendar, such as `Option.INITIAL_DATE`. Others apply only from the next change of the date range, such as `Option.SCROLL_TIME`. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks).
+Some options have no effect on an attached calendar, such as `Option.INITIAL_DATE`. Others apply only from the next change of the date range, such as `Option.SCROLL_TIME`. The Javadoc of each option tells you.
+
+See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks) for more details.
 
 ## Scheduler
 
 ### Printing
 
-A scheduler prints better now, without any setup. `FullCalendarScheduler` loads the adaptive plugin of the library, a premium plugin that renders the calendar differently for print. Without it, a browser prints a calendar poorly, because it cannot convert absolute positioning and scrollbars consistently.
+The scheduler now comes with better built-in support for printing. It uses the [adaptive plugin](https://fullcalendar.io/docs/print) of the library, a premium plugin that is part of the FullCalendar Scheduler and covered by its license. `FullCalendarScheduler` loads it, so printing works without any setup.
 
-Two options control the printout:
+Two options adjust the printout:
 
 ```java
 calendar.setOption(SchedulerOption.ENTRY_PRINT_LAYOUT, EntryPrintLayout.STACK);
@@ -98,7 +100,7 @@ calendar.setOption(SchedulerOption.VIRTUALIZATION, true);
 
 Every calendar has a FullCalendar theme now. The FullCalendar Vaadin theme is active by default. It takes its look from Lumo or Aura and follows the light or dark color scheme of the application, so a calendar matches the other Vaadin components without any setup.
 
-`setTheme` selects another theme for a calendar, for example one of the stock themes of the library:
+Instead of the FullCalendar Vaadin theme, you can also use one of the stock themes of the library, or your own. `setTheme` sets the theme of a calendar:
 
 ```java
 calendar.setTheme(FullCalendarTheme.MONARCH);
@@ -126,14 +128,6 @@ The toolbar `Map` with `NativeToolbarParts` came with 7.3, see its [release note
 ## Changes that need action
 
 The changes in this section had no deprecation in 7.x. Most of them follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
-
-### Client API and packages
-
-The library 7.1 ships as one package, `fullcalendar`, which is split into subpaths. The scheduler ships as `fullcalendar-scheduler`. The add-on declares these packages itself, so an application that only uses the Java API needs no change.
-
-Frontend code of your own that imports the `@fullcalendar/*` packages has to switch to the subpaths.
-
-The client element's `updateSize()` is removed, because the library 7.1 resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages).
 
 ### Option enums are top-level types
 
@@ -204,6 +198,14 @@ The library 7.1 treats the GPL key of the scheduler as invalid, because the libr
 `Resource.setEntryBackgroundColor` and `setEntryBorderColor` are removed. Use `Resource.setColor` instead.
 
 `FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for the scheduler event on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-listener-types).
+
+### Client API and packages
+
+The library 7.1 ships as one package, `fullcalendar`, which is split into subpaths. The scheduler ships as `fullcalendar-scheduler`. The add-on declares these packages itself, so an application that only uses the Java API needs no change.
+
+Frontend code of your own that imports the `@fullcalendar/*` packages has to switch to the subpaths.
+
+The client element's `updateSize()` is removed, because the library 7.1 resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages).
 
 ## Removed API
 
