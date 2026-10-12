@@ -161,7 +161,7 @@ The add-on passes JavaScript callbacks to the library as they are. Earlier versi
 
 ### Extended props of resources
 
-`Resource.getExtendedProps()` returns a read-only map. In 7.x, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Custom properties become extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props).
+`Resource.getExtendedProps()` returns a read-only map. In 7.x, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#extended-props-of-resources).
 
 ### Entry colors
 
@@ -261,4 +261,4 @@ A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION
 
 ## Fixes for the scheduler
 
-The group header hooks of `SchedulerOption` take effect now. Earlier versions sent the key `resourceGroupClassNames`, which the library does not read.
+The group header hooks of `SchedulerOption` take effect now. Earlier versions sent them under keys such as `resourceGroupClassNames`, which the library does not read.
