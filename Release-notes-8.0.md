@@ -269,9 +269,9 @@ A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION
 
 `MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. The option also takes effect when it is set before the calendar is attached. Earlier versions sent no event for a `JsCallback`, and the add-on's own handler replaced a value set before the calendar was attached.
 
-`Option.TIMEZONE` set to `"local"` now also gives the server the time zone that the browser reports, once the browser has reported it, the same as `withAutoBrowserTimezone()`. Earlier versions passed `"local"` only to the client, so `getTimezone()` and the server-side date conversions failed.
+`Option.TIMEZONE` set to `"local"` now also sets the browser's time zone on the server once the browser reports it, the same as `withAutoBrowserTimezone()`. Earlier versions passed `"local"` only to the client, so `getTimezone()` and the server-side date conversions failed.
 
-A calendar with `withAutoBrowserTimezone()` or `Option.TIMEZONE` set to `"local"`, and no other time zone option, shows the local time of the browser until the browser has reported its time zone. Earlier versions showed UTC until then, so timed entries moved by the browser's UTC offset once the time zone arrived.
+A calendar with `withAutoBrowserTimezone()` or `Option.TIMEZONE` set to `"local"`, and no other time zone option, now shows times in the browser's time zone from the start. Earlier versions showed UTC until the server had learned the browser's time zone, and timed entries jumped by the browser's UTC offset at that moment.
 
 ## Fixes for entry providers
 
