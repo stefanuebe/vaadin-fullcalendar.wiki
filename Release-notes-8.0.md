@@ -9,9 +9,9 @@ This page gives you an overview of the major changes that came with the release 
 - FullCalendar themes, with the FullCalendar Vaadin theme active by default
 - custom buttons for the built-in toolbar
 
-8.0 is a major version. It changes API where the library changed, and removes API that 7.x deprecated. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. 8.0 also deprecates some API and fixes bugs around options, entry providers and the scheduler.
+8.0 is a major version. It changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. 8.0 also deprecates some API and fixes bugs around options, entry providers and the scheduler.
 
-This page describes the changes from 7.3. If you upgrade from 7.2 or earlier, we recommend to read the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
+This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
 The 7.x line stays available and keeps receiving fixes.
 
@@ -125,7 +125,7 @@ The toolbar `Map` with `NativeToolbarParts` came with 7.3, see its [release note
 
 ## Changes that need action
 
-The changes in this section had no deprecation in 7.x. Most of them follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
+The previous version did not deprecate the API that this section changes. Most of these changes follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
 
 ### Option enums are top-level types
 
@@ -157,11 +157,11 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 ### JavaScript callbacks
 
-The add-on passes JavaScript callbacks to the library as they are. Earlier versions wrapped them, so `this` was the calendar. A callback that used `this` for the calendar has to be changed by hand to use `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
+The add-on passes JavaScript callbacks to the library as they are. Earlier versions called the callbacks of the entry render hooks with `this` set to the calendar. A callback that used `this` for the calendar has to be changed by hand to use `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
 
 ### Extended props of resources
 
-`Resource.getExtendedProps()` returns a read-only map. In 7.x, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#extended-props-of-resources).
+`Resource.getExtendedProps()` returns a read-only map. In the previous version, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#extended-props-of-resources).
 
 ### Entry colors
 
@@ -181,7 +181,7 @@ See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mi
 
 The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
-`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. The `--vaadin-fc-*` CSS variables of the 7.x Vaadin theme variant are removed as well. To restyle the FullCalendar Vaadin theme, set the `--fc-classic-*` variables. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. The `--vaadin-fc-*` CSS variables of the old Vaadin theme variant are removed as well. To restyle the FullCalendar Vaadin theme, set the `--fc-classic-*` variables. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
 
 ### Entry providers
 
@@ -207,10 +207,10 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 
 ## Removed API
 
-8.0 removes the API that 7.x deprecated, with a few exceptions listed below. Among the removed API are:
+8.0 removes the API that the previous version deprecated, with a few exceptions listed below. Among the removed API are:
 
 - `FullCalendarBuilder`.
-- The typed setters and getters that 7.x deprecated, such as `setFirstDay` and `setLocale`.
+- The deprecated typed setters and getters, such as `setFirstDay` and `setLocale`.
 - The custom property API, including `Entry.getDescription()` and `setDescription(String)`. The JavaScript helper `info.event.getCustomProperty(...)` goes with it, so entry callbacks read `info.event.extendedProps.<key>`.
 - The former names of the remote entry source classes and events, such as `ClientSideEventSource` and `ExternalEntryDroppedEvent`.
 - The constructor arguments and builder methods for the years and months of a `Delta`.
@@ -249,7 +249,7 @@ Attaching a calendar again no longer reloads its entries once for each option th
 
 Options set or removed while the calendar was detached now apply when it is attached again. Earlier versions kept the value the calendar had before.
 
-A `JsCallback` inside a `Map` or `Collection` option value now reaches the client as a callback, whether it is set before or after the calendar is attached. Earlier versions sent it as text.
+A `JsCallback` inside a `Map` or `Collection` option value now reaches the client as a callback. Earlier versions sent it as text or as a JSON object, so the callback never ran.
 
 A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION`, is sent with one leading sign, and milliseconds are kept. Earlier versions sent a value like `"00:-30:00"`, which the library ignored without an error. They also dropped the milliseconds.
 
