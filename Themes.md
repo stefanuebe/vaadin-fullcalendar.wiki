@@ -31,38 +31,69 @@ The FullCalendar Vaadin theme is FullCalendar's classic theme, colored and sized
 
 The calendar inherits the font size and line height of your application. Day headers, day numbers, time slot labels and week numbers use the application theme's small font size. Today's day number and day header are shown as a badge in the accent color.
 
-The theme derives its colors from three base colors of the application theme:
+Entries take the accent color. The color of an entry or a resource still wins. Hovering a dot entry, a "+n more" link in a day cell or an entry of the list view shows a light accent.
 
-| Base color | Lumo | Aura |
-|---|---|---|
-| Background | `--lumo-base-color` | `--aura-surface-color-solid` |
-| Text | `--lumo-body-text-color` | `--aura-neutral` |
-| Accent | `--lumo-primary-color` | `--aura-accent-color` |
+### Theme variables
 
-Entries take the accent color. The color of an entry or a resource still wins. Neutral backgrounds, borders and secondary text are mixed from the text color. An application without Lumo and Aura falls back to the `--vaadin-*` base colors.
-
-To change the colors of the calendar only, set the color variables of FullCalendar's classic theme (`--fc-classic-*`) on `.fc-vaadin`. The theme sets them inside the CSS cascade layer `fc-palette`, so CSS of yours that is not in a cascade layer wins without extra specificity:
+The theme reads the CSS variables below. Set them in your application stylesheet, on `html` for all calendars or on a class for one calendar. The theme does not define them itself, so a value of yours wins without extra specificity. Each has a default, which takes its value from Lumo or Aura.
 
 ```css
 /* application stylesheet */
-.fc-vaadin {
-    --fc-classic-event: #2e7d32;
+html {
+    --vaadin-fc-accent-color: #2e7d32;
 }
 ```
 
-For one calendar, give it a class name and set the variables on that class and on the elements with `fc-vaadin` inside it. The entries carry `fc-vaadin` too, so the second selector lets the class win over a rule on `.fc-vaadin` for all calendars:
+The four base colors feed the defaults of the other variables. A changed accent color, for example, also changes the entries, the selection and the today badge.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `--vaadin-fc-bg-color` | Calendar background | `--lumo-base-color` / `--aura-surface-color-solid` |
+| `--vaadin-fc-text-color` | Text, and the base of the neutral tones | `--lumo-body-text-color` / `--aura-neutral` |
+| `--vaadin-fc-accent-color` | Accent | `--lumo-primary-color` / `--aura-accent-color` |
+| `--vaadin-fc-accent-text-color` | Accent as a text color | `--lumo-primary-text-color` / `--aura-accent-text-color` |
+
+The other variables each color one part of the calendar:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `--vaadin-fc-entry-color` | Entries | accent |
+| `--vaadin-fc-entry-text-color` | Text on entries | `--lumo-primary-contrast-color` / `--aura-accent-contrast-color` |
+| `--vaadin-fc-background-entry-color` | Background entries | accent |
+| `--vaadin-fc-selection-color` | Selected dates and time slots | accent at 20% |
+| `--vaadin-fc-today-color` | Background of the today badge | accent at 10% |
+| `--vaadin-fc-today-text-color` | Text of the today badge | accent text |
+| `--vaadin-fc-now-indicator-color` | Now indicator | text at 50% |
+| `--vaadin-fc-hover-color` | Hovered dot entries, "+n more" links in day cells and list view entries | accent at 10% |
+| `--vaadin-fc-focus-color` | The same elements when focused with the keyboard | text at 8%, in the list view 4% |
+| `--vaadin-fc-active-color` | The same elements while pressed | text at 14%, in the list view 8% |
+| `--vaadin-fc-border-color` | Grid lines | text at 12% |
+| `--vaadin-fc-non-business-color` | Non-business hours | text at 4% |
+| `--vaadin-fc-font-size-s` | Small text, such as day headers, day numbers and time slot labels | `--lumo-font-size-s` / `--aura-font-size-s` |
+
+"Accent at 20%" means the accent color mixed with 80% transparency. An application without Lumo and Aura gets the `--vaadin-*` base colors as its base colors, white as the entry text color and `0.875rem` as the small font size.
+
+For one calendar, give it a class name and set the variables on that class:
 
 ```java
 calendar.addClassName("team-calendar");
 ```
 
 ```css
-.team-calendar, .team-calendar .fc-vaadin {
-    --fc-classic-event: #6a1b9a;
+.team-calendar {
+    --vaadin-fc-entry-color: #6a1b9a;
 }
 ```
 
 The "+n more" popover and a dragged entry are rendered outside the calendar element, so they do not get the variables of such a class.
+
+Buttons and the finer neutral tones have no variable of their own. For them, set the color variables of FullCalendar's classic theme (`--fc-classic-*`) on `.fc-vaadin`. The theme sets these variables inside the CSS cascade layer `fc-palette`, so CSS of yours that is not in a cascade layer wins:
+
+```css
+.fc-vaadin {
+    --fc-classic-button: #e8f5e9;
+}
+```
 
 To change the colors of the whole application, change the Lumo or Aura variables instead. This also changes the other Vaadin components.
 

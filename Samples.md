@@ -326,12 +326,12 @@ For CSS properties and FullCalendar's own class name options, refer to the FullC
 
 The styles can be defined as you are used to using the Vaadin theme mechanism.
 
-Sample styles.css. The first rule sets a color variable of the FullCalendar Vaadin theme. The others restyle the week and day numbers through their stable class names. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme) for the variables.
+Sample styles.css. The first rule sets a color variable of the FullCalendar Vaadin theme. The others restyle the week and day numbers through their stable class names. See [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables) for the variables.
 
 ```css
 /* change the border color of the FullCalendar Vaadin theme. light-dark() follows the color scheme */
-.fc-vaadin {
-    --fc-classic-border: light-dark(#ddd, #333);
+html {
+    --vaadin-fc-border-color: light-dark(#ddd, #333);
 }
 
 /* change the appearance of the week and day number to a more button like style when hovering */

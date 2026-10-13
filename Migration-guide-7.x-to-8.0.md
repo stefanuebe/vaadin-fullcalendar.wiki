@@ -24,7 +24,7 @@ The 7.x line stays available and keeps receiving fixes.
      - [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#split-render-hooks)
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props)
      - [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence)
-     - [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css), including the removed `--vaadin-fc-*` variables
+     - [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theming-and-css), including the renamed `--vaadin-fc-*` variables
      - [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages), for `updateSize()` and a browser message about `ResizeObserver`
    - Scheduler only:
      - the [license key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-and-license)
@@ -379,14 +379,61 @@ The calendar element has no `theme` attribute anymore. Rewrite selectors such as
 vaadin-full-calendar { … }
 ```
 
-If your CSS sets the variables of the library 6.1, such as `--fc-border-color` or `--fc-event-bg-color`, or the `--vaadin-fc-*` variables of the old Vaadin theme variant, it has no effect anymore. The themes of the library 7.1 use their own variables. Restyle the FullCalendar Vaadin theme with the `--fc-classic-*` variables on `.fc-vaadin`. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme).
+If your CSS sets the variables of the library 6.1, such as `--fc-border-color` or `--fc-event-bg-color`, it has no effect anymore. The themes of the library 7.1 use their own variables. Restyle the FullCalendar Vaadin theme with its `--vaadin-fc-*` variables. See [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables).
 
 ```css
 /* was: .vaadin-full-calendar.fc[theme~="vaadin"] { --fc-event-bg-color: #2e7d32; } */
-.fc-vaadin {
-    --fc-classic-event: #2e7d32;
+html {
+    --vaadin-fc-entry-color: #2e7d32;
 }
 ```
+
+### Theme variables
+
+If your CSS sets a `--vaadin-fc-*` variable of the previous version, rename it as the table shows. The FullCalendar Vaadin theme names its variables by purpose. Three variables keep their name, and the theme does not read the names that changed. A variable without a successor has no effect anymore, so remove it.
+
+| Previous version | 8.0 |
+|---|---|
+| `--vaadin-fc-bg-color` | `--vaadin-fc-bg-color` |
+| `--vaadin-fc-highlight-color` | `--vaadin-fc-accent-color` |
+| `--vaadin-fc-highlight-color-100` | `--vaadin-fc-today-color` for the today badge, `--vaadin-fc-hover-color` for the hover. The overlay on a selected entry has no successor, because the library 7.1 marks a selected entry with an outline and a selected dot entry with the muted tone |
+| `--vaadin-fc-highlight-color-200` | `--vaadin-fc-selection-color` |
+| `--vaadin-fc-highlight-color-500` | none, because the library 7.1 has no entry border color |
+| `--vaadin-fc-highlight-color-800` | `--vaadin-fc-background-entry-color` |
+| `--vaadin-fc-highlight-text-color` | `--vaadin-fc-today-text-color` |
+| `--vaadin-fc-contrast-color` | none. The previous version used it only for the now indicator, so set `--vaadin-fc-now-indicator-color` instead |
+| `--vaadin-fc-contrast-color-50` | none, because the previous version did not use it |
+| `--vaadin-fc-contrast-color-100` | none, because the previous version did not use it |
+| `--vaadin-fc-contrast-color-200` | none, because the previous version did not use it |
+| `--vaadin-fc-contrast-color-500` | `--vaadin-fc-now-indicator-color` |
+| `--vaadin-fc-contrast-color-800` | none, because the previous version did not use it |
+| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them. This also changes the background of selected dot entries and the focus color in day rows |
+| `--vaadin-fc-hover-color` | `--vaadin-fc-hover-color` |
+| `--vaadin-fc-font-size-s` | `--vaadin-fc-font-size-s` |
+| `--vaadin-fc-line-height-xs` | none, because the previous version did not use it |
+
+```css
+/* was: html { --vaadin-fc-highlight-color: #2e7d32; --vaadin-fc-highlight-color-200: #c8e6c9; } */
+html {
+    --vaadin-fc-accent-color: #2e7d32;
+    --vaadin-fc-selection-color: #c8e6c9;
+}
+```
+
+If you set `--vaadin-fc-highlight-color-800` for background entries, check their look. The previous version showed this color at 30% opacity. The theme shows `--vaadin-fc-background-entry-color` at 15%. To keep 30%, set classic's opacity variable on `.fc-vaadin`, in CSS that is not in a cascade layer:
+
+```css
+/* was: html { --vaadin-fc-highlight-color-800: #2e7d32; } */
+html {
+    --vaadin-fc-background-entry-color: #2e7d32;
+}
+
+.fc-vaadin {
+    --fc-classic-background-event-opacity: 30%;
+}
+```
+
+A variable set on a class of one calendar does not reach the "+n more" popover or a dragged entry, because they are rendered outside the calendar element. Set a variable on `html` if the popover and dragged entries need it too.
 
 ## Scheduler
 
