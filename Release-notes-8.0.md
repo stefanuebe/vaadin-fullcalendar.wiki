@@ -153,7 +153,7 @@ The add-on now converts an option value to JSON the same way in every case: set 
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
-`Option.TIMEZONE` throws an `IllegalArgumentException` for `"local"` and any other string that is not a Java time zone id, because the server needs the real zone to compute entry offsets. See [Time zone and more link options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-and-more-link-options).
+`Option.TIMEZONE` set to `"local"` follows the time zone of the browser, the same as `withAutoBrowserTimezone()`. Any other string that is not a Java time zone id throws an `IllegalArgumentException`.
 
 ### JavaScript callbacks
 
