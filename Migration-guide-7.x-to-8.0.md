@@ -63,7 +63,7 @@ This affects you only if you set an option to an object of your own, or if your 
 calendar.setOption("myOption", new RoomLabel("Room 4").toString());
 ```
 
-A `LocalTime` or `LocalDateTime` now always arrives without zero seconds (`"10:00"`). The previous version sent the seconds (`"10:00:00"`) where it used Jackson. That is an option set on an attached calendar and the extended props of entries and resources set with `setExtendedProp` or `setExtendedProps`. If your own JavaScript reads such a value as text and expects the seconds, pass the `String` you need:
+A `LocalTime` or `LocalDateTime` now always arrives without seconds when they are zero, for example `"10:00"`. The previous version sent the seconds (`"10:00:00"`) for an option set on an attached calendar. If you set such an option on an attached calendar and your own JavaScript reads the value as text and expects the seconds, pass the `String` you need:
 
 ```java
 // was: calendar.setOption("myStartTime", LocalTime.of(10, 0));

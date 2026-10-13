@@ -165,6 +165,8 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 The add-on now converts an option value to JSON the same way in every case: set before or after the calendar is attached, restored on a re-attach, or set for a single view. A value without its own converter is serialized with Jackson. Earlier versions sent the `toString()` text of such a value in some of these cases. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
 
+A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when they are zero, for example `"10:00"`. The previous version sent `"10:00:00"` for an option set on an attached calendar.
+
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
 `Option.TIMEZONE` set to `"local"` follows the time zone of the browser, the same as `withAutoBrowserTimezone()`. Any other string that is not a Java time zone id throws an `IllegalArgumentException`.
