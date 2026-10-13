@@ -18,7 +18,7 @@ The 7.x line stays available and keeps receiving fixes.
    - All calendars:
      - [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client)
      - [Options set to null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#options-set-to-null)
-     - [Time zone and more link options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-and-more-link-options)
+     - [More link click event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#more-link-click-event)
      - [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped)
      - [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#class-name-options-take-a-string)
      - [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#split-render-hooks)
@@ -85,14 +85,7 @@ calendar.removeOption(Option.SLOT_MIN_TIME);
 
 See [Removing options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removing-options) in the release notes.
 
-### Time zone and more link options
-
-If you set `Option.TIMEZONE` to `"local"` or any other string that is not a Java time zone id, 8.0 throws an `IllegalArgumentException`, because the server needs the real zone to compute entry offsets. The previous version passed such a string on to the client. To follow the time zone of the browser, use `withAutoBrowserTimezone()`:
-
-```java
-// was: calendar.setOption(Option.TIMEZONE, "local");
-calendar.withAutoBrowserTimezone();
-```
+### More link click event
 
 `MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. If you set such a callback and also added a `MoreLinkClickedEvent` listener, the listener now runs too. Make sure it does not repeat what your callback does.
 
