@@ -104,6 +104,20 @@ Instead of the FullCalendar Vaadin theme, you can also use one of the stock them
 calendar.setTheme(FullCalendarTheme.MONARCH);
 ```
 
+You restyle the FullCalendar Vaadin theme with CSS variables named by purpose, such as the accent color, the entry color or the color of the today badge. They replace the `--vaadin-fc-*` variables of the previous version, some of them under a new name. Set them on `html` for all calendars or on a class for one calendar:
+
+```css
+html {
+    --vaadin-fc-accent-color: #2e7d32;
+}
+
+.team-calendar {
+    --vaadin-fc-entry-color: #6a1b9a;
+}
+```
+
+[Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables) lists all variables with their defaults.
+
 The [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) page describes the themes, their palettes, the color scheme and custom themes.
 
 ### Toolbar buttons
@@ -181,7 +195,9 @@ See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mi
 
 The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
-`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. The `--vaadin-fc-*` CSS variables of the old Vaadin theme variant are removed as well. To restyle the FullCalendar Vaadin theme, set the `--fc-classic-*` variables. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+
+The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their name, and the theme does not read the names that changed. `--vaadin-fc-highlight-color` is `--vaadin-fc-accent-color`, for example. Some former variables have no successor, because the library 7.1 has no counterpart or the previous version did not use them for what their name says. The migration guide maps every former variable in [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theme-variables).
 
 ### Entry providers
 
