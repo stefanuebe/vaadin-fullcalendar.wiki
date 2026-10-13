@@ -155,10 +155,6 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 `Option.TIMEZONE` throws an `IllegalArgumentException` for `"local"` and any other string that is not a Java time zone id, because the server needs the real zone to compute entry offsets. See [Time zone and more link options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-and-more-link-options).
 
-### JavaScript callbacks
-
-The add-on passes JavaScript callbacks to the library as they are. Earlier versions called the callbacks of the entry render hooks with `this` set to the calendar. A callback that used `this` for the calendar has to be changed by hand to use `info.view.calendar` instead. See [Callbacks are passed to FullCalendar unwrapped](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#callbacks-are-passed-to-fullcalendar-unwrapped).
-
 ### Extended props of resources
 
 `Resource.getExtendedProps()` returns a read-only map. In the previous version, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#extended-props-of-resources).
