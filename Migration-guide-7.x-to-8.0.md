@@ -52,11 +52,10 @@ Objects in option values are now converted to JSON with Jackson, also inside a c
 The previous version used Jackson only for a value set on an attached calendar. In all other cases it sent the `toString()` text of the object. Some objects therefore arrive in a different form:
 
 - An object or record becomes a JSON object.
-- A `LocalTime` or `LocalDateTime` keeps its seconds (`"10:00:00"`, was `"10:00"`).
 - A `Locale` uses a hyphen (`"de-DE"`, was `"de_DE"`).
 - An object without getters arrives as an empty JSON object `{}`, even if it has a `toString()`.
 
-This affects you only if you set an option to an object of your own, or if your own JavaScript reads a `LocalTime`, `LocalDateTime` or `Locale` option value. If the object should arrive as text, pass the `String` instead, or let the class implement `ClientSideValue` and return the value from `getClientSideValue()`:
+This affects you only if you set an option to an object of your own, or if your own JavaScript reads a `Locale` option value. If the object should arrive as text, pass the `String` instead, or let the class implement `ClientSideValue` and return the value from `getClientSideValue()`:
 
 ```java
 // RoomLabel has a toString() but no getters, so 8.0 would send {}
@@ -64,11 +63,11 @@ This affects you only if you set an option to an object of your own, or if your 
 calendar.setOption("myOption", new RoomLabel("Room 4").toString());
 ```
 
-A JavaScript callback that parsed a time value such as `"10:00"` now gets `"10:00:00"`. If the callback needs the short form, pass it as a `String`:
+A `LocalTime` or `LocalDateTime` now always arrives without zero seconds (`"10:00"`). The previous version sent the seconds (`"10:00:00"`) where it used Jackson. That is an option set on an attached calendar and the extended props of entries and resources set with `setExtendedProp` or `setExtendedProps`. If your own JavaScript reads such a value as text and expects the seconds, pass the `String` you need:
 
 ```java
 // was: calendar.setOption("myStartTime", LocalTime.of(10, 0));
-calendar.setOption("myStartTime", "10:00");
+calendar.setOption("myStartTime", "10:00:00");
 ```
 
 ### Options set to null
