@@ -22,16 +22,16 @@ A jar compiled against 7.2, for example a library of your own, has to be compile
 
 ## Old option names in `name()` and `valueOf`
 
-Besides the `switch` case above, the renamed option constants change two more things. This applies to `Option` and `SchedulerOption` alike.
+Besides the `switch` case above, the renamed option constants matter for code that works with option names as strings, for example names saved in a configuration file. This applies to `Option` and `SchedulerOption` alike.
 
-`name()` now returns the new name, for example `"DAY_MAX_ENTRIES"` for `Option.MAX_ENTRIES_PER_DAY`. Before, it returned the old name. Code that compares `name()` with an old name has to use the new one.
-
-`valueOf` does not know the old names and throws an `IllegalArgumentException` for them. If your code saves option names, for example in a configuration file, and reads them back with `valueOf`, replace the old names in the saved data:
+`valueOf` does not know the old names and throws an `IllegalArgumentException` for them. Replace the old names in the saved data:
 
 ```properties
 # was: calendar.option=MAX_ENTRIES_PER_DAY
 calendar.option=DAY_MAX_ENTRIES
 ```
+
+`name()` returns the new name even for an old constant: `Option.MAX_ENTRIES_PER_DAY.name()` returns `"DAY_MAX_ENTRIES"`. So data that your code saves after the upgrade holds the new names. A comparison such as `option.name().equals("MAX_ENTRIES_PER_DAY")` still compiles, but it no longer matches. Compare with the new name, or with the constant itself.
 
 The table under [Replacing deprecated API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists the old and the new names.
 
