@@ -169,7 +169,7 @@ A `LocalTime` or `LocalDateTime` option value always reaches the client without 
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
-`Option.TIMEZONE` set to `"local"` follows the time zone of the browser, the same as `withAutoBrowserTimezone()`. Any other string that is not a Java time zone id throws an `IllegalArgumentException`.
+`setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option).
 
 ### Extended props of resources
 
@@ -268,6 +268,8 @@ A `JsCallback` inside a `Map` or `Collection` option value now reaches the clien
 A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION`, is sent with one leading sign, and milliseconds are kept. Earlier versions sent a value like `"00:-30:00"`, which the library ignored without an error. They also dropped the milliseconds.
 
 `MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. The option also takes effect when it is set before the calendar is attached. Earlier versions sent no event for a `JsCallback`, and the add-on's own handler replaced a value set before the calendar was attached.
+
+`Option.TIMEZONE` set to `"local"` now also gives the server the time zone that the browser reports, once the browser has reported it, the same as `withAutoBrowserTimezone()`. Earlier versions passed `"local"` only to the client, so `getTimezone()` and the server-side date conversions failed.
 
 ## Fixes for entry providers
 
