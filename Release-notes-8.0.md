@@ -271,6 +271,8 @@ A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION
 
 `Option.TIMEZONE` set to `"local"` now also gives the server the time zone that the browser reports, once the browser has reported it, the same as `withAutoBrowserTimezone()`. Earlier versions passed `"local"` only to the client, so `getTimezone()` and the server-side date conversions failed.
 
+A calendar with `withAutoBrowserTimezone()` or `Option.TIMEZONE` set to `"local"`, and no other time zone option, shows the local time of the browser until the browser has reported its time zone. Earlier versions showed UTC until then, so timed entries moved by the browser's UTC offset once the time zone arrived.
+
 ## Fixes for entry providers
 
 `InMemoryEntryProvider` returns a recurring entry for a range as long as its last occurrence lasts into that range. Earlier versions ignored the recurring duration, so an occurrence that lasted beyond the recurring end date was missing in a view that started after that date.
