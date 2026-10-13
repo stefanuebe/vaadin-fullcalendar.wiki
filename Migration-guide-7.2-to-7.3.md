@@ -6,7 +6,7 @@ The sections from Platform to [Scheduler](https://github.com/stefanuebe/vaadin-f
 
 7.3 wraps the FullCalendar library 6.1.21, up from 6.1.20 in 7.2. The FullCalendar Scheduler library stays on 6.1.9.
 
-7.3 is built and tested against Vaadin 25.3.0, while 7.2 was built against Vaadin 25.0.0. Update your application to Vaadin 25.3. Java 21 and Jackson 3 stay the same.
+The add-on is now built and tested against Vaadin 25.3.0, up from Vaadin 25.0.0 in 7.2. Update your application to Vaadin 25.3. Java 21 and Jackson 3 stay the same.
 
 ## Compiling against 7.3
 
@@ -55,7 +55,7 @@ JsonNode customProperties = entry.toJson().path("extendedProps").path("customPro
 
 ### Custom properties on the client
 
-`getCustomProperty` on the client now returns a stored `0`, `false` or `""` as it is. Before, it returned the default value for them. It returns the default only when the key is absent.
+`getCustomProperty` on the client now returns a stored `0`, `false` or `""` as it is. Before, it returned the default value for them. Now it returns the default value only when the key is absent.
 
 If your JavaScript relied on the old behavior, use `||`:
 
@@ -66,11 +66,13 @@ const label = event.getCustomProperty('label') || 'none';
 
 ## Entry providers
 
-`InMemoryEntryProvider.updateEntries` now refreshes the client. Before, it did nothing, so code had to call `refreshAll()` or `refreshItem(…)` afterwards. You can remove that call.
+`InMemoryEntryProvider.updateEntries` now refreshes the client. Before, it did nothing, so code had to call `refreshAll()` or `refreshItem(…)` afterwards.
+
+You can remove that call.
 
 ## Time zone option
 
-A time zone set as a zone id, such as `setOption(Option.TIMEZONE, "Europe/Berlin")`, now makes `getTimezone()` return the zone. Before, it threw a `ClassCastException`.
+A time zone set as a zone id, such as `setOption(Option.TIMEZONE, "Europe/Berlin")`, now makes `getTimezone()` return the zone. Before, it threw a `ClassCastException`. Your code needs no change for this.
 
 A string that names no zone, such as `"local"`, still reaches the client. But `getTimezone()` and the server-side date conversions that need the zone then throw an `IllegalStateException` instead of a `ClassCastException`. Code that catches the exception has to catch the new type:
 
@@ -95,7 +97,7 @@ The `withFailure` and `withAllow` callbacks of a source did not take effect befo
 
 ### Entry ids in drop and resize events
 
-In a drop or resize event, an entry of a remote entry source now has the id it has in its source. Before, it had a generated id. Code that looked up the entry by the generated id has to use the id from the source.
+In a drop or resize event, `getEntry().getId()` of an entry from a remote entry source now returns the id the entry has in its source, for example the `id` of the entry in a JSON feed. Before, it returned a newly generated id, which matched nothing in the source. You can now use this id to find the entry's record in the source.
 
 ## Scheduler
 
@@ -105,7 +107,7 @@ In a drop or resize event, an entry of a remote entry source now has the id it h
 
 Calendars that keep the defaults behave as before. Calendars that set `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCE_EDITABLE` to `false` no longer let entries move to another resource in resource views. Before, every entry could be dragged to another resource there.
 
-Call `setResourceEditable(true)` on the entries that should still move between resources:
+In that case, call `setResourceEditable(true)` on the entries that should still move between resources:
 
 ```java
 entry.setResourceEditable(true);
@@ -117,7 +119,7 @@ On a `FullCalendarScheduler`, a listener added with `addEntryDroppedListener` no
 
 When listeners are added with both `addEntryDroppedListener` and `addEntryDroppedSchedulerListener`, a drop now creates one event object for all of them. The entry is reverted only when no listener applied the changes.
 
-Before, each kind of listener received its own event object. So a listener that did not apply the changes could revert a drop that a listener of the other kind had applied.
+Before, each kind of listener received its own event object. So a listener that did not apply the changes could revert a drop that a listener of the other kind had applied. Your listeners need no change.
 
 ## Replacing deprecated API
 
@@ -129,7 +131,6 @@ Before, each kind of listener received its own event object. So a listener that 
 |---|---|
 | `Entry.setCustomProperty`, `getCustomProperty`, `removeCustomProperty`, `setCustomProperties`, `getCustomProperties`, `getCustomPropertiesOrEmpty`, `getOrCreateCustomProperties` | `Entry.setExtendedProp`, `getExtendedProp`, `removeExtendedProp`, `hasExtendedProp`, `setExtendedProps`, `getExtendedProps` |
 | `Entry.getDescription`, `setDescription`, `Entry.EntryCustomProperties` | `getExtendedProp("description")`, `setExtendedProp("description", …)` |
-| `Entry.Fields.CUSTOM_PROPERTIES` | `Entry.Fields.EXTENDED_PROPS`, because the custom properties are an extended prop now |
 | `Resource.addExtendedProps`, `removeExtendedProps(key)`, `removeExtendedProps(key, value)` | `Resource.setExtendedProp`, `removeExtendedProp`, `setExtendedProps`, `hasExtendedProp` |
 | `FullCalendarBuilder.withAutoBrowserTimezone()`, `withAutoBrowserLocale()` (deprecated since 7.2) | `calendar.withAutoBrowserTimezone()`, `calendar.withAutoUiLocale()` on a calendar constructed directly |
 | `ClientSideEventSource`, `JsonFeedEventSource`, `GoogleCalendarEventSource`, `ICalendarEventSource` | `RemoteEntrySource`, `JsonFeedEntrySource`, `GoogleCalendarEntrySource`, `ICalendarEntrySource` |
@@ -151,8 +152,8 @@ Custom properties and extended props keep separate keys, so JavaScript that read
 // was: entry.setCustomProperty("department", "Engineering");
 entry.setExtendedProp("department", "Engineering");
 
-// was: "info => info.el.title = info.event.getCustomProperty('department')"
 calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+        // was: "info => info.el.title = info.event.getCustomProperty('department')"
         "info => info.el.title = info.event.extendedProps.department"));
 ```
 
