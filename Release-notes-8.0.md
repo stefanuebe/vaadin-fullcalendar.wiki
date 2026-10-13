@@ -104,7 +104,7 @@ Instead of the FullCalendar Vaadin theme, you can also use one of the stock them
 calendar.setTheme(FullCalendarTheme.MONARCH);
 ```
 
-You restyle the FullCalendar Vaadin theme with CSS variables named by purpose, such as the accent color, the entry color or the color of the today badge. They replace the `--vaadin-fc-*` variables of the previous version, some of them under a new name. Set them on `html` for all calendars or on a class for one calendar:
+You restyle the FullCalendar Vaadin theme with CSS variables named by purpose, such as the accent color, the entry color or the color of the today badge. They replace the `--vaadin-fc-*` variables of the previous version, and most of them have a new name. Set them on `html` for all calendars or on a class for one calendar:
 
 ```css
 html {
