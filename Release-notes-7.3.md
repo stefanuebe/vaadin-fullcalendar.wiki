@@ -3,19 +3,19 @@ This page gives you an overview of the major changes that came with the release 
 
 7.3 brings these new features:
 
-- extended props for entries, and new methods for the extended props of resources
+- integration of the library's [extended props](https://fullcalendar.io/docs/v6/event-object) feature for entries, and new methods for the extended props of resources
 - `NativeToolbarParts` for the built-in toolbar
 - `DateRange` for the valid range
 - `withAutoBrowserTimezone()` and `withAutoUiLocale()` on the calendar
 - `getOptionOrDefault`, which returns the value of an option or a default
 
-7.3 also renames the client-side event sources to remote entry sources, and several option constants, most of them after the FullCalendar option they set. Only the names change. For the option constants, a few details differ, as described under [Renamed option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#renamed-option-constants).
+Client-side event sources are renamed to remote entry sources, and several option constants get new names, most of them after the FullCalendar option they set. Only the names change. For the option constants, a few details differ, as described under [Renamed option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#renamed-option-constants).
 
-7.3 deprecates the API that these features replace, the old names, and API that has no effect.
+The API that these features replace, the old names and API that has no effect are deprecated.
 
-7.3 fixes bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler.
+Bug fixes cover entries, entry providers, the time zone option, remote entry sources and the scheduler.
 
-7.3 is source-compatible with 7.2, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles. Already compiled code has one exception as well. A jar compiled against an earlier 7.x that calls `ResourceEntry.setResourceEditable` has to be compiled again, because the method takes a `Boolean` now.
+Code written for 7.2 compiles against 7.3, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles. Already compiled code has one exception as well. A jar compiled against a previous version that calls `ResourceEntry.setResourceEditable` has to be compiled again, because the method takes a `Boolean` now.
 
 Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
@@ -156,7 +156,7 @@ Either bound can be `null` for an open range. The end is exclusive, and the star
 
 ## Browser time zone and UI locale
 
-`withAutoBrowserTimezone()` lets a calendar follow the time zone of the browser, and `withAutoUiLocale()` lets it follow the locale of the UI. You call them on the calendar:
+`withAutoBrowserTimezone()` and `withAutoUiLocale()` let a calendar follow the time zone of the browser and the locale of the UI. You call them on the calendar:
 
 ```java
 FullCalendar calendar = new FullCalendar()
@@ -164,7 +164,9 @@ FullCalendar calendar = new FullCalendar()
         .withAutoUiLocale();
 ```
 
-The browser reports its time zone after the calendar is attached, and the calendar sets it as `Option.TIMEZONE`. The UI locale is set as `Option.LOCALE` on attach and again whenever `UI.setLocale` changes it. Vaadin takes the first UI locale from the browser, unless the application sets one.
+The browser reports its time zone after the calendar is attached, and the calendar sets it as `Option.TIMEZONE`.
+
+The UI locale is set as `Option.LOCALE` on attach and again whenever `UI.setLocale` changes it. Vaadin takes the first UI locale from the browser, unless the application sets one.
 
 The two methods replace the builder methods `withAutoBrowserTimezone()` and `withAutoBrowserLocale()` of the deprecated `FullCalendarBuilder`. The builder set the locale once, when it built the calendar. `withAutoUiLocale()` also follows later changes of the UI locale.
 
@@ -178,7 +180,11 @@ Timezone timezone = calendar.getOptionOrDefault(Option.TIMEZONE, Timezone.UTC);
 
 ## Renamed option constants
 
-Several option constants have new names. Most follow the FullCalendar option they set, with entry in place of event. For example, `Option.DAY_MAX_ENTRIES` sets the FullCalendar option `dayMaxEvents`. Its old name was `MAX_ENTRIES_PER_DAY`. The constants for remote entry sources start with `ENTRY_SOURCE_` now. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists all renamed constants.
+Several option constants have new names. Most follow the FullCalendar option they set, with entry in place of event.
+
+For example, `MAX_ENTRIES_PER_DAY` has been replaced with `DAY_MAX_ENTRIES`.
+
+The constants for remote entry sources start with `ENTRY_SOURCE_` now. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists all renamed constants.
 
 The old names keep working. They are aliases of the new ones, so both set the same option:
 
@@ -187,11 +193,11 @@ calendar.setOption(Option.MAX_ENTRIES_PER_DAY, 3);   // old name
 calendar.setOption(Option.DAY_MAX_ENTRIES, 3);       // new name, same option
 ```
 
-Because the old names are aliases and not constants of the enum, a `switch`, `valueOf` and `name()` behave differently than before. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#old-option-names-in-name-and-valueof) shows what to change.
+A `switch`, `valueOf` and `name()` behave differently than before, because the old names are aliases and not constants of the enum. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#old-option-names-in-name-and-valueof) shows what to change.
 
 ## Deprecated API
 
-7.3 deprecates the API that the new features replace, and API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The deprecated API keeps working as before and is removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
+7.3 deprecates API that is replaced by the aforementioned new features. That API keeps working until it is removed in a future major version. 7.3 also deprecates API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
 
 ### Scheduler grouping
 
