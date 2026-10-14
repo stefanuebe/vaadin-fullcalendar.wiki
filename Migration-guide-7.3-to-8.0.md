@@ -577,9 +577,9 @@ provider.updateEntries(List.of(entry));
 
 ### Custom properties become extended props
 
-7.3 deprecated the custom property API, and 8.0 removes it. The removal includes `Entry.getDescription()` and `setDescription(String)`. Replace the custom property calls with extended props, as described in the 7.3 guide under [Custom properties to extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#custom-properties-to-extended-props).
+7.3 deprecated the custom property API, and 8.0 removes it. The removal includes `Entry.getDescription()`, `setDescription(String)` and `Entry.EntryCustomProperties` with its `DESCRIPTION` key. Replace the custom property calls with extended props, as described in the 7.3 guide under [Custom properties to extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#custom-properties-to-extended-props).
 
-**Change the Java calls and the JavaScript that reads the values together.** A custom property and an extended prop are stored apart, so JavaScript that reads a custom property does not find an extended prop. Search your Java code for `CustomProperty` and your JavaScript callbacks for `getCustomProperty`.
+**Change the Java calls and the JavaScript that reads the values together.** A custom property and an extended prop are stored apart, so JavaScript that reads a custom property does not find an extended prop. Search your Java code for `CustomProperty` and `EntryCustomProperties`, and your JavaScript callbacks for `getCustomProperty`.
 
 The add-on no longer adds `getCustomProperty` to the entry objects of the library. A JavaScript callback reads an extended prop as `info.event.extendedProps.<key>`. This works in every entry render hook and plugin, including the hooks that the library 7.1 split. See [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#split-render-hooks).
 
@@ -664,7 +664,7 @@ If your CSS sets a `--vaadin-fc-*` variable of the previous version, rename it a
 | `--vaadin-fc-contrast-color-200` | none, because the previous version did not use it |
 | `--vaadin-fc-contrast-color-500` | `--vaadin-fc-now-indicator-color` |
 | `--vaadin-fc-contrast-color-800` | none, because the previous version did not use it |
-| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them, in CSS that is not in a cascade layer. Setting it also changes the background of selected dot entries and the focus color in day rows. To keep the focus color as it is, set `--vaadin-fc-focus-color` as well |
+| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them, in CSS that is not in a cascade layer. Setting it also changes the background of selected dot entries, the focus color in day rows and the pressed color of list view entries. To keep these colors as they are, set `--vaadin-fc-focus-color` and `--vaadin-fc-active-color` as well |
 | `--vaadin-fc-hover-color` | `--vaadin-fc-hover-color` |
 | `--vaadin-fc-font-size-s` | `--vaadin-fc-font-size-s` |
 | `--vaadin-fc-line-height-xs` | none, because the previous version did not use it |
