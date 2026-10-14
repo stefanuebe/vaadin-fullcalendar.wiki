@@ -143,7 +143,7 @@ Most of these changes follow changes in the library. The [migration guide](https
 
 ### Option constants follow the library
 
-The constants of `Option` and `SchedulerOption` follow the option names of the library 7.1, for example `SchedulerOption.RESOURCE_COLUMNS`. When the library only renamed an option, the former constant stays as a deprecated alias, like the aliases that 7.3 introduced. Code that uses an alias keeps working once the imports are changed, unless the value type of the option changed, as for the class name options below. Options that the library removed without a successor have no constant any more.
+The constants of `Option` and `SchedulerOption` follow the option names of the library 7.1, for example `SchedulerOption.RESOURCE_COLUMNS`. When the library only renamed an option, the former constant stays as a deprecated alias, like the aliases that 7.3 introduced. Code that uses an alias keeps working once the imports are changed, unless the value type of the option changed, as for the class name options below, or the hook covers fewer parts of the view, as for the split render hooks, or the hook did not run before, as for the resource group hooks. Options that the library removed without a successor have no constant any more.
 
 Class name options such as `Option.ENTRY_CLASS` take a string of space-separated class names instead of an array.
 
@@ -161,7 +161,7 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when the seconds are zero, for example `"10:00"`. The previous version sometimes sent `"10:00:00"`.
 
-The no-arg calendar constructor now sets `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`, so `getOption(Option.LOCALE)` is no longer empty. This can change the language that the calendar shows. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale).
+The no-arg calendar constructors now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`, so `getOption(Option.LOCALE)` is no longer empty. The default locale also falls back to the language of the Java VM locale now, for example `fr` for `fr_FR`, which also applies to calendars created with initial options. Both can change the language that the calendar shows. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale).
 
 `setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client, regardless of whether the server could understand it. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option).
 
@@ -187,7 +187,7 @@ See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mi
 
 The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
-`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants).
+`FullCalendarVariant` is removed, and `FullCalendar` no longer implements `HasTheme`, because FullCalendar themes replace theme variants. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants).
 
 The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their name, and the theme does not read the names that changed. `--vaadin-fc-highlight-color` is `--vaadin-fc-accent-color`, for example. Some former variables have no successor, because the library 7.1 has no counterpart or the previous version did not use them for what their name says. The migration guide maps every former variable in [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theme-variables).
 
@@ -237,14 +237,14 @@ The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/R
 
 ## Deprecated API
 
-8.0 deprecates the following API. It keeps working and will be removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
+8.0 deprecates the following API. It compiles and will be removed in a future major version. Some of it needs a change now, see [step 3 of the migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
 
 - typed setters and getters that duplicate an option, such as `setTimezone`
 - the `setOption` overloads with a separate server-side value
 - `JsonPropertyConverter`
 - the text color methods
 - `ResourceAreaColumn` and `ComponentResourceAreaColumn`
-- `Scheduler.GPL_V3_LICENSE_KEY`
+- `Scheduler.GPL_V3_LICENSE_KEY`, which compiles, but the library rejects the key
 - the former constants of options that the library renamed
 
 ## Fixes for options
