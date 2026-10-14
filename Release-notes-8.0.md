@@ -3,13 +3,13 @@ This page gives you an overview of the major changes that came with the release 
 
 8.0 wraps the FullCalendar library 7.1 and brings these new features:
 
-- a constant for every option and render hook of the library
+- new and updated constants for the options and render hooks of the library
 - `removeOption`, which removes an option from a calendar
 - printer-friendly rendering and virtualization for the scheduler
 - FullCalendar themes, with the FullCalendar Vaadin theme active by default
 - custom buttons for the built-in toolbar
 
-8.0 is a major version. It changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. 8.0 also deprecates some API and fixes bugs around options, entry providers and the scheduler.
+This major version changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. This version also deprecates some API and fixes bugs around options, entry providers and the scheduler.
 
 This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
@@ -17,7 +17,7 @@ The 7.x line stays available and keeps receiving fixes.
 
 ## FullCalendar library 7.1
 
-8.0 wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release). For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
+The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release). For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
 
 Vaadin 25.3 and Java 21 stay the same as in 7.3.
 
@@ -25,13 +25,19 @@ The version numbers of the add-on and the library sometimes overlap. On this pag
 
 ## New options and render hooks
 
-Every option and render hook that the FullCalendar library 7.1 documents has a constant in `Option` or `SchedulerOption` now. That is more than 100 new constants, besides the renamed ones. Among them are:
+The constants in `Option` and `SchedulerOption` have been updated to match the options and render hooks that the FullCalendar library 7.1 documents. Among the new constants are:
 
 - render hooks for the parts of a view, such as entries, day cells, headers, list days and the toolbar, and in the scheduler for resource cells and lanes
 - the texts and accessibility hints of a locale, such as `TODAY_TEXT` and `NO_ENTRIES_TEXT`
 - appearance options, such as borders, sticky headers and `COLOR_SCHEME`, which sets light or dark for one calendar
 - formats and the visible range, such as `TITLE_FORMAT`, `DAY_COUNT` and `VISIBLE_RANGE`
 - `INITIAL_DATE`, the date the calendar shows first
+
+The Javadoc of each constant has its type, its default, an example and a link to the docs of the library.
+
+Options that only exist inside a custom view have no constant. They can still be set with `setOption(String, Object)`.
+
+### Render hooks
 
 Each render hook is a set of options: one for class names, one for content, and callbacks for when the element is mounted or unmounted. This example marks today's cell with a class:
 
@@ -40,21 +46,11 @@ calendar.setOption(Option.DAY_CELL_CLASS,
     JsCallback.of("function(info) { return info.isToday ? 'my-today' : ''; }"));
 ```
 
-The Javadoc of each constant has its type, its default, an example and a link to the docs of the library. Some hooks take a class name string only. The Javadoc says which.
-
-A few options of the library deliberately have no constant:
-
-- the listeners the add-on wires itself
-- entry and resource data
-- plugins, locales and views
-- options that only exist inside a custom view
-- the internals of the library's framework integrations
-
-Each of them can still be set with `setOption(String, Object)`.
+Some hooks take a class name string only. The Javadoc says which.
 
 ## Removing options
 
-`removeOption(option)` removes an option from a calendar, also after the calendar is attached. The calendar then behaves as if the option had never been set.
+`removeOption(option)` removes an option from a calendar. The calendar then behaves as if the option had never been set.
 
 ```java
 calendar.setOption(Option.WEEKENDS, false);

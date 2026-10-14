@@ -161,7 +161,7 @@ calendar.gotoDate(date);   // jump to a specific date
 
 ### Options, toolbar buttons and render hooks
 
-Every option and render hook of FullCalendar 7.1.0 has a constant in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. A few options have none on purpose (listeners the addon wires itself, entry and resource data, plugins, locales, views). Set those with `setOption(String, Object)`.
+The options and render hooks of the FullCalendar library 7.1 have constants in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. Options that only exist inside a custom view have no constant. Set those with `setOption(String, Object)`.
 
 `removeOption(option)` removes an option. `setOption(option, null)` does the same. The calendar then behaves as if the option had never been set. The value from the initial JSON options applies again, or the addon's own value. If there is neither, the FullCalendar default applies. A removed `Option.HEIGHT` gets the height that was last set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`.
 
