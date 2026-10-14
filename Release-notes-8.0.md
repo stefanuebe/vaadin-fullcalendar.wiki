@@ -135,7 +135,7 @@ The toolbar `Map` with `NativeToolbarParts` came with 7.3, see its [release note
 
 ## Changes that need action
 
-The previous version did not deprecate the API that this section changes. Most of these changes follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
+Most of these changes follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
 
 ### Option enums are top-level types
 
@@ -143,13 +143,11 @@ The previous version did not deprecate the API that this section changes. Most o
 
 ### Option constants follow the library
 
-The constants of `Option` and `SchedulerOption` follow the option names of the library 7.1, for example `SchedulerOption.RESOURCE_COLUMNS`. When the library only renamed an option, the former constant stays as a deprecated alias. Code that uses it keeps working once the imports are changed, unless the value type changed as described below. These aliases are new in 8.0. The constants that 7.3 renamed keep their 7.3 aliases.
-
-The library split some render hooks into one hook per part of a view, for example for the now indicator, the week numbers and the resource cells. These hooks get one constant per part.
-
-Options that the library removed without a successor are gone.
+The constants of `Option` and `SchedulerOption` follow the option names of the library 7.1, for example `SchedulerOption.RESOURCE_COLUMNS`. When the library only renamed an option, the former constant stays as a deprecated alias, like the aliases that 7.3 introduced. Code that uses an alias keeps working once the imports are changed, unless the value type of the option changed, as for the class name options below. Options that the library removed without a successor have no constant any more.
 
 Class name options such as `Option.ENTRY_CLASS` take a string of space-separated class names instead of an array.
+
+The library split some render hooks into one hook per part of a view, for example the now indicator, the week numbers and the resource cells. These hooks get one constant per part.
 
 See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames).
 
@@ -159,13 +157,13 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 ### Option values
 
-The add-on now converts an option value to JSON the same way in every case: set before or after the calendar is attached, restored on a re-attach, or set for a single view. A value without its own converter is serialized with Jackson. Earlier versions sent the `toString()` text of such a value in some of these cases. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
+8.0 unifies how option values are converted and sent to the client. Earlier versions sent the `toString()` text of a value in some cases. Now a value is serialized with Jackson, or with a custom converter if you set one. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
 
-A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when they are zero, for example `"10:00"`. The previous version sent `"10:00:00"` for an option set on an attached calendar.
+A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when the seconds are zero, for example `"10:00"`. The previous version sometimes sent `"10:00:00"`.
 
 A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
 
-`setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option).
+`setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client, regardless of whether the server could understand it. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option).
 
 ### Extended props of resources
 
@@ -173,7 +171,7 @@ A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as 
 
 ### Entry colors
 
-The library 7.1 has one entry color and a contrast color for the text on it. `Entry.setBackgroundColor` and `setBorderColor` are removed, and `setColor` covers both. The text color methods became deprecated aliases of the contrast color methods. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors).
+With version 7.1, the library has a unified entry color (instead of background and border colors) and a contrast color for the text on it. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors).
 
 ### Entry recurrence
 
@@ -219,13 +217,13 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 
 8.0 removes the API that the previous version deprecated, with a few exceptions listed below. Among the removed API are:
 
-- `FullCalendarBuilder`.
-- The deprecated typed setters and getters, such as `setFirstDay` and `setLocale`.
-- The custom property API, including `Entry.getDescription()` and `setDescription(String)`. The JavaScript helper `info.event.getCustomProperty(...)` goes with it, so entry callbacks read `info.event.extendedProps.<key>`.
-- The former names of the remote entry source classes and events, such as `ClientSideEventSource` and `ExternalEntryDroppedEvent`.
-- The constructor arguments and builder methods for the years and months of a `Delta`.
-- The scheduler grouping API, such as `Scheduler.setGroupEntriesBy` and `SchedulerOption.GROUP_BY_RESOURCE`.
-- The class name methods of `Entry`, such as `assignClassName`, and smaller deprecated methods, such as `ResourceEntry.assignResource` and `EntryDataEvent.createCopyBasedOnChanges`.
+- `FullCalendarBuilder`
+- the deprecated typed setters and getters, such as `setFirstDay` and `setLocale`
+- the custom property API
+- the former names of the remote entry source classes and events
+- the year and month arguments of `Delta`
+- the scheduler grouping API
+- the class name methods of `Entry` and smaller deprecated methods
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) has the complete list with the replacement of each.
 
@@ -241,21 +239,21 @@ The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/R
 
 8.0 deprecates the following API. It keeps working and will be removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) names the replacement of each.
 
-- **Typed setters and getters that duplicate an option**, because the option API is the one way to configure a calendar. These are `setTimezone` / `getTimezone`, `setMaxEntriesPerDay*` and `setMoreLinkClickAction`. Note that `getTimezone` returns UTC when no time zone is set, which is not necessarily the zone the client uses. `getOption(Option.TIMEZONE)` is empty in that case, and `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)` returns what `getTimezone` returns.
-- **The `setOption` overloads with a separate server-side value**, because the value on the client and the value `getOption` returns can get out of step. Pass the typed value and let a converter create the client-side value.
-- **`JsonPropertyConverter`**, because no method of the add-on accepts it.
-- **The text color methods**, because the library 7.1 calls this color the contrast color. `Entry.setContrastColor`, `RemoteEntrySource.withContrastColor` and `Resource.setEntryContrastColor` replace them.
-- **`ResourceAreaColumn` and `ComponentResourceAreaColumn`**, because the library 7.1 calls them resource columns. `ResourceColumn`, `ComponentResourceColumn` and `Scheduler.setResourceColumns(...)` replace them.
-- **`Scheduler.GPL_V3_LICENSE_KEY`**, because the library 7.1 no longer accepts it.
-- **The option constants of options that the library renamed**, because the constants follow the option names of the library, as described under [Option constants follow the library](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#option-constants-follow-the-library).
+- typed setters and getters that duplicate an option, such as `setTimezone`
+- the `setOption` overloads with a separate server-side value
+- `JsonPropertyConverter`
+- the text color methods
+- `ResourceAreaColumn` and `ComponentResourceAreaColumn`
+- `Scheduler.GPL_V3_LICENSE_KEY`
+- the former constants of options that the library renamed
 
 ## Fixes for options
 
 View-specific options in the initial options JSON and those set with `setViewSpecificOption` now apply together. Earlier versions dropped one of them for a view that had both.
 
-An option set to a value that equals the current default of the library is now sent to the client. Earlier versions dropped it, so it no longer applied after the default changed, for example with the locale.
+An option that you set to the current default value of the library now keeps your value when the default changes later, for example after a locale change. Earlier versions dropped such a value on the client, so the calendar used the new default.
 
-Attaching a calendar again no longer reloads its entries once for each option that is set on the calendar.
+When a calendar was removed from the UI and attached again, earlier versions reloaded its entries once for every option set on the calendar. This no longer happens.
 
 Options set or removed while the calendar was detached now apply when it is attached again. Earlier versions kept the value the calendar had before.
 
@@ -266,8 +264,6 @@ A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION
 `MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. The option also takes effect when it is set before the calendar is attached. Earlier versions sent no event for a `JsCallback`, and the add-on's own handler replaced a value set before the calendar was attached.
 
 `Option.TIMEZONE` set to `"local"` now also sets the browser's time zone on the server once the browser reports it, the same as `withAutoBrowserTimezone()`. Earlier versions passed `"local"` only to the client, so `getTimezone()` and the server-side date conversions failed.
-
-A calendar with `withAutoBrowserTimezone()` or `Option.TIMEZONE` set to `"local"`, and no other time zone option, now shows times in the browser's time zone from the start. Earlier versions showed UTC until the server had learned the browser's time zone, and timed entries jumped by the browser's UTC offset at that moment.
 
 ## Fixes for entry providers
 
