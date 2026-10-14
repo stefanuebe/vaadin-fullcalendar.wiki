@@ -242,7 +242,7 @@ Qualified uses change the same way. `FullCalendar.Option.LOCALE` becomes `Option
 
 Object values are now converted with Jackson for some options. This includes values inside a collection or Map. Strings, numbers, booleans, `ClientSideValue`, `JsCallback` and options that the add-on converts itself, such as `Option.LOCALE` or `Option.SCROLL_TIME`, are not affected.
 
-The previous version used Jackson only for a value set on an attached calendar. In all other cases it sent the `toString()` text of the object.
+The previous version used Jackson only for a value set with `setOption` on an attached calendar, and only until the calendar was detached and attached again. In all other cases it sent the `toString()` text of the object.
 
 With this version, these objects will now arrive in a different form:
 
@@ -250,12 +250,20 @@ With this version, these objects will now arrive in a different form:
 - A `Locale` in an option other than `Option.LOCALE` uses a hyphen (`"de-DE"`, was `"de_DE"`).
 - An object without getters arrives as an empty JSON object `{}`, even if it has a `toString()`.
 
-This affects you only if you set an option to an object of your own, or if your own JavaScript reads a `Locale` that you set in an option other than `Option.LOCALE`.
+This affects you only if both are true:
+
+- You set the value in one of these ways:
+  - while the calendar is not attached, also after a detach, or in the initial options
+  - on an attached calendar that is detached and attached again later
+  - as a view-specific option, with `setViewSpecificOption` or `setViewSpecificOptions`
+- The value is an object of your own, or it is a `Locale` in an option other than `Option.LOCALE` and your own JavaScript reads it.
+
+Otherwise the value arrives as before, and your code needs no change.
 
 If the object should arrive as text, pass the `String` instead, or let the class implement `ClientSideValue` and return the value from `getClientSideValue()`:
 
 ```java
-// RoomLabel has a toString() but no getters, so 8.0 would send {}
+// RoomLabel has a toString() but no getters. Set before attach, the previous version sent its text, and 8.0 sends {}
 // was: calendar.setOption("myOption", new RoomLabel("Room 4"));
 calendar.setOption("myOption", new RoomLabel("Room 4").toString());
 ```
