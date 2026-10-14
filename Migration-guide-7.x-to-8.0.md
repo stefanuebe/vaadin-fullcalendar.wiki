@@ -93,9 +93,9 @@ If you call `setOption(Option.TIMEZONE, …)` with a string that is neither a Ja
 
 ### Default locale
 
-`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. By default, that is the locale of the Java VM if the calendar supports exactly that locale, for example `de`, `de_AT` or `pt_BR`. Otherwise it is English. `CalendarLocale.setDefault` changes this default. In the previous version, these constructors set no locale, so the calendar showed English, the default of the library.
+`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. By default, that is the locale of the Java VM if the calendar supports it, for example `de_AT` or `pt_BR`. If the calendar supports only the language of that locale, it is that language, for example `fr` for `fr_FR`. Otherwise it is English. `CalendarLocale.setDefault` changes this default. In the previous version, these constructors set no locale, so the calendar showed English, the default of the library.
 
-If you create a calendar with one of these constructors and set no locale, the calendar now uses the default locale. Its language changes if the Java VM runs with a supported locale other than English, or if you call `CalendarLocale.setDefault`. To keep English, set the locale:
+If you create a calendar with one of these constructors and set no locale, the calendar now uses the default locale. Its language or date format changes if that default is not plain English, for example because the Java VM runs with `de`, `en_GB` or `fr_FR`, or because you call `CalendarLocale.setDefault`. To keep English, set the locale:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -104,7 +104,9 @@ calendar.setOption(Option.LOCALE, Locale.ENGLISH); // the previous version showe
 
 To keep English for all calendars, call `CalendarLocale.setDefault(CalendarLocale.ENGLISH)` once at startup instead.
 
-If you set a locale yourself, with `setOption(Option.LOCALE, …)` or `withAutoUiLocale()`, or create the calendar with initial options, your code needs no change.
+If you create the calendar with initial options that contain no locale (`new FullCalendar(ObjectNode)` or `new FullCalendarScheduler(ObjectNode)`), or used the removed `entryLimit` constructor, the calendar already used the default locale in the previous version. That default now falls back to the language of the Java VM locale, so on a Java VM with `fr_FR`, `es_ES` or `it_IT` the calendar shows French, Spanish or Italian instead of English. To keep English, set the locale, in the initial options or with `setOption(Option.LOCALE, …)`, or call `CalendarLocale.setDefault(CalendarLocale.ENGLISH)`.
+
+If you set a locale yourself, with `setOption(Option.LOCALE, …)`, `withAutoUiLocale()` or in the initial options, your code needs no change.
 
 ## Option constants
 
