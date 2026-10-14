@@ -1,14 +1,12 @@
-This guide covers the upgrade from 7.x to 8.0. The [release notes of 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0) describe every change in detail. Where this guide says "the previous version", it means 7.3, the version that step 1 brings you to.
+This guide covers the upgrade from 7.x to 8.0. Please check the [release notes of 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0) for a general overview of changes and new features. Where this guide says "the previous version", it means 7.3, the version that step 1 brings you to.
 
-8.0 wraps the FullCalendar library 7.1, up from the library 6.1. Vaadin 25.3 and Java 21 stay the same as in 7.3, so the upgrade touches the add-on and your use of it, not your platform.
-
-The 7.x line stays available and keeps receiving fixes.
+8.0 wraps the FullCalendar library 7.1, up from the library 6.1. Vaadin 25.3 and Java 21 stay the same as in 7.3.
 
 ## Upgrade steps
 
 1. **Upgrade to 7.3 first and replace the deprecated API.** 8.0 removes most of the API that the previous version deprecated. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) covers the upgrade to 7.3 and shows how to replace what 7.3 deprecates. The Javadoc of each deprecated class, method or constant names its replacement. Compiling against 7.3 with `-Xlint:deprecation` lists every use.
 2. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages).
-3. **Fix the remaining compile errors.** Because the library changed, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
+3. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
    - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-constants)
    - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entries)
    - [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants)
@@ -95,9 +93,9 @@ If you call `setOption(Option.TIMEZONE, …)` with a string that is neither a Ja
 
 ### Default locale
 
-`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. By default, that is the locale of the Java VM if the calendar supports exactly that locale, for example `de`, `de_AT` or `en_GB`. Otherwise it is English. In the previous version, these constructors set no locale, so the calendar showed English, the default of the library.
+`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. By default, that is the locale of the Java VM if the calendar supports exactly that locale, for example `de`, `de_AT` or `pt_BR`. Otherwise it is English. `CalendarLocale.setDefault` changes this default. In the previous version, these constructors set no locale, so the calendar showed English, the default of the library.
 
-If you create a calendar with one of these constructors, set no locale, and the Java VM runs with such a locale, the calendar now shows that language. To keep English, set the locale:
+If you create a calendar with one of these constructors and set no locale, the calendar now uses the default locale. Its language changes if the Java VM runs with a supported locale other than English, or if you call `CalendarLocale.setDefault`. To keep English, set the locale:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -255,7 +253,7 @@ entry.setColor("#d33");
 | `RemoteEntrySource.withBackgroundColor(String)`, `withBorderColor(String)` (removed) | `withColor(String)` |
 | `RemoteEntrySource.withTextColor(String)` (deprecated) | `withContrastColor(String)` |
 
-If your own CSS uses the colors of an entry, read them from the CSS variables `--fc-event-color` and `--fc-event-contrast-color`, which the library sets on the element of each entry. Where the color shows depends on the FullCalendar theme in use. See [Custom themes](https://fullcalendar.io/docs/custom-themes#event-colors) in the docs of the library.
+If your own CSS uses the colors of an entry, read them from the CSS variables `--fc-event-color` and `--fc-event-contrast-color`, which the library sets on the element of each entry. They replace the variables of the library 6.1, `--fc-event-bg-color`, `--fc-event-border-color` and `--fc-event-text-color`. Where the color shows depends on the FullCalendar theme in use. See [Custom themes](https://fullcalendar.io/docs/custom-themes#event-colors) in the docs of the library.
 
 If you used `setBorderColor` with a color different from the background color, style the border with CSS. Add a class name to the entry and set the border color in your CSS. `fc-event` is one of the [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names):
 
@@ -336,7 +334,7 @@ provider.updateEntries(List.of(entry));
 
 ## Theming and CSS
 
-The library 7.1 renders no semantic `fc-*` class names and ships its styling as themes. If your application styles the calendar, this is the largest change in 8.0.
+The library 7.1 renders different HTML and class names and ships its styling as themes. If your application styles the calendar, check this section.
 
 If your CSS targets `fc-*` class names, check your selectors against [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names). The add-on adds the class names listed there to the elements the library renders, the popover and the dragged entry included. CSS that targets these classes keeps working.
 
@@ -403,7 +401,7 @@ If your CSS sets a `--vaadin-fc-*` variable of the previous version, rename it a
 | `--vaadin-fc-contrast-color-200` | none, because the previous version did not use it |
 | `--vaadin-fc-contrast-color-500` | `--vaadin-fc-now-indicator-color` |
 | `--vaadin-fc-contrast-color-800` | none, because the previous version did not use it |
-| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them. This also changes the background of selected dot entries and the focus color in day rows |
+| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them, in CSS that is not in a cascade layer. Setting it also changes the background of selected dot entries and the focus color in day rows. To keep the focus color as it is, set `--vaadin-fc-focus-color` as well |
 | `--vaadin-fc-hover-color` | `--vaadin-fc-hover-color` |
 | `--vaadin-fc-font-size-s` | `--vaadin-fc-font-size-s` |
 | `--vaadin-fc-line-height-xs` | none, because the previous version did not use it |
@@ -444,7 +442,7 @@ calendar.setOption(SchedulerOption.LICENSE_KEY, Scheduler.AGPL_V3_LICENSE_KEY);
 
 `Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles. The library rejects the key, though.
 
-If your project cannot move to the AGPLv3, pick another key from [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license), such as a commercial key. If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
+If your project used the GPL key and cannot move to the AGPLv3, pick another key from [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license), such as a commercial key. If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
 
 ### Printing
 
@@ -494,9 +492,7 @@ resource.setExtendedProp("room", "B 1.04");
 
 ### Scheduler listener types
 
-`addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a `ComponentEventListener<TimeslotClickedEvent>` and a `ComponentEventListener<TimeslotsSelectedEvent>`. In the previous version they took a `ComponentEventListener<? extends TimeslotClickedEvent>` and a `ComponentEventListener<? extends TimeslotsSelectedEvent>`.
-
-Lambdas and method references compile as before. If you register a listener variable typed for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent`, it no longer compiles there. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`:
+`addTimeslotClickedListener` and `addTimeslotsSelectedListener` no longer accept a listener typed for a subclass of `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Lambdas and method references compile as before. If you register a listener variable typed for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent`, it no longer compiles there. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`:
 
 ```java
 ComponentEventListener<TimeslotClickedSchedulerEvent> listener = event -> …;
@@ -537,6 +533,15 @@ The library 7.1 split some hooks by the part of the view they render. These cons
 | `SchedulerOption.RESOURCE_LABEL_CLASS_NAMES`, `RESOURCE_LABEL_CONTENT`, `RESOURCE_LABEL_DID_MOUNT`, `RESOURCE_LABEL_WILL_UNMOUNT` in resource time grid and resource day grid views | `SchedulerOption.RESOURCE_DAY_HEADER_CLASS` and the other `RESOURCE_DAY_HEADER_*` hooks for the resource name headers |
 | `SchedulerOption.RESOURCE_LANE_CONTENT` | `SchedulerOption.RESOURCE_LANE_TOP_CONTENT` and `RESOURCE_LANE_BOTTOM_CONTENT` |
 
+In a timeline view:
+
+```java
+// was: calendar.setOption(SchedulerOption.RESOURCE_LABEL_CLASS_NAMES, JsCallback.of(
+//         "info => info.resource.extendedProps.vip ? ['vip'] : []"));
+calendar.setOption(SchedulerOption.RESOURCE_CELL_CLASS, JsCallback.of(
+        "info => info.field === 'title' && info.resource?.extendedProps.vip ? 'vip' : ''"));
+```
+
 ### Resource columns
 
 The column classes and methods below are deprecated and keep working. Replacing them is optional ([step 5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#upgrade-steps)):
@@ -557,9 +562,7 @@ ResourceColumn column = new ComponentResourceColumn<>(…);
 
 ### Resource entry colors
 
-The library 7.1 has one entry color and a contrast color. If you set the background or border color of a resource's entries, use `Resource.setColor(…)` or the constructor. Where the color shows depends on the theme. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors).
-
-The background and border color methods are removed. Replacing the deprecated text color methods is optional ([step 5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#upgrade-steps)).
+The library 7.1 has one entry color and a contrast color, so the background and border color methods of `Resource` are removed. If you set the background or border color of a resource's entries, use `Resource.setColor(…)` or the constructor. Where the color shows depends on the theme. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors). Replacing the deprecated text color methods is optional ([step 5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#upgrade-steps)).
 
 ```java
 // was: resource.setEntryBackgroundColor("#3788d8");
@@ -604,7 +607,6 @@ If your error tracking reports the browser message `ResizeObserver loop complete
   - the custom properties, see also [Custom properties become extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props)
   - the scheduler grouping, such as `Scheduler.setGroupEntriesBy` and `SchedulerOption.GROUP_BY_RESOURCE`
   - the years and months of a `Delta`, such as `Delta.builder().years(…)`
-- The other removed API is listed below.
 - Removed API of a single area is described with its area, for example under [Removed entry and event methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-entry-and-event-methods) or [Removed scheduler methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-scheduler-methods).
 
 ### FullCalendarBuilder
@@ -765,7 +767,7 @@ They stored two values per option that nothing kept in sync. If you call one of 
 calendar.setOption(Option.LOCALE, locale);
 ```
 
-For an option without a constant, `setOption(String, Object, JsonItemPropertyConverter...)` takes your own converter.
+If you called the `String` overload with a separate server-side value, call `setOption(String, Object, JsonItemPropertyConverter...)` instead and pass a converter that creates the client-side value.
 
 ### JsonPropertyConverter
 
