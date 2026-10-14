@@ -1,3 +1,5 @@
+> This page was written with the help of AI. If you find an error or something that does not add up, please [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new).
+
 This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes of 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0) for a general overview of changes and new features. Where this guide says "the previous version", it means 7.3, the version that step 0 brings you to.
 
 8.0 wraps the FullCalendar library 7.1, up from the library 6.1. Vaadin 25.3 and Java 21 stay the same as in 7.3.

@@ -1,3 +1,5 @@
+> This page was written with the help of AI. If you find an error or something that does not add up, please [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new).
+
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.3](https://vaadin.com/directory/component/full-calendar-flow).
 
