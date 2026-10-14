@@ -157,7 +157,7 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 ### Option values
 
-8.0 unifies how option values are converted and sent to the client. Earlier versions sent the `toString()` text of a value in some cases. Now a value is serialized with Jackson, or with a custom converter if you set one. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
+8.0 unifies how option values are converted and sent to the client. Earlier versions sent the `toString()` text of a value in some cases. Now such a value is serialized with Jackson, or with a custom converter if you set one. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
 
 A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when the seconds are zero, for example `"10:00"`. The previous version sometimes sent `"10:00:00"`.
 
