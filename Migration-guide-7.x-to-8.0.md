@@ -20,6 +20,7 @@ The 7.x line stays available and keeps receiving fixes.
      - [Options set to null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#options-set-to-null)
      - [More link click event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#more-link-click-event)
      - [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option)
+     - [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#default-locale)
      - [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#class-name-options-take-a-string)
      - [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#split-render-hooks)
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#custom-properties-become-extended-props)
@@ -91,6 +92,21 @@ See [Removing options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Re
 ### Time zone option
 
 If you call `setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"`, `setOption` now throws an `IllegalArgumentException`. The previous version passed the string on to the client. Set a zone id such as `"Europe/Berlin"` instead.
+
+### Default locale
+
+`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. By default, that is the locale of the Java VM if the calendar supports exactly that locale, for example `de`, `de_AT` or `en_GB`. Otherwise it is English. In the previous version, these constructors set no locale, so the calendar showed English, the default of the library.
+
+If you create a calendar with one of these constructors, set no locale, and the Java VM runs with such a locale, the calendar now shows that language. To keep English, set the locale:
+
+```java
+FullCalendar calendar = new FullCalendar();
+calendar.setOption(Option.LOCALE, Locale.ENGLISH); // the previous version showed English without this line
+```
+
+To keep English for all calendars, call `CalendarLocale.setDefault(CalendarLocale.ENGLISH)` once at startup instead.
+
+If you set a locale yourself, with `setOption(Option.LOCALE, …)` or `withAutoUiLocale()`, or create the calendar with initial options, your code needs no change.
 
 ## Option constants
 
@@ -428,7 +444,7 @@ calendar.setOption(SchedulerOption.LICENSE_KEY, Scheduler.AGPL_V3_LICENSE_KEY);
 
 `Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles. The library rejects the key, though.
 
-If you use a commercial license key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated) and [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
+If your project cannot move to the AGPLv3, pick another key from [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license), such as a commercial key. If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
 
 ### Printing
 

@@ -161,7 +161,7 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when the seconds are zero, for example `"10:00"`. The previous version sometimes sent `"10:00:00"`.
 
-A calendar created without a locale gets `CalendarLocale.getDefaultLocale()` as its `Option.LOCALE`, so `getOption(Option.LOCALE)` is never empty by default.
+`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`, so `getOption(Option.LOCALE)` is no longer empty for them. If the Java VM runs with a locale that the calendar supports, such as `de`, such a calendar now shows that language instead of English. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#default-locale).
 
 `setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client, regardless of whether the server could understand it. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option).
 
