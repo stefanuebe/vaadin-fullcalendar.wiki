@@ -11,7 +11,7 @@ This page gives you an overview of the major changes that came with the release 
 
 This major version changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. This version also deprecates some API and fixes bugs around options, entry providers and the scheduler.
 
-This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) starts with the upgrade to 7.3 and lists every step.
+This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
 The 7.x line stays available and keeps receiving fixes.
 
@@ -135,11 +135,11 @@ The toolbar `Map` with `NativeToolbarParts` came with 7.3, see its [release note
 
 ## Changes that need action
 
-Most of these changes follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) shows what to do for each.
+Most of these changes follow changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) shows what to do for each.
 
 ### Option enums are top-level types
 
-`Option` and `SchedulerOption` are top-level enums now. They are no longer nested in `FullCalendar` and `FullCalendarScheduler`, so their imports change. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-enums-are-top-level-types).
+`Option` and `SchedulerOption` are top-level enums now. They are no longer nested in `FullCalendar` and `FullCalendarScheduler`, so their imports change. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types).
 
 ### Option constants follow the library
 
@@ -149,7 +149,7 @@ Class name options such as `Option.ENTRY_CLASS` take a string of space-separated
 
 The library split some render hooks into one hook per part of a view, for example the now indicator, the week numbers and the resource cells. These hooks get one constant per part.
 
-See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-renames).
+See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames).
 
 ### Options set to null
 
@@ -157,21 +157,21 @@ See [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migr
 
 ### Option values
 
-8.0 unifies how option values are converted and sent to the client. Earlier versions sent the `toString()` text of a value in some cases. Now such a value is serialized with Jackson, or with a custom converter if you set one. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#option-values-sent-to-the-client).
+8.0 unifies how option values are converted and sent to the client. Earlier versions sent the `toString()` text of a value in some cases. Now such a value is serialized with Jackson, or with a custom converter if you set one. See [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-values-sent-to-the-client).
 
 A `LocalTime` or `LocalDateTime` option value always reaches the client without seconds when the seconds are zero, for example `"10:00"`. The previous version sometimes sent `"10:00:00"`.
 
-The no-arg calendar constructor now sets `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`, so `getOption(Option.LOCALE)` is no longer empty. This can change the language that the calendar shows. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#default-locale).
+The no-arg calendar constructor now sets `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`, so `getOption(Option.LOCALE)` is no longer empty. This can change the language that the calendar shows. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale).
 
-`setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client, regardless of whether the server could understand it. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#time-zone-option).
+`setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"` now throws an `IllegalArgumentException`. The previous version passed the string on to the client, regardless of whether the server could understand it. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option).
 
 ### Extended props of resources
 
-`Resource.getExtendedProps()` returns a read-only map. In the previous version, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#extended-props-of-resources).
+`Resource.getExtendedProps()` returns a read-only map. In the previous version, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#extended-props-of-resources).
 
 ### Entry colors
 
-With version 7.1, the library has a unified entry color (instead of background and border colors) and a contrast color for the text on it. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-and-entry-source-colors).
+With version 7.1, the library has a unified entry color (instead of background and border colors) and a contrast color for the text on it. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors).
 
 ### Entry recurrence
 
@@ -181,15 +181,15 @@ The built-in recurrence of an entry and an `RRule` exclude each other now. Setti
 
 The methods that combined the recurrence date and time into a `LocalDateTime`, such as `setRecurringStart` and `getRecurringEnd`, are removed.
 
-See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#entry-recurrence).
+See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence).
 
 ### Theming and CSS
 
 The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
 
-`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-theme-variants).
+`HasTheme` and `FullCalendarVariant` are removed, because FullCalendar themes replace them. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants).
 
-The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their name, and the theme does not read the names that changed. `--vaadin-fc-highlight-color` is `--vaadin-fc-accent-color`, for example. Some former variables have no successor, because the library 7.1 has no counterpart or the previous version did not use them for what their name says. The migration guide maps every former variable in [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#theme-variables).
+The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their name, and the theme does not read the names that changed. `--vaadin-fc-highlight-color` is `--vaadin-fc-accent-color`, for example. Some former variables have no successor, because the library 7.1 has no counterpart or the previous version did not use them for what their name says. The migration guide maps every former variable in [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theme-variables).
 
 ### Entry providers
 
@@ -197,13 +197,13 @@ The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their nam
 
 ### Scheduler license key
 
-The library 7.1 treats the GPL key of the scheduler as invalid, because the library replaced the GPL key with an AGPLv3 key. The add-on provides it as `Scheduler.AGPL_V3_LICENSE_KEY`. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-and-license).
+The library 7.1 treats the GPL key of the scheduler as invalid, because the library replaced the GPL key with an AGPLv3 key. The add-on provides it as `Scheduler.AGPL_V3_LICENSE_KEY`. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license).
 
 ### Scheduler API
 
 `Resource.setEntryBackgroundColor` and `setEntryBorderColor` are removed. Use `Resource.setColor` instead.
 
-`FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for the scheduler event on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#scheduler-listener-types).
+`FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for the scheduler event on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types).
 
 ### Client API and packages
 
@@ -211,7 +211,7 @@ The library 7.1 ships as one package, `fullcalendar`, which is split into subpat
 
 Frontend code of your own that imports the `@fullcalendar/*` packages has to switch to the subpaths.
 
-The client element's `updateSize()` is removed, because the library 7.1 resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#platform-and-client-packages).
+The client element's `updateSize()` is removed, because the library 7.1 resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
 
 ## Removed API
 
@@ -225,7 +225,7 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 - the scheduler grouping API
 - the class name methods of `Entry` and smaller deprecated methods
 
-The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#removed-api) has the complete list with the replacement of each.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
 
 Some API that 7.3 deprecated stays in 8.0, still deprecated:
 
@@ -237,7 +237,7 @@ The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/R
 
 ## Deprecated API
 
-8.0 deprecates the following API. It keeps working and will be removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0#deprecated-api) names the replacement of each.
+8.0 deprecates the following API. It keeps working and will be removed in a future major version. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
 
 - typed setters and getters that duplicate an option, such as `setTimezone`
 - the `setOption` overloads with a separate server-side value

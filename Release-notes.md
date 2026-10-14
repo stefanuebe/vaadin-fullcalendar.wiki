@@ -20,7 +20,7 @@
 - added FullCalendar themes via `setTheme(String)`
 - added `Scheduler.AGPL_V3_LICENSE_KEY` and deprecated `GPL_V3_LICENSE_KEY`
 - bugfixes
-- see [Migration Guide 7.x → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.x-to-8.0) for upgrade instructions
+- see [Migration Guide 7.3 → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) for upgrade instructions
 
 ## 7.3.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
