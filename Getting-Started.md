@@ -4,6 +4,7 @@ This guide will help you add FullCalendar for Vaadin Flow to your project.
 
 ## Requirements
 
+- **Version 8.x**: Vaadin 25.3+ / Java 21+
 - **Version 7.x**: Vaadin 25+ / Java 21+
 - **Version 6.x**: Vaadin 14-24 / Java 11+
 
@@ -26,7 +27,7 @@ Add the core dependency:
 <dependency>
     <groupId>org.vaadin.stefan</groupId>
     <artifactId>fullcalendar2</artifactId>
-    <version>7.1.5-SNAPSHOT</version>
+    <version>8.0.0</version>
 </dependency>
 ```
 
@@ -38,7 +39,7 @@ If you need resource-based views (Timeline, Vertical Resource), add the Schedule
 <dependency>
     <groupId>org.vaadin.stefan</groupId>
     <artifactId>fullcalendar2-scheduler</artifactId>
-    <version>7.1.5-SNAPSHOT</version>
+    <version>8.0.0</version>
 </dependency>
 ```
 
