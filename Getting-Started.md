@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide adds FullCalendar for Flow to your project and shows a first calendar.
 
 ## Requirements
