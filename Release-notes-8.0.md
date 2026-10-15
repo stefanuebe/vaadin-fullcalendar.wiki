@@ -65,7 +65,7 @@ The add-on sets some options itself, for example `Option.EDITABLE`. Such an opti
 
 Some options have no effect on an attached calendar, such as `Option.INITIAL_DATE`. Others apply only from the next change of the date range, such as `Option.SCROLL_TIME`. The Javadoc of each option tells you.
 
-See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#options-toolbar-buttons-and-render-hooks) for more details.
+See [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#removing-an-option) for more details.
 
 ## Scheduler
 

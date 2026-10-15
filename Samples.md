@@ -225,13 +225,6 @@ We recommend keeping this feature enabled, unless you experience issues due to s
 calendar.setPrefetchEnabled(false); // disables the prefetch feature
 ```
 
-## Setting the calendar's dimensions
-
-You may set the dimensions as with every other Vaadin component. The FC library also brings in some additional
-settings for content height or an aspect ratio, that can be taken into account. These can be set via `setOption`,
-e.g. `calendar.setOption(Option.CONTENT_HEIGHT, "500px")` or `calendar.setOption(Option.ASPECT_RATIO, 1.5)`.
-See the [FullCalendar sizing docs](https://fullcalendar.io/docs/sizing) for all available options.
-
 ## Using timezones
 You can set a timezone to the calendar, so that your UTC-based entries are automatically shown with the respective
 timezone's offset at the client. 
@@ -279,31 +272,6 @@ LocalDateTime modifiedOffsetStart = offsetStart.plusHours(5);
 entry.setStartWithOffset(modifiedOffsetStart); // automatically takes care of conversion back to utc
 utcStart = entry.getStart(); // will be 2000-01-01, 04:00
 offsetStart = entry.getStartWithOffset(); // will be 2000-01-01, 05:00
-```
-
-## Passing custom initial options in Java
-
-You can fully customize the client side options in Java by passing a json object when creating the FullCalendar.
-Please be aware, that some options are always set, regardless of the values you set. Please check the
-ApiDocs of the constructor `FullCalendar(ObjectNode)` for details.
-
-The following example shows the default initial options as they are set internally by the web component.
-
-```java
-import org.vaadin.stefan.fullcalendar.JsonFactory;
-
-// ...
-
-ObjectNode initialOptions = JsonFactory.createObject();
-initialOptions.put("height", "100%");
-initialOptions.put("timeZone", "UTC");
-initialOptions.put("headerToolbar", false);
-initialOptions.put("weekNumbers", true);
-initialOptions.put("dayMaxEvents", false); // pass an int value to limit the entries per day
-initialOptions.put("navLinks", true); 
-initialOptions.put("selectable", true);
-
-calendar = new FullCalendar(initialOptions);
 ```
 
 ## Style the calendar
@@ -397,26 +365,6 @@ Entry entry = new Entry();
         
 entry.setDisplayMode(DisplayMode.BACKGROUND);
 calendar.getEntryProvider().asInMemory().addEntry(entry);
-```
-
-## Adding business hours
-You can define business hours for each day of the week to provide visual feedback to the user, when someone is available
-or not. If you don't define any business hours, the calendar will assume, that the business hours are from 0:00 to 24:00 for each day.
-
-Non-business hours are grayed out in the calendar.
-
-```java
-// Single instance for "normal" business week (mo-fr)
-calendar.setOption(Option.BUSINESS_HOURS, BusinessHours.businessWeek().start(LocalTime.of(9, 0)).end(LocalTime.of(17, 0)));
-
-// Multiple instances
-calendar.setOption(Option.BUSINESS_HOURS, new BusinessHours[]{
-    BusinessHours.businessWeek().start(9).end(17),
-    BusinessHours.of(DayOfWeek.SATURDAY).start(10).end(14)
-});
-
-// Single instance for "each day from 9am to midnight"
-calendar.setOption(Option.BUSINESS_HOURS, BusinessHours.allDays().start(9));
 ```
 
 ## Using the Scheduler
@@ -1121,29 +1069,6 @@ Entry normal = new Entry();
 normal.setOverlap(null);  // same as not calling setOverlap at all
 ```
 
-## View-specific options
-
-Apply an option only when a specific view type is active. Options set here override the global value
-for that view; other views are unaffected.
-
-```java
-// Limit stacked events to 3 only in month view (not in week or day views)
-calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_ENTRY_ROWS, 3);
-
-// Custom slot duration for all time-grid variants
-calendar.setViewSpecificOption("timeGrid", Option.SLOT_DURATION, "00:30:00");
-
-// Multiple options at once for the same view.
-// Keys here are raw FullCalendar option names (camelCase strings), not Java Option enum values.
-calendar.setViewSpecificOptions("listWeek", Map.of(
-    "noEventsText", "No events scheduled this week"
-));
-
-// Use CalendarView enum instead of a raw string
-calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH,
-    Option.NOW_INDICATOR, true);
-```
-
 ## Accessibility hints for toolbar buttons
 
 Set `aria-label` values on the prev/next/today toolbar buttons for screen-reader users.
@@ -1603,21 +1528,8 @@ calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(userFn));  // clears if u
 ## moreLinkClick callback
 
 When the number of visible entries exceeds the row limit, FullCalendar shows a "+N more" link.
-You can control what happens when the user clicks it.
 
-### Static value
-
-```java
-// Show a popover with the hidden entries (default behaviour)
-calendar.setOption(Option.MORE_LINK_CLICK, FullCalendar.MoreLinkClickAction.POPUP);
-
-// Or navigate to the day view
-calendar.setOption(Option.MORE_LINK_CLICK, FullCalendar.MoreLinkClickAction.DAY);
-```
-
-`addMoreLinkClickedListener` receives the click with every value, also with a callback.
-
-### Function callback — use JsCallback
+[Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link) shows the fixed actions.
 
 Use `Option.MORE_LINK_CLICK` with a `JsCallback` when you need custom logic, for instance logging or
 conditionally choosing the action.

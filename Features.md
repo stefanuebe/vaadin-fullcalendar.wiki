@@ -132,24 +132,6 @@ calendar.addRemoteEntrySource(ical);
 Entries of a remote entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. A drag-drop fires a `RemoteEntryDroppedEvent`, and a resize fires a `RemoteEntryResizedEvent` (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
 
 
-### View-specific options
-
-Override any option for a specific view type only. The view type string is the FullCalendar view name
-(e.g. `"dayGridMonth"`, `"dayGridWeek"`, `"timeGridWeek"`, `"timeGridDay"`, `"listWeek"`) or a
-prefix that matches multiple views (e.g. `"timeGrid"` matches both `timeGridWeek` and `timeGridDay`).
-You can also pass a `CalendarView` enum value instead of a raw string.
-
-```java
-// Limit event rows to 3 in month view, no limit in other views
-calendar.setViewSpecificOption("dayGridMonth", Option.DAY_MAX_ENTRY_ROWS, 3);
-
-// Custom slot duration only in time-grid views
-// All three forms work thanks to the DurationConverter:
-calendar.setViewSpecificOption("timeGrid", Option.SLOT_DURATION, "00:30:00");     // string
-calendar.setViewSpecificOption("timeGrid", Option.SLOT_DURATION, Duration.ofMinutes(30));  // Duration
-calendar.setViewSpecificOption("timeGrid", Option.SLOT_DURATION, LocalTime.of(0, 30));    // LocalTime
-```
-
 ### Navigation
 
 ```java
@@ -163,16 +145,7 @@ calendar.gotoDate(date);   // jump to a specific date
 
 The options and render hooks of the FullCalendar library 7.1 have constants in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. Options that only exist inside a custom view have no constant. Set those with `setOption(String, Object)`.
 
-`removeOption(option)` removes an option. `setOption(option, null)` does the same. The calendar then behaves as if the option had never been set. The value from the initial JSON options applies again, or the addon's own value. If there is neither, the FullCalendar default applies. A removed `Option.HEIGHT` gets the height that was last set with Vaadin's `setHeight`, `setHeightFull` or `setSizeUndefined`.
-
-On an attached calendar, a change takes effect at once. These are the exceptions:
-
-- `Option.NOW` has no effect, also not after a detach and attach. Set it before the first attach.
-- `Option.INITIAL_DATE` and `Option.INITIAL_VIEW` have no effect. Use `gotoDate` and `changeView` instead.
-- The `*_DID_MOUNT` options only apply to newly rendered elements, for example after navigating to another view or period. Existing elements are not updated.
-- A few options take effect later, for example `Option.SCROLL_TIME` from the next change of the date range. The Javadoc of the option says when.
-
-View-specific options of the initial JSON options and those set with `setViewSpecificOption` apply together. For the same option of the same view, the value set with `setViewSpecificOption` wins.
+[Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes how to set and remove options and when a change takes effect.
 
 Render hooks come as `*_CLASS` / `*_INNER_CLASS` (a class name string or a `JsCallback` returning one), `*_CONTENT`, `*_DID_MOUNT` and `*_WILL_UNMOUNT` for entries, "+more" links, day cells, headers, slots, list views, the toolbar and more.
 
