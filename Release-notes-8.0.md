@@ -249,7 +249,7 @@ The [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/R
 - `Scheduler.GPL_V3_LICENSE_KEY`, which compiles, but the library rejects the key
 - the former constants of options that the library renamed
 
-> **Why are the typed setters and getters deprecated?** FullCalendar has a large number of options, and they change from version to version. It is easier to provide one option API and extend or change the enums `Option` and `SchedulerOption` than to rewrite half of the class all the time. If you want the typed API back, [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new). We will decide based on the upvotes how to handle this in the future.
+> **Why are the typed setters and getters deprecated?** FullCalendar has a large number of options, and they change from version to version. It is easier to provide one option API and extend or change the enums `Option` and `SchedulerOption` than to rewrite half of the class all the time. Together they have constants for about 350 options. Typed methods for all of them would mean about 900 methods, counting a setter and a getter each and the overloads for options that take more than one type. The calendar classes would grow from about 3,000 to about 14,000 lines. If you want the typed API back, [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new). We will decide based on the upvotes how to handle this in the future.
 
 ## Fixes for options
 
