@@ -1,6 +1,11 @@
-FullCalendar for Flow brings the [FullCalendar library](https://fullcalendar.io) to Vaadin Flow. You configure the calendar and provide its entries in Java, and the add-on renders them in the browser with the library.
+FullCalendar for Flow brings the complete [FullCalendar library](https://fullcalendar.io) to Vaadin Flow. You build anything from a simple appointment view to a full scheduling application in Java, and the add-on takes care of the browser side.
 
-The optional Scheduler extension adds views that show entries per resource, such as a room or a person. The timeline is one of them. Depending on how you use it, it needs a separate license from FullCalendar LLC.
+- Month, week, day, year, list and multi-month views
+- Dragging and resizing entries and selecting time slots, each with a server-side listener
+- Entry providers that load only the shown period from your backend
+- Recurring entries, time zones and all languages and date formats the library supports
+- FullCalendar themes, with a default theme that takes its look from your Vaadin application theme
+- The Scheduler extension for resource views, such as a timeline of rooms, people or machines. It is free for open source projects under the AGPLv3 and for non-commercial use. Commercial use needs a license from FullCalendar LLC.
 
 ## Using the add-on
 
