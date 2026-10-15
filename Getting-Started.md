@@ -88,9 +88,13 @@ public class MyCalendarView extends VerticalLayout {
 
 The calendar opens in the week view, uses US English for labels and date formats and starts the week on Monday. The entry shows up today from 10:00 to 12:00.
 
+### Options
+
 Most of the calendar is configured through the options of the `Option` enum, set with `setOption`. The Javadoc of `Option` describes each option.
 
 > **Note:** `INITIAL_VIEW` has no effect once the calendar is attached. Use `calendar.changeView(CalendarViewImpl.DAY_GRID_MONTH)` to switch the view later.
+
+### Entries
 
 A new calendar keeps its entries in an in-memory entry provider, similar to the `ListDataProvider` of a Vaadin `Grid`. `asInMemory()` gives access to it to add and remove entries. After changing an entry, for example its title, call `refreshItem(entry)` on the entry provider, so the calendar shows the change.
 
