@@ -63,17 +63,15 @@ import java.util.Locale;
 public class MyCalendarView extends VerticalLayout {
 
     public MyCalendarView() {
-        setSizeFull(); // gives the calendar a height to fill
+        setSizeFull();
 
         FullCalendar calendar = new FullCalendar();
         calendar.setSizeFull();
 
         // Configure the calendar through options
-        calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue());
+        calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK);
         calendar.setOption(Option.LOCALE, Locale.US);
         calendar.setOption(Option.FIRST_DAY, DayOfWeek.MONDAY);
-
-        add(calendar);
 
         // Create and add an entry
         Entry entry = new Entry();
@@ -82,15 +80,31 @@ public class MyCalendarView extends VerticalLayout {
         entry.setEnd(LocalDate.now().atTime(12, 0));
 
         calendar.getEntryProvider().asInMemory().addEntry(entry);
+
+        add(calendar);
     }
 }
 ```
 
-The calendar opens in the week view, shows its texts and dates in US English and starts the week on Monday.
+The calendar opens in the week view, uses US English for labels and date formats and starts the week on Monday. The entry shows up today from 10:00 to 12:00.
 
 Most of the calendar is configured through the options of the `Option` enum, set with `setOption`. The Javadoc of `Option` describes each option.
 
 > **Note:** `INITIAL_VIEW` has no effect once the calendar is attached. Use `calendar.changeView(CalendarViewImpl.DAY_GRID_MONTH)` to switch the view later.
+
+A new calendar keeps its entries in an in-memory entry provider, similar to the `ListDataProvider` of a Vaadin `Grid`. `asInMemory()` gives access to it to add and remove entries. After changing an entry, for example its title, call `refreshItem(entry)` on the entry provider, so the calendar shows the change.
+
+For entries from a backend, `EntryProvider.fromCallbacks` (package `org.vaadin.stefan.fullcalendar.dataprovider`) creates an entry provider that loads only the entries of the shown period:
+
+```java
+calendar.setEntryProvider(EntryProvider.fromCallbacks(
+        query -> backend.streamEntries(query),
+        entryId -> backend.getEntry(entryId).orElse(null)));
+```
+
+The `query` holds the start and end of the shown period, and the first callback returns the entries in it as a stream.
+
+The [entry provider samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#entry-providers) show both kinds in detail.
 
 ## Next Steps
 
