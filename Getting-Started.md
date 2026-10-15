@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide will help you add FullCalendar for Vaadin Flow to your project.
+This guide adds FullCalendar for Flow to your project and shows a first calendar.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ Add the core dependency:
 
 ### Scheduler Extension (Optional)
 
-If you need resource-based views (Timeline, Vertical Resource), add the Scheduler extension:
+If you need resource views, such as the timeline and the vertical resource views, add the Scheduler extension:
 
 ```xml
 <dependency>
@@ -43,28 +43,56 @@ If you need resource-based views (Timeline, Vertical Resource), add the Schedule
 </dependency>
 ```
 
-**Note**: The Scheduler extension requires a separate [commercial license](https://fullcalendar.io/pricing) from FullCalendar LLC for production use. The MIT license of this addon only covers the Java integration code.
+> **Note:** The Scheduler extension requires a separate [commercial license](https://fullcalendar.io/pricing) from FullCalendar LLC for production use. The MIT license of the add-on only covers the Java integration code. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) for details.
 
-## Basic Usage
+## Your First Calendar
 
-Create a simple calendar and add it to your view:
+Create a calendar, configure it and add it to a view:
 
 ```java
-// Create the calendar
-FullCalendar calendar = new FullCalendar();
-calendar.setSizeFull();
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.router.Route;
+import org.vaadin.stefan.fullcalendar.CalendarViewImpl;
+import org.vaadin.stefan.fullcalendar.Entry;
+import org.vaadin.stefan.fullcalendar.FullCalendar;
+import org.vaadin.stefan.fullcalendar.Option;
 
-// Add it to your layout
-add(calendar);
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.util.Locale;
 
-// Create and add an entry
-Entry entry = new Entry();
-entry.setTitle("My Entry");
-entry.setStart(LocalDate.now().atTime(10, 0));
-entry.setEnd(LocalDate.now().atTime(12, 0));
+@Route("calendar")
+public class MyCalendarView extends VerticalLayout {
 
-calendar.getEntryProvider().asInMemory().addEntry(entry);
+    public MyCalendarView() {
+        setSizeFull(); // gives the calendar a height to fill
+
+        FullCalendar calendar = new FullCalendar();
+        calendar.setSizeFull();
+
+        // Configure the calendar through options
+        calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue());
+        calendar.setOption(Option.LOCALE, Locale.US);
+        calendar.setOption(Option.FIRST_DAY, DayOfWeek.MONDAY);
+
+        add(calendar);
+
+        // Create and add an entry
+        Entry entry = new Entry();
+        entry.setTitle("My Entry");
+        entry.setStart(LocalDate.now().atTime(10, 0));
+        entry.setEnd(LocalDate.now().atTime(12, 0));
+
+        calendar.getEntryProvider().asInMemory().addEntry(entry);
+    }
+}
 ```
+
+The calendar opens in the week view, shows its texts and dates in US English and starts the week on Monday.
+
+Most of the calendar is configured through the options of the `Option` enum, set with `setOption`. The Javadoc of `Option` describes each option.
+
+> **Note:** `INITIAL_VIEW` has no effect once the calendar is attached. Use `calendar.changeView(CalendarViewImpl.DAY_GRID_MONTH)` to switch the view later.
 
 ## Next Steps
 
