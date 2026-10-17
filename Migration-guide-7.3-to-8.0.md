@@ -826,11 +826,28 @@ The column classes and methods below are deprecated and compile. Replacing them 
 
 The deprecated class name methods take a `JsCallback` as before, but the callback has to return a string now, as in [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#class-name-options-take-a-string). If your callback returns an array, change it to return a string. This change is needed even if you keep the deprecated methods.
 
-`ComponentResourceAreaColumn` is no longer a `ResourceAreaColumn`, because both extend `ResourceColumn` now. If you store a component column in a `ResourceAreaColumn` variable, change the variable type to `ResourceColumn`. The example also replaces the deprecated class, which is optional:
+`ComponentResourceAreaColumn` is no longer a `ResourceAreaColumn`. Both column kinds share the base `AbstractResourceColumn` now, and a component column is not a `ResourceColumn`. If you store a component column in a `ResourceAreaColumn` variable, or columns of both kinds in one list, change the type to `AbstractResourceColumn<?>`. The example also replaces the deprecated class, which is optional:
 
 ```java
 // was: ResourceAreaColumn column = new ComponentResourceAreaColumn<>(…);
-ResourceColumn column = new ComponentResourceColumn<>(…);
+AbstractResourceColumn<?> column = new ComponentResourceColumn<>(…);
+```
+
+`ResourceColumn` and `ComponentResourceColumn` take the width as a number of pixels or as a `WidthValue`, not as a string. If you replace a deprecated column class and set its width, pass the number or the percentage. The deprecated classes still take a string with a whole number of pixels or a percentage, such as `"200px"` or `"20%"`. Any other string leaves the width unset.
+
+```java
+// was: new ResourceAreaColumn("title", "Name").withWidth("200px")
+new ResourceColumn("title", "Name").withWidth(200)
+
+// was: new ResourceAreaColumn("dept", "Dept").withWidth("20%")
+new ResourceColumn("dept", "Dept").withWidth(WidthValue.ofPercent(20))
+```
+
+The getters of the columns return the value types the options use. `getWidth()` returns a `WidthValue` instead of a string, `getHeaderContent()` and `getCellContent()` return a `ContentValue`, and `getHeaderClassNames()` and `getCellClassNames()` return a `ClassNameValue` instead of an `Object`. If you read these getters into variables of the old types, change the types.
+
+```java
+// was: String width = column.getWidth();
+WidthValue width = column.getWidth();
 ```
 
 ### Resource entry colors

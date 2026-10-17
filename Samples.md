@@ -491,8 +491,8 @@ ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
 
 // Combine with regular text columns
 scheduler.setResourceColumns(
-    new ResourceColumn("title", "Name").withWidth("200px"),
-    deadlineCol.withWidth("160px")
+    new ResourceColumn("title", "Name").withWidth(200),
+    deadlineCol.withWidth(160)
 );
 ```
 
@@ -1287,13 +1287,13 @@ Scheduler scheduler = (Scheduler) calendar;
 
 // Define columns — the field name must match a key in Resource.extendedProps or a standard property
 ResourceColumn nameCol = new ResourceColumn("title", "Name");
-nameCol.withWidth("150px");
+nameCol.withWidth(150);
 
 ResourceColumn roleCol = new ResourceColumn("role", "Role");
-roleCol.withWidth("100px");
+roleCol.withWidth(100);
 
 ResourceColumn deptCol = new ResourceColumn("department", "Dept");
-deptCol.withWidth("80px");
+deptCol.withWidth(80);
 deptCol.withGroup(true);  // group resources by this column's values
 
 scheduler.setResourceColumns(List.of(nameCol, roleCol, deptCol));

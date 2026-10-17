@@ -215,8 +215,8 @@ ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
 
 // Mix with regular text columns
 scheduler.setResourceColumns(
-    new ResourceColumn("title", "Name").withWidth("200px"),
-    deadlineCol.withWidth("160px")
+    new ResourceColumn("title", "Name").withWidth(200),
+    deadlineCol.withWidth(160)
 );
 
 // Update a component at any time (type-safe, no casting)
