@@ -16,7 +16,7 @@ The version numbers of the two overlap. The add-on 7.x wraps the FullCalendar li
 
 ### Entry
 
-A single item shown on the calendar, such as a meeting, a booking or a holiday. The FullCalendar library calls it an "event". The add-on says entry, because "event" in Vaadin means a component event. Classes, methods and option constants follow this, for example `Entry`, `EntryClickedEvent` and `Option.ENTRY_CLASS`.
+A single item shown on the calendar, such as a meeting, a booking or a holiday. The FullCalendar library calls it an "event". The add-on says entry, because "event" in Vaadin means a component event. Classes and methods follow this, for example `Entry`, `EntryClickedEvent` and `setEntryClass`.
 
 ### Entry provider
 
@@ -38,7 +38,11 @@ A value of your own that you attach to an entry or a resource with `setExtendedP
 
 ### Option
 
-A named setting of the FullCalendar library, set on a calendar with `setOption` and the constants of `Option` and `SchedulerOption`. Options are the main way to configure a calendar.
+A named setting of the FullCalendar library, set on a calendar through its options object, `options()`. Options are the main way to configure a calendar. See [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration).
+
+### Raw option
+
+An option set by its name in the library with `setRawOption`, bypassing the types of the add-on. Its value is passed to the library as JSON. It wins over the value set with the setter of the same option. An expert feature for options the add-on has no setter for, not the normal way to configure a calendar. See [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#raw-options).
 
 ## Styling
 

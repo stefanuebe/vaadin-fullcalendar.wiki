@@ -1313,6 +1313,8 @@ dev2.setExtendedProp("department", "Design");
 scheduler.addResources(dev1, dev2);
 ```
 
+In the timeline view, nested resources are indented in one column, which also shows their expander. The library picks the first column without `withGroup(true)` for this. The add-on has no setting to choose another column. To move the indent and the expander, put that column first among the columns without `withGroup(true)`. If the resources in the example above had children, the name column would carry the indent. With the order department, role, name, the role column would, because the department column has `withGroup(true)`.
+
 ### Column render hooks
 
 ```java
