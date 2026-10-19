@@ -96,6 +96,8 @@ Most of the calendar is configured through the options of the `Option` enum, set
 
 ### Entries
 
+An entry is a single item on the calendar, such as a meeting. The FullCalendar library calls it an "event". The add-on says "entry", so the term does not clash with the component events of Vaadin. Methods follow this. `options().setEntryOverlap`, for example, sets the library option `eventOverlap`. See the [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary#entry).
+
 A new calendar keeps its entries in an in-memory entry provider, similar to the `ListDataProvider` of a Vaadin `Grid`. `asInMemory()` gives access to it to add and remove entries. After changing an entry, for example its title, call `refreshItem(entry)` on the entry provider, so the calendar shows the change.
 
 For entries from a backend, `EntryProvider.fromCallbacks` (package `org.vaadin.stefan.fullcalendar.dataprovider`) creates an entry provider that loads only the entries of the shown period:

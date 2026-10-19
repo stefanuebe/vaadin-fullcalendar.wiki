@@ -1,5 +1,6 @@
 FullCalendar for Flow brings the complete [FullCalendar library](https://fullcalendar.io) to Vaadin Flow. You build anything from a simple appointment view to a full scheduling application in Java, and the add-on takes care of the browser side.
 
+- A type-safe Java API to configure all the different options of the calendar
 - Month, week, day, year, list and multi-month views
 - Dragging and resizing entries and selecting time slots, each with a server-side listener
 - Entry providers that load only the shown period from your backend

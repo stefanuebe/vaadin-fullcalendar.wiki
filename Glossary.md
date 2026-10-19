@@ -16,7 +16,7 @@ The version numbers of the two overlap. The add-on 7.x wraps the FullCalendar li
 
 ### Entry
 
-A single item shown on the calendar, such as a meeting, a booking or a holiday. The FullCalendar library calls it an "event". The add-on says entry, because "event" in Vaadin means a component event. Classes and methods follow this, for example `Entry`, `EntryClickedEvent` and `setEntryClass`.
+A single item shown on the calendar, such as a meeting, a booking or a holiday. The FullCalendar library calls it an "event". The add-on says entry, because "event" in Vaadin means a component event. Classes and methods follow this, for example `Entry`, `EntryClickedEvent` and `setEntryOverlap`. `setEntryOverlap` sets the library option `eventOverlap`.
 
 ### Entry provider
 

@@ -1,14 +1,12 @@
-Most of the calendar is configured through options. An option is a named setting of the FullCalendar library, such as the first day of the week or the height of a time slot. This page shows how the option API works, with a few typical options as examples.
+Most of what the calendar shows and how it behaves is set through the options of the FullCalendar library, such as the first day of the week, the shown time range or whether entries may overlap. `calendar.options()` gives you a type-safe Java API for them.
 
-`options()` returns the options object of a calendar. It has a setter and a getter for each option of the library, the render hooks included. A render hook is an option that changes how a part of the calendar is rendered, such as `setDayCellClass`.
+Details of each option can be found in its respective Javadoc. For additional info on an option, we recommend also checking the official [library documentation](https://fullcalendar.io/docs).
 
-The Javadoc of each getter gives the meaning, the default and a link to the docs of the library, so this page does not list them.
+The first sections explain how the options object works. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers the calendar size, raw options and options passed to the constructor.
 
-The options object of `FullCalendarScheduler` also has the options of the scheduler extension.
+## Setting and reading options
 
-## Setting an option
-
-A setter sets an option. The add-on converts the value for the library:
+To set an option, you simply call the respective setter on the `options()` instance:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -19,36 +17,37 @@ options.setWeekNumbers(true);
 options.setSlotDuration(Duration.ofMinutes(15));
 ```
 
-The change reaches the browser with the next response.
+You can keep the options object and change options later, for example in a listener. The calendar in the browser follows each change, with the exceptions in [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect).
 
-The options object is live, not a copy. You can keep the reference and use it in a later request.
-
-In a background thread, change the options inside `UI.access(…)`:
+Each setter has a getter, which in most cases returns `null` when the option has not been set on the server. The client then uses its own default, named in the Javadoc of the getter:
 
 ```java
-ui.access(() -> options.setWeekends(false));
+options.getFirstDay(); // MONDAY
+options.getWeekends(); // null, so the library shows the weekends
 ```
 
-A getter returns the value that was set. While the option is not set, it returns `null`, and the library default applies:
+Some options are already set by the add-on when the calendar is created, among them:
 
-```java
-DayOfWeek firstDay = options.getFirstDay(); // MONDAY
-Boolean weekends = options.getWeekends();   // null, the library shows the weekends
-```
-
-The add-on gives a few options its own initial value, so their getters do not return `null` on a new calendar:
-
-- `getHeaderToolbar()` is `ToolbarValue.NONE`, so the header toolbar is hidden.
-- `getTimeZone()` is `Timezone.LOCAL`. See [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone).
-- `getLocale()` is `CalendarLocale.getDefaultLocale()`, which is derived from the default locale of the server.
+| Option | Initial value | Effect |
+|---|---|---|
+| `getLocale()` | `LocaleValue.of(CalendarLocale.getDefaultLocale())` | the default locale of the server JVM if the library supports it, otherwise the language of that locale, or English |
+| `getTimeZone()` | `Timezone.LOCAL` | the time zone of the browser, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone) |
 
 ## Options with several forms
 
-Some options take values of different kinds. The overlap of entries, for example, is either allowed or forbidden, or a callback decides it per entry.
+Most options take one kind of value, such as a number or a date. Some options take values of different kinds. An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually.
 
-The setter of such an option takes a value type that covers all forms. For `setEntryOverlap`, it is `OverlapValue`, which `Overlap` and `JsCallback` implement. The getter returns the same type.
+The setter of such an option takes a value type that covers all its forms. For the overlap, this is `OverlapValue`, implemented by `Overlap` and `JsCallback`:
 
-Most of these options also have a short setter per form, which takes the plain value. Both lines of each pair set the same value:
+```java
+options.setEntryOverlap(Overlap.FORBIDDEN);
+
+// an entry may only overlap background entries
+options.setEntryOverlap(JsCallback.of(
+        "function(stillEntry, movingEntry) { return stillEntry.display === 'background'; }"));
+```
+
+Most of these options also have convenience setters that take a plain Java value, such as a `boolean` or a `Map`. Both lines of each pair do the same:
 
 ```java
 options.setEntryOverlap(Overlap.FORBIDDEN);
@@ -58,111 +57,222 @@ options.setDayHeaderFormat(DateFormat.of(Map.of("weekday", "long")));
 options.setDayHeaderFormat(Map.of("weekday", "long"));
 ```
 
-Use the short setter when your application already holds the plain value, such as a `boolean` from a settings form. It wraps the value into the value type for you. Use the value type when the code should name the meaning: `Overlap.FORBIDDEN` says more than `false`.
-
-The callback form takes a `JsCallback`. It holds a JavaScript function that runs in the browser:
-
-```java
-// an entry may only overlap background entries
-options.setEntryOverlap(JsCallback.of(
-        "function(stillEntry, movingEntry) { return stillEntry.display === 'background'; }"));
-```
-
-The Javadoc of the getter says which forms an option takes and what a callback gets.
-
-## When a change takes effect
-
-When the browser already shows the calendar, a change takes effect at once. These are the exceptions:
-
-- `setNow` with a date has no effect. The library reads a date only when the browser creates the calendar, so set it before the calendar is shown.
-- `setInitialDate` and `setInitialView` have no effect. Use `calendar.gotoDate(…)` and `calendar.changeView(…)` instead.
-- The render hooks that run when an element is mounted, such as `setDayCellDidMount`, only apply to newly rendered elements, for example after navigating to another view or period.
-- A few options take effect later, for example `setScrollTime` from the next change of the date range.
-
-The Javadoc of the getter says when an option takes effect later.
-
 ## Removing an option
 
-A setter with `null` removes the option. The library default applies again:
+In most cases, setting `null` removes an option. The calendar then behaves as if the option had never been set, so the library default applies:
 
 ```java
 options.setWeekends(false); // hides the weekends
 options.setWeekends(null);  // shows them again
 ```
 
-This also applies to an option with an initial value of the add-on. `null` brings back the library default, not the initial value of the add-on.
+Some options can instead be switched off with a dedicated constant, like `NONE`:
 
-Where `null` fits more than one setter, the compiler reports an ambiguous call. Cast `null` to the value type:
+```java
+options.setDayMaxEntries(EntryLimitValue.NONE); // no entry limit
+```
+
+Where `null` fits several setters of an option, the call is ambiguous and does not compile. Cast `null` to the value type:
 
 ```java
 options.setDayHeaderFormat((DateFormatValue) null);
 ```
 
-A setter that takes a primitive, such as `setEntryOverlap(boolean)`, cannot remove the option. Use the setter of the value type instead, here `options.setEntryOverlap(null)`.
+### Options that cannot be removed
 
-`setTimeZone(null)` and `setLocale((Locale) null)` throw a `NullPointerException`. A calendar always has a time zone and a locale. To go back to the default time zone, set `Timezone.LOCAL`. To go back to the default locale, set `CalendarLocale.getDefaultLocale()`.
+The time zone and the locale cannot be removed. `setTimeZone(null)` and `setLocale((Locale) null)` throw a `NullPointerException`. To return to the initial values, set `Timezone.LOCAL` or `CalendarLocale.getDefaultLocale()`.
 
-## View-specific options
+## Options for one view type
 
-`options().view(…)` returns the options of one view type. A value set there overrides the calendar-wide value while that view is shown. Other views are not affected:
+The calendar shows its entries in different view types, such as a month grid, a week with time slots or a list. Sometimes an option should only apply to one of them. The month view may need a tighter entry limit than the week view, for example, or the list view its own text for an empty period.
 
-```java
-// at most 3 rows per day, the "+N more" link included, only in the month view
-options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(3);
-
-// the text of an empty list, only in the list week view
-options.view(CalendarViewImpl.LIST_WEEK).setNoEntriesText("No entries this week");
-```
-
-Pass any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view. The view options are live like the options of the calendar.
-
-The view options have only the options that can apply per view. `setFirstDay`, for example, exists only on the options of the calendar.
-
-A getter of the view options returns only the value set for that view. It is `null` when only a calendar-wide value exists:
+You can set view-specific options with `options().view(…)`. This method returns an options instance for the given view type. A value set there applies only while that view is shown and overrides the value for the whole calendar:
 
 ```java
 options.setDayMaxEntryRows(5);
-EntryLimitValue rows = options.view(CalendarViewImpl.DAY_GRID_WEEK).getDayMaxEntryRows(); // null, the view uses 5
+
+// the month view shows at most 3 rows per day, the "+N more" link included
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(3);
+
+// a text for the empty list week view
+options.view(CalendarViewImpl.LIST_WEEK).setNoEntriesText("No entries this week");
 ```
 
-`null` removes the value of the view, so the view falls back to the calendar-wide value. `clear()` removes all values of the view at once:
+The entry limit and its link are described in [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
+
+`view(…)` takes any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view, which is a view type you define yourself. Note that not all options can be applied per view, so the view options do not offer them. `setFirstDay` is one example.
+
+For the getters of a view, the same rules apply as for the calendar options. A getter returns `null` while its value has not been set for that view. The calendar then uses the value set for the whole calendar, or the library default.
+
+`null` removes one value of the view, so the value for the whole calendar applies again. `NONE` switches an option off for this view only. `clear()` resets the whole options instance of the view, so no value is set for it anymore:
 
 ```java
-options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(null);
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(null); // 5 rows again
+
+// no limit in the month view, but the other views keep 5 rows
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(EntryLimitValue.NONE);
+
 options.view(CalendarViewImpl.LIST_WEEK).clear();
 ```
 
-The view options of `FullCalendarScheduler` also have the options of the scheduler that can apply per view.
+## When a change takes effect
 
-## Time zone
+Most changes reach the shown calendar right away. These are the exceptions, due to technical limitations of the library itself:
 
-The time zone is the zone the calendar shows the entries in. Entries store their times as UTC, so the zone does not change them. The offset methods, such as `Entry.setStartWithOffset` and `getStartWithOffset`, convert with the zone.
+- `setNow` sets the date the calendar treats as today. With a fixed date, not a `JsCallback`, it has no effect after the calendar is shown. The library reads the date only when it creates the calendar in the browser.
+- `setInitialDate` and `setInitialView` have no effect after the calendar is shown. Use `calendar.gotoDate(…)` and `calendar.changeView(…)` instead.
+- JavaScript callbacks that run when the library adds an element to the page, such as `setDayCellDidMount`, apply only to elements rendered after the change, for example after navigating to another period.
+- A few options take effect only later. `setScrollTime`, the time of day a view with time slots scrolls to, for example, takes effect with the next change of the date range. The Javadoc of the getter says so for each of these options.
 
-The default is `Timezone.LOCAL`, the zone of the browser. The calendar follows the browser:
+## Common options
 
-- When the browser reports its zone, the offset methods convert with that zone, and `getTimeZone()` returns it.
-- Before the first report, the offset methods convert with UTC, and `getTimeZone()` returns `Timezone.LOCAL`.
+Here you see some of the most often used options and examples of how to configure them.
 
-Set another zone with `setTimeZone`. The calendar then shows the entries in that zone and no longer follows the browser:
+### Locale
+
+The locale sets the language of the texts and the date formats. The first day of the week and the week numbers follow it too:
+
+```java
+options.setLocale(Locale.GERMANY);
+```
+
+A locale the library does not support falls back to its language, then to English. `CalendarLocale` lists the locales of the library.
+
+This option is separate from the Vaadin locale of the component, which `calendar.getLocale()` returns.
+
+### Time zone
+
+The time zone decides at which time of day the calendar shows an entry. Internally, entry times are stored in UTC. The calendar takes care of converting them between UTC and the shown time zone. Entries and the `Timezone` class also offer methods to convert times with the offset of a zone, which this page does not cover.
+
+The initial value `Timezone.LOCAL` follows the time zone of the browser:
+
+- Once the browser has reported its zone, the calendar and its entries apply the offset of that zone where needed. `getTimeZone()` then returns the zone sent by the browser.
+- Before that, for example before the calendar is attached for the first time, no zone is known yet. The add-on then uses UTC internally.
+
+Alternatively to the automatic detection of the browser zone, you can set a time zone programmatically:
 
 ```java
 options.setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
 ```
 
-`setTimeZone(Timezone.LOCAL)` makes the calendar follow the browser again. If the browser has reported its zone already, that zone applies at once.
+To follow the browser zone again, set `Timezone.LOCAL`.
 
-## Raw options
+### First day of the week
 
-`setRawOption` sets an option by its name in the library, bypassing the types of the add-on. It is an expert feature for an option the add-on has no setter for, for example an option that only exists inside a custom view:
+By default, the locale decides on which day a week starts, for example Sunday in English. `setFirstDay` sets it for any locale:
+
+```java
+options.setFirstDay(DayOfWeek.MONDAY);
+```
+
+### Week numbers
+
+Week numbers are hidden by default. When switched on, they are shown next to each row of a month view and in the top-left corner of a view with time slots. Their calculation follows the locale, unless you set another one:
+
+```java
+options.setWeekNumbers(true);
+options.setWeekNumberCalculation(WeekNumberCalculation.ISO);
+```
+
+`ISO` also makes Monday the first day of the week, unless `setFirstDay` sets another one.
+
+### Valid range
+
+The valid range limits the dates the user can navigate to. Dates outside of it are grayed out, and entries cannot be dragged or resized into them. One end of the range may stay open:
+
+```java
+// nothing before March 2025
+options.setValidRange(new DateRange(LocalDate.of(2025, 3, 1), null));
+```
+
+### Business hours
+
+Business hours mark the time span in which someone is available, for example the opening hours of a shop. The calendar grays out the time outside of them. `setBusinessHours` sets them:
+
+```java
+// Monday to Friday, 9:00 to 17:00
+options.setBusinessHours(
+        BusinessHours.businessWeek().start(LocalTime.of(9, 0)).end(LocalTime.of(17, 0)));
+
+// different hours on Saturday
+options.setBusinessHours(
+        BusinessHours.businessWeek().start(9).end(17),
+        BusinessHours.of(DayOfWeek.SATURDAY).start(10).end(14));
+```
+
+More on defining business hours:
+
+- `BusinessHours.allDays()` covers every day of the week.
+- `start(9)` and `end(17)` are short for full hours.
+- Without a start, the hours begin at 0:00. Without an end, they last until midnight.
+- `BusinessHoursValue.DEFAULT` stands for the default business hours of the library, Monday to Friday from 9:00 to 17:00.
+
+### The "+N more" link
+
+In a day grid view, such as the month view, a day with many entries may not fit all of them into its cell. A limit shows only the first entries and a "+N more" link instead of the rest. By default there is no limit, and the day shows all entries. The limit is set in one of these ways:
+
+- `setDayMaxEntries(3)` limits the number of entries.
+- `setDayMaxEntryRows(3)` limits the rows, the link included.
+
+A click on the link opens a popover with the hidden entries. `setMoreLinkClick` replaces this action:
+
+```java
+options.setMoreLinkClick(MoreLinkClickValue.Action.DAY); // go to a day view
+```
+
+Other actions:
+
+- `MoreLinkClickValue.Action.WEEK` goes to a week view.
+- A `CalendarView`, such as `CalendarViewImpl.TIME_GRID_DAY`, goes to that view.
+- A `JsCallback` decides the action per click.
+- `MoreLinkClickValue.Action.NOTHING` opens no popover and keeps the view type. The library only moves the calendar to the date of the link.
+
+`addMoreLinkClickedListener` receives every click on the link, whatever the action is. With `NOTHING`, it can open a dialog of your own:
+
+```java
+options.setMoreLinkClick(MoreLinkClickValue.Action.NOTHING);
+calendar.addMoreLinkClickedListener(event -> {
+    // open your own dialog
+});
+```
+
+## Advanced options
+
+The following topics are needed less often. They cover the size of the calendar and how to set options without the typed setters.
+
+### Calendar size
+
+The calendar is sized like any Vaadin component. By default, it fills the height of its parent, as after `setHeightFull()`. `setHeight` and `setSizeFull` change this.
+
+The library also has sizing options of its own. `setContentHeight` sets the height of the view area, and `setAspectRatio` sets the ratio of width to height. Both need a calendar without a height, and `setAspectRatio` also needs `setContentHeight` to be unset:
+
+```java
+calendar.setHeight(null);
+options.setAspectRatio(1.5);
+```
+
+`setContentHeight(HeightValue.AUTO)` also works when the calendar has a height. The view then takes the natural height of its content.
+
+A raw option `height` wins over `setHeight`, see [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#raw-options). Removing it with `options.setRawOption("height", null)` brings the Vaadin height back. A raw `height` passed to the constructor replaces the default full height, so after removing it, call `setHeightFull()` or `setHeight`.
+
+The [sizing documentation of the library](https://fullcalendar.io/docs/sizing) describes how these options work together.
+
+### Raw options
+
+Sometimes you may want to set an option without the typed setters of the add-on. An option of a custom view, for example, has no setter. For these cases there are raw options. A raw option is set by its name in the library:
 
 ```java
 options.setRawOption("myCustomViewOption", 3);
 Optional<JsonNode> value = options.getRawOption("myCustomViewOption");
 ```
 
-The add-on converts the value to JSON and passes it on as it is. A `JsCallback` becomes a JavaScript function. The add-on does not check the value, so make sure the library understands it.
+The add-on converts the value to JSON without checking it. A `JsCallback` becomes a JavaScript function.
 
-A raw option wins over the value set with the setter of the same option. `null` removes the raw option, and the value of the setter applies again:
+The option `timeZone` cannot be set as a raw option, as the entries need the time zone to convert their times. `setRawOption("timeZone", …)` throws an `IllegalArgumentException`. Use `setTimeZone` instead.
+
+#### Overriding options
+
+You can also override options that are normally set with the typed setters, for example the entry overlap. Its raw name is `eventOverlap`. If an option is set with its setter and as a raw option, the raw option always wins. Removing the raw option brings the value of the setter back:
 
 ```java
 options.setEntryOverlap(false);
@@ -170,23 +280,20 @@ options.setRawOption("eventOverlap", true); // the library gets true
 options.setRawOption("eventOverlap", null); // the library gets false again
 ```
 
-The name is the one in the library docs, so `eventOverlap` for `setEntryOverlap`.
+The options of a view have raw options too, for example `options.view(myCustomView).setRawOption("myCustomViewOption", 5)`.
 
-The view options have `setRawOption` too. A raw option set there applies while that view is shown:
+#### Options to be careful with
 
-```java
-options.view(myCustomView).setRawOption("myCustomViewOption", 5);
-```
+Raw options are a powerful tool and can break the add-on, so be careful not to accidentally do one of the following:
 
-Do not use a raw option in these cases:
+- **Overriding an option behind a listener of the add-on**, such as `eventClick` behind `addEntryClickedListener`. A raw callback replaces the handler of the add-on, so the listener no longer fires. The exception is `moreLinkClick`. Its listener always fires.
+- **Setting `views`.** A raw `views` object replaces all options set with `options().view(…)` and all custom views.
 
-- For an option behind a listener of the add-on, such as `eventClick` behind `addEntryClickedListener`, a raw callback replaces the handler of the add-on. The server then no longer fires the matching event, here the `EntryClickedEvent`.
-- The time zone cannot be a raw option, because the server converts the times of the entries with it. `setRawOption("timeZone", …)` throws an `IllegalArgumentException`. Use `setTimeZone`.
-- A raw option `views` replaces the whole `views` object of the library. It also replaces all values set with `options().view(…)` and the custom views. Set the values of a view with `options().view(…)`, not with this raw option.
+If you choose to override these options, you do so at your own risk.
 
-## Initial options
+### Options in the constructor
 
-The constructor `FullCalendar(ObjectNode)` takes options as JSON, with the option names of the library as keys:
+Raw options can also be passed to the constructor as initial options. This helps when your configuration already exists as JSON, for example copied from the library documentation. The constructor `FullCalendar(ObjectNode)` takes the options with the names of the library as keys:
 
 ```java
 import tools.jackson.databind.node.ObjectNode;
@@ -202,91 +309,12 @@ initialOptions.put("selectable", true);
 FullCalendar calendar = new FullCalendar(initialOptions);
 ```
 
-These options are raw options. `getRawOption` returns them, but the getters of `options()` do not. Like any raw option, an initial option wins over the setter of the same option. Use `setRawOption` to replace or remove it:
+Each key becomes a raw option. The typed getters, such as `getWeekNumbers()`, do not return it, and it wins over the setter of the same option. To change it later, use `setRawOption`, for example `calendar.options().setRawOption("weekNumbers", null)` to remove it.
 
-```java
-calendar.options().setRawOption("weekNumbers", null); // the setter applies again
-```
-
-`plugins` and `locales` are always set by the add-on. Values for them have no effect, so leave them out.
-
-These keys do not become raw options:
+The add-on handles some keys differently, so be careful when they are part of your JSON:
 
 - `views` registers its views as custom views.
-- `timeZone` sets the time zone of the calendar, as `setTimeZone` does. `"local"` becomes `Timezone.LOCAL`.
+- `timeZone` sets the time zone, as `setTimeZone` does. `"local"` becomes `Timezone.LOCAL`.
+- `plugins` and `locales` have no effect, because the add-on sets them in the browser. Leave them out.
 
-## Calendar size
-
-The calendar fills the height of its parent by default, as after `setHeightFull()`. `setHeight`, `setWidth`, `setSizeFull` and the other size methods of Vaadin work as on any other component.
-
-The library can also size the calendar itself, with `setContentHeight` (the height of the view area) or `setAspectRatio` (the ratio of width to height). Both apply only while the calendar has no height, so remove it first. `setAspectRatio` also needs `setContentHeight` to be unset:
-
-```java
-calendar.setHeight(null);
-options.setAspectRatio(1.5);
-```
-
-`setContentHeight(HeightValue.AUTO)` is the exception. It gives the view the natural height of its content, also while the calendar has a height.
-
-A raw option `height` wins over `setHeight`. This also applies to a height in the initial options of the constructor. Remove the raw option, then size the calendar with `setHeight` again:
-
-```java
-options.setRawOption("height", null);
-calendar.setHeightFull();
-```
-
-The [sizing docs of the library](https://fullcalendar.io/docs/sizing) describe how these options work together.
-
-## Business hours
-
-`setBusinessHours` marks the hours in which someone is available. The calendar shows the time outside of them grayed out. Without this option, nothing is grayed out.
-
-```java
-// Monday to Friday, 9:00 to 17:00
-options.setBusinessHours(
-        BusinessHours.businessWeek().start(LocalTime.of(9, 0)).end(LocalTime.of(17, 0)));
-```
-
-Several `BusinessHours` give different hours for different days:
-
-```java
-options.setBusinessHours(
-        BusinessHours.businessWeek().start(9).end(17),
-        BusinessHours.of(DayOfWeek.SATURDAY).start(10).end(14));
-```
-
-Some details of the values:
-
-- `BusinessHours.allDays()` covers every day of the week.
-- `start(9)` and `end(17)` take full hours, short for `LocalTime.of(9, 0)` and `LocalTime.of(17, 0)`.
-- Without a start, the hours begin at 0:00. Without an end, they last until midnight.
-- `BusinessHoursValue.DEFAULT` gives the hours of the library, Monday to Friday from 9:00 to 17:00. Set it with `options.setBusinessHours(BusinessHoursValue.DEFAULT)`.
-
-## The "+N more" link
-
-When a day has more entries than its limit allows, the calendar shows a "+N more" link instead of the rest. Without a limit, the calendar shows all entries and no link. `setDayMaxEntryRows` limits the rows of a day, the link included. `setDayMaxEntries` limits the number of entries:
-
-```java
-options.setDayMaxEntries(3);
-```
-
-By default, a click on the link opens a popover with the hidden entries. `setMoreLinkClick` sets another action:
-
-```java
-// go to the day view
-options.setMoreLinkClick(MoreLinkClickValue.Action.DAY);
-```
-
-The other values:
-
-- `MoreLinkClickValue.Action.WEEK` goes to the week view.
-- A `CalendarView` goes to that view, for example `options.setMoreLinkClick(CalendarViewImpl.TIME_GRID_DAY)`.
-- `MoreLinkClickValue.Action.NOTHING` opens no popover and keeps the view type. The library only moves the calendar to the date of the link. Handle the click with `addMoreLinkClickedListener`.
-
-`addMoreLinkClickedListener` receives the click, whatever the value of the option is:
-
-```java
-calendar.addMoreLinkClickedListener(event -> {
-    // for example, open your own dialog
-});
-```
+JavaScript functions cannot be part of the JSON. Set them with a `JsCallback` instead, for example with `setRawOption`.
