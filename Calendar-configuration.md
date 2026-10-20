@@ -2,7 +2,7 @@ Most of what the calendar shows and how it behaves is set through the options of
 
 Details of each option can be found in its respective Javadoc. For additional info on an option, we recommend also checking the official [library documentation](https://fullcalendar.io/docs).
 
-The first sections explain how the options object works. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers the calendar size, raw options and options passed to the constructor.
+The first sections explain how the options object works. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers options for one view type, raw options, options passed to the constructor and the calendar size.
 
 ## Setting and reading options
 
@@ -19,19 +19,14 @@ options.setSlotDuration(Duration.ofMinutes(15));
 
 You can keep the options object and change options later, for example in a listener. The calendar in the browser follows each change, with the exceptions in [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect).
 
-Each setter has a getter, which in most cases returns `null` when the option has not been set on the server. The client then uses its own default, named in the Javadoc of the getter:
-
-```java
-options.getFirstDay(); // MONDAY
-options.getWeekends(); // null, so the library shows the weekends
-```
+Each setter has a getter, which in most cases returns `null` when the option has not been set on the server. The client then uses its own default, named in the Javadoc of the getter.
 
 Some options are already set by the add-on when the calendar is created, among them:
 
 | Option | Initial value | Effect |
 |---|---|---|
 | `getLocale()` | `LocaleValue.of(CalendarLocale.getDefaultLocale())` | the default locale of the server JVM if the library supports it, otherwise the language of that locale, or English |
-| `getTimeZone()` | `Timezone.LOCAL` | the time zone of the browser, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone) |
+| `getTimeZone()` | `Timezone.UTC` | entries are shown in UTC, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone) |
 
 ## Options with several forms
 
@@ -80,40 +75,7 @@ options.setDayHeaderFormat((DateFormatValue) null);
 
 ### Options that cannot be removed
 
-The time zone and the locale cannot be removed. `setTimeZone(null)` and `setLocale((Locale) null)` throw a `NullPointerException`. To return to the initial values, set `Timezone.LOCAL` or `CalendarLocale.getDefaultLocale()`.
-
-## Options for one view type
-
-The calendar shows its entries in different view types, such as a month grid, a week with time slots or a list. Sometimes an option should only apply to one of them. The month view may need a tighter entry limit than the week view, for example, or the list view its own text for an empty period.
-
-You can set view-specific options with `options().view(…)`. This method returns an options instance for the given view type. A value set there applies only while that view is shown and overrides the value for the whole calendar:
-
-```java
-options.setDayMaxEntryRows(5);
-
-// the month view shows at most 3 rows per day, the "+N more" link included
-options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(3);
-
-// a text for the empty list week view
-options.view(CalendarViewImpl.LIST_WEEK).setNoEntriesText("No entries this week");
-```
-
-The entry limit and its link are described in [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
-
-`view(…)` takes any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view, which is a view type you define yourself. Note that not all options can be applied per view, so the view options do not offer them. `setFirstDay` is one example.
-
-For the getters of a view, the same rules apply as for the calendar options. A getter returns `null` while its value has not been set for that view. The calendar then uses the value set for the whole calendar, or the library default.
-
-`null` removes one value of the view, so the value for the whole calendar applies again. `NONE` switches an option off for this view only. `clear()` resets the whole options instance of the view, so no value is set for it anymore:
-
-```java
-options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(null); // 5 rows again
-
-// no limit in the month view, but the other views keep 5 rows
-options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(EntryLimitValue.NONE);
-
-options.view(CalendarViewImpl.LIST_WEEK).clear();
-```
+The time zone and the locale cannot be removed. `setTimeZone(null)` and `setLocale((Locale) null)` throw a `NullPointerException`. To return to the initial values, set `Timezone.UTC` or `CalendarLocale.getDefaultLocale()`.
 
 ## When a change takes effect
 
@@ -138,24 +100,28 @@ options.setLocale(Locale.GERMANY);
 
 A locale the library does not support falls back to its language, then to English. `CalendarLocale` lists the locales of the library.
 
-This option is separate from the Vaadin locale of the component, which `calendar.getLocale()` returns.
+Please note that the locale of the calendar is not necessarily the same as the locale of the UI. Therefore `calendar.options().getLocale()` and `calendar.getLocale()` (Vaadin's built-in locale method) can differ.
 
 ### Time zone
 
-The time zone decides at which time of day the calendar shows an entry. Internally, entry times are stored in UTC. The calendar takes care of converting them between UTC and the shown time zone. Entries and the `Timezone` class also offer methods to convert times with the offset of a zone, which this page does not cover.
+The time zone decides at which time of day the calendar shows an entry.
 
-The initial value `Timezone.LOCAL` follows the time zone of the browser:
+Internally, entry times are stored in UTC. The calendar takes care of converting them between their internal UTC time and the shown time zone. Entries and the `Timezone` class also offer methods to convert times with the offset of a zone, which this page does not cover.
 
-- Once the browser has reported its zone, the calendar and its entries apply the offset of that zone where needed. `getTimeZone()` then returns the zone sent by the browser.
-- Before that, for example before the calendar is attached for the first time, no zone is known yet. The add-on then uses UTC internally.
-
-Alternatively to the automatic detection of the browser zone, you can set a time zone programmatically:
+The initial value is `Timezone.UTC`. You can set another time zone programmatically:
 
 ```java
 options.setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
 ```
 
-To follow the browser zone again, set `Timezone.LOCAL`.
+`Timezone.LOCAL` follows the time zone of the browser:
+
+```java
+options.setTimeZone(Timezone.LOCAL);
+```
+
+- Once the browser has reported its zone, the calendar and its entries apply the offset of that zone where needed. `getTimeZone()` then returns the zone sent by the browser.
+- Before that, for example before the calendar is attached for the first time, no zone is known yet. The add-on then uses UTC internally.
 
 ### First day of the week
 
@@ -229,7 +195,7 @@ Other actions:
 - A `JsCallback` decides the action per click.
 - `MoreLinkClickValue.Action.NOTHING` opens no popover and keeps the view type. The library only moves the calendar to the date of the link.
 
-`addMoreLinkClickedListener` receives every click on the link, whatever the action is. With `NOTHING`, it can open a dialog of your own:
+`addMoreLinkClickedListener` receives every click on the link, whatever the action is. We recommend using `NOTHING` if you want to react to the click manually, for instance by showing a Vaadin dialog:
 
 ```java
 options.setMoreLinkClick(MoreLinkClickValue.Action.NOTHING);
@@ -240,37 +206,55 @@ calendar.addMoreLinkClickedListener(event -> {
 
 ## Advanced options
 
-The following topics are needed less often. They cover the size of the calendar and how to set options without the typed setters.
+The following topics are needed less often. They cover options for one view type, how to set options without the typed setters and the size of the calendar.
 
-### Calendar size
+### Options for one view type
 
-The calendar is sized like any Vaadin component. By default, it fills the height of its parent, as after `setHeightFull()`. `setHeight` and `setSizeFull` change this.
+The calendar shows its entries in different view types, such as a month grid, a week with time slots or a list. Sometimes an option should only apply to one of them. The month view may need a tighter entry limit than the week view, for example, or the list view its own text for an empty period.
 
-The library also has sizing options of its own. `setContentHeight` sets the height of the view area, and `setAspectRatio` sets the ratio of width to height. Both need a calendar without a height, and `setAspectRatio` also needs `setContentHeight` to be unset:
+You can set view-specific options with `options().view(…)`. This method returns an options instance for the given view type. A value set there applies only while that view is shown and overrides the value for the whole calendar:
 
 ```java
-calendar.setHeight(null);
-options.setAspectRatio(1.5);
+options.setDayMaxEntryRows(5);
+
+// the month view shows at most 3 rows per day, the "+N more" link included
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(3);
+
+// a text for the empty list week view
+options.view(CalendarViewImpl.LIST_WEEK).setNoEntriesText("No entries this week");
 ```
 
-`setContentHeight(HeightValue.AUTO)` also works when the calendar has a height. The view then takes the natural height of its content.
+The entry limit and its link are described in [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
 
-A raw option `height` wins over `setHeight`, see [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#raw-options). Removing it with `options.setRawOption("height", null)` brings the Vaadin height back. A raw `height` passed to the constructor replaces the default full height, so after removing it, call `setHeightFull()` or `setHeight`.
+`view(…)` takes any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view, which is a view type you define yourself. Note that not all options can be applied per view, so the view options do not offer them. `setFirstDay` is one example.
 
-The [sizing documentation of the library](https://fullcalendar.io/docs/sizing) describes how these options work together.
+For the getters of a view, the same rules apply as for the calendar options. A getter returns `null` while its value has not been set for that view. The calendar then uses the value set for the whole calendar, or the library default.
+
+`null` removes one value of the view, so the value for the whole calendar applies again. `NONE` switches an option off for this view only. `clear()` resets the whole options instance of the view, so no value is set for it anymore:
+
+```java
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(null); // 5 rows again
+
+// no limit in the month view, but the other views keep 5 rows
+options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(EntryLimitValue.NONE);
+
+options.view(CalendarViewImpl.LIST_WEEK).clear();
+```
 
 ### Raw options
 
-Sometimes you may want to set an option without the typed setters of the add-on. An option of a custom view, for example, has no setter. For these cases there are raw options. A raw option is set by its name in the library:
+Sometimes you may want to set an option without the typed setters of the add-on. An option of a custom view, for example, has no setter. For these cases there are raw options.
+
+You can set a raw option by using its option name in the library as the key:
 
 ```java
 options.setRawOption("myCustomViewOption", 3);
 Optional<JsonNode> value = options.getRawOption("myCustomViewOption");
 ```
 
-The add-on converts the value to JSON without checking it. A `JsCallback` becomes a JavaScript function.
+Please note: the add-on converts the value to JSON without checking it. A `JsCallback` becomes a JavaScript function.
 
-The option `timeZone` cannot be set as a raw option, as the entries need the time zone to convert their times. `setRawOption("timeZone", …)` throws an `IllegalArgumentException`. Use `setTimeZone` instead.
+There is one technical exception for raw options: the option `timeZone` cannot be set as a raw option, as the entries need the time zone to convert their times. `setRawOption("timeZone", …)` throws an `IllegalArgumentException`. Use `setTimeZone` instead.
 
 #### Overriding options
 
@@ -320,3 +304,20 @@ The add-on handles some keys differently, so be careful when they are part of yo
 - `plugins` and `locales` have no effect, because the add-on sets them in the browser. Leave them out.
 
 JavaScript functions cannot be part of the JSON. Set them with a `JsCallback` instead, for example with `setRawOption`.
+
+### Calendar size
+
+The calendar is sized like any Vaadin component. By default, it fills the height of its parent, as after `setHeightFull()`. `setHeight` and `setSizeFull` change this.
+
+The library also has sizing options of its own. `setContentHeight` sets the height of the view area, and `setAspectRatio` sets the ratio of width to height. Both need a calendar without a height, and `setAspectRatio` also needs `setContentHeight` to be unset:
+
+```java
+calendar.setHeight(null);
+options.setAspectRatio(1.5);
+```
+
+`setContentHeight(HeightValue.AUTO)` also works when the calendar has a height. The view then takes the natural height of its content.
+
+A raw option `height` wins over `setHeight`, see [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#raw-options). Removing it with `options.setRawOption("height", null)` brings the Vaadin height back. A raw `height` passed to the constructor replaces the default full height, so after removing it, call `setHeightFull()` or `setHeight`.
+
+The [sizing documentation of the library](https://fullcalendar.io/docs/sizing) describes how these options work together.
