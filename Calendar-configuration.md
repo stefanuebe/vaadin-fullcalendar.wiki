@@ -148,7 +148,7 @@ The valid range limits the dates the user can navigate to. Dates outside of it a
 
 ```java
 // nothing before March 2025
-options.setValidRange(new DateRange(LocalDate.of(2025, 3, 1), null));
+options.setValidRange(DateRange.withOpenEnd(LocalDate.of(2025, 3, 1)));
 ```
 
 [Restricting navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#restricting-navigation) has more on the valid range.
