@@ -134,12 +134,7 @@ Entries of a remote entry source are read-only by default (`editable = false`). 
 
 ### Navigation
 
-```java
-calendar.next();           // next interval
-calendar.previous();       // previous interval
-calendar.today();          // jump to today
-calendar.gotoDate(date);   // jump to a specific date
-```
+[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) describes how to navigate, switch views and show the current interval.
 
 ### Options, toolbar buttons and render hooks
 

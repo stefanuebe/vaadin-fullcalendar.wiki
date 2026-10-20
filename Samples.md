@@ -321,40 +321,6 @@ html {
 }
 ```
 
-## Show the current shown time interval (e. g. month) with Vaadin components
-
-You can use the "dates rendered event" to show details about the current shown period in separate elements instead
-of the built-in FullCalendar header.
-
-```java
-private void init() {
-    // The element that should show the current interval.
-    HasText intervalLabel = new Span();
-
-    // combo box to select a view for the calendar, like "monthly", "weekly", ...
-    ComboBox<CalendarView> viewBox = new ComboBox<>("", CalendarViewImpl.values());
-    viewBox.addValueChangeListener(e -> {
-        CalendarView value = e.getValue();
-        calendar.changeView(value == null ? CalendarViewImpl.DAY_GRID_MONTH : value);
-    });
-    viewBox.setValue(CalendarViewImpl.DAY_GRID_MONTH);
-
-    /*
-     * The view rendered listener is called when the view has been rendererd on client side
-     * and FC is aware of the current shown interval. Might be accessible more directly in
-     * future.
-     */
-    calendar.addDatesRenderedListener(event -> {
-        LocalDate intervalStart = event.getIntervalStart();
-        CalendarView cView = viewBox.getValue();
-
-        String formattedInterval = ... // format the intervalStart based on cView. See the demos for examples.
-
-        intervalLabel.setText(formattedInterval);
-    });
-}
-```
-
 ## Creating a background entry
 A background entry is an entry, that is rendered behind all other entries. It is not clickable and
 has no tooltip. It is useful for marking a time range, e. g. for marking a vacation.
@@ -1542,20 +1508,4 @@ calendar.setOption(Option.MORE_LINK_CLICK, JsCallback.of("""
         console.log('More link clicked on ' + info.date);
         return 'day';
     }"""));
-```
-
-## Restricting navigation with valid range
-
-Limit which dates the user can navigate to. Dates outside the range are greyed out and the
-prev/next buttons are automatically disabled when the edge is reached.
-
-```java
-// Only allow navigation within 2025 (the end is exclusive)
-calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 1, 1), LocalDate.of(2026, 1, 1)));
-
-// Or set only one boundary
-calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.now(), null));  // no past navigation
-
-// Remove the restriction
-calendar.setOption(Option.VALID_RANGE, null);
 ```

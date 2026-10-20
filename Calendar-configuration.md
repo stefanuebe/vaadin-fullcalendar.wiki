@@ -185,6 +185,8 @@ The valid range limits the dates the user can navigate to. Dates outside of it a
 options.setValidRange(new DateRange(LocalDate.of(2025, 3, 1), null));
 ```
 
+[Restricting navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#restricting-navigation) has more on the valid range.
+
 ### Business hours
 
 Business hours mark the time span in which someone is available, for example the opening hours of a shop. The calendar grays out the time outside of them. `setBusinessHours` sets them:
