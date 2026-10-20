@@ -108,13 +108,13 @@ The time zone decides at which time of day the calendar shows an entry.
 
 Internally, entry times are stored in UTC. The calendar takes care of converting them between their internal UTC time and the shown time zone. Entries and the `Timezone` class also offer methods to convert times with the offset of a zone, which this page does not cover.
 
-The initial value is `Timezone.UTC`. You can set another time zone programmatically:
+The initial value is `Timezone.UTC`. You can set another time zone:
 
 ```java
 options.setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
 ```
 
-`Timezone.LOCAL` follows the time zone of the browser:
+To show entries in the time zone of the user's browser, set `Timezone.LOCAL`:
 
 ```java
 options.setTimeZone(Timezone.LOCAL);
