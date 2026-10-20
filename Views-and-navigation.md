@@ -59,7 +59,7 @@ The calendar also keeps the interval of the last `DatesRenderedEvent`. `getCurre
 
 The valid range limits the dates the user can navigate to. Dates outside it are grayed out, and entries cannot be dragged or resized into them.
 
-The end of the range is exclusive. `DateRange.withOpenEnd` and `DateRange.withOpenStart` create a range with one open end:
+The end of the range is exclusive. For a range with one open end, use `DateRange.withOpenEnd` or `DateRange.withOpenStart`:
 
 ```java
 // only 2025
@@ -67,6 +67,9 @@ calendar.options().setValidRange(new DateRange(LocalDate.of(2025, 1, 1), LocalDa
 
 // nothing before today
 calendar.options().setValidRange(DateRange.withOpenEnd(LocalDate.now()));
+
+// nothing from 2026 on
+calendar.options().setValidRange(DateRange.withOpenStart(LocalDate.of(2026, 1, 1)));
 
 // no restriction
 calendar.options().setValidRange(null);
