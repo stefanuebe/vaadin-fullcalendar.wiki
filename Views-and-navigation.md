@@ -1,4 +1,10 @@
-The calendar shows its entries in a view, such as a month grid, a week with time slots or a list. A view shows one interval at a time, for example one month or one week. This page explains how to move between intervals, how to switch views, how to show the current interval in your own components, how to limit the dates the user can reach and how to define your own views.
+The calendar shows its entries in a view, such as a month grid, a week with time slots or a list. A view shows one interval at a time, for example one month or one week. This page explains how to:
+
+- move between intervals
+- switch views
+- show the current interval in your own components
+- limit the dates the user can reach
+- define your own views
 
 The calendar has no buttons for this. You build them with Vaadin components and call the methods of the calendar.
 
@@ -32,7 +38,7 @@ Button day = new Button("Day", e -> calendar.changeView(CalendarViewImpl.TIME_GR
 
 The view the calendar starts with is set with `options().setInitialView(…)`. Without it, the calendar starts with the month view. Like the initial date, the option has no effect after the calendar is shown.
 
-The add-on provides an event to listen to view switches. You can add it with `addViewChangedListener`. The event provides information about the view that the user switched to. The event is also fired when the calendar has rendered its first view.
+The add-on provides an event to listen to view switches. You can add it with `addViewChangedListener`. The event provides information about the new view when the view is changed. The event is also fired when the calendar has rendered its first view.
 
 This example disables the button of the shown view:
 
@@ -66,11 +72,11 @@ The event provides these dates:
 - `getStart()` is the first shown date, and `getEnd()` is the day after the last shown date. In a month view, they often lie in the previous and the next month.
 - `getCalendarView()` returns the view the dates belong to, as an `Optional`. A label can use it to choose a format, such as "October 2025" for a month view and "13 – 19 October 2025" for a week view.
 
-The calendar also keeps the interval of the last `DatesRenderedEvent`. `getCurrentIntervalStart()` and `getCurrentIntervalEnd()` return it. Right after a call to `next()` or another navigation method, they still return the previous interval, because the new one arrives with the next `DatesRenderedEvent`.
+The calendar also keeps the interval of the last `DatesRenderedEvent`. `getCurrentIntervalStart()` and `getCurrentIntervalEnd()` return it. Right after a call to `next()` or another navigation method, they still return the interval shown before, because the new one arrives with the next `DatesRenderedEvent`.
 
 ## Restricting navigation
 
-The valid range limits the dates the user can navigate to. Dates outside it are grayed out, and entries cannot be dragged or resized into them.
+The [valid range](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#valid-range), set with `options().setValidRange(…)`, limits the dates the user can navigate to. Dates outside it are grayed out, and entries cannot be dragged or resized into them.
 
 The end of the range is exclusive. For a range with one open end, use `DateRange.withOpenEnd` or `DateRange.withOpenStart`:
 
@@ -98,12 +104,20 @@ calendar.addDatesRenderedListener(event -> next.setEnabled(event.getIntervalEnd(
 
 ## Custom views
 
-A custom view is a view type you define yourself, based on a built-in type, for example a time grid that shows four days. Implement `CustomCalendarView`:
+A custom view is a view type you define yourself, based on a built-in type, for example a time grid that only shows four days.
+
+To create a custom view, you simply need to implement `CustomCalendarView` and implement the following methods:
 
 - `getClientSideValue()` returns the name the library uses for the view.
-- `getViewSettings()` returns the settings of the view, with the option names of the library as keys. `type` names the built-in type the view is based on, and an option such as `duration` sets how much time the view shows.
+- `getViewSettings()` returns the options of the view as JSON, like the [initial options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-in-the-constructor) you pass to the constructor of the calendar. The keys are the option names of the library:
+  - `type` names the built-in type the view is based on.
+  - Other options configure the view, for example `duration` sets how much time it shows.
 
 ```java
+import tools.jackson.databind.node.ObjectNode;
+import org.vaadin.stefan.fullcalendar.CustomCalendarView;
+import org.vaadin.stefan.fullcalendar.JsonFactory;
+
 public class FourDayView implements CustomCalendarView {
 
     @Override
@@ -113,18 +127,19 @@ public class FourDayView implements CustomCalendarView {
 
     @Override
     public ObjectNode getViewSettings() {
+        // JsonFactory is the add-on's helper to create JSON nodes
         ObjectNode duration = JsonFactory.createObject();
         duration.put("days", 4);
 
-        ObjectNode settings = JsonFactory.createObject();
-        settings.put("type", "timeGrid");
-        settings.set("duration", duration);
-        return settings;
+        ObjectNode options = JsonFactory.createObject();
+        options.put("type", "timeGrid");
+        options.set("duration", duration);
+        return options;
     }
 }
 ```
 
-Register the view before the calendar is attached. Then switch to it the same way as to a built-in view:
+Register the view, then switch to it the same way as to a built-in view:
 
 ```java
 FourDayView fourDays = new FourDayView();
@@ -133,7 +148,7 @@ calendar.setCustomCalendarViews(fourDays);
 Button fourDaysButton = new Button("4 days", e -> calendar.changeView(fourDays));
 ```
 
-- `setCustomCalendarViews` can be called only once, so pass all custom views in that call. It must be called before the calendar is attached. Otherwise it throws an `UnsupportedOperationException`.
+- `setCustomCalendarViews` can be called only once, and only before the calendar is attached. Pass all custom views in that call. A second call, or a call after the calendar is attached, throws an `UnsupportedOperationException`.
 - `changeView` with a view that is not registered throws an `IllegalArgumentException`.
 
-The library documentation lists the settings a view can have: [Custom view with settings](https://fullcalendar.io/docs/custom-view-with-settings).
+The library documentation describes the options of a custom view: [Custom view with settings](https://fullcalendar.io/docs/custom-view-with-settings).
