@@ -17,27 +17,9 @@ not a full list of all features. If you find any library features missing, pleas
 - Custom native JS event handlers for entries
 - Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
-### Entry model
-The `Entry` class supports the following properties:
+### Entries
 
-| Property | Method | Description |
-|---|---|---|
-| Title | `setTitle(String)` | Displayed label on the calendar |
-| Start / End | `setStart(LocalDate)` / `setStart(LocalDateTime)` / `setStart(Instant)` and equivalently `setEnd(LocalDate)` / `setEnd(LocalDateTime)` / `setEnd(Instant)` | `LocalDate`, `LocalDateTime`, or `Instant`; `LocalDate` implies all-day. `setEnd` is optional — omitting it creates a single-day (or point-in-time) entry |
-| All-day | `setAllDay(boolean)` | Force all-day rendering regardless of time part |
-| Color | `setColor(String)` | HTML color string (`"#ff3333"`, `"red"`) |
-| URL | `setUrl(String)` | FullCalendar renders the entry as an `<a>` tag and navigates on click |
-| Interactive | `setInteractive(Boolean)` | Per-entry keyboard-focusability; `null` = inherit global `eventInteractive` |
-| Editable | `setEditable(boolean)` | Enable/disable drag and resize for this entry |
-| Display mode | `setDisplayMode(DisplayMode)` | `AUTO`, `BLOCK`, `LIST_ITEM`, `BACKGROUND`, `INVERSE_BACKGROUND`, `NONE` |
-| Overlap | `setOverlap(Boolean)` | Whether this entry may overlap others; `null` = inherit global setting |
-| Constraint | `setConstraint(String)` | Group id or `"businessHours"` restricting when this entry may be placed |
-| Recurring (simple) | `setRecurringDaysOfWeek` / `setRecurringStartDate` / `setRecurringEndDate` / `setRecurringStartTime` / `setRecurringEndTime` | Built-in day-of-week recurrence. The end date is exclusive |
-| Recurring duration | `setRecurringDuration(Duration)` | Length of each occurrence, for example `Duration.ofHours(48)` for a two-day occurrence. Applies to the built-in recurrence and to an RRule |
-| RRule | `setRRule(RRule)` | RFC 5545 recurrence rule for complex patterns |
-| Exclusion dates | `rrule.excludeDates(LocalDate...)` | Dates excluded from an RRule recurrence — set on the `RRule` builder instance, transferred automatically to the entry |
-| Exclusion rules | `rrule.excludeRules(RRule...)` | Sub-RRules that exclude patterns of dates (EXRULE). Must be structured RRules built via the fluent API; passing `RRule.ofRaw(...)` throws `IllegalArgumentException`. Broken in 7.2.0 / 6.5.0; use 7.2.1 / 6.5.1 or later. |
-| Extended props | `setExtendedProp(String, Object)` | Arbitrary data, read in JS callbacks as `info.event.extendedProps.<key>` |
+[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) describes how to create and change entries and their properties. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes where the calendar gets its entries from.
 
 ### RRule — rich recurrence patterns
 
@@ -72,42 +54,18 @@ custom.setRRule(RRule.ofRaw("FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2"));
 
 **DTSTART and the entry's start** (7.2.1+ / 6.5.1+): if the RRule has no explicit `dtstart(...)`, the addon uses the entry's `start` as the recurrence anchor — date-only for all-day entries, local datetime otherwise. An explicit `RRule#dtstart(...)` wins. Without an anchor, rrule-js generates zero occurrences, which is why an explicit `dtstart(...)` was effectively required in the earlier patch versions.
 
-### Entry URL behaviour
-
-When `entry.setUrl(url)` is set, FullCalendar renders the entry as an `<a>` tag and navigates to the URL when clicked. The server-side `EntryClickedEvent` **is still fired** when the entry is clicked.
-
 ### Accessibility
 
-Set `setOption(Option.ENTRY_INTERACTIVE, true)` to make all entries keyboard-focusable (`tabindex="0"`), enabling keyboard-only users to Tab to entries and activate them with Enter or Space. By default, only entries with a `url` property are focusable. Enabling this globally is recommended for WCAG 2.1 AA, Success Criterion 2.1.1. For per-entry control, use `Entry.setInteractive(Boolean)` (pass `null` to inherit the global setting).
+[Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) describes how users reach entries with the keyboard.
 
-Additional accessibility options (set via `setOption`):
+Accessibility options for the toolbar and links (set via `setOption`):
 - `Option.TODAY_HINT` / `Option.PREV_HINT` / `Option.NEXT_HINT` — `aria-label` values for the today, prev and next toolbar buttons (use `$0` as a placeholder for the unit text of the current view, e.g. `"Previous $0"`)
 - `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more entries"`)
 - `Option.CLOSE_HINT` — label for the popover close button
 
 ### Event handling
 
-Server-side events fired by the calendar:
-
-| Event | When fired |
-|---|---|
-| `TimeslotClickedEvent` | User clicks an empty time slot |
-| `TimeslotsSelectedEvent` | User selects a range of time slots |
-| `EntryClickedEvent` | User clicks an entry (including keyboard activation when `Option.ENTRY_INTERACTIVE` is true) |
-| `EntryDroppedEvent` | User drops an entry after dragging (includes new start/end) |
-| `EntryResizedEvent` | User resizes an entry (includes new start/end) |
-| `EntryDragStartEvent` | User begins dragging an entry |
-| `EntryDragStopEvent` | User releases an entry after dragging (fires regardless of whether a valid drop occurred) |
-| `EntryResizeStartEvent` | User begins resizing an entry |
-| `EntryResizeStopEvent` | User releases after resizing (fires regardless of whether a valid resize occurred) |
-| `EntryMouseEnterEvent` / `EntryMouseLeaveEvent` | Mouse enters/leaves an entry |
-| `DatesRenderedEvent` | The current view interval is rendered (use to update labels, refresh data, etc.) |
-| `MoreLinkClickedEvent` | User clicks the "+N more" overflow link |
-| `DayNumberClickedEvent` / `WeekNumberClickedEvent` | User clicks a day/week number (when `navLinks` is enabled) |
-| `BrowserTimezoneObtainedEvent` | The client's local timezone is detected on first load |
-| `RemoteEntrySourceFailureEvent` | A remote entry source (JSON feed, Google Calendar, iCal) failed to load |
-| `RemoteEntryDroppedEvent` | An entry from a remote entry source (`RemoteEntrySource`) is dragged to a new time slot |
-| `RemoteEntryResizedEvent` | An entry from a remote entry source (`RemoteEntrySource`) is resized |
+[Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes the events of the calendar and when they fire.
 
 ### Remote entry sources
 

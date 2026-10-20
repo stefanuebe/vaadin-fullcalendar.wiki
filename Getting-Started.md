@@ -110,7 +110,7 @@ calendar.setEntryProvider(EntryProvider.fromCallbacks(
 
 The `query` holds the start and end of the shown period, and the first callback returns the entries in it as a stream.
 
-The [entry provider samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#entry-providers) show both kinds in detail.
+[Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes both kinds in detail.
 
 ## Next Steps
 
