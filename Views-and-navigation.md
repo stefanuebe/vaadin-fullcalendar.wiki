@@ -6,7 +6,7 @@ The calendar shows its entries in a view, such as a month grid, a week with time
 - limit the dates the user can reach
 - define your own views
 
-The calendar has no buttons for this. You build them with Vaadin components and call the methods of the calendar.
+The calendar has no buttons for this. You build them with Vaadin components and call the calendar's methods.
 
 ## Navigating
 
@@ -55,7 +55,7 @@ To react to the shown dates, use the `DatesRenderedEvent` described in [Showing 
 
 ## Showing the current interval
 
-A label such as "October 2025" next to your buttons tells the user what the calendar shows. The calendar fires a `DatesRenderedEvent` when it has rendered its first interval, and again after each navigation and each switch of the view:
+A label such as "October 2025" next to your buttons tells the user what the calendar shows. The calendar fires a `DatesRenderedEvent` when it has rendered its first interval, and again after each navigation and each view switch:
 
 ```java
 Span intervalLabel = new Span();
@@ -68,17 +68,21 @@ calendar.addDatesRenderedListener(event -> {
 
 The event provides these dates:
 
-- `getIntervalStart()` and `getIntervalEnd()` are the interval, for example the first day of the month and the first day of the next month. The end is exclusive.
+- `getIntervalStart()` and `getIntervalEnd()` return the interval, for example the first day of the month and the first day of the next month. The end is exclusive.
 - `getStart()` is the first shown date, and `getEnd()` is the day after the last shown date. In a month view, they often lie in the previous and the next month.
 - `getCalendarView()` returns the view the dates belong to, as an `Optional`. A label can use it to choose a format, such as "October 2025" for a month view and "13 – 19 October 2025" for a week view.
 
-The calendar also keeps the interval of the last `DatesRenderedEvent`. `getCurrentIntervalStart()` and `getCurrentIntervalEnd()` return it. Right after a call to `next()` or another navigation method, they still return the interval shown before, because the new one arrives with the next `DatesRenderedEvent`.
+The calendar also keeps the interval of the last `DatesRenderedEvent`:
+
+- `getCurrentIntervalStart()` and `getCurrentIntervalEnd()` return it.
+- Right after a call to `next()` or another navigation method, they still return the interval shown before.
+- They return the new interval once the next `DatesRenderedEvent` has arrived.
 
 ## Restricting navigation
 
-The [valid range](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#valid-range), set with `options().setValidRange(…)`, limits the dates the user can navigate to. Dates outside it are grayed out, and entries cannot be dragged or resized into them.
+The [valid range](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#valid-range), set with `options().setValidRange(…)`, limits the dates the user can navigate to. Dates outside it are grayed out, and entries cannot be dragged or resized into them. The end of the range is exclusive.
 
-The end of the range is exclusive. For a range with one open end, use `DateRange.withOpenEnd` or `DateRange.withOpenStart`:
+For a range with one open end, use `DateRange.withOpenEnd` or `DateRange.withOpenStart`:
 
 ```java
 // only 2025
@@ -94,7 +98,7 @@ calendar.options().setValidRange(DateRange.withOpenStart(LocalDate.of(2026, 1, 1
 calendar.options().setValidRange(null);
 ```
 
-Your own buttons stay enabled at the end of the range. To disable the next button from [Navigating](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#navigating), compare the interval with the range each time the calendar shows new dates:
+The calendar does not disable your own buttons at the end of the range. To disable the next button from [Navigating](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#navigating), compare the end of the interval with the end of the range each time the calendar shows new dates:
 
 ```java
 LocalDate rangeEnd = LocalDate.of(2026, 1, 1); // the end of the "only 2025" range above
