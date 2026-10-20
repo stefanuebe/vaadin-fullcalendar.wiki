@@ -6,6 +6,12 @@ An entry provider is the server-side source of a calendar's entries. Whenever th
 - your own entry provider class
 - the prefetch mode, which is on by default and also loads entries before and after the shown period
 
+Which entry provider fits:
+
+- All entries of a calendar fit into the server memory: the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider).
+- The entries are in a database or another backend: the [callback entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#callback-entry-provider).
+- You need your own logic, for example a cache in front of the backend: a [custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider).
+
 The classes are in the package `org.vaadin.stefan.fullcalendar.dataprovider`. [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) describes the properties of an entry and how to add, update and remove single entries.
 
 `FullCalendarScheduler` uses the same entry providers, also for resource entries (`ResourceEntry`).
