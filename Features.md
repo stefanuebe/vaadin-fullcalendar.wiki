@@ -134,7 +134,7 @@ Entries of a remote entry source are read-only by default (`editable = false`). 
 
 ### Navigation
 
-[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) describes how to navigate, switch views and show the current interval.
+[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) describes how to navigate, switch views, show the current interval and define custom views.
 
 ### Options, toolbar buttons and render hooks
 
