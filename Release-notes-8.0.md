@@ -273,6 +273,10 @@ A negative `Duration` passed to a duration option, such as `Option.SLOT_DURATION
 
 `InMemoryEntryProvider` returns a recurring entry for a range as long as its last occurrence lasts into that range. Earlier versions ignored the recurring duration, so an occurrence that lasted beyond the recurring end date was missing in a view that started after that date.
 
+## Fixes for dragging and resizing
+
+The automatic revert of unapplied changes also works without a drop or resize listener. Without a listener for the gesture, the browser now reverts the drop or resize right away. Earlier versions reverted only while a matching listener was registered. Without one, the browser kept the change, and the server did not learn of it. A calendar that relied on this needs a listener that calls `applyChangesOnEntry()`, or `setAutoRevertUnappliedEntryChanges(false)`. See [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#reverting-an-unapplied-change).
+
 ## Fixes for the scheduler
 
 The group header hooks of `SchedulerOption` take effect now. Earlier versions sent them under keys such as `resourceGroupClassNames`, which the library does not read.

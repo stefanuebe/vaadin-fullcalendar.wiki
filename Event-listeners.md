@@ -135,7 +135,7 @@ calendar.addEntryDroppedListener(event -> {
 When no listener calls `applyChangesOnEntry()`, the calendar moves the entry in the browser back to its old place. In the example above, an entry dropped on a Sunday jumps back. This way, the browser and the server keep the same times.
 
 - The add-on decides once per drop or resize, after all listeners have run, whether to revert. It is enough when one of them applies the change.
-- The check runs per gesture. Drops are checked only when a drop listener is added, resizes only when a resize listener is added. Without the matching listener, the server does not learn of the change, and the browser keeps the entry as the user left it.
+- Each gesture is handled on its own. Without a drop listener, the browser reverts every drop right away, and the server does not learn of it. The same applies to resizes without a resize listener.
 - `calendar.setAutoRevertUnappliedEntryChanges(false)` turns the revert off. The browser then keeps every change, applied or not.
 
 ### Drag and resize lifecycle
