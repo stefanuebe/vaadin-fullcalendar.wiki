@@ -1,20 +1,19 @@
-The calendar fires Java events on the server when the user works with it in the browser, when it renders, and when the browser reports something back, such as its time zone or a remote entry source that failed to load. This page explains how to react to:
+The calendar fires Java events on the server when the user works with it in the browser, when it renders, and when the browser reports something back, such as its time zone. This page explains how to react to:
 
 - clicks and selections on time slots
 - clicks on entries and the mouse moving over them
 - entries the user drags or resizes, and the steps of each gesture
-- components dropped from outside the calendar, and entries dragged to another calendar
 - rendering and navigation
 - the browser's time zone
-- remote entry sources
 - the resource of an entry or time slot in the scheduler
-- native browser events on entries
 
-Each listener is added with an `add…Listener` method of the calendar. [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to add and change entries and their properties.
+[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to add and change entries and their properties.
+
+> **Note:** On this page, an event is a Java event of a Vaadin component. The FullCalendar library itself calls calendar entries "events", and the add-on calls them entries.
 
 ## Adding a listener
 
-This listener reacts when the user clicks an entry, which fires an `EntryClickedEvent`:
+Each event has a listener method on the calendar, named `add…Listener`. This listener reacts when the user clicks an entry, which fires an `EntryClickedEvent`:
 
 ```java
 calendar.addEntryClickedListener(event -> {
@@ -24,11 +23,8 @@ calendar.addEntryClickedListener(event -> {
 ```
 
 - `event.getEntry()` returns the server-side `Entry` the user clicked.
-- `event.getSource()` returns the calendar, like for any Vaadin component event.
 
 Every `add…Listener` method returns a `Registration`. Call `remove()` on it to remove the listener again.
-
-Passing `null` as the listener throws a `NullPointerException`.
 
 ## Clicking and selecting time slots
 
@@ -66,7 +62,8 @@ calendar.addTimeslotsSelectedListener(event -> {
 
 - `getStart()` and `getEnd()` return the selected range in UTC. The end is exclusive.
 - `getStartWithOffset()` and `getEndWithOffset()` return them in the time zone of the calendar.
-- While the calendar is selectable, a click on a single slot is a selection too. With both listeners added, such a click fires both a `TimeslotClickedEvent` and a `TimeslotsSelectedEvent`. Add only one of them, or set `options().setSelectMinDistance(…)` so that a plain click no longer counts as a selection.
+
+While the calendar is selectable, a click on a single slot is a selection too. With both listeners added, such a click fires both a `TimeslotClickedEvent` and a `TimeslotsSelectedEvent`. Add only one of them, or set a minimum distance the mouse has to move before a selection starts (`options().setSelectMinDistance(…)`). A plain click then no longer counts as a selection.
 
 The selection stays highlighted until the user clicks elsewhere, makes a new selection, or navigates or switches the view. To remove it from the server, for example after your editor has closed, call `calendar.clearSelection()`.
 
@@ -85,7 +82,7 @@ calendar.addEntryMouseEnterListener(event -> details.setText(event.getEntry().ge
 calendar.addEntryMouseLeaveListener(event -> details.setText(""));
 ```
 
-Each of these events is a round trip to the server. For pure visual feedback, such as a tooltip, a listener for a [native browser event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#native-browser-events-on-entries) reacts faster, because it runs in the browser.
+Each of these events goes to the server. For pure visual feedback, such as a tooltip, a JavaScript listener for the native browser event reacts faster, because it runs in the browser.
 
 ## Dragging and resizing entries
 
@@ -112,7 +109,7 @@ calendar.addEntryResizedListener(event -> {
 ```
 
 - `applyChangesOnEntry()` writes the new times and the all-day flag into the entry and returns it. It does not save anything in your backend.
-- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by making the browser fetch the shown period again. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains refreshing.
+- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by making the browser fetch the shown period again. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar) explains refreshing.
 - `getDelta()` returns how far the entry moved, or by how much its end changed, as days, hours, minutes and seconds.
 
 ### Checking a change before applying it
@@ -162,57 +159,11 @@ calendar.addEntryResizeStopListener(event -> delete.setEnabled(true));
 
 Do not call `applyChangesOnEntry()` in these listeners. They report the entry at its old place, so there is no change to apply. Apply the change in the dropped and resized listeners.
 
-## Dropping components from outside
-
-The user can drag a Vaadin component from outside onto the calendar. The calendar must allow this with `options().setDroppable(true)`. The component is registered with `addDraggable`, optionally with an `Entry` that holds the data of the entry the drop creates:
-
-```java
-calendar.options().setDroppable(true);
-
-Div meeting = new Div("New meeting");
-Entry meetingData = new Entry();
-meetingData.setTitle("New meeting");
-
-calendar.addDraggable(new Draggable(meeting, meetingData));
-
-calendar.addEntryReceiveListener(event -> {
-    Entry created = event.getEntry();
-    calendar.getEntryProvider().asInMemory().addEntry(created);
-    calendar.getEntryProvider().refreshAll();
-});
-```
-
-- `EntryReceiveEvent` fires when the drop has created an entry. The calendar does not keep it. To show it, add it to your entry provider and refresh.
-- `event.getDraggable()` returns the registered `Draggable` as an `Optional`. It is empty when the dropped component was not registered on this calendar.
-- The created entry has no `RRule`, even when the entry data of the `Draggable` has one. Read it from `getDraggable()` and `Draggable.getEntryData()` if you need it.
-
-A `DropEvent` fires for every drop from outside the calendar, including components without entry data. Its listener is added with `addDropListener`:
-
-- `getDate()` and `isAllDay()` return where the component was dropped.
-- `getCreatedEntry()` returns an entry built from the drop. It is not added to your entry provider.
-- `getDraggable()` returns the registered `Draggable` as an `Optional`, like above.
-
-When a drop creates an entry, both events fire. Prefer `addEntryReceiveListener` for components with entry data.
-
-### Dragging entries between calendars
-
-An entry can be dragged from one calendar to another. The source calendar needs `options().setEditable(true)`, the target calendar `options().setDroppable(true)`.
-
-- The source calendar fires an `EntryLeaveEvent`. Its listener is added with `addEntryLeaveListener`.
-- The target calendar fires an `EntryReceiveEvent`, as for a component dropped from outside.
-
-```java
-source.addEntryLeaveListener(event -> {
-    source.getEntryProvider().asInMemory().removeEntry(event.getEntry());
-    source.getEntryProvider().refreshAll();
-});
-```
-
 ## Rendering and navigation
 
 These events report what the calendar shows:
 
-- A `ViewSkeletonRenderedEvent` fires when the calendar has rendered its first view and after each view switch. Listen with `addViewChangedListener`. `addViewSkeletonRenderedListener` is the same listener under its original name. [Switching views](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#switching-views) shows an example.
+- A `ViewSkeletonRenderedEvent` fires when the calendar has rendered its first view and after each view switch. Listen with `addViewChangedListener`, or with `addViewSkeletonRenderedListener`, which adds the same listener. [Switching views](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#switching-views) shows an example.
 - A `DatesRenderedEvent` fires when the calendar has rendered its first interval and after each navigation and each view switch. Listen with `addDatesRenderedListener`. [Showing the current interval](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#showing-the-current-interval) shows an example.
 - A `MoreLinkClickedEvent` fires when the user clicks the "+N more" link of a day. Listen with `addMoreLinkClickedListener`. `getClickedDate()` returns the day, and `getEntries()` the entries of that day. [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link) explains the link and its actions.
 
@@ -231,42 +182,11 @@ The calendar does not move to the clicked day or week on its own. Your listener 
 
 ## Browser time zone
 
-Each time the calendar is added to the page in the browser, the browser reports its time zone to the server in a request of its own. The calendar then fires a `BrowserTimezoneObtainedEvent`. The event therefore arrives after the attach, never during it.
+Each time the calendar is added to the page in the browser, the browser reports its time zone to the server. The calendar then fires a `BrowserTimezoneObtainedEvent`. The event therefore arrives after the attach, never during it.
 
-```java
-import org.vaadin.stefan.fullcalendar.option.Timezone;
-
-calendar.addBrowserTimezoneObtainedListener(event -> {
-    Timezone browserZone = event.getTimezone();
-    // ... for example, show the times of your own components in this zone
-});
-```
+Its listener is added with `addBrowserTimezoneObtainedListener`, and `event.getTimezone()` returns the zone as a `Timezone` (`org.vaadin.stefan.fullcalendar.option.Timezone`). Use it, for example, to show the times of your own components in this zone.
 
 `calendar.getBrowserTimezone()` returns the same zone afterwards, as an `Optional`. [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone) explains how the calendar can show entries in this zone.
-
-## Remote entry sources
-
-A remote entry source, such as a JSON feed or an iCalendar URL, is loaded by the browser on its own. Its entries are not in the entry provider, so the calendar fires separate events for them:
-
-- A `RemoteEntrySourceFailureEvent` fires when a source fails to load. Its listener is added with `addRemoteEntrySourceFailureListener`. `getSourceId()` returns the id of the source, `getMessage()` the error message.
-- A `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent` fires instead of an `EntryDroppedEvent` or `EntryResizedEvent` when the user drags or resizes an entry of a remote source. Their listeners are added with `addRemoteEntryDroppedListener` and `addRemoteEntryResizedListener`. The source must allow this with `withEditable(true)`.
-
-```java
-calendar.addRemoteEntrySourceFailureListener(event ->
-        Notification.show("Could not load " + event.getSourceId() + ": " + event.getMessage()));
-
-calendar.addRemoteEntryDroppedListener(event -> {
-    Entry moved = event.getEntry(); // holds the id and the new times
-    // ... save the change in the system the source comes from
-});
-```
-
-- `getEntry()` returns a temporary entry with the id from the source and the new times. Do not add it to your entry provider.
-- `getSourceId()` returns the id of the source, and `getDelta()` how far the entry moved.
-- `RemoteEntryDroppedEvent.getOldStart()` and `getOldEnd()` return the times before the drag. `RemoteEntryResizedEvent.getOldEnd()` returns the end before the resize.
-- These events have no `applyChangesOnEntry()`, and nothing is reverted. The browser keeps the change.
-
-Up to 7.2, these listeners were named `addEventSourceFailureListener`, `addExternalEntryDroppedListener` and `addExternalEntryResizedListener`. 7.3 added the new names and deprecated the old ones, and 8.0 removed the old names. [Removed client-side event sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-client-side-event-sources) explains the change.
 
 ## Scheduler events
 
@@ -297,22 +217,3 @@ scheduler.addEntryDroppedSchedulerListener(event -> {
 ```
 
 The plain `add…Listener` methods, such as `addTimeslotClickedListener`, also work on the scheduler. Their listeners are typed with the plain event class, which has no resource getter. Use the scheduler listeners to read the resource.
-
-In 7.x, `addTimeslotClickedListener` and `addTimeslotsSelectedListener` also accepted a listener typed for the scheduler event. [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types) explains the change.
-
-## Native browser events on entries
-
-For a browser event the calendar has no listener for, such as a right click, `addEntryNativeEventListener` attaches a JavaScript function to the element of each entry:
-
-```java
-calendar.addEntryNativeEventListener("mouseover", "e => info.el.style.opacity = '0.5'");
-calendar.addEntryNativeEventListener("mouseout", "e => info.el.style.opacity = ''");
-```
-
-- The first parameter is the name of the browser event, the second the function that handles it.
-- The calendar keeps one function per event name. A second call with the same name replaces the first function.
-- The function runs in the browser. `e` is the browser event, and `info` holds the entry (`info.event`) and its element (`info.el`), as described in the library's [entry render hooks](https://fullcalendar.io/docs/event-render-hooks).
-- The add-on does not check or sanitize the JavaScript. Never build it from user input.
-- Events such as `mousemove` fire very often and can slow the page down.
-
-The listener is attached through the library's `eventDidMount` callback. It also works when you set your own callback with `options().setEntryDidMount(…)`.

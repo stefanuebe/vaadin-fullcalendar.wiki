@@ -80,7 +80,7 @@ entryProvider.refreshAll();
 - Both make the calendar load the entries of the shown period again. As long as the entry provider delivers the entries quickly, this costs no noticeable time.
 - Before the calendar is shown for the first time, neither call is needed.
 
-With an entry provider that loads its entries from a backend, you change the data in the backend and then call the same refresh methods, see [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers).
+With an entry provider that loads its entries from a backend, you change the data in the backend and then call the same refresh methods, see [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar).
 
 ## Changes made by the user
 
