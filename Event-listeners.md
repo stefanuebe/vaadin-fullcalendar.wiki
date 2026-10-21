@@ -1,4 +1,4 @@
-The calendar fires Java events on the server when the user works with it in the browser and when it renders. This page explains how to react to:
+The calendar fires Java events on the server when the user works with it in the browser, when it renders, and when the browser reports something back, such as its time zone or a remote entry source that failed to load. This page explains how to react to:
 
 - clicks and selections on time slots
 - clicks on entries and the mouse moving over them
@@ -91,7 +91,7 @@ Each of these events is a round trip to the server. For pure visual feedback, su
 
 Entries can be dragged and resized once `options().setEditable(true)` is set. A single entry can override this with `entry.setEditable(…)`.
 
-When the user drops an entry at another time, the calendar fires an `EntryDroppedEvent`. When the user resizes an entry, it fires an `EntryResizedEvent`. Both carry the new times, but the server-side entry still has the old ones:
+When the user drops an entry at another time, the calendar fires an `EntryDroppedEvent`. When the user resizes an entry, it fires an `EntryResizedEvent`. Both carry the new times and the all-day flag, but the server-side entry still has the old values:
 
 ```java
 calendar.options().setEditable(true);
@@ -111,8 +111,8 @@ calendar.addEntryResizedListener(event -> {
 });
 ```
 
-- `applyChangesOnEntry()` writes the new times into the entry and returns it. It does not save anything in your backend.
-- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by sending the changed entry to the browser. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains refreshing.
+- `applyChangesOnEntry()` writes the new times and the all-day flag into the entry and returns it. It does not save anything in your backend.
+- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by making the browser fetch the shown period again. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains refreshing.
 - `getDelta()` returns how far the entry moved, or by how much its end changed, as days, hours, minutes and seconds.
 
 ### Checking a change before applying it
@@ -135,7 +135,7 @@ calendar.addEntryDroppedListener(event -> {
 When no listener calls `applyChangesOnEntry()`, the calendar moves the entry in the browser back to its old place. In the example above, an entry dropped on a Sunday jumps back. This way, the browser and the server keep the same times.
 
 - The add-on decides once per drop or resize, after all listeners have run, whether to revert. It is enough when one of them applies the change.
-- The check only runs when a drop or resize listener is added. Without one, the server does not learn of the change, and the browser keeps the entry where the user dropped it.
+- The check runs per gesture. Drops are checked only when a drop listener is added, resizes only when a resize listener is added. Without the matching listener, the server does not learn of the change, and the browser keeps the entry as the user left it.
 - `calendar.setAutoRevertUnappliedEntryChanges(false)` turns the revert off. The browser then keeps every change, applied or not.
 
 ### Drag and resize lifecycle
@@ -183,14 +183,14 @@ calendar.addEntryReceiveListener(event -> {
 ```
 
 - `EntryReceiveEvent` fires when the drop has created an entry. The calendar does not keep it. To show it, add it to your entry provider and refresh.
-- `event.getDraggable()` returns the registered `Draggable`, if the dropped component was registered on this calendar.
+- `event.getDraggable()` returns the registered `Draggable` as an `Optional`. It is empty when the dropped component was not registered on this calendar.
 - The created entry has no `RRule`, even when the entry data of the `Draggable` has one. Read it from `getDraggable()` and `Draggable.getEntryData()` if you need it.
 
 A `DropEvent` fires for every drop from outside the calendar, including components without entry data. Its listener is added with `addDropListener`:
 
 - `getDate()` and `isAllDay()` return where the component was dropped.
 - `getCreatedEntry()` returns an entry built from the drop. It is not added to your entry provider.
-- `getDraggable()` returns the registered `Draggable`, like above.
+- `getDraggable()` returns the registered `Draggable` as an `Optional`, like above.
 
 When a drop creates an entry, both events fire. Prefer `addEntryReceiveListener` for components with entry data.
 

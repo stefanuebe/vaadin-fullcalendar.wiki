@@ -1,4 +1,4 @@
-An entry provider is the server-side source of a calendar's entries. Whenever the calendar shows a period, the client asks the entry provider for the entries of that period, and only those are sent to the browser. This page explains:
+An entry provider is the server-side source of a calendar's entries. Whenever the calendar shows a period, the client asks the entry provider for the entries of that period and around it, and only those are sent to the browser. This page explains:
 
 - the in-memory entry provider, which a new calendar uses
 - an entry provider that loads its entries from your backend with callbacks
@@ -31,7 +31,7 @@ entry.setEnd(LocalDateTime.of(2025, 10, 15, 11, 0));
 calendar.getEntryProvider().asInMemory().addEntry(entry);
 ```
 
-- The entry provider holds all its entries on the server, but sends only the entries of the shown period to the client.
+- The entry provider holds all its entries on the server, but sends only the entries of the fetched period to the client. That is the shown period, widened by the [prefetch mode](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#prefetch-mode).
 - It registers an entry by its id. Adding an entry whose id is already registered does nothing.
 - `asInMemory()` throws a `ClassCastException` when the calendar uses another kind of entry provider. `calendar.isInMemoryEntryProvider()` tells whether the calendar's entry provider is an in-memory one.
 
@@ -40,7 +40,7 @@ Adding and removing entries changes only the entry provider. To show the change,
 - After adding or removing entries, call `refreshAll()`, so the calendar loads its entries again. Before the calendar is shown for the first time, the call is not needed.
 - After changing an entry that is already shown, such as its title or times, call `refreshItem(entry)`. The client then fetches the whole shown period again, because the library cannot reload a single entry. This applies to every entry provider.
 
-[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) shows this in detail.
+[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#updating-and-removing-entries) shows adding, updating and removing in detail.
 
 To start with a set of entries, create the entry provider from them and set it on the calendar:
 
@@ -83,7 +83,7 @@ backend.save(entry);
 entryProvider.refreshAll();
 ```
 
-Changes the user makes in the browser, such as dragging or resizing an entry, arrive as server-side events, see [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners). In the listener, apply the change to the entry with `applyChangesOnEntry()`, save it to your backend, then call `refreshAll()`.
+Changes the user makes in the browser, such as dragging or resizing an entry, arrive as server-side events, see [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners). In the listener, apply the change to the entry with `applyChangesOnEntry()`, save it to your backend, then call `refreshItem(entry)`.
 
 `refreshItem(entry)` asks the second callback for the entry and only refreshes the client when it returns one.
 
@@ -138,7 +138,7 @@ public class BackendEntryProvider extends AbstractEntryProvider<Entry> {
 To keep the entries in memory and react when entries are added, updated or removed, extend `InMemoryEntryProvider` instead. It calls a hook for each entry:
 
 - `addEntry` and `addEntries` call `onEntryAdd`.
-- `removeEntry` and `removeEntries` call `onEntryRemove`.
+- `removeEntry`, `removeEntries` and `removeAllEntries` call `onEntryRemove`.
 - `updateEntries` calls `onEntryUpdate`.
 
 The hooks are protected and do nothing by default. In 7.x, `onEntryUpdate` is public.

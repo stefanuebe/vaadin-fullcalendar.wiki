@@ -57,9 +57,11 @@ Each entry has an id. `new Entry()` generates one. `new Entry("booking-42")` tak
 
 ## Updating and removing entries
 
-The in-memory entry provider has methods to add and remove entries. After a change, tell the calendar to show it.
+The in-memory entry provider has methods to add and remove entries.
 
-In a click listener, `event.getEntry()` returns the entry, see [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners). The in-memory entry provider also finds it by its id: `getEntryById(id)` returns an `Optional<Entry>`.
+To change an entry, you first need it. In a click listener, `event.getEntry()` returns the entry, see [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners). The in-memory entry provider also finds it by its id: `getEntryById(id)` returns an `Optional<Entry>`.
+
+After a change, tell the calendar to show it:
 
 ```java
 import org.vaadin.stefan.fullcalendar.dataprovider.InMemoryEntryProvider;
@@ -87,7 +89,7 @@ entryProvider.refreshAll();
 - After changing an entry that is already shown, such as its title or times, call `refreshItem(entry)`.
 - `addEntries` and `removeEntries` do the same as `addEntry` and `removeEntry` for several entries, so they need `refreshAll()` as well.
 - `updateEntries` calls `refreshItem` for each of the given entries. It skips entries the calendar has not received yet.
-- `removeAllEntries()` removes all entries.
+- `removeAllEntries()` removes all entries and needs `refreshAll()` as well.
 - `addEntry` does nothing for an entry whose id is already in the entry provider. `removeEntry` does nothing for an unknown entry. Passing `null` throws a `NullPointerException`.
 
 An entry provider that loads its entries from a backend has no add and remove methods. You change the data in the backend and then call `refreshAll()` or `refreshItem(entry)`. See [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers).
@@ -268,7 +270,7 @@ calendar.addEntryDroppedListener(event -> {
 - `applyChangesOnEntry()` writes the changes into the entry on the server but does not update the browser. `refreshItem(…)` does.
 - When no listener of these events calls `applyChangesOnEntry()`, the calendar moves the entry in the browser back to where it was, so it matches the server. `calendar.setAutoRevertUnappliedEntryChanges(false)` turns this off.
 - `applyChangesOnEntry()` changes the start, the end and the all-day flag of the entry. For a `ResourceEntry` of the scheduler, it also changes the resources.
-- Both methods are on `EntryDataEvent`, the base class of the entry events that carry entry data.
+- Use both methods on `EntryDroppedEvent` and `EntryResizedEvent`.
 
 ## Copying an entry
 
