@@ -68,7 +68,7 @@ calendar.addTimeslotsSelectedListener(event -> {
 - `getStartWithOffset()` and `getEndWithOffset()` return them in the time zone of the calendar.
 - While the calendar is selectable, a click on a single slot is a selection too. With both listeners added, such a click fires both a `TimeslotClickedEvent` and a `TimeslotsSelectedEvent`. Add only one of them, or set `options().setSelectMinDistance(…)` so that a plain click no longer counts as a selection.
 
-The selection stays highlighted until the user clicks elsewhere or presses Escape. To remove it from the server, for example after your editor has closed, call `calendar.clearSelection()`.
+The selection stays highlighted until the user clicks elsewhere, makes a new selection, or navigates or switches the view. To remove it from the server, for example after your editor has closed, call `calendar.clearSelection()`.
 
 Whenever the selection is cleared, the calendar fires a `TimeslotsUnselectEvent`. This also happens when a new selection replaces the old one, and after `clearSelection()`. Its listener is added with `addTimeslotsUnselectListener`.
 
@@ -76,7 +76,7 @@ Whenever the selection is cleared, the calendar fires a `TimeslotsUnselectEvent`
 
 The events of this section report the entry the user clicked or moved the mouse over. `getEntry()` returns it as the server-side `Entry`.
 
-A click on an entry fires an `EntryClickedEvent`, as shown in [Adding a listener](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#adding-a-listener). So does Enter or Space on a focused entry. [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains which entries can be focused.
+A click on an entry fires an `EntryClickedEvent`, as shown in [Adding a listener](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#adding-a-listener). So does Enter or Space on a focused entry. [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) explains which entries can be focused.
 
 When the mouse moves onto an entry and off it again, the calendar fires an `EntryMouseEnterEvent` and an `EntryMouseLeaveEvent`:
 
@@ -112,7 +112,7 @@ calendar.addEntryResizedListener(event -> {
 ```
 
 - `applyChangesOnEntry()` writes the new times into the entry and returns it. It does not save anything in your backend.
-- `refreshItem(…)` sends the changed entry to the browser. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains refreshing.
+- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by sending the changed entry to the browser. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains refreshing.
 - `getDelta()` returns how far the entry moved, or by how much its end changed, as days, hours, minutes and seconds.
 
 ### Checking a change before applying it
@@ -144,7 +144,7 @@ A drag fires these events in this order:
 
 1. `EntryDragStartEvent` when the user starts dragging the entry.
 2. `EntryDragStopEvent` when the user releases it, whether it moved or not.
-3. `EntryDroppedEvent`, only when the entry moved to another time.
+3. `EntryDroppedEvent`, only when the entry moved to another time or, in the scheduler, to another resource.
 
 Resizing works the same way with `EntryResizeStartEvent`, `EntryResizeStopEvent` and `EntryResizedEvent`.
 
@@ -213,7 +213,7 @@ source.addEntryLeaveListener(event -> {
 These events report what the calendar shows:
 
 - A `ViewSkeletonRenderedEvent` fires when the calendar has rendered its first view and after each view switch. Listen with `addViewChangedListener`. `addViewSkeletonRenderedListener` is the same listener under its original name. [Switching views](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#switching-views) shows an example.
-- A `DatesRenderedEvent` fires when the calendar has rendered its first interval and after each navigation. Listen with `addDatesRenderedListener`. [Showing the current interval](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#showing-the-current-interval) shows an example.
+- A `DatesRenderedEvent` fires when the calendar has rendered its first interval and after each navigation and each view switch. Listen with `addDatesRenderedListener`. [Showing the current interval](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#showing-the-current-interval) shows an example.
 - A `MoreLinkClickedEvent` fires when the user clicks the "+N more" link of a day. Listen with `addMoreLinkClickedListener`. `getClickedDate()` returns the day, and `getEntries()` the entries of that day. [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link) explains the link and its actions.
 
 With `options().setNavLinks(true)`, the day numbers and week numbers become links. A click on them fires a `DayNumberClickedEvent` or a `WeekNumberClickedEvent`. `getDate()` returns the clicked day, or the first day of the clicked week:
@@ -234,6 +234,8 @@ The calendar does not move to the clicked day or week on its own. Your listener 
 Each time the calendar is added to the page in the browser, the browser reports its time zone to the server in a request of its own. The calendar then fires a `BrowserTimezoneObtainedEvent`. The event therefore arrives after the attach, never during it.
 
 ```java
+import org.vaadin.stefan.fullcalendar.option.Timezone;
+
 calendar.addBrowserTimezoneObtainedListener(event -> {
     Timezone browserZone = event.getTimezone();
     // ... for example, show the times of your own components in this zone
@@ -308,6 +310,7 @@ calendar.addEntryNativeEventListener("mouseout", "e => info.el.style.opacity = '
 ```
 
 - The first parameter is the name of the browser event, the second the function that handles it.
+- The calendar keeps one function per event name. A second call with the same name replaces the first function.
 - The function runs in the browser. `e` is the browser event, and `info` holds the entry (`info.event`) and its element (`info.el`), as described in the library's [entry render hooks](https://fullcalendar.io/docs/event-render-hooks).
 - The add-on does not check or sanitize the JavaScript. Never build it from user input.
 - Events such as `mousemove` fire very often and can slow the page down.

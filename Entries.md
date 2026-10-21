@@ -62,6 +62,8 @@ The in-memory entry provider has methods to add and remove entries. After a chan
 In a click listener, `event.getEntry()` returns the entry, see [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners). The in-memory entry provider also finds it by its id: `getEntryById(id)` returns an `Optional<Entry>`.
 
 ```java
+import org.vaadin.stefan.fullcalendar.dataprovider.InMemoryEntryProvider;
+
 InMemoryEntryProvider<Entry> entryProvider = calendar.getEntryProvider().asInMemory();
 
 // add
@@ -109,11 +111,9 @@ An entry has these properties besides its title and times. Most of them override
 | Interactive | `setInteractive(Boolean)` | Whether the user can reach the entry with the keyboard, see [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) |
 | Extended props | `setExtendedProp(String, Object)` | Values of your own, see [Extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#extended-props) |
 
-An entry can also repeat, for example every Monday, with the recurrence properties such as `setRecurringDaysOfWeek` or with an `RRule`, see the Javadoc of `Entry`.
+An entry can also repeat, for example every Monday, with the recurrence properties such as `setRecurringDaysOfWeek` or with an `RRule`. The Javadoc of `Entry` describes each property.
 
-The Javadoc of `Entry` describes each property.
-
-In 7.x, an entry has `setBackgroundColor`, `setBorderColor` and `setTextColor` instead of the contrast color. `setTextColor` remains as a deprecated alias of `setContrastColor`.
+In 7.x, an entry has `setBackgroundColor`, `setBorderColor` and `setTextColor` instead of the contrast color. Since 8.0, `setTextColor` is a deprecated alias of `setContrastColor`.
 
 ### Colors and class names
 
@@ -151,6 +151,8 @@ The changes the user makes reach the server as an `EntryDroppedEvent` or an `Ent
 Extended props are values of your own, stored on the entry under a key of your choice. The library does not use them itself, but your JavaScript callbacks can read them:
 
 ```java
+import org.vaadin.stefan.fullcalendar.option.JsCallback;
+
 entry.setExtendedProp("department", "Engineering");
 
 String department = entry.getExtendedProp("department", "none");
@@ -185,6 +187,8 @@ In 7.x, `NONE` does not hide the entry. The browser gets no display mode for it 
 A background entry is drawn behind the other entries and fills its time span, for example to mark a vacation:
 
 ```java
+import org.vaadin.stefan.fullcalendar.option.DisplayMode;
+
 Entry vacation = new Entry();
 vacation.setAllDay(true);
 vacation.setStart(LocalDate.of(2025, 3, 10));
@@ -242,6 +246,8 @@ When the user drags or resizes an entry, the calendar fires an `EntryDroppedEven
 ```java
 calendar.addEntryDroppedListener(event -> {
     Entry dropped = event.applyChangesOnEntry();
+    calendar.getEntryProvider().refreshItem(dropped);
+
     // ... save the entry in your backend
 });
 ```
@@ -252,13 +258,15 @@ To check the changes first, `getChangesAsEntry()` returns a copy of the entry wi
 calendar.addEntryDroppedListener(event -> {
     Entry changed = event.getChangesAsEntry();
 
-    if (!changed.getStartAsLocalDate().isBefore(LocalDate.now())) {
+    if (!changed.getStartAsLocalDate().isBefore(LocalDate.now(ZoneOffset.UTC))) {
         event.applyChangesOnEntry();
+        calendar.getEntryProvider().refreshItem(event.getEntry());
     }
 });
 ```
 
-- When a listener of these events does not call `applyChangesOnEntry()`, the calendar moves the entry in the browser back to where it was, so it matches the server. `calendar.setAutoRevertUnappliedEntryChanges(false)` turns this off.
+- `applyChangesOnEntry()` writes the changes into the entry on the server but does not update the browser. `refreshItem(…)` does.
+- When no listener of these events calls `applyChangesOnEntry()`, the calendar moves the entry in the browser back to where it was, so it matches the server. `calendar.setAutoRevertUnappliedEntryChanges(false)` turns this off.
 - `applyChangesOnEntry()` changes the start, the end and the all-day flag of the entry. For a `ResourceEntry` of the scheduler, it also changes the resources.
 - Both methods are on `EntryDataEvent`, the base class of the entry events that carry entry data.
 
@@ -282,7 +290,7 @@ Button save = new Button("Save", e -> {
 ```
 
 - Collections and maps, such as the class names and the extended props, get new collections in the copy, but the values in them are the same instances. The `RRule` of a recurring entry is the same instance in both entries.
-- `copyFrom` throws an `IllegalArgumentException` when the ids of the entries differ. `copyFrom(other, true)` ignores the id.
+- `copyFrom` throws an `IllegalArgumentException` when the ids of the entries differ. `copyFrom(other, true)` skips this check. The entry keeps its own id.
 - `copy()` creates an entry of the same class. `copyFrom` needs an entry of the same class too and throws an `IllegalArgumentException` for another subclass of `Entry`.
 - `copyAsType(Class)` creates the copy as another subclass of `Entry`. Copying to a type that lacks a property of the source can throw, see the Javadoc of `copyAsType`.
 - A subclass of `Entry` needs a public constructor that takes the id. Otherwise `copy()` and `copyAsType` throw a `RuntimeException`.
