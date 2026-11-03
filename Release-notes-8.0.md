@@ -144,6 +144,8 @@ calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17
 
 `options().setTimeZone(Timezone.LOCAL)` makes the calendar show times in the browser's time zone. Once the browser reports its zone, the server uses it as well, for example for the start and end of an entry. This replaces `withAutoBrowserTimezone()` of `FullCalendarBuilder`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-fullcalendarbuilder) shows how to replace the builder.
 
+`CalendarLocale` lists every locale the library brings. Earlier versions left out some of them, such as Azerbaijani, Bengali and Welsh.
+
 The builder's `withAutoBrowserLocale()` has no successor. To follow the locale of the UI, implement a `LocaleChangeObserver` in your view and set the locale there:
 
 ```java
@@ -339,7 +341,7 @@ The resource column classes and `setResourceAreaColumns` have new names, and a c
 
 `FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types).
 
-`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. A drop onto another resource still moves an entry that may change its resource, with `applyChangesOnEntry()`. See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
+`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. When a dragged entry is dropped onto another resource, `applyChangesOnEntry()` will move that entry and may also reassign it to that new resource (if the entry is allowed to be reassigned). See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
 
 ### Client API and packages
 
