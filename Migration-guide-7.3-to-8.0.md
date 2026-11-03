@@ -7,7 +7,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
 ## Upgrade steps
 
 0. **Upgrade to 7.3 first and replace the deprecated API.** 8.0 removes most of the API that the previous version deprecated. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) covers the upgrade to 7.3 and shows how to replace what 7.3 deprecates. The Javadoc of each deprecated class, method or constant names its replacement. Compiling against 7.3 with `-Xlint:deprecation` lists every use.
-1. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
+1. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types). Also change the imports of the [moved value types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#moved-value-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
 2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
    - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar)
    - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants)
@@ -15,7 +15,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
    - [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants)
    - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler)
 
-   If step 0 left some API that 7.3 deprecated, such as the scheduler grouping (`Scheduler.setGroupEntriesBy`) or the years and months of a `Delta`, the [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) names the replacements.
+   If step 0 left some API that 7.3 newly deprecated, the [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) names the replacements or says to remove the call.
 3. **Check what compiles but behaves differently.**
    - All calendars:
      - [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-values-sent-to-the-client)
@@ -23,7 +23,9 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - [Options set to null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#options-set-to-null)
      - [More link click event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#more-link-click-event)
      - [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option)
-     - `getOption(Option.TIMEZONE)` after `setTimezone(Timezone.UTC)`, see [Deprecated setters and getters that duplicate an option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#deprecated-setters-and-getters-that-duplicate-an-option)
+     - getters that returned a default and return `null` now, see [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters)
+     - [Dropped defaults](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#dropped-defaults)
+     - [Calendar locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#calendar-locale) in a subclass of `FullCalendar`
      - [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale)
      - the Note column of [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames), which also applies to the deprecated aliases
      - option names that you write as a string, see [Options set with a string key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#options-set-with-a-string-key)
@@ -31,6 +33,8 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#split-render-hooks)
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#custom-properties-become-extended-props)
      - [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence)
+     - [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries)
+     - the end of [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours)
      - CSS that reads [the colors of an entry](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors)
      - [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theming-and-css), including the renamed `--vaadin-fc-*` variables
      - [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages), for `updateSize()` and a browser message about `ResizeObserver`
@@ -40,30 +44,26 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - code that writes into [the extended props of a resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#extended-props-of-resources)
      - class name callbacks of [resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns)
      - the [resource group hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-group-hooks)
-4. **Replace the deprecated API**, now or later. It compiles in 8.0 and will be removed in a future major version. Some of it needs a change now. Step 3 links each case. Examples:
+4. **Replace the deprecated API.** It compiles in 8.0 and will be removed in a future major version. Most of it can wait, but some needs a change now. Step 3 links each case, such as:
    - the GPL license key
    - class name values that are arrays, or callbacks that return an array
    - callbacks of the resource group hooks
    - aliases of split render hooks, such as `Option.DAY_CELL_CLASS_NAMES`, which cover fewer parts of the view
 
    The deprecation notes in the Javadoc name the replacements, and so do these sections:
-   - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar), for:
-     - the typed setters and getters that duplicate an option
-     - the `setOption` overloads with a separate server-side value
-     - `JsonPropertyConverter`
+   - [Deprecated JsonPropertyConverter](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#deprecated-jsonpropertyconverter)
    - [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames) and [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options), for the renamed option constants
    - [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) and [Resource entry colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-entry-colors), for the text color methods
-   - [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns), for the resource area column classes and methods
    - [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license), for `Scheduler.GPL_V3_LICENSE_KEY`
-   - the [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api), for the API that 7.3 deprecated and 8.0 keeps: the toolbar model, such as `Header` and `Footer`, the valid range methods, such as `setValidRange`, and the option constants that 7.3 renamed, such as `Option.MAX_ENTRIES_PER_DAY`
+   - [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters), for the toolbar model, such as `Header` and `Footer`, which `ToolbarValue` replaces
 
 ## FullCalendar
 
-This section covers the removed and the deprecated API of the `FullCalendar` class, and the packages of the library that your own frontend code may import.
+This section covers the removed and the deprecated API of the `FullCalendar` class, the defaults that 8.0 no longer sets, and the packages of the library that your own frontend code may import.
 
 ### Removed FullCalendarBuilder
 
-`FullCalendarBuilder` and its `ExtensionNotFoundException` are removed. Construct `FullCalendar` or `FullCalendarScheduler` directly, and call the replacement on the new instance:
+`FullCalendarBuilder` and its `ExtensionNotFoundException` are removed. Construct `FullCalendar` or `FullCalendarScheduler` directly, and set the options on the new instance:
 
 ```java
 // was:
@@ -73,79 +73,123 @@ This section covers the removed and the deprecated API of the `FullCalendar` cla
 //         .withLocale(Locale.GERMAN)
 //         .build();
 FullCalendarScheduler scheduler = new FullCalendarScheduler();
-scheduler.setOption(SchedulerOption.LICENSE_KEY, licenseKey);
-scheduler.setOption(Option.DAY_MAX_ENTRIES, 5);
-scheduler.setOption(Option.LOCALE, Locale.GERMAN);
+scheduler.options().setSchedulerLicenseKey(licenseKey);
+scheduler.options().setDayMaxEntries(5);
+scheduler.options().setLocale(Locale.GERMAN);
 ```
 
 | Builder call | Replacement |
 |---|---|
 | `FullCalendarBuilder.create().build()` | `new FullCalendar()` |
 | `.withScheduler().build()` | `new FullCalendarScheduler()` |
-| `.withScheduler(key).build()` | `new FullCalendarScheduler()`, then `setOption(SchedulerOption.LICENSE_KEY, key)` |
-| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)` |
-| `.withEntryLimit(n)` | `setOption(Option.DAY_MAX_ENTRIES, n)` |
+| `.withScheduler(key).build()` | `new FullCalendarScheduler()`, then `options().setSchedulerLicenseKey(key)` |
+| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)`. An initial option now wins over a field of the options object with the same name. In the previous version, `setOption` overrode the initial option. To change an initial option later, use `options().setRawOption(…)` |
+| `.withEntryLimit(n)` | `options().setDayMaxEntries(n)` |
 | `.withEntryProvider(p)` | `setEntryProvider(p)` |
 | `.withInitialEntries(entries)` | `getEntryProvider().asInMemory().addEntries(entries)`, as long as the default in-memory entry provider is in place |
-| `.withInitialView(view)` | `setOption(Option.INITIAL_VIEW, view.getClientSideValue())` |
-| `.withLocale(l)` | `setOption(Option.LOCALE, l)` |
-| `.withTimezone(t)` | `setOption(Option.TIMEZONE, t)` |
-| `.withBusinessHours(h)` | `setOption(Option.BUSINESS_HOURS, h)` |
-| `.withDirection(d)` | `setOption(Option.DIRECTION, d.getClientSideValue())` |
-| `.withEntryContent(js)` | `setOption(Option.ENTRY_CONTENT, JsCallback.of(js))` |
-| `.withAutoBrowserTimezone()` | `withAutoBrowserTimezone()` |
-| `.withAutoBrowserLocale()` | `withAutoUiLocale()`. The calendar then uses the locale of the UI as `Option.LOCALE`, from attach on, and follows `UI.setLocale` |
+| `.withInitialView(view)` | `options().setInitialView(view)` |
+| `.withLocale(l)` | `options().setLocale(l)` |
+| `.withTimezone(t)` | `options().setTimeZone(t)` |
+| `.withBusinessHours(h)` | `options().setBusinessHours(h)` |
+| `.withDirection(d)` | `options().setDirection(d)` |
+| `.withEntryContent(js)` | `options().setEntryContent(JsCallback.of(js))`. `setEntryContent(String)` takes plain text, not JavaScript |
+| `.withAutoBrowserTimezone()` | `options().setTimeZone(Timezone.LOCAL)`. See [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
+| `.withAutoBrowserLocale()` | `options().setLocale(UI.getCurrent().getLocale())`. To follow later changes of the UI locale, see [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
 | `.withCustomCalendarViews(views)` | `setCustomCalendarViews(views)` |
 | `.withCustomType(Cls.class).build()` | `new Cls()` |
 
-### Removed setters and getters
+### Removed option methods
 
-The typed setters and getters are replaced by the option API. A callback that the previous version took as a `String` is now a `JsCallback` that you pass to the matching option.
+The `Option` enum and every method built on it are removed. The options object of `calendar.options()` replaces them. It has a typed field for each option, see [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options) in the release notes.
 
 ```java
-// was: calendar.setLocale(Locale.GERMAN);
-calendar.setOption(Option.LOCALE, Locale.GERMAN);
+// was: calendar.setOption(Option.FIRST_DAY, DayOfWeek.MONDAY);
+calendar.options().setFirstDay(DayOfWeek.MONDAY);
 
-// was: calendar.setEntryClassNamesCallback("function(arg) { return ['urgent']; }");
-calendar.setOption(Option.ENTRY_CLASS, JsCallback.of("function(arg) { return 'urgent'; }"));
+// was: calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH, Option.DAY_MAX_ENTRIES, 4);
+calendar.options().view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntries(4);
+
+// was: calendar.setOption("myPluginOption", true);
+calendar.options().setRawOption("myPluginOption", true);
 ```
 
 | Removed | Replacement |
 |---|---|
-| `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
-| `setLocale(Locale)`, `getLocale()` | `setOption(Option.LOCALE, …)`, `getOption(Option.LOCALE)` |
-| `setFirstDay(DayOfWeek)` | `setOption(Option.FIRST_DAY, …)` |
-| `setHeight(int)`, `setHeightByParent()`, `setHeightAuto()` | `setHeight(px, Unit.PIXELS)`, `setHeight("100%")`, `setHeight("auto")` |
-| `setTimeslotsSelectable(boolean)` | `setOption(Option.SELECTABLE, …)` |
-| `setWeekNumbersVisible(boolean)` | `setOption(Option.WEEK_NUMBERS, …)` |
-| `setWeekNumbersWithinDays(boolean)` | none, because the library no longer supports it. Remove the call |
-| `setWeekNumberCalculation(WeekNumberCalculation)` | `setOption(Option.WEEK_NUMBER_CALCULATION, …)` |
-| `setNowIndicatorShown(boolean)` | `setOption(Option.NOW_INDICATOR, …)` |
-| `setNumberClickable(boolean)` | `setOption(Option.NAV_LINKS, …)`. The day and week numbers become navigation links, and `addDayNumberClickedListener` and `addWeekNumberClickedListener` fire only while `Option.NAV_LINKS` is `true` |
-| `setBusinessHours(BusinessHours...)`, `removeBusinessHours()` | `setOption(Option.BUSINESS_HOURS, …)` with a `BusinessHours`, a `BusinessHours[]` or a `boolean`. Pass `null` to remove them |
-| `setEntryConstraint(BusinessHours)` | `setOption(Option.ENTRY_CONSTRAINT, …)` |
-| `setSnapDuration(String)` | `setOption(Option.SNAP_DURATION, …)` with a `String` or a `Duration` |
-| `setSlotMinTime(LocalTime)`, `setSlotMaxTime(LocalTime)` | `setOption(Option.SLOT_MIN_TIME, …)`, `setOption(Option.SLOT_MAX_TIME, …)` with a `LocalTime`, a `Duration` or a duration string |
-| `setFixedWeekCount(boolean)`, `getFixedWeekCount()` | `setOption(Option.FIXED_WEEK_COUNT, …)`, `getOption(Option.FIXED_WEEK_COUNT)` |
-| `setEditable(boolean)`, `getEditable()` | `setOption(Option.EDITABLE, …)`, `getOption(Option.EDITABLE)` |
-| `setEntryStartEditable(boolean)`, `getEntryStartEditable()` | `setOption(Option.ENTRY_START_EDITABLE, …)`, `getOption(Option.ENTRY_START_EDITABLE)` |
-| `setEntryDurationEditable(boolean)`, `getEntryDurationEditable()` | `setOption(Option.ENTRY_DURATION_EDITABLE, …)`, `getOption(Option.ENTRY_DURATION_EDITABLE)` |
-| `setEntryResizableFromStart(boolean)`, `getEntryResizableFromStart()` | `setOption(Option.ENTRY_RESIZABLE_FROM_START, …)`, `getOption(Option.ENTRY_RESIZABLE_FROM_START)` |
-| `setWeekends(boolean)`, `getWeekends()` | `setOption(Option.WEEKENDS, …)`, `getOption(Option.WEEKENDS)` |
-| `setColumnHeader(boolean)`, `getColumnHeader()`, `Option.COLUMN_HEADER` | `setOption(Option.DAY_HEADERS, …)`, `getOption(Option.DAY_HEADERS)` |
-| `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `setOption(Option.HEADER_TOOLBAR, …)`, `setOption(Option.FOOTER_TOOLBAR, …)` with a `Map`. See [Header and footer to the toolbar option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#header-and-footer-to-the-toolbar-option) |
-| `setDragScrollActive(boolean)` | `setOption(Option.DRAG_SCROLL, …)` |
-| `setEntryDisplay(DisplayMode)` | `setOption(Option.ENTRY_DISPLAY, …)` |
-| `setEntryClassNamesCallback(String)` | `setOption(Option.ENTRY_CLASS, …)` with `JsCallback.of(…)`, returning a class name string |
-| `setEntryContentCallback(String)` | `setOption(Option.ENTRY_CONTENT, …)` with `JsCallback.of(…)` |
-| `setEntryDidMountCallback(String)` | `setOption(Option.ENTRY_DID_MOUNT, …)` with `JsCallback.of(…)`. Listeners from `addEntryNativeEventListener` are still merged into it |
-| `setEntryWillUnmountCallback(String)` | `setOption(Option.ENTRY_WILL_UNMOUNT, …)` with `JsCallback.of(…)` |
+| `setOption(Option, …)` | the setter of the field, such as `options().setFirstDay(…)` |
+| `getOption(Option)` | the getter of the field, such as `options().getFirstDay()`. It returns the value or `null`, not an `Optional` |
+| `setOption(String, …)` | `options().setRawOption(String, …)` |
+| `getOption(String)` | `options().getRawOption(String)` |
+| `setViewSpecificOption(…)`, `setViewSpecificOptions(…)` | `options().view(view)` with the setter of the field, or `setRawOption` for an option without a field. `view(…)` takes a `CalendarView`, not a view name |
+| the overloads with a separate server-side value, such as `setOption(Option, Object, Object)` | the setter of the field, with the typed value |
+| the overloads with a `JsonItemPropertyConverter` | `setRawOption`, which converts the value with Jackson |
 
-`getOption` returns an `Optional`, which is empty while the option is not set. The removed getters returned a fixed default instead. `getOptionOrDefault` with that default returns what the getter returned:
+The [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants) section names the field of each former constant.
+
+### Removed setters and getters
+
+The typed setters and getters of the calendar are removed. Most of them were deprecated in the previous version, and most have a field on the options object. A callback that the previous version took as a `String` is now a `JsCallback`:
+
+```java
+// was: calendar.setTimezone(new Timezone(ZoneId.of("Europe/Berlin")));
+calendar.options().setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
+
+// was: calendar.setEntryClassNamesCallback("function(arg) { return ['urgent']; }");
+calendar.options().setEntryClass(JsCallback.of("function(arg) { return 'urgent'; }"));
+
+// was: calendar.setSlotMinTime(LocalTime.of(8, 0));
+calendar.options().setSlotMinTime(Duration.ofHours(8));
+```
+
+| Removed | Replacement |
+|---|---|
+| `FullCalendar(int entryLimit)` | `new FullCalendar()`, then `options().setDayMaxEntries(…)` |
+| `setLocale(Locale)` | `options().setLocale(…)` |
+| `getLocale()` | `options().getLocale()`, which returns a `LocaleValue`. See [Calendar locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#calendar-locale) |
+| `setTimezone(Timezone)`, `getTimezone()` | `options().setTimeZone(…)`, `options().getTimeZone()` |
+| `setFirstDay(DayOfWeek)` | `options().setFirstDay(…)` |
+| `setHeight(int)`, `setHeightByParent()`, `setHeightAuto()` | `setHeight(px, Unit.PIXELS)`, `setHeight("100%")`, `setHeight("auto")` |
+| `setTimeslotsSelectable(boolean)` | `options().setSelectable(…)` |
+| `setWeekNumbersVisible(boolean)` | `options().setWeekNumbers(…)` |
+| `setWeekNumbersWithinDays(boolean)` | none, because the library no longer supports it. Remove the call |
+| `setWeekNumberCalculation(WeekNumberCalculation)` | `options().setWeekNumberCalculation(…)`. `WeekNumberCalculation.ISO8601` is removed, use `ISO`, which sends the same value |
+| `setNowIndicatorShown(boolean)` | `options().setNowIndicator(…)` |
+| `setNumberClickable(boolean)` | `options().setNavLinks(…)`. The day and week numbers become navigation links, and `addDayNumberClickedListener` and `addWeekNumberClickedListener` fire only while `navLinks` is `true` |
+| `setBusinessHours(BusinessHours...)`, `removeBusinessHours()` | `options().setBusinessHours(…)`. Pass `(BusinessHoursValue) null` to remove them |
+| `setEntryConstraint(BusinessHours)` | `options().setEntryConstraint(…)` |
+| `setSnapDuration(String)` | `options().setSnapDuration(…)` with a `String` or a `Duration` |
+| `setSlotMinTime(LocalTime)`, `setSlotMaxTime(LocalTime)` | `options().setSlotMinTime(…)`, `options().setSlotMaxTime(…)` with a `Duration` or a duration string, such as `Duration.ofHours(8)` for 08:00 |
+| `setMaxEntriesPerDay(int)` | `options().setDayMaxEntries(…)` |
+| `setMaxEntriesPerDayFitToCell()` | `options().setDayMaxEntries(EntryLimitValue.CELL_HEIGHT)` |
+| `setMaxEntriesPerDayUnlimited()` | `options().setDayMaxEntries(EntryLimitValue.NONE)` |
+| `setMoreLinkClickAction(MoreLinkClickAction)` | `options().setMoreLinkClick(…)` with a `MoreLinkClickValue.Action`, which has the same constants as the removed `FullCalendar.MoreLinkClickAction` |
+| `setValidRange(start, end)`, `setValidRangeStart(start)`, `setValidRangeEnd(end)`, `clearValidRange()` | `options().setValidRange(new DateRange(start, end))`, `options().setValidRange(DateRange.withOpenEnd(start))`, `options().setValidRange(DateRange.withOpenStart(end))`, `options().setValidRange(null)` |
+| `setFixedWeekCount(boolean)`, `getFixedWeekCount()` | `options().setFixedWeekCount(…)`, `options().getFixedWeekCount()` |
+| `setEditable(boolean)`, `getEditable()` | `options().setEditable(…)`, `options().getEditable()` |
+| `setEntryStartEditable(boolean)`, `getEntryStartEditable()` | `options().setEntryStartEditable(…)`, `options().getEntryStartEditable()` |
+| `setEntryDurationEditable(boolean)`, `getEntryDurationEditable()` | `options().setEntryDurationEditable(…)`, `options().getEntryDurationEditable()` |
+| `setEntryResizableFromStart(boolean)`, `getEntryResizableFromStart()` | `options().setEntryResizableFromStart(…)`, `options().getEntryResizableFromStart()` |
+| `setWeekends(boolean)`, `getWeekends()` | `options().setWeekends(…)`, `options().getWeekends()` |
+| `setColumnHeader(boolean)`, `getColumnHeader()` | `options().setDayHeaders(…)`, `options().getDayHeaders()` |
+| `setHeaderToolbar(Header)`, `setFooterToolbar(Footer)` | `options().setHeaderToolbar(…)`, `options().setFooterToolbar(…)` with a `ToolbarValue`, see the toolbar sample below |
+| `setDragScrollActive(boolean)` | `options().setDragScroll(…)` |
+| `setEntryDisplay(DisplayMode)` | `options().setEntryDisplay(…)` |
+| `setEntryClassNamesCallback(String)` | `options().setEntryClass(JsCallback.of(…))`, returning a class name string. `setEntryClass(String)` takes class names, not JavaScript |
+| `setEntryContentCallback(String)` | `options().setEntryContent(JsCallback.of(…))`. `setEntryContent(String)` takes plain text, not JavaScript |
+| `setEntryDidMountCallback(String)` | `options().setEntryDidMount(JsCallback.of(…))`. Listeners from `addEntryNativeEventListener` are still merged into it |
+| `setEntryWillUnmountCallback(String)` | `options().setEntryWillUnmount(JsCallback.of(…))` |
+
+The toolbar model, such as `Header`, `Footer` and `HeaderFooterPart`, is deprecated and still compiles, but no setter takes it any more. Build a `ToolbarValue` instead:
+
+```java
+// was: calendar.setHeaderToolbar(new Header(…));
+calendar.options().setHeaderToolbar(ToolbarValue.ofStartEnd("prev,next today", "title", ""));
+```
+
+The getters of the options object return `null` while their option is not set. The removed getters returned a fixed default instead. Unboxing a `null` `Boolean` throws a `NullPointerException`. Compare with the value that differs from the default, so that `null` counts as the default:
 
 ```java
 // was: boolean weekends = calendar.getWeekends();
-boolean weekends = calendar.getOptionOrDefault(Option.WEEKENDS, true);
+boolean weekends = !Boolean.FALSE.equals(calendar.options().getWeekends());
 ```
 
 The removed getters returned these defaults:
@@ -157,56 +201,68 @@ The removed getters returned these defaults:
   - `getWeekends`
   - `getColumnHeader`
 - `false`:
-  - `getEditable`
   - `getEntryResizableFromStart`
 
-### Removed client-side event sources
-
-7.3 renamed the client-side event sources to remote entry sources, together with their methods and event classes, and 8.0 removes the old names. If you still use them, replace them. Examples are `ClientSideEventSource`, `addClientSideEventSource` and `ExternalEntryDroppedEvent`. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#client-side-event-sources-to-remote-entry-sources) has the table of the old and the new names.
-
-### Deprecated setters and getters that duplicate an option
-
-These setters and getters are deprecated, because the option API is the one way to configure a calendar. You can replace the calls one at a time, because the deprecated setters set the same option.
-
-| Deprecated | Replacement |
-|---|---|
-| `setTimezone(Timezone)` | `setOption(Option.TIMEZONE, …)` with a `Timezone` or a zone id such as `"Europe/Berlin"` |
-| `getTimezone()` | `getOptionOrDefault(Option.TIMEZONE, Timezone.UTC)` |
-| `setMaxEntriesPerDay(int)` | `setOption(Option.DAY_MAX_ENTRIES, …)` with the number |
-| `setMaxEntriesPerDayFitToCell()` | `setOption(Option.DAY_MAX_ENTRIES, true)` |
-| `setMaxEntriesPerDayUnlimited()` | `setOption(Option.DAY_MAX_ENTRIES, false)` |
-| `setMoreLinkClickAction(MoreLinkClickAction)` | `setOption(Option.MORE_LINK_CLICK, …)` with the `MoreLinkClickAction` |
+`getEditable` returned `true`, because the previous version set `editable` to `true` in the constructor. 8.0 no longer does, see [Dropped defaults](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#dropped-defaults). Since the library's default is `false`, compare with `true`:
 
 ```java
-// was: calendar.setTimezone(new Timezone(ZoneId.of("Europe/Berlin")));
-calendar.setOption(Option.TIMEZONE, "Europe/Berlin");
-
-// was: calendar.setMoreLinkClickAction(FullCalendar.MoreLinkClickAction.DAY);
-calendar.setOption(Option.MORE_LINK_CLICK, FullCalendar.MoreLinkClickAction.DAY);
+// was: boolean editable = calendar.getEditable();
+boolean editable = Boolean.TRUE.equals(calendar.options().getEditable());
 ```
 
-If you call `setTimezone(Timezone.UTC)` on a calendar without a time zone, `getOption(Option.TIMEZONE)` now returns UTC. The previous version left the option empty, because such a calendar already uses UTC. If your code checks for an empty option, check for UTC as well.
+### Calendar locale
 
-### Deprecated options with a separate server-side value
-
-The `setOption` overloads that take a separate value for the server side are deprecated:
-
-- `FullCalendar.setOption(String, Object, Object, JsonItemPropertyConverter...)`
-- `FullCalendar.setOption(Option, Object, Object)`
-- `FullCalendarScheduler.setOption(SchedulerOption, Object, Object)`
-
-They stored two values per option that nothing kept in sync. If you call one of them, pass the typed value instead. The converter of the option creates the client-side value from it, and `getOption` returns the typed value:
+`calendar.getLocale()` no longer compiles outside a subclass of `FullCalendar`. The previous version overrode Vaadin's `Component.getLocale()` and returned the locale of the calendar. 8.0 no longer overrides it, and Vaadin's `Component.getLocale()` is `protected`. Read the locale of the calendar with `options().getLocale()`. It returns a `LocaleValue`, which is either a locale of the library (`LocaleValue.Code`) or a custom locale (`LocaleValue.Custom`). Both have `locale()`:
 
 ```java
-// was: calendar.setOption(Option.LOCALE, locale.toLanguageTag().toLowerCase(), locale);
-calendar.setOption(Option.LOCALE, locale);
+// was: Locale locale = calendar.getLocale();
+Locale locale = switch (calendar.options().getLocale()) {
+    case LocaleValue.Code code -> code.locale();
+    case LocaleValue.Custom custom -> custom.locale();
+};
 ```
 
-If you called the `String` overload with a separate server-side value, call `setOption(String, Object, JsonItemPropertyConverter...)` instead and pass a converter that creates the client-side value.
+In a subclass of `FullCalendar`, `getLocale()` still compiles, but it returns the locale of the UI, not the locale of the calendar. Check such calls.
+
+### Dropped defaults
+
+The previous version set some options to its own values, which differ from the defaults of the library. 8.0 no longer sets them, so the defaults of the library apply. If your calendar relied on one of these values, set it yourself:
+
+```java
+calendar.options().setEditable(true);
+calendar.options().setWeekNumbers(true);
+calendar.options().setTableHeaderSticky(AutoBoolean.TRUE);
+calendar.options().setFooterScrollbarSticky(AutoBoolean.TRUE);
+```
+
+| Option | Previous value | 8.0 |
+|---|---|---|
+| `editable` | `true` | not set. Entries cannot be dragged or resized, unless an entry allows it |
+| `weekNumbers` | `true` | not set. No week numbers are shown |
+| `tableHeaderSticky` | `true` | not set. The header sticks only while the calendar height is automatic |
+| `footerScrollbarSticky` | `true` | not set. The scrollbar sticks only while the calendar height is automatic |
+
+The previous version also called `setMaxEntriesPerDayUnlimited()` in the constructor. 8.0 sets no `dayMaxEntries`, and the library default is also "no limit", so nothing changes.
+
+The time zone stays `UTC`, the header toolbar stays hidden, and the calendar still takes the full height of its parent. Your code needs no change for these.
+
+### Moved value types
+
+These types moved from the package `org.vaadin.stefan.fullcalendar` to `org.vaadin.stefan.fullcalendar.option`. Change their imports:
+
+- `BusinessHours`
+- `CalendarLocale`
+- `Direction`
+- `DisplayMode`
+- `JsCallback`
+- `Timezone`
+- `WeekNumberCalculation`
+
+`RecurringTime` moved as well and is renamed, see [Recurring times and business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours). The resource column classes are renamed, see [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns).
 
 ### Deprecated JsonPropertyConverter
 
-`JsonPropertyConverter` is deprecated, because no method of the add-on accepts it. Use `JsonItemPropertyConverter`, which `setOption` takes.
+`JsonPropertyConverter` is deprecated, because no method of the add-on accepts it. If your code implements it, replace it with `JsonItemPropertyConverter`, which the `@JsonConverter` annotation of entry fields takes.
 
 ### Platform and client packages
 
@@ -307,7 +363,7 @@ calendar.setOption(Option.SLOT_MIN_TIME, null);
 calendar.removeOption(Option.SLOT_MIN_TIME);
 ```
 
-See [Removing options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removing-options) in the release notes.
+See [Removing an option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removing-an-option) in the release notes.
 
 ### More link click event
 
@@ -568,6 +624,48 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringStart()` | `setRecurringStartDate(null)` and `setRecurringStartTime((LocalTime) null)` |
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
+### Display mode of entries
+
+An entry without a display mode now follows the `entryDisplay` option of the calendar:
+
+- `Entry.getDisplayMode()` returns `null` while no display mode is set. It returned `DisplayMode.AUTO` before.
+- `setDisplayMode(null)` removes the display mode of the entry. It set `AUTO` before.
+- An entry set to `AUTO` keeps `AUTO`, even if the calendar sets another `entryDisplay`.
+- `DisplayMode.NONE` hides the entry now. Before, the entry stayed visible. A hidden entry is still sent to the browser with all its data, so do not use it to hide data from a user. If you set `NONE` and expect the entry to stay visible, remove the call.
+
+If your code compares the display mode with `AUTO`, check for `null` as well:
+
+```java
+// was: if (entry.getDisplayMode() == DisplayMode.AUTO) { … }
+if (entry.getDisplayMode() == null || entry.getDisplayMode() == DisplayMode.AUTO) { … }
+```
+
+### Recurring times and business hours
+
+`RecurringTime` is renamed to `ExtendedLocalTime` and is in the package `org.vaadin.stefan.fullcalendar.option` now. Its methods stay the same. `Entry.getRecurringStartTime()` and `getRecurringEndTime()` return it, and the setters take it or a `LocalTime`. A `null` argument still needs a cast, such as `setRecurringStartTime((LocalTime) null)`.
+
+`BusinessHours.getStart()` and `getEnd()` return an `ExtendedLocalTime` instead of a `LocalTime`. The end of the day is `ExtendedLocalTime.of(24)`, 24:00. It was `LocalTime.MAX` before. An end may also run past midnight, such as `hours.end(26)` for 2:00 on the next day. `end(LocalTime.MAX)` still means 24:00.
+
+Code that reads the times changes like this:
+
+```java
+// was: boolean endsAtMidnight = hours.getEnd().equals(LocalTime.MAX);
+boolean endsAtMidnight = hours.getEnd().equals(ExtendedLocalTime.of(24));
+
+// was: LocalTime start = hours.getStart();
+LocalTime start = hours.getStart().toLocalTime();
+```
+
+`toLocalTime()` throws for 24:00 and later, because `LocalTime` cannot hold these times.
+
+### Years and months of a `Delta`
+
+A `Delta` has no years and months anymore. 8.0 removes:
+
+- the six-argument constructor. Use `new Delta(days, hours, minutes, seconds)` or `Delta.builder()` without years and months.
+- `Delta.builder().years(…)` and `months(…)`. To shift a date by years or months, use `java.time`, see [Years and months of a `Delta`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) in the 7.2 to 7.3 guide.
+- `getYears()` and `getMonths()`. For the delta of a drop or resize, they always returned 0. Remove the calls.
+
 ### Entry provider hooks
 
 `InMemoryEntryProvider.onEntryUpdate` is `protected` now, like `onEntryAdd` and `onEntryRemove`, because it is a hook for subclasses. A subclass that overrides it as `public` needs no change. If you call it from outside the provider, call `updateEntries` instead, which refreshes the entries on the client and then calls the hook. `updateEntries` only handles entries that are in the provider and already on the client:
@@ -586,7 +684,7 @@ provider.updateEntries(List.of(entry));
 The add-on no longer adds `getCustomProperty` to the entry objects of the library. A JavaScript callback reads an extended prop as `info.event.extendedProps.<key>`. This works in every entry render hook and plugin, including the hooks that the library 7.1 split. See [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#split-render-hooks).
 
 ```java
-calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
+calendar.options().setEntryDidMount(JsCallback.of(
         // was: "info => info.el.title = info.event.getCustomProperty('department', '')"
         "info => info.el.title = info.event.extendedProps.department ?? ''"));
 ```
@@ -596,6 +694,10 @@ calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
 | `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps[key] ?? defaultValue` |
 | `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key] ?? defaultValue` |
 | `FullCalendar.setCustomProperty(event, key, value)` | `event.setExtendedProp(key, value)` of the library. It stores the value as an extended prop of its own, not under `customProperties`, and renders the entry again |
+
+### Removed client-side event sources
+
+7.3 renamed the client-side event sources to remote entry sources, together with their methods and event classes. 8.0 removes the old names. If you still use them, replace them. Examples are `ClientSideEventSource`, `addClientSideEventSource` and `ExternalEntryDroppedEvent`. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) has the table of the old and the new names.
 
 ## Theming and CSS
 
@@ -702,7 +804,7 @@ The library 7.1 replaced the GPLv3 with the AGPLv3 for open-source projects. It 
 
 ```java
 // was: Scheduler.GPL_V3_LICENSE_KEY
-calendar.setOption(SchedulerOption.LICENSE_KEY, Scheduler.AGPL_V3_LICENSE_KEY);
+calendar.options().setSchedulerLicenseKey(Scheduler.AGPL_V3_LICENSE_KEY);
 ```
 
 `Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles. The library rejects the key, though.
@@ -711,40 +813,57 @@ If your project used the GPL key and cannot move to the AGPLv3, pick another key
 
 ### Printing
 
-A printed scheduler now uses the printer-friendly rendering of the library instead of the screen layout. If you print the scheduler, check your printouts. `SchedulerOption.ENTRY_PRINT_LAYOUT` and `SchedulerOption.PRINT_MAX_ROWS` adjust them:
+A printed scheduler now uses the printer-friendly rendering of the library instead of the screen layout. If you print the scheduler, check your printouts. The options `entryPrintLayout` and `printMaxRows` adjust them:
 
 ```java
-calendar.setOption(SchedulerOption.ENTRY_PRINT_LAYOUT, EntryPrintLayout.STACK);
-calendar.setOption(SchedulerOption.PRINT_MAX_ROWS, 200);
+calendar.options().setEntryPrintLayout(EntryPrintLayout.STACK);
+calendar.options().setPrintMaxRows(200);
 ```
 
 See [Printing](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#printing) in the release notes.
 
 ### Removed scheduler methods
 
-The API below is removed, from the `Scheduler` interface and from `FullCalendarScheduler` alike. If your code calls it, use the replacement:
+The methods below are removed from `Scheduler`, `FullCalendarScheduler`, `Resource` and `ResourceEntry`. For a removed calendar method, use the field of the options object. Some fields take a different type from the removed method:
 
 ```java
 // was: calendar.setResourceAreaWidth("20%");
-calendar.setOption(SchedulerOption.RESOURCE_COLUMNS_WIDTH, "20%");
+calendar.options().setResourceColumnsWidth(WidthValue.ofPercent(20));
+
+// was: calendar.setResourceOrder("title,id");
+calendar.options().setResourceOrder("title", "id");
 ```
 
 | Removed | Replacement |
 |---|---|
-| `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `setOption(Option.DAY_MAX_ENTRIES, …)` |
-| `setSchedulerLicenseKey(String)` | `setOption(SchedulerOption.LICENSE_KEY, …)` |
-| `setResourceAreaHeaderContent(String)` | `setOption(SchedulerOption.RESOURCE_COLUMN_HEADER_CONTENT, …)` |
-| `setResourceAreaWidth(String)` | `setOption(SchedulerOption.RESOURCE_COLUMNS_WIDTH, …)` |
-| `setSlotMinWidth(String)` | `setOption(SchedulerOption.SLOT_MIN_WIDTH, …)` |
-| `setResourcesInitiallyExpanded(boolean)` | `setOption(SchedulerOption.RESOURCES_INITIALLY_EXPANDED, …)` |
-| `setFilterResourcesWithEvents(boolean)` | `setOption(SchedulerOption.FILTER_RESOURCES_WITH_ENTRIES, …)` |
-| `setResourceOrder(String)` | `setOption(SchedulerOption.RESOURCE_ORDER, …)` |
-| `setEntryResourceEditable(boolean)` | `setOption(SchedulerOption.ENTRY_RESOURCE_EDITABLE, …)` |
-| `setResourceLabelClassNamesCallback(String)`, `setResourceLabelContentCallback(String)`, `setResourceLabelDidMountCallback(String)`, `setResourceLablelWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_CELL_CLASS, …)` and the other `RESOURCE_CELL_*` hooks, each with `JsCallback.of(…)`. [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options) says which hook replaces it in which view |
-| `setResourceLaneClassNamesCallback(String)`, `setResourceLaneContentCallback(String)`, `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `setOption(SchedulerOption.RESOURCE_LANE_CLASS, …)` and the other `RESOURCE_LANE_*` hooks, each with `JsCallback.of(…)`. [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options) lists the top and bottom content hooks |
+| `FullCalendarScheduler(int entryLimit)` | `new FullCalendarScheduler()`, then `options().setDayMaxEntries(…)` |
+| `setSchedulerLicenseKey(String)` | `options().setSchedulerLicenseKey(…)` |
+| `setResourceAreaHeaderContent(String)` | `options().setResourceColumnHeaderContent(…)`. A `String` is plain text. For HTML, pass `ContentValue.ofHtml(…)` |
+| `setResourceAreaWidth(String)` | `options().setResourceColumnsWidth(…)` with a number of pixels or a `WidthValue`, such as `WidthValue.ofPercent(20)` for `"20%"` |
+| `setSlotMinWidth(String)` | `options().setSlotMinWidth(…)` with a number of pixels |
+| `setResourcesInitiallyExpanded(boolean)` | `options().setResourcesInitiallyExpanded(…)` |
+| `setFilterResourcesWithEvents(boolean)` | `options().setFilterResourcesWithEntries(…)` |
+| `setResourceOrder(String)` | `options().setResourceOrder(…)` with one property name per argument, such as `setResourceOrder("title", "id")` for `"title,id"`. A `-` before a name sorts it descending |
+| `setEntryResourceEditable(boolean)` | `options().setEntryResourceEditable(…)` |
+| `setResourceAreaColumns(…)` | `options().setResourceColumns(List.of(…))`. See [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns) |
+| `setGroupEntriesBy(GroupEntriesBy)`, `GroupEntriesBy` | none, remove the call. It had no effect. To show the dates above the resources in a vertical resource view, use `options().setDatesAboveResources(true)` |
+| `setResourceLabelClassNamesCallback(String)` | timeline views: `options().setResourceCellClass(…)`. Resource day and time grid views: `options().setResourceDayHeaderClass(…)` |
+| `setResourceLabelContentCallback(String)` | timeline views: `options().setResourceCellContent(…)`. Resource day and time grid views: `options().setResourceDayHeaderContent(…)` |
+| `setResourceLabelDidMountCallback(String)` | timeline views: `options().setResourceCellDidMount(…)`. Resource day and time grid views: `options().setResourceDayHeaderDidMount(…)` |
+| `setResourceLablelWillUnmountCallback(String)` (spelled so in 7.3) | timeline views: `options().setResourceCellWillUnmount(…)`. Resource day and time grid views: `options().setResourceDayHeaderWillUnmount(…)` |
+| `setResourceLaneClassNamesCallback(String)` | `options().setResourceLaneClass(JsCallback.of(…))`, returning a class name string |
+| `setResourceLaneContentCallback(String)` | `options().setResourceLaneTopContent(…)` or `setResourceLaneBottomContent(…)` with `JsCallback.of(…)` |
+| `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `options().setResourceLaneDidMount(JsCallback.of(…))`, `options().setResourceLaneWillUnmount(JsCallback.of(…))` |
+| `Resource.addExtendedProps(key, value)` | `setExtendedProp(key, value)` |
+| `Resource.removeExtendedProps(key)` | `removeExtendedProp(key)` |
+| `Resource.removeExtendedProps(key, value)` | compare the value in `getExtendedProps()`, then `removeExtendedProp(key)` |
 | `Resource.getEvents()` | `getEntries()` |
 | `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
+
+Pass the callbacks of the removed resource label and lane methods as `JsCallback.of(…)`. The resource label methods applied to both kinds of view. If your calendar uses both kinds of view, set both replacements. In timeline views, the `setResourceCell…` callbacks run for every column and for group rows, not only for the title. Check `info.field === 'title'` to handle only the title cell. In a group row, `info.resource` is absent. [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options) shows an example.
+
+The scheduler options are `null` while not set, like all options. See [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters).
 
 ### Extended props of resources
 
@@ -805,50 +924,44 @@ calendar.setOption(SchedulerOption.RESOURCE_CELL_CLASS, JsCallback.of(
 
 The previous version sent the resource group hooks under keys such as `resourceGroupClassNames`, which the library does not read, so these hooks never ran. If you set one of them, its callback runs now, so check what it does. 8.0 renames these hooks from `RESOURCE_GROUP_*` to `RESOURCE_GROUP_HEADER_*`, see [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options).
 
-If your callback reads the group value, use `info.fieldValue`:
+If your callback reads the group value, use `info.fieldValue`. This also applies to the callbacks of the resource group lane hooks, such as `SchedulerOption.RESOURCE_GROUP_LANE_CONTENT` (now `setResourceGroupLaneContent`). The lane hooks already ran in the previous version, where a callback read `info.groupValue`:
 
 ```java
-calendar.setOption(SchedulerOption.RESOURCE_GROUP_HEADER_CONTENT, JsCallback.of(
+calendar.options().setResourceGroupHeaderContent(JsCallback.of(
         // was: "info => 'Floor ' + info.groupValue"
         "info => 'Floor ' + info.fieldValue"));
 ```
 
 ### Resource columns
 
-The column classes and methods below are deprecated and compile. Replacing them is optional ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)):
+`ResourceAreaColumn` and `ComponentResourceAreaColumn` are removed. Use `ResourceColumn` and `ComponentResourceColumn` from the package `org.vaadin.stefan.fullcalendar.option`, and set them with `options().setResourceColumns(…)`, which takes a list:
 
-| Deprecated | Replacement |
-|---|---|
-| `ResourceAreaColumn` | `ResourceColumn` |
-| `ComponentResourceAreaColumn<T>` | `ComponentResourceColumn<T>` |
-| `Scheduler.setResourceAreaColumns(…)` | `setResourceColumns(…)` |
-| `withHeaderClassNames(…)`, `withCellClassNames(…)`, `getHeaderClassNames()`, `getCellClassNames()` | `withHeaderClass(…)`, `withCellClass(…)`, `getHeaderClass()`, `getCellClass()`, each with a class name string or a `JsCallback` that returns one |
+```java
+// was: scheduler.setResourceAreaColumns(
+//         new ResourceAreaColumn("title", "Name").withWidth("200px"),
+//         new ComponentResourceAreaColumn<>("action", "Action", resource -> new Button("Edit")));
+scheduler.options().setResourceColumns(List.of(
+        new ResourceColumn("title", "Name").withWidth(200),
+        new ComponentResourceColumn<>("action", "Action", resource -> new Button("Edit"))));
+```
 
-The deprecated class name methods take a `JsCallback` as before, but the callback has to return a string now, as in [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#class-name-options-take-a-string). If your callback returns an array, change it to return a string. This change is needed even if you keep the deprecated methods.
-
-`ComponentResourceAreaColumn` is no longer a `ResourceAreaColumn`. Both column kinds share the base `AbstractResourceColumn` now, and a component column is not a `ResourceColumn`. If you store a component column in a `ResourceAreaColumn` variable, or columns of both kinds in one list, change the type to `AbstractResourceColumn<?>`. The example also replaces the deprecated class, which is optional:
+`ComponentResourceColumn` does not extend `ResourceColumn`. In 7.3, `ComponentResourceAreaColumn` extended `ResourceAreaColumn`. Both now share the base class `AbstractResourceColumn`. If you stored a component column in a variable of type `ResourceAreaColumn`, or columns of both kinds in one list, use `AbstractResourceColumn<?>`:
 
 ```java
 // was: ResourceAreaColumn column = new ComponentResourceAreaColumn<>(…);
 AbstractResourceColumn<?> column = new ComponentResourceColumn<>(…);
 ```
 
-`ResourceColumn` and `ComponentResourceColumn` take the width as a number of pixels or as a `WidthValue`, not as a string. If you replace a deprecated column class and set its width, pass the number or the percentage. The deprecated classes still take a string with a whole number of pixels or a percentage, such as `"200px"` or `"20%"`. Any other string leaves the width unset.
+The column methods changed as follows:
 
-```java
-// was: new ResourceAreaColumn("title", "Name").withWidth("200px")
-new ResourceColumn("title", "Name").withWidth(200)
-
-// was: new ResourceAreaColumn("dept", "Dept").withWidth("20%")
-new ResourceColumn("dept", "Dept").withWidth(WidthValue.ofPercent(20))
-```
-
-The getters of the columns return the value types the options use. `getWidth()` returns a `WidthValue` instead of a string, `getHeaderContent()` and `getCellContent()` return a `ContentValue`, and `getHeaderClassNames()` and `getCellClassNames()` return a `ClassNameValue` instead of an `Object`. If you read these getters into variables of the old types, change the types.
-
-```java
-// was: String width = column.getWidth();
-WidthValue width = column.getWidth();
-```
+| Previous | 8.0 |
+|---|---|
+| `withWidth(String)`, such as `"200px"` or `"20%"` | `withWidth(int)` with pixels, or `withWidth(WidthValue)`, such as `WidthValue.ofPercent(20)` |
+| `withHeaderClassNames(…)`, `withCellClassNames(…)` | `withHeaderClass(…)`, `withCellClass(…)`, with a class name string or a `JsCallback` that returns one, see [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#class-name-options-take-a-string) |
+| `withCellContent`, `withCellDidMount` and `withCellWillUnmount` on a component column, which threw an `UnsupportedOperationException` | not available on `ComponentResourceColumn`. Remove the call |
+| `getWidth()` returned a `String` | returns a `WidthValue` |
+| `getHeaderContent()`, `getCellContent()` returned an `Object` | return a `ContentValue`. `getCellContent()` is only on `ResourceColumn` |
+| `getHeaderClassNames()`, `getCellClassNames()` returned an `Object` | `getHeaderClass()`, `getCellClass()` return a `ClassNameValue` |
 
 ### Resource entry colors
 
