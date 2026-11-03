@@ -627,6 +627,8 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringStart()` | `setRecurringStartDate(null)` and `setRecurringStartTime((LocalTime) null)` |
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
+8.0 also removes `Entry.isKnownToTheClient()` and `setKnownToTheClient(boolean)` without a replacement. The previous version did not deprecate them. The calendar set this flag on every fetch, and the add-on no longer reads it. If you call one of them, remove the call.
+
 ### Entries hold no calendar
 
 An entry no longer refers to its calendar. The methods that converted a time with the calendar's time zone now take the time zone as a parameter.
