@@ -19,7 +19,7 @@ The 7.x line stays available and keeps receiving fixes.
 
 ## FullCalendar library 7.1
 
-The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release). For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
+The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release), version 7.1.3. For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
 
 Vaadin 25.3 and Java 21 stay the same as in 7.3.
 
@@ -339,7 +339,7 @@ The resource column classes and `setResourceAreaColumns` have new names, and a c
 
 `FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types).
 
-`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. A drop still moves an entry to the new resource with `applyChangesOnEntry()`. See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
+`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. A drop onto another resource still moves an entry that may change its resource, with `applyChangesOnEntry()`. See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
 
 ### Client API and packages
 
@@ -393,3 +393,5 @@ Setting another entry provider on a calendar that is already shown now refreshes
 ## Fixes for the scheduler
 
 The group header hooks of the scheduler take effect now. Earlier versions sent them under keys such as `resourceGroupClassNames`, which the library does not read.
+
+An entry that may not change its resource (`ResourceEntry.setResourceEditable(false)`, or `options().setEntryResourceEditable(false)` for the calendar) keeps its resources when the user drops it over another resource. `getOldResource()` and `getNewResource()` of `EntryDroppedSchedulerEvent` are empty then, so `applyChangesOnEntry()` changes only start, end and all-day. Earlier versions moved such an entry to the other resource on the server when `applyChangesOnEntry()` was called.

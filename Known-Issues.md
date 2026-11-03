@@ -22,7 +22,7 @@ This should enable Spring to analyze all relevant npm dependencies at runtime. O
 The addon uses `new Function()` to evaluate server-defined JavaScript callbacks (e.g., for entry render hooks). This is intentional and allows the server to define client-side behavior dynamically. See [FullCalendar Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature.
 
 ### Single-month mount hooks in multi-month views
-FullCalendar 7.1.0 never calls `singleMonthDidMount` (`Option.SINGLE_MONTH_DID_MOUNT`), and `singleMonthWillUnmount` (`Option.SINGLE_MONTH_WILL_UNMOUNT`) receives no element. The multi-month view of FullCalendar does not wire the month element to these hooks. `Option.SINGLE_MONTH_CLASS` works and can mark the month elements instead.
+The FullCalendar library 7.1.3 never calls `singleMonthDidMount` (`options().setSingleMonthDidMount(…)`), and `singleMonthWillUnmount` (`options().setSingleMonthWillUnmount(…)`) receives no element. The multi-month view of FullCalendar does not wire the month element to these hooks. `options().setSingleMonthClass(…)` works and can mark the month elements instead.
 
 ### TypeScript errors in `jsx-dev-runtime.ts` with Vaadin 25.3+ (custom client-side subclasses)
 When running Vaadin 25.3 or newer in development mode, the frontend type check may report these errors:
