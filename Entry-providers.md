@@ -21,7 +21,7 @@ In the samples on this page, `backend` and `EntryService` stand for your own bac
 
 A new calendar starts with an [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider). `calendar.getEntryProvider()` returns the entry provider of a calendar.
 
-To use another entry provider, create it and pass it to `calendar.setEntryProvider(…)`.
+To use another entry provider, create it and pass it to `calendar.setEntryProvider(…)`. This automatically refreshes the client.
 
 ## Refreshing the calendar
 

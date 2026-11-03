@@ -388,6 +388,8 @@ A negative duration, such as a negative `slotDuration`, is sent with one leading
 
 `InMemoryEntryProvider` returns a recurring entry for a range if its last occurrence lasts into that range. Earlier versions ignored the recurring duration, so an occurrence that lasted beyond the recurring end date was missing in a view that started after that date.
 
+Setting another entry provider on a calendar that is already shown now refreshes the client. Earlier versions kept showing the entries of the previous entry provider until the client fetched again, for example after navigating. A `refreshAll()` call after `setEntryProvider(…)` is no longer needed, but it does no harm, because the two calls together lead to a single fetch.
+
 ## Fixes for the scheduler
 
 The group header hooks of the scheduler take effect now. Earlier versions sent them under keys such as `resourceGroupClassNames`, which the library does not read.
