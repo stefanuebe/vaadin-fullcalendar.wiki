@@ -2,6 +2,7 @@ An entry provider is the server-side source of a calendar's entries. Whenever th
 
 This page explains:
 
+- how to set an entry provider on a calendar
 - how to inform the client about changes
 - the entry provider variants
 - the prefetch mode
@@ -14,9 +15,15 @@ Which entry provider to use depends on where the entries are and how many there 
 | [Callback entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#callback-entry-provider) | The entries are in a database or another backend and are too many to keep in memory |
 | [Custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider) | You need your own logic, for example a cache in front of the backend |
 
-Create one entry provider instance per calendar. Setting it on a second calendar throws an `UnsupportedOperationException`. Once its calendar has received another entry provider, you can set it on a different calendar.
-
 In the samples on this page, `backend` and `EntryService` stand for your own backend code.
+
+## Setting an entry provider
+
+A new calendar starts with an [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider). `calendar.getEntryProvider()` returns the entry provider of a calendar.
+
+To use another entry provider, create it and pass it to `calendar.setEntryProvider(…)`.
+
+Create one entry provider instance per calendar. Setting it on a second calendar throws an `UnsupportedOperationException`. Once its calendar has received another entry provider, you can set it on a different calendar.
 
 ## Refreshing the calendar
 
@@ -31,35 +38,43 @@ The two methods differ when you call them several times in one server round trip
 
 ## In-memory entry provider
 
-A new calendar uses an `InMemoryEntryProvider` by default. It works like the `ListDataProvider` of a Vaadin `Grid`. It holds a collection of entries in the server memory, and `getItems()` returns that collection.
+The `InMemoryEntryProvider` works like the `ListDataProvider` of a Vaadin `Grid`. It is backed by a collection of entries in memory. Changes to that collection are reflected by the entry provider when it gets refreshed.
 
-To add an entry, add it to the collection. `asInMemory()` gives access to the entry provider:
+To show entries, pass them with `setItems`. It takes a collection or varargs, replaces the entries of the entry provider and refreshes the calendar. `asInMemory()` gives access to the in-memory entry provider.
+
+The entry provider keeps the collection you pass, not a copy. For varargs, it creates a list of its own. To add or remove entries later, pass your own modifiable collection, such as an `ArrayList`:
 
 ```java
 FullCalendar calendar = new FullCalendar();
 
-Entry entry = new Entry();
-entry.setTitle("Team meeting");
-entry.setStart(LocalDateTime.of(2025, 10, 15, 10, 0));
-entry.setEnd(LocalDateTime.of(2025, 10, 15, 11, 0));
-
-calendar.getEntryProvider().asInMemory().getItems().add(entry);
-```
-
-Once the calendar is shown, call `refreshAll()` after you add, remove or replace entries in the collection, see [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar). `refreshItem(entry)` does not pick up such changes.
-
-To start with a set of entries, for example from your backend, pass them with `setItems`. It takes a collection or varargs:
-
-```java
-List<Entry> entries = backend.loadEntries();
+List<Entry> entries = new ArrayList<>(backend.loadEntries());
 calendar.getEntryProvider().asInMemory().setItems(entries);
 ```
 
-The entry provider keeps the given collection, not a copy, so later changes to `entries` reach the calendar after the next `refreshAll()`. `setItems` itself refreshes the calendar.
+No two entries in the collection may share an id. If they do, the next fetch throws an `IllegalStateException`.
 
-To add entries later with `getItems().add(…)`, pass a modifiable collection, such as an `ArrayList`.
+To add or remove entries, change that collection and call `refreshAll()`:
 
-- No two entries in the collection may share an id. If they do, the next fetch throws an `IllegalStateException`.
+```java
+Entry meeting = new Entry();
+meeting.setTitle("Team meeting");
+meeting.setStart(LocalDateTime.of(2025, 10, 15, 10, 0));
+meeting.setEnd(LocalDateTime.of(2025, 10, 15, 11, 0));
+
+Entry workshop = new Entry();
+workshop.setTitle("Workshop");
+workshop.setStart(LocalDateTime.of(2025, 10, 16, 9, 0));
+workshop.setEnd(LocalDateTime.of(2025, 10, 16, 12, 0));
+
+// entries: the list passed to setItems above
+entries.add(meeting);
+entries.add(workshop);
+// cancelledId: the id of an entry your code removes
+entries.removeIf(entry -> entry.getId().equals(cancelledId));
+
+calendar.getEntryProvider().refreshAll();
+```
+
 - `asInMemory()` throws a `ClassCastException` when the calendar uses another kind of entry provider. `calendar.isInMemoryEntryProvider()` tells whether the calendar's entry provider is an in-memory one.
 - To give a calendar a new in-memory entry provider, for example after it used another kind, create one with `EntryProvider.inMemoryFrom(entries)` or `EntryProvider.emptyInMemory()` and pass it to `calendar.setEntryProvider(…)`. Given a collection, `inMemoryFrom` keeps it, like `setItems`.
 
@@ -149,6 +164,8 @@ When the calendar moves to the next or previous period, the client fetches the e
 
 It widens each fetch by one unit of the view on each side, for example by one month in a month view. On a move to the next or previous period, the calendar shows the prefetched entries of the new period at once. At the same time, the client fetches the new period, widened the same way. The result of that fetch replaces the prefetched entries, so the shown entries are up to date. The client does not keep prefetched entries beyond the next fetch.
 
+The wider fetches send more entries between server and client. If that is a problem, for example with slow connections or a large number of entries, switch the prefetch mode off (`calendar.setPrefetchEnabled(false)`).
+
 The unit depends on the view, see [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation). The fetch grows by:
 
 - one day on each side in views whose duration is set in days, such as `CalendarViewImpl.TIME_GRID_DAY`
@@ -160,5 +177,3 @@ In a view that shows exactly one day, one month or one year, this covers the who
 Week views get no prefetch. They fetch only the shown period, as if the prefetch mode were off. The same applies to a custom view whose duration is set in weeks, such as `CalendarDuration.ofWeeks(2)`. A duration set in days, such as `CalendarDuration.ofDays(14)`, uses the unit day, even when it is a whole number of weeks.
 
 When the client cannot determine the unit, it fetches only the shown period and logs a warning in the browser console.
-
-The wider fetches send more entries between server and client. If that is a problem, for example with slow connections or a large number of entries, switch the prefetch mode off (`calendar.setPrefetchEnabled(false)`).

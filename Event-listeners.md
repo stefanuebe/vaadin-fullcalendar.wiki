@@ -95,21 +95,19 @@ calendar.options().setEditable(true);
 
 calendar.addEntryDroppedListener(event -> {
     event.applyChangesOnEntry();
-    calendar.getEntryProvider().refreshItem(event.getEntry());
 
     // ... save the entry in your backend
 });
 
 calendar.addEntryResizedListener(event -> {
     event.applyChangesOnEntry();
-    calendar.getEntryProvider().refreshItem(event.getEntry());
 
     // ... save the entry in your backend
 });
 ```
 
 - `applyChangesOnEntry()` writes the new times and the all-day flag into the entry and returns it. It does not save anything in your backend.
-- `applyChangesOnEntry()` does not update the browser. `refreshItem(…)` does, by making the browser fetch the shown period again. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar) explains refreshing.
+- The browser already shows the change, so no refresh is needed. If your listener changes the entry further, for example to normalize its times, call `refreshItem(…)` afterwards. See [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar).
 - `getDelta()` returns how far the entry moved, or by how much its end changed, as days, hours, minutes and seconds.
 
 ### Checking a change before applying it
@@ -122,7 +120,6 @@ calendar.addEntryDroppedListener(event -> {
 
     if (changed.getStart().getDayOfWeek() != DayOfWeek.SUNDAY) {
         event.applyChangesOnEntry();
-        calendar.getEntryProvider().refreshItem(event.getEntry());
     }
 });
 ```
@@ -212,7 +209,6 @@ scheduler.addTimeslotClickedSchedulerListener(event -> {
 
 scheduler.addEntryDroppedSchedulerListener(event -> {
     event.applyChangesOnEntry(); // also moves the entry to the new resource
-    scheduler.getEntryProvider().refreshItem(event.getEntry());
 });
 ```
 

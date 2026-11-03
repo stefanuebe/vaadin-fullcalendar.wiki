@@ -11,7 +11,7 @@ The calendar gets its entries from an entry provider. The examples on this page 
 
 ## Creating an entry
 
-To show an item on the calendar, create an `Entry` and add it to the calendar's entry provider:
+To show an item on the calendar, create an `Entry` and pass it to the calendar's entry provider:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -21,29 +21,41 @@ entry.setTitle("Team meeting");
 entry.setStart(LocalDateTime.of(2025, 3, 3, 9, 0));
 entry.setEnd(LocalDateTime.of(2025, 3, 3, 10, 0));
 
-calendar.getEntryProvider().asInMemory().getItems().add(entry);
+calendar.getEntryProvider().asInMemory().setItems(entry);
 ```
 
 The sample creates an entry with a title, a start and an end, here a meeting on 3 March from 9:00 to 10:00. [Entry properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-properties) describes the dates and times, all-day entries, entry ids and the other properties of an entry.
 
+`setItems` replaces all entries of the entry provider. To add or remove entries later, see [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider).
+
 ## Changing an entry
 
-To change an entry, you simply modify the object using its setters. After modifying an entry, you have to inform the calendar about this change.
+To change an entry, you simply modify the object using its setters. After modifying an entry, you have to inform the calendar about this change, unless the browser already shows it.
 
 ### In an event listener
 
 The calendar has several entry-related event listeners. Some of them report a change the user made to an entry in the browser, for example the entry resized listener. The entry on the server keeps its old values until you apply the change.
 
-The easiest way is to use `applyChangesOnEntry()`. Additionally, you can modify the entry properties, for instance if you have to normalize values:
+The easiest way is to use `applyChangesOnEntry()`. The browser already shows the change, so no refresh is needed:
 
 ```java
 // allows the user to drag and resize entries
 calendar.options().setEditable(true);
 
 calendar.addEntryResizedListener(event -> {
+    event.applyChangesOnEntry();
+
+    // ... save the entry in your backend
+});
+```
+
+Additionally, you can modify the entry properties, for instance if you have to normalize values. Then call `refreshItem`, so that the browser shows the modified entry:
+
+```java
+calendar.addEntryResizedListener(event -> {
     Entry resized = event.applyChangesOnEntry();
 
-    // an entry must not last beyond the end of its year
+    // Example: limit an entry to the end of the year
     LocalDateTime endOfYear = LocalDate.of(resized.getStart().getYear() + 1, 1, 1).atStartOfDay();
     if (resized.getEnd().isAfter(endOfYear)) {
         resized.setEnd(endOfYear);
@@ -55,15 +67,13 @@ calendar.addEntryResizedListener(event -> {
 });
 ```
 
-`refreshItem` informs the calendar about the changed entry.
-
 If you do not apply a change, the browser reverts it by default. See [Reverting an unapplied change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#reverting-an-unapplied-change).
 
 [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes these listeners in detail, for example how to [check a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it).
 
 ### From your own code
 
-Your own code changes entries as well, for example when the user edits an entry in a form.
+You may change entries at other places than event listeners, for instance when the user edits them in a form.
 
 Obtain the entry from your entry provider or backend (see [Entry ids](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-ids)). Then change it, for example with a binder in a form, and refresh it when the user saves:
 
@@ -86,7 +96,7 @@ Once the calendar is shown, it displays such changes only after you call one of 
 - `refreshItem(entry)` tells the calendar that this one entry has changed. Use it after you change an entry that is already shown.
 - `refreshAll()` tells the calendar that its entries have changed as a whole. Use it after adding or removing entries, or after changing many entries at once.
 
-[Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider) shows how to add and remove entries, and [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar) describes the refresh methods in detail.
+[Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar) describes the refresh methods in detail.
 
 ### Copying an entry
 
@@ -146,7 +156,8 @@ Pass the calendar's time zone and bind the form fields to these methods:
 ```java
 Timezone timezone = calendar.options().getTimeZone();
 binder.forField(startPicker)
-        .bind(e -> e.getStartWithOffset(timezone), (e, value) -> e.setStartWithOffset(value, timezone));
+        .bind(entry -> entry.getStartWithOffset(timezone),
+                (entry, value) -> entry.setStartWithOffset(value, timezone));
 ```
 
 To repeat an entry, for example every Monday, see [Recurring entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#rrule--rich-recurrence-patterns).
@@ -200,7 +211,7 @@ entry.addClassNames("important");
 }
 ```
 
-`fc-event` marks the element of an entry (`fc-bg-event` for a background entry). [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists the class names you can rely on.
+`fc-event` marks the element of an entry. [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists the class names you can rely on.
 
 ### Display modes
 
