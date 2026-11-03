@@ -54,10 +54,10 @@ calendar.addEntryResizedListener(event -> {
 
 Your own code changes entries as well, for example when the user edits an entry in a form.
 
-Get the entry, for example with `getEntryById(id)` of the in-memory entry provider, which returns an `Optional<Entry>` (see [Entry ids](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-ids)). Then change it, for example with a binder in a form, and refresh it when the user saves. Bind start and end to `getStartWithOffset`/`setStartWithOffset` and the end counterparts, so the fields show the calendar's time zone (see [Dates and times](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#dates-and-times)):
+Obtain the entry from your entry provider or backend (see [Entry ids](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-ids)). Then change it, for example with a binder in a form, and refresh it when the user saves:
 
 ```java
-Entry entry = calendar.getEntryProvider().asInMemory().getEntryById("booking-42").orElseThrow();
+Entry entry = calendar.getEntryProvider().fetchById("booking-42").orElseThrow();
 
 Binder<Entry> binder = new Binder<>();
 // ... bind the fields
@@ -106,9 +106,13 @@ Besides a `LocalDateTime`, `setStart` and `setEnd` take a `LocalDate` or an `Ins
 
 The end is exclusive, so an entry from 9:00 to 10:00 does not include the 10:00 slot. An entry without an end is shown with a default length, which `options().setDefaultTimedEntryDuration(…)` changes.
 
-For a time in the calendar's time zone, for example from a date time picker in a form, use `setStartWithOffset(…)` and `setEndWithOffset(…)`, and read it with `getStartWithOffset()` and `getEndWithOffset()`. They convert between the calendar's time zone and UTC, so bind the form fields to these methods.
+For a time in the calendar's time zone, for example from a date time picker in a form, use `setStartWithOffset(value, timezone)` and `setEndWithOffset(value, timezone)`, and read the time with `getStartWithOffset(timezone)` and `getEndWithOffset(timezone)`. They convert between the given time zone and UTC. Pass the calendar's time zone and bind the form fields to these methods:
 
-They know the calendar's time zone only once the entry belongs to a calendar, that is after it was added to the in-memory entry provider or fetched by the calendar. Before that they use UTC. For a new entry, pass the time zone, for example `setStartWithOffset(value, calendar.options().getTimeZone())`.
+```java
+Timezone timezone = calendar.options().getTimeZone();
+binder.forField(startPicker)
+        .bind(e -> e.getStartWithOffset(timezone), (e, value) -> e.setStartWithOffset(value, timezone));
+```
 
 To repeat an entry, for example every Monday, see [Recurring entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#rrule--rich-recurrence-patterns).
 

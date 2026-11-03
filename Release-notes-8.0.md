@@ -301,6 +301,12 @@ See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mi
 
 `DisplayMode.NONE` hides the entry now. In the previous version, the entry stayed visible. `Entry.getDisplayMode()` returns `null` while no display mode is set, instead of `DisplayMode.AUTO`. Check code that sets `NONE` or compares the display mode with `AUTO`. See [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries).
 
+### Entries hold no calendar
+
+An entry no longer refers to its calendar. The methods of `Entry` that convert a time with the calendar's time zone, such as `getStartWithOffset`, take the time zone as a parameter now, and `getCalendar()` is removed. In the previous version, the methods without a time zone used UTC until the entry belonged to a calendar, so code that called them on a new entry got UTC times. Pass the calendar's time zone, `calendar.options().getTimeZone()`. See [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar).
+
+One entry instance can now be shown by several calendars. In the previous version, a calendar threw an exception when it fetched an entry that another calendar still held.
+
 ### Business hours
 
 `RecurringTime` is renamed to `ExtendedLocalTime`, which also changes the recurring times of an entry. `BusinessHours.getStart()` and `getEnd()` return an `ExtendedLocalTime` instead of a `LocalTime`. The end of the day is `ExtendedLocalTime.of(24)` now, not `LocalTime.MAX`. See [Recurring times and business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours).
@@ -328,6 +334,8 @@ The scheduler grouping API, such as `setGroupEntriesBy`, is removed. The previou
 The resource column classes and `setResourceAreaColumns` have new names, and a component column is no longer a `ResourceColumn`. See [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#resource-columns).
 
 `FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types).
+
+`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. A drop still moves an entry to the new resource with `applyChangesOnEntry()`. See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
 
 ### Client API and packages
 

@@ -34,6 +34,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#custom-properties-become-extended-props)
      - [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence)
      - [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries)
+     - after replacing the offset and time zone methods of `Entry`, code that read or set the times of a new entry, see [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar)
      - the end of [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours)
      - CSS that reads [the colors of an entry](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors)
      - [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theming-and-css), including the renamed `--vaadin-fc-*` variables
@@ -44,6 +45,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - code that writes into [the extended props of a resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#extended-props-of-resources)
      - class name callbacks of [resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns)
      - the [resource group hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-group-hooks)
+     - code that passes `resourceIds` to [`updateFromJson`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json)
 4. **Replace the deprecated API.** It compiles in 8.0 and will be removed in a future major version. Most of it can wait, but some needs a change now. Step 3 links each case, such as:
    - the GPL license key
    - class name values that are arrays, or callbacks that return an array
@@ -624,6 +626,30 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringStart()` | `setRecurringStartDate(null)` and `setRecurringStartTime((LocalTime) null)` |
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
+### Entries hold no calendar
+
+An entry no longer refers to its calendar. The methods that converted a time with the calendar's time zone now take the time zone as a parameter.
+
+In the previous version, the methods without a time zone parameter used UTC until the entry belonged to a calendar. Code that called them on a new entry got UTC times. When it passes the time zone, the code gets the times in that zone. If your code corrected for the UTC times, remove the correction, or pass `Timezone.UTC` to keep them.
+
+Pass the calendar's time zone, `calendar.options().getTimeZone()`:
+
+```java
+Timezone timezone = calendar.options().getTimeZone();
+
+// was: entry.setStartWithOffset(value);
+entry.setStartWithOffset(value, timezone);
+```
+
+| Removed | Replacement |
+|---|---|
+| `Entry.getStartWithOffset()`, `getEndWithOffset()` | `getStartWithOffset(timezone)`, `getEndWithOffset(timezone)` |
+| `Entry.setStartWithOffset(LocalDateTime)`, `setEndWithOffset(LocalDateTime)` | `setStartWithOffset(value, timezone)`, `setEndWithOffset(value, timezone)` |
+| `Entry.getStartWithTimezone()`, `getEndWithTimezone()` | `getStartWithTimezone(timezone)`, `getEndWithTimezone(timezone)` |
+| `Entry.getStartTimezone()`, `getEndTimezone()` | `calendar.options().getTimeZone()` |
+| `Entry.getCalendar()` | none. In an event listener, `event.getSource()` returns the calendar |
+| `Entry.setCalendar(FullCalendar)` | none, remove the call |
+
 ### Display mode of entries
 
 An entry without a display mode now follows the `entryDisplay` option of the calendar:
@@ -824,7 +850,7 @@ See [Printing](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-no
 
 ### Removed scheduler methods
 
-The methods below are removed from `Scheduler`, `FullCalendarScheduler`, `Resource` and `ResourceEntry`. For a removed calendar method, use the field of the options object. Some fields take a different type from the removed method:
+The methods below are removed from `Scheduler`, `FullCalendarScheduler`, `Resource`, `ResourceEntry` and `EntryDroppedSchedulerEvent`. For a removed calendar method, use the field of the options object. Some fields take a different type from the removed method:
 
 ```java
 // was: calendar.setResourceAreaWidth("20%");
@@ -860,10 +886,15 @@ calendar.options().setResourceOrder("title", "id");
 | `Resource.getEvents()` | `getEntries()` |
 | `ResourceEntry.assignResource(Resource)`, `assignResources(Resource...)` | `addResources(Resource...)` |
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
+| `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta(entry, json)` | `applyChangesOnEntry()` of the event, or `getOldResource()` and `getNewResource()` |
 
 Pass the callbacks of the removed resource label and lane methods as `JsCallback.of(…)`. The resource label methods applied to both kinds of view. If your calendar uses both kinds of view, set both replacements. In timeline views, the `setResourceCell…` callbacks run for every column and for group rows, not only for the title. Check `info.field === 'title'` to handle only the title cell. In a group row, `info.resource` is absent. [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options) shows an example.
 
 The scheduler options are `null` while not set, like all options. See [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters).
+
+### Resources from JSON
+
+`ResourceEntry.updateFromJson(ObjectNode)` no longer changes the resources of the entry. A drop reports the old and the new resource, and `EntryDroppedSchedulerEvent.applyChangesOnEntry()` applies the change. If your code passes JSON with `resourceIds` to `updateFromJson`, set the resources with `addResources` and `removeResources` instead.
 
 ### Extended props of resources
 
