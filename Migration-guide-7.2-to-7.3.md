@@ -165,7 +165,7 @@ On the server, `getCustomProperty("department")` becomes `getExtendedProp("depar
 
 A custom property sends an object such as a POJO as its `toString()`. An extended prop serializes it with Jackson, so your JavaScript receives a JSON object instead of a string. If the JavaScript expects the string, set `value.toString()` as the extended prop.
 
-While an entry still has custom properties, they are stored as the extended prop `customProperties`. `setExtendedProps(map)` replaces them, and so does an extended prop set under the key `customProperties`.
+While an entry still has custom properties, `setExtendedProps(map)` replaces them, because they are stored as the extended prop `customProperties`. An extended prop set under that key replaces them as well.
 
 `setDescription` stores the description as a custom property, so `getExtendedProp("description")` does not find it. Set it as the extended prop `description` instead and read it on the client as `event.extendedProps.description`:
 

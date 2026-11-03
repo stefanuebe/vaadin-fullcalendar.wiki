@@ -5,7 +5,7 @@ This page gives you an overview of the major changes that came with the release 
 
 7.3 integrates the library's [extended props](https://fullcalendar.io/docs/v6/event-object) feature for entries and adds methods for the extended props of resources. It also renames the client-side event sources to remote entry sources.
 
-The API that extended props and the new names replace is deprecated, and so is API that has no effect.
+The API that extended props and the new names replace is deprecated, and so is API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). Deprecated API keeps working until a future major version removes it. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
 
 Bug fixes cover entries, drag and resize, entry providers, the time zone option, remote entry sources and the scheduler.
 
@@ -18,11 +18,13 @@ Code written for 7.2 compiles against 7.3 unchanged, and jars compiled against 7
 - Java 21
 - Jackson 3
 
+Update your application to Vaadin 25.3, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#platform).
+
 The add-on's frontend files moved from `META-INF/resources/frontend` to `META-INF/frontend`, because Vaadin 25.2 deprecates the old location for the frontend sources of an add-on ([#252](https://github.com/stefanuebe/vaadin-fullcalendar/issues/252)). The import paths stay the same, so your code needs no change.
 
 ## Extended props of entries
 
-An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). Extended props are a built-in feature of the FullCalendar library, which the add-on now supports directly instead of through its own custom properties.
+An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). Extended props are a built-in feature of the FullCalendar library, which the add-on now supports directly.
 
 An extended prop is a value of your own under a key of your choice, such as a department or a booking number. The FullCalendar library does not use it itself. Your JavaScript callbacks read it as `event.extendedProps.<key>`:
 
@@ -51,7 +53,7 @@ Extended props replace the custom properties of an entry, which are deprecated n
 
 The two keep separate keys. `getExtendedProp("x")` does not find a value set with `setCustomProperty("x", …)`. On the client, you read a custom property as `event.getCustomProperty('x')` and an extended prop as `event.extendedProps.x`.
 
-The custom properties are stored as the extended prop `customProperties`. So `getExtendedProps()` contains them under that key. `setExtendedProps(map)` replaces them, and so does an extended prop set under the key `customProperties`.
+The custom properties are stored as the extended prop `customProperties`. So `getExtendedProps()` contains them under that key. `setExtendedProps(map)` replaces them, and so does an extended prop set under the key `customProperties`. Your own code that reads the output of `Entry.toJson()` finds them there, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#custom-properties-in-entrytojson).
 
 `setDescription` and `getDescription` are deprecated as well, in favor of the extended prop `description`.
 
@@ -107,20 +109,6 @@ When a source fails to load, the calendar fires a `RemoteEntrySourceFailureEvent
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#client-side-event-sources-to-remote-entry-sources) shows how to move from the client-side event sources to remote entry sources.
 
-## Deprecated API
-
-The API that the new features replace is deprecated. It keeps working until it is removed in a future major version. API that has no effect is deprecated as well ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
-
-### Scheduler grouping
-
-`Scheduler.setGroupEntriesBy` and its enum `GroupEntriesBy` set options the FullCalendar library 6.1 does not support. The same goes for `SchedulerOption.GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE`. So they have no effect, and 7.3 deprecates them. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#scheduler-grouping) shows what to use instead.
-
-### Years and months of a `Delta`
-
-A `Delta` is the amount by which a drop or resize moved an entry. The deltas the FullCalendar library sends always have zero years and months. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) shows what to use instead.
-
-A related fix is described under [Deltas across a month end](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#deltas-across-a-month-end).
-
 ## Fixes for entries
 
 ### Editable flags
@@ -147,6 +135,8 @@ An all-day entry without end gets the next calendar day as end, also on the day 
 ### Deltas across a month end
 
 `Delta.fromLocalDates` is correct across a month end ([#272](https://github.com/stefanuebe/vaadin-fullcalendar/issues/272)). Before, it subtracted each date field on its own, so from 31 January to 1 February 2025 it returned `months: 1, days: -30`. `applyOn(31 January)` turned that into 29 January. It now returns the span in days and time, with zero years and months.
+
+The deltas the FullCalendar library sends always have zero years and months as well. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) shows what to use instead.
 
 ### Custom properties
 
@@ -187,11 +177,15 @@ A string that names no zone, like `"local"`, still reaches the client. `getTimez
 
 The following fixes apply to the remote entry sources and to the deprecated `ClientSideEventSource` types. A fix to a server-side event applies to the old and the new event class alike.
 
-- **Dropped and resized entries keep the id from the source** ([#284](https://github.com/stefanuebe/vaadin-fullcalendar/issues/284)). The entry of a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent` had a generated id. The same was true for the deprecated `ExternalEntryDroppedEvent` and `ExternalEntryResizedEvent`. `getEntry().getId()` now returns the id the entry has in its source.
-- **The `withFailure` callback runs** ([#275](https://github.com/stefanuebe/vaadin-fullcalendar/issues/275)). Before, the add-on replaced it with its own handler, which only informed the server. The callback now runs first, and then the server receives the failure event. The server-side event is `RemoteEntrySourceFailureEvent`, or the deprecated `EventSourceFailureEvent`.
+- **Dropped and resized entries keep the id from the source** ([#284](https://github.com/stefanuebe/vaadin-fullcalendar/issues/284)). The entry of a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent` had a generated id. `getEntry().getId()` now returns the id the entry has in its source.
+- **The `withFailure` callback runs** ([#275](https://github.com/stefanuebe/vaadin-fullcalendar/issues/275)). Before, the add-on replaced it with its own handler, which only informed the server. The callback now runs first, and then the server receives the failure event. The server-side event is `RemoteEntrySourceFailureEvent`.
 - **The `withAllow` callback controls drops** ([#303](https://github.com/stefanuebe/vaadin-fullcalendar/issues/303)). Before, the add-on sent it under the name of the calendar-wide option `eventAllow`, which the FullCalendar library ignores on a source. So entries of the source could be dropped anywhere. The add-on now sends it as `allow`. Inside the callback, the dragged entry offers `getCustomProperty`, as in the calendar-wide `eventAllow`.
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#remote-entry-sources) says what to check for these fixes.
+
+## Deprecated scheduler grouping
+
+`Scheduler.setGroupEntriesBy` and its enum `GroupEntriesBy` set options the FullCalendar library 6.1 does not support. The same goes for `SchedulerOption.GROUP_BY_RESOURCE` and `GROUP_BY_DATE_AND_RESOURCE`. So they have no effect, and 7.3 deprecates them. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#scheduler-grouping) shows what to use instead.
 
 ## Fixes for the scheduler
 

@@ -297,6 +297,14 @@ The methods that combined the recurrence date and time into a `LocalDateTime`, s
 
 See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence).
 
+### Display mode of entries
+
+`DisplayMode.NONE` hides the entry now. In the previous version, the entry stayed visible. `Entry.getDisplayMode()` returns `null` while no display mode is set, instead of `DisplayMode.AUTO`. Check code that sets `NONE` or compares the display mode with `AUTO`. See [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries).
+
+### Business hours
+
+`RecurringTime` is renamed to `ExtendedLocalTime`, which also changes the recurring times of an entry. `BusinessHours.getStart()` and `getEnd()` return an `ExtendedLocalTime` instead of a `LocalTime`. The end of the day is `ExtendedLocalTime.of(24)` now, not `LocalTime.MAX`. See [Recurring times and business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours).
+
 ### Theming and CSS
 
 The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
@@ -335,7 +343,7 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 
 - the custom property API
 - the former names of the remote entry source classes and events
-- the year and month arguments of `Delta`
+- the years and months of `Delta`, with their constructor, builder methods and getters
 - the deprecated class name methods of `Entry`, such as `assignClassName`, and smaller deprecated methods
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
