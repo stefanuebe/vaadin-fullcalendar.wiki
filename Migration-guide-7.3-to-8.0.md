@@ -36,6 +36,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries)
      - the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider), for the collection it keeps, for duplicate ids and for `fetchById`, `refreshItem` or `getEntries` after a change
      - after replacing the offset and time zone methods of `Entry`, code that read or set the times of a new entry, see [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar)
+     - a custom entry provider whose `setCalendar` has no `@Override`, see [Entry providers hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-providers-hold-no-calendar)
      - the end of [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours)
      - CSS that reads [the colors of an entry](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors)
      - [Theming and CSS](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theming-and-css), including the renamed `--vaadin-fc-*` variables
@@ -722,6 +723,17 @@ Some code compiles but behaves differently:
 - `new InMemoryEntryProvider<>(collection)`, `InMemoryEntryProvider.from(collection)` and `EntryProvider.inMemoryFrom(collection)` keep the given collection. The previous version copied the entries, so later changes to your list did not reach the calendar. Now they do, after the next `refreshAll()`. If your code changes the list afterwards for other purposes, pass a copy, such as `new ArrayList<>(entries)`.
 - The previous version ignored an entry whose id was already in the entry provider. Now two entries with the same id in the collection make the next fetch throw an `IllegalStateException`. If your code may add an entry whose id is already in the collection, check `getItems()` for that id first.
 - Once the entry provider has looked up entries, for example when the calendar fetched them, `fetchById`, `refreshItem` and `getEntries` see added or removed entries only after `refreshAll()`. Before the first lookup, they see the collection directly. Call `refreshAll()` after each change to the collection.
+
+### Entry providers hold no calendar
+
+An entry provider no longer keeps the calendar it is set on, so one instance can serve several calendars. In the previous version, setting it on a second calendar threw an `UnsupportedOperationException` while another calendar used it.
+
+`EntryProvider.setCalendar(FullCalendar)` and `AbstractEntryProvider.getCalendar()` are removed. This affects code that calls one of them and a custom entry provider that implements `setCalendar`. Code with `@Override` no longer compiles. Without `@Override`, it compiles, but the calendar no longer calls the method:
+
+- Remove the call or the method.
+- If your code needs the calendar, keep it yourself, for example in a field your entry provider gets through its constructor.
+
+Other code needs no change. In the previous version, the calendar called `setCalendar` itself.
 
 ### Custom properties become extended props
 

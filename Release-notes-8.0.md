@@ -325,6 +325,8 @@ The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their nam
 
 Two entries with the same id now make the next fetch throw an exception. The previous version ignored the second entry.
 
+One entry provider instance can serve several calendars now. The previous version threw an exception when it was set on a second calendar while another calendar used it. `EntryProvider.setCalendar(FullCalendar)` and `AbstractEntryProvider.getCalendar()` are removed. See [Entry providers hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-providers-hold-no-calendar).
+
 ### Scheduler license key
 
 The library 7.1 treats the GPL key of the scheduler as invalid, because the library replaced the GPL key with an AGPLv3 key. The add-on provides it as `Scheduler.AGPL_V3_LICENSE_KEY`. `Scheduler.GPL_V3_LICENSE_KEY` is deprecated. It compiles, but the library rejects the key. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license).

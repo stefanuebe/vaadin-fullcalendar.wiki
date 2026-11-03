@@ -23,8 +23,6 @@ A new calendar starts with an [in-memory entry provider](https://github.com/stef
 
 To use another entry provider, create it and pass it to `calendar.setEntryProvider(…)`.
 
-Create one entry provider instance per calendar. Setting it on a second calendar throws an `UnsupportedOperationException`. Once its calendar has received another entry provider, you can set it on a different calendar.
-
 ## Refreshing the calendar
 
 Changes on the server, such as an added entry or a new title, reach the browser only when the calendar loads its entries again. Every entry provider has two methods that make it do so:
@@ -40,7 +38,9 @@ The two methods differ when you call them several times in one server round trip
 
 The `InMemoryEntryProvider` works like the `ListDataProvider` of a Vaadin `Grid`. It is backed by a collection of entries in memory. Changes to that collection are reflected by the entry provider when it gets refreshed.
 
-To show entries, pass them with `setItems`. It takes a collection or varargs, replaces the entries of the entry provider and refreshes the calendar. `asInMemory()` gives access to the in-memory entry provider.
+To show entries, pass them with `setItems`. It takes a collection or varargs, replaces the entries of the entry provider and refreshes the calendar.
+
+`asInMemory()` gives access to the in-memory entry provider.
 
 The entry provider keeps the collection you pass, not a copy. For varargs, it creates a list of its own. To add or remove entries later, pass your own modifiable collection, such as an `ArrayList`:
 

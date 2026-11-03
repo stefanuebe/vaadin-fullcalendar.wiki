@@ -67,7 +67,7 @@ calendar.addEntryResizedListener(event -> {
 });
 ```
 
-If you do not apply a change, the browser reverts it by default. See [Reverting an unapplied change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#reverting-an-unapplied-change).
+If you do not apply a change by calling `applyChangesOnEntry()`, the browser reverts it by default. See [Reverting an unapplied change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#reverting-an-unapplied-change).
 
 [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes these listeners in detail, for example how to [check a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it).
 
