@@ -1,22 +1,22 @@
-An entry provider is the server-side source of a calendar's entries. Whenever the calendar shows a period, the client asks the entry provider for the entries of that period, and only those are sent to the browser. This page explains:
+An entry provider is the server-side source of a calendar's entries. Whenever the calendar shows a period, the client asks the entry provider for the entries of that period, and only those are sent to the browser.
 
-- how changed entries reach the browser
-- the in-memory entry provider, which a new calendar uses
-- an entry provider that loads its entries from your backend with callbacks, and filtering a stream of entries by the queried period
-- your own entry provider class
-- the prefetch mode, which is on by default and also loads entries before and after the shown period
+This page explains:
+
+- how to inform the client about changes
+- the entry provider variants
+- the prefetch mode
 
 Which entry provider to use depends on where the entries are and how many there are:
 
-- All entries of a calendar fit into the server memory, keeping in mind that each session holds its own copy. Use the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider).
-- The entries are in a database or another backend and are too many to keep in memory. Use the [callback entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#callback-entry-provider).
-- You need your own logic, for example a cache in front of the backend, or you want to react when in-memory entries change. Write a [custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider).
-
-The classes are in the package `org.vaadin.stefan.fullcalendar.dataprovider`. `FullCalendarScheduler` uses the same entry providers, also for resource entries (`ResourceEntry`).
+| Entry provider | When to use |
+|---|---|
+| [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#in-memory-entry-provider) | All entries of a calendar fit into the server memory, keeping in mind that each session holds its own copy |
+| [Callback entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#callback-entry-provider) | The entries are in a database or another backend and are too many to keep in memory |
+| [Custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider) | You need your own logic, for example a cache in front of the backend |
 
 Create one entry provider instance per calendar. Setting it on a second calendar throws an `UnsupportedOperationException`. Once its calendar has received another entry provider, you can set it on a different calendar.
 
-[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) describes the properties of an entry and how to add, update and remove single entries. In the samples on this page, `backend` and `EntryService` stand for your own backend code.
+In the samples on this page, `backend` and `EntryService` stand for your own backend code.
 
 ## Refreshing the calendar
 
@@ -29,11 +29,11 @@ Both make the client fetch its entries again. `refreshItem` does so only when th
 
 The two methods differ when you call them several times in one server round trip. Each `refreshItem` call leads to its own fetch. Several `refreshAll()` calls in one round trip lead to a single fetch.
 
-The in-memory entry provider also has `updateEntries(entries)`, which calls `refreshItem` for each given entry. It skips entries this entry provider does not hold, and entries the client has not received yet. For many changed entries, a single `refreshAll()` is the cheaper call. Unlike `refreshAll()`, `updateEntries` also calls the method `onEntryUpdate(entry)` for each refreshed entry, which a [custom in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#creating-a-custom-in-memory-entry-provider) can override.
-
 ## In-memory entry provider
 
-A new calendar uses an `InMemoryEntryProvider` by default, similar to the `ListDataProvider` of a Vaadin `Grid`. `asInMemory()` gives access to it:
+A new calendar uses an `InMemoryEntryProvider` by default. It works like the `ListDataProvider` of a Vaadin `Grid`. It holds a collection of entries in the server memory, and `getItems()` returns that collection.
+
+To add an entry, add it to the collection. `asInMemory()` gives access to the entry provider:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -43,22 +43,25 @@ entry.setTitle("Team meeting");
 entry.setStart(LocalDateTime.of(2025, 10, 15, 10, 0));
 entry.setEnd(LocalDateTime.of(2025, 10, 15, 11, 0));
 
-calendar.getEntryProvider().asInMemory().addEntry(entry);
+calendar.getEntryProvider().asInMemory().getItems().add(entry);
 ```
 
-The entry provider registers an entry by its id. Adding an entry whose id is already registered does nothing.
+Once the calendar is shown, call `refreshAll()` after you add, remove or replace entries in the collection, see [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar). `refreshItem(entry)` does not pick up such changes.
 
-To start with a set of entries, for example from your backend, add them all at once. `addEntries` takes a list or varargs:
+To start with a set of entries, for example from your backend, pass them with `setItems`. It takes a collection or varargs:
 
 ```java
 List<Entry> entries = backend.loadEntries();
-calendar.getEntryProvider().asInMemory().addEntries(entries);
+calendar.getEntryProvider().asInMemory().setItems(entries);
 ```
 
-`removeEntry`, `removeEntries` and `removeAllEntries` remove entries. Once the calendar is shown, call `refreshAll()` after adding or removing entries, see [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar).
+The entry provider keeps the given collection, not a copy, so later changes to `entries` reach the calendar after the next `refreshAll()`. `setItems` itself refreshes the calendar.
 
+To add entries later with `getItems().add(…)`, pass a modifiable collection, such as an `ArrayList`.
+
+- No two entries in the collection may share an id. If they do, the next fetch throws an `IllegalStateException`.
 - `asInMemory()` throws a `ClassCastException` when the calendar uses another kind of entry provider. `calendar.isInMemoryEntryProvider()` tells whether the calendar's entry provider is an in-memory one.
-- To give a calendar a new in-memory entry provider, for example after it used another kind, create one with `EntryProvider.inMemoryFrom(entries)` or `EntryProvider.emptyInMemory()` and pass it to `calendar.setEntryProvider(…)`. `inMemoryFrom` takes the given entries into its own collection. Later changes to the list do not reach the calendar.
+- To give a calendar a new in-memory entry provider, for example after it used another kind, create one with `EntryProvider.inMemoryFrom(entries)` or `EntryProvider.emptyInMemory()` and pass it to `calendar.setEntryProvider(…)`. Given a collection, `inMemoryFrom` keeps it, like `setItems`.
 
 ## Callback entry provider
 
@@ -95,7 +98,7 @@ Changes the user makes in the browser, such as dragging an entry, arrive as serv
 
 ### Filtering entries with `applyFilter`
 
-Some backends cannot filter their entries by time and return all of them. For this case, `EntryQuery` has the convenience method `applyFilter`. It filters a stream of entries in memory down to the queried period, with the same filter the in-memory entry provider uses:
+Some backends cannot filter their entries by time and return all of them. For this case, `EntryQuery` has the convenience method `applyFilter`. It filters a stream of entries in memory down to the queried period:
 
 ```java
 CallbackEntryProvider<Entry> entryProvider = EntryProvider.fromCallbacks(
@@ -139,16 +142,6 @@ public class BackendEntryProvider extends AbstractEntryProvider<Entry> {
 
 - `fetch` and `fetchById` work like the callbacks of the callback entry provider, except that `fetchById` returns an `Optional`.
 - `AbstractEntryProvider` implements `refreshAll()` and `refreshItem(entry)`, so your class only provides the entries.
-
-### Creating a custom in-memory entry provider
-
-If you want to reuse the in-memory functionality of `InMemoryEntryProvider`, you can extend it instead and override one of the following methods:
-
-- `onEntryAdd(entry)`, called by `addEntry` and `addEntries` for each added entry
-- `onEntryRemove(entry)`, called by `removeEntry`, `removeEntries` and `removeAllEntries` for each removed entry
-- `onEntryUpdate(entry)`, called by `updateEntries(entries)` for each entry it refreshes
-
-The methods are protected and do nothing by default.
 
 ## Prefetch mode
 

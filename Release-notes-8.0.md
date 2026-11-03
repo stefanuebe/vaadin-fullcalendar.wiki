@@ -321,7 +321,9 @@ The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their nam
 
 ### Entry providers
 
-`InMemoryEntryProvider.onEntryUpdate` is `protected` now, because it is a hook for subclasses. `updateEntries` calls it after refreshing the client. Calling it alone never refreshed the client. If your code called it directly, call `updateEntries` instead. See [Entry provider hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-provider-hooks).
+`InMemoryEntryProvider` works like the `ListDataProvider` of Vaadin now. It holds the collection you pass to the constructor or to `setItems`, and `getItems()` returns that collection itself. The previous version copied the entries you passed. The hooks for subclasses are removed, and so are its methods to add, remove and update entries and to look up an entry by id. To add or remove entries, change the collection and call `refreshAll()`. To look one up, use `fetchById`. See [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider).
+
+Two entries with the same id now make the next fetch throw an exception. The previous version ignored the second entry.
 
 ### Scheduler license key
 

@@ -29,9 +29,8 @@ entry.setColor("#ff3333");
 entry.setStart(LocalDate.now().withDayOfMonth(3).atTime(10, 0));
 entry.setEnd(entry.getStart().plusHours(2));
 
-// FC uses a data provider concept similar to the Vaadin default's one, with some differences
-// By default the FC uses a in-memory data provider, which is sufficient for most basic use cases.
-calendar.getEntryProvider().asInMemory().addEntry(entry); // use addEntries(e1, e2, ...) to add multiple at once
+// By default the calendar uses an in-memory entry provider, which works like Vaadin's ListDataProvider.
+calendar.getEntryProvider().asInMemory().getItems().add(entry); // getItems().addAll(…) adds several entries
 ```
 
 ## Using timezones
@@ -160,7 +159,7 @@ entry.setAllDay(true);
 entry.setColor(color);
 entry.setExtendedProp("description", "Some description...");
 entry.addResources(resource);
-calendar.getEntryProvider().asInMemory().addEntry(entry);
+calendar.getEntryProvider().asInMemory().getItems().add(entry);
 ```
 
 ### Handling change of an entry's assigned resource by drag and drop
@@ -195,7 +194,7 @@ ResourceEntry entry = new ResourceEntry();
 // ... setup entry details, including addResource()
 
 entry.setDisplayMode(DisplayMode.BACKGROUND);
-calendar.getEntryProvider().asInMemory().addEntry(entry);
+calendar.getEntryProvider().asInMemory().getItems().add(entry);
 ```
 
 ### Creating hierarchical resources
@@ -700,7 +699,7 @@ planning.setRRule(RRule.weekly().byWeekday(DayOfWeek.TUESDAY).interval(2)
 Entry custom = new Entry();
 custom.setRRule(RRule.ofRaw("FREQ=MONTHLY;BYDAY=1MO,3MO;COUNT=12"));
 
-calendar.getEntryProvider().asInMemory().addEntries(standup, review, planning, custom);
+calendar.getEntryProvider().asInMemory().getItems().addAll(List.of(standup, review, planning, custom));
 ```
 
 ## Entry overlap control
@@ -848,7 +847,7 @@ calendar.addDraggable(new Draggable(meetingItem, meetingData));
 //    The entry is transient — add it to your provider to persist it
 calendar.addEntryReceiveListener(event -> {
     Entry created = event.getEntry();
-    calendar.getEntryProvider().asInMemory().addEntry(created);
+    calendar.getEntryProvider().asInMemory().getItems().add(created);
     calendar.getEntryProvider().asInMemory().refreshAll();
 
     // Access the original Draggable if needed
@@ -894,7 +893,7 @@ When entries can be dragged between calendars, listen on the source calendar for
 ```java
 calendar.addEntryLeaveListener(event -> {
     Entry leaving = event.getEntry();
-    calendar.getEntryProvider().asInMemory().removeEntry(leaving);
+    calendar.getEntryProvider().asInMemory().getItems().remove(leaving);
     calendar.getEntryProvider().asInMemory().refreshAll();
 });
 ```

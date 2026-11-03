@@ -21,7 +21,7 @@ entry.setTitle("Team meeting");
 entry.setStart(LocalDateTime.of(2025, 3, 3, 9, 0));
 entry.setEnd(LocalDateTime.of(2025, 3, 3, 10, 0));
 
-calendar.getEntryProvider().asInMemory().addEntry(entry);
+calendar.getEntryProvider().asInMemory().getItems().add(entry);
 ```
 
 The sample creates an entry with a title, a start and an end, here a meeting on 3 March from 9:00 to 10:00. [Entry properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-properties) describes the dates and times, all-day entries, entry ids and the other properties of an entry.

@@ -11,7 +11,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
 2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
    - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar)
    - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants)
-   - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration`
+   - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration` and the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider)
    - [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants)
    - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler)
 
@@ -34,6 +34,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#custom-properties-become-extended-props)
      - [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence)
      - [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries)
+     - the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider), for the collection it keeps, for duplicate ids and for `fetchById`, `refreshItem` or `getEntries` after a change
      - after replacing the offset and time zone methods of `Entry`, code that read or set the times of a new entry, see [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar)
      - the end of [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours)
      - CSS that reads [the colors of an entry](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors)
@@ -88,7 +89,7 @@ scheduler.options().setLocale(Locale.GERMAN);
 | `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)`. An initial option now wins over a field of the options object with the same name. In the previous version, `setOption` overrode the initial option. To change an initial option later, use `options().setRawOption(…)` |
 | `.withEntryLimit(n)` | `options().setDayMaxEntries(n)` |
 | `.withEntryProvider(p)` | `setEntryProvider(p)` |
-| `.withInitialEntries(entries)` | `getEntryProvider().asInMemory().addEntries(entries)`, as long as the default in-memory entry provider is in place |
+| `.withInitialEntries(entries)` | `getEntryProvider().asInMemory().setItems(entries)`, as long as the default in-memory entry provider is in place. The entry provider keeps the given list, see [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider) |
 | `.withInitialView(view)` | `options().setInitialView(view)` |
 | `.withLocale(l)` | `options().setLocale(l)` |
 | `.withTimezone(t)` | `options().setTimeZone(t)` |
@@ -692,14 +693,33 @@ A `Delta` has no years and months anymore. 8.0 removes:
 - `Delta.builder().years(…)` and `months(…)`. To shift a date by years or months, use `java.time`, see [Years and months of a `Delta`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) in the 7.2 to 7.3 guide.
 - `getYears()` and `getMonths()`. For the delta of a drop or resize, they always returned 0. Remove the calls.
 
-### Entry provider hooks
+### In-memory entry provider
 
-`InMemoryEntryProvider.onEntryUpdate` is `protected` now, like `onEntryAdd` and `onEntryRemove`, because it is a hook for subclasses. A subclass that overrides it as `public` needs no change. If you call it from outside the provider, call `updateEntries` instead, which refreshes the entries on the client and then calls the hook. `updateEntries` only handles entries that are in the provider and already on the client:
+`InMemoryEntryProvider` works like the `ListDataProvider` of Vaadin now. It holds the collection you pass to the constructor or to `setItems`, and `getItems()` returns that collection itself. Change the collection, then call `refreshAll()`:
 
 ```java
-// was: provider.onEntryUpdate(entry);
-provider.updateEntries(List.of(entry));
+InMemoryEntryProvider<Entry> provider = calendar.getEntryProvider().asInMemory();
+
+// was: provider.addEntry(entry);
+provider.getItems().add(entry);
+provider.refreshAll();
 ```
+
+| Removed | Replacement |
+|---|---|
+| `addEntry(entry)`, `addEntries(…)` | `getItems().add(entry)`, `getItems().addAll(…)`, or `setItems(…)` for a whole set |
+| `removeEntry(entry)`, `removeEntries(…)` | `getItems().remove(entry)`, `getItems().removeAll(…)` |
+| `removeAllEntries()` | `getItems().clear()` |
+| `updateEntries(entries)` | `refreshAll()`, or `refreshItem(entry)` for each entry |
+| `getEntryById(id)` | `fetchById(id)` |
+| `onEntryAdd`, `onEntryRemove`, `onEntryUpdate` | none. Run your code where you change the collection, or write a [custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider) |
+| `EntryProvider.inMemoryFrom(Iterable)`, `InMemoryEntryProvider.from(Iterable)`, `new InMemoryEntryProvider(Iterable)` | the same with a `Collection` |
+
+Some code compiles but behaves differently:
+
+- `new InMemoryEntryProvider<>(collection)`, `InMemoryEntryProvider.from(collection)` and `EntryProvider.inMemoryFrom(collection)` keep the given collection. The previous version copied the entries, so later changes to your list did not reach the calendar. Now they do, after the next `refreshAll()`. If your code changes the list afterwards for other purposes, pass a copy, such as `new ArrayList<>(entries)`.
+- The previous version ignored an entry whose id was already in the entry provider. Now two entries with the same id in the collection make the next fetch throw an `IllegalStateException`. If your code may add an entry whose id is already in the collection, check `getItems()` for that id first.
+- Once the entry provider has looked up entries, for example when the calendar fetched them, `fetchById`, `refreshItem` and `getEntries` see added or removed entries only after `refreshAll()`. Before the first lookup, they see the collection directly. Call `refreshAll()` after each change to the collection.
 
 ### Custom properties become extended props
 

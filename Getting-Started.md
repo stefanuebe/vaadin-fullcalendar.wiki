@@ -79,7 +79,7 @@ public class MyCalendarView extends VerticalLayout {
         entry.setStart(LocalDate.now().atTime(10, 0));
         entry.setEnd(LocalDate.now().atTime(12, 0));
 
-        calendar.getEntryProvider().asInMemory().addEntry(entry);
+        calendar.getEntryProvider().asInMemory().getItems().add(entry);
 
         add(calendar);
     }
