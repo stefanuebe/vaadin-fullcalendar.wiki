@@ -3,23 +3,13 @@
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 7.3](https://vaadin.com/directory/component/full-calendar-flow).
 
-7.3 brings these new features:
+7.3 integrates the library's [extended props](https://fullcalendar.io/docs/v6/event-object) feature for entries and adds methods for the extended props of resources. It also renames the client-side event sources to remote entry sources.
 
-- integration of the library's [extended props](https://fullcalendar.io/docs/v6/event-object) feature for entries, and new methods for the extended props of resources
-- `NativeToolbarParts` for the built-in toolbar
-- `DateRange` for the valid range
-- `withAutoBrowserTimezone()` and `withAutoUiLocale()` on the calendar
-- `getOptionOrDefault`, which returns the value of an option or a default
+The API that extended props and the new names replace is deprecated, and so is API that has no effect.
 
-Client-side event sources are renamed to remote entry sources, and several option constants get new names, most of them after the FullCalendar option they set. Only the names change. For the option constants, a few details differ, as described under [Renamed option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#renamed-option-constants).
+Bug fixes cover entries, drag and resize, entry providers, the time zone option, remote entry sources and the scheduler.
 
-The API that these features replace, the old names and API that has no effect are deprecated.
-
-Bug fixes cover entries, entry providers, the time zone option, remote entry sources and the scheduler.
-
-Code written for 7.2 compiles against 7.3, with one exception. A `switch` that uses a renamed option constant as a `case` label no longer compiles. Already compiled code has one exception as well. A jar compiled against a previous version that calls `ResourceEntry.setResourceEditable` has to be compiled again, because the method takes a `Boolean` now.
-
-Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
+Code written for 7.2 compiles against 7.3 unchanged, and jars compiled against 7.2 keep working. Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
 ## Platform
 
@@ -28,13 +18,13 @@ Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/
 - Java 21
 - Jackson 3
 
-The add-on's frontend files moved from `META-INF/resources/frontend` to `META-INF/frontend`, because Vaadin 25.2 deprecates the old location for the frontend sources of an add-on ([#252](https://github.com/stefanuebe/vaadin-fullcalendar/issues/252)). The import paths stay the same.
+The add-on's frontend files moved from `META-INF/resources/frontend` to `META-INF/frontend`, because Vaadin 25.2 deprecates the old location for the frontend sources of an add-on ([#252](https://github.com/stefanuebe/vaadin-fullcalendar/issues/252)). The import paths stay the same, so your code needs no change.
 
 ## Extended props of entries
 
-An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). Extended props are a built-in feature of the FullCalendar library, which the add-on supports directly instead of relying on the custom property workaround.
+An entry can carry extended props now ([#295](https://github.com/stefanuebe/vaadin-fullcalendar/issues/295)). Extended props are a built-in feature of the FullCalendar library, which the add-on now supports directly instead of through its own custom properties.
 
-An extended prop is a value of your own under a key of your choice, such as a department or a booking number. FullCalendar does not use it itself. Your JavaScript callbacks read it as `event.extendedProps.<key>`:
+An extended prop is a value of your own under a key of your choice, such as a department or a booking number. The FullCalendar library does not use it itself. Your JavaScript callbacks read it as `event.extendedProps.<key>`:
 
 ```java
 entry.setExtendedProp("department", "Engineering");
@@ -43,7 +33,7 @@ calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of(
         "info => info.el.title = info.event.extendedProps.department"));
 ```
 
-Strings, numbers, booleans, maps, collections, arrays and `JsonNode`s reach the client as the matching JSON values. Any other object is serialized with Jackson.
+Common Java values, such as strings, numbers and maps, reach the client as the matching JSON values. Any other object is serialized with Jackson.
 
 These methods of `Entry` work with extended props:
 
@@ -76,7 +66,7 @@ resource.setExtendedProp("room", "B 1.04");
 resource.removeExtendedProp("floor");
 ```
 
-`hasExtendedProp` and `setExtendedProps` are new as well. When the resource has been added to a scheduler, each of these methods sends the change to the client immediately.
+`hasExtendedProp` and `setExtendedProps` are new as well. When the resource has been added to a scheduler, `setExtendedProp`, `removeExtendedProp` and `setExtendedProps` send the change to the client immediately.
 
 Unlike `addExtendedProps`, the new methods send an object as JSON instead of its `toString()`.
 
@@ -117,89 +107,9 @@ When a source fails to load, the calendar fires a `RemoteEntrySourceFailureEvent
 
 The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#client-side-event-sources-to-remote-entry-sources) shows how to move from the client-side event sources to remote entry sources.
 
-## Built-in toolbar
-
-FullCalendar has a built-in toolbar above the calendar and one below it. By default, neither is shown. `Option.HEADER_TOOLBAR` and `Option.FOOTER_TOOLBAR` show them, with a `Map` from each position to its items.
-
-7.3 adds the class `NativeToolbarParts` with constants for the positions and the built-in items. It deprecates the `Header` and `Footer` classes.
-
-> **Note:** The add-on focuses on toolbars built from Vaadin components. A Java model of its own for the built-in toolbar would add more maintenance than benefit, so `Header` and `Footer` get no new features. They keep working.
-
-The map can hold every item the FullCalendar library allows in a toolbar. `Header` and `Footer` know only six items. They cannot show a view button, and they cannot put a gap between items.
-
-The map also keeps the API lean. It needs no model classes of its own, it uses the syntax of the FullCalendar documentation, and you set the toolbar like any other option. The price is that the compiler no longer checks the items. The constants of `NativeToolbarParts` cover the built-in ones.
-
-This toolbar shows the navigation buttons, the title and two view buttons:
-
-```java
-calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
-        NativeToolbarParts.START, NativeToolbarParts.PREV + "," + NativeToolbarParts.NEXT + " " + NativeToolbarParts.TODAY,
-        NativeToolbarParts.CENTER, NativeToolbarParts.TITLE,
-        NativeToolbarParts.END, CalendarViewImpl.DAY_GRID_MONTH.getClientSideValue() + ","
-                + CalendarViewImpl.TIME_GRID_WEEK.getClientSideValue()));
-```
-
-Items separated by a comma are shown as one group. Items separated by a space are shown with a gap between them. A view button is written as the name of the view, as `CalendarView.getClientSideValue()` returns it.
-
-The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#header-and-footer-to-the-toolbar-option) shows how to replace `Header` and `Footer`.
-
-## Valid range
-
-The valid range limits the dates the user can navigate to and where entries can go. 7.3 adds the record `DateRange` as the value of `Option.VALID_RANGE`, so the valid range is set like any other option:
-
-```java
-// nothing before March 2025
-calendar.setOption(Option.VALID_RANGE, new DateRange(LocalDate.of(2025, 3, 1), null));
-```
-
-Either bound can be `null` for an open range. The end is exclusive, and the start must be before the end.
-
-`setValidRange` and the other valid range methods are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#valid-range) shows how to replace them.
-
-## Browser time zone and UI locale
-
-`withAutoBrowserTimezone()` and `withAutoUiLocale()` let a calendar follow the time zone of the browser and the locale of the UI. You call them on the calendar:
-
-```java
-FullCalendar calendar = new FullCalendar()
-        .withAutoBrowserTimezone()
-        .withAutoUiLocale();
-```
-
-The browser reports its time zone after the calendar is attached, and the calendar sets it as `Option.TIMEZONE`.
-
-The UI locale is set as `Option.LOCALE` on attach and again whenever `UI.setLocale` changes it. Vaadin takes the first UI locale from the browser, unless the application sets one.
-
-The two methods replace the builder methods `withAutoBrowserTimezone()` and `withAutoBrowserLocale()` of the deprecated `FullCalendarBuilder`. The builder set the locale once, when it built the calendar. `withAutoUiLocale()` also follows later changes of the UI locale.
-
-## Option values with a default
-
-`getOptionOrDefault` returns the value of an option, or the given default when the option is not set:
-
-```java
-Timezone timezone = calendar.getOptionOrDefault(Option.TIMEZONE, Timezone.UTC);
-```
-
-## Renamed option constants
-
-Several option constants have new names. Most follow the FullCalendar option they set, with entry in place of event.
-
-For example, `MAX_ENTRIES_PER_DAY` has been replaced with `DAY_MAX_ENTRIES`.
-
-The constants for remote entry sources start with `ENTRY_SOURCE_` now. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists all renamed constants.
-
-The old names keep working. They are aliases of the new ones, so both set the same option:
-
-```java
-calendar.setOption(Option.MAX_ENTRIES_PER_DAY, 3);   // old name
-calendar.setOption(Option.DAY_MAX_ENTRIES, 3);       // new name, same option
-```
-
-A `switch`, `valueOf` and `name()` behave differently than before, because the old names are aliases and not constants of the enum. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#old-option-names-in-name-and-valueof) shows what to change.
-
 ## Deprecated API
 
-7.3 deprecates API that is replaced by the aforementioned new features. That API keeps working until it is removed in a future major version. 7.3 also deprecates API that has no effect ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
+The API that the new features replace is deprecated. It keeps working until it is removed in a future major version. API that has no effect is deprecated as well ([#282](https://github.com/stefanuebe/vaadin-fullcalendar/issues/282)). The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) lists each deprecated API with its replacement.
 
 ### Scheduler grouping
 
@@ -207,7 +117,7 @@ A `switch`, `valueOf` and `name()` behave differently than before, because the o
 
 ### Years and months of a `Delta`
 
-The deltas the FullCalendar library sends always have zero years and months. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) shows what to use instead.
+A `Delta` is the amount by which a drop or resize moved an entry. The deltas the FullCalendar library sends always have zero years and months. So the six-argument `Delta` constructor and the builder methods `years(…)` and `months(…)` are deprecated. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#years-and-months-of-a-delta) shows what to use instead.
 
 A related fix is described under [Deltas across a month end](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3#deltas-across-a-month-end).
 
@@ -215,13 +125,20 @@ A related fix is described under [Deltas across a month end](https://github.com/
 
 ### Editable flags
 
-`isStartEditable()` and `isDurationEditable()` now match the client ([#268](https://github.com/stefanuebe/vaadin-fullcalendar/issues/268)). An explicitly set `startEditable` or `durationEditable` wins over `editable`, which is how the client already treated them. Before, both returned `true` whenever the entry was editable.
+`isStartEditable()` and `isDurationEditable()` now match the client ([#268](https://github.com/stefanuebe/vaadin-fullcalendar/issues/268)). An explicitly set `startEditable` or `durationEditable` wins over `editable`. The client already treated them this way. Before, both methods returned `true` whenever the entry was editable. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#editable-flags) says which code to check.
 
 ### Recurring entries
 
 A copy of an entry keeps its `RRule` ([#307](https://github.com/stefanuebe/vaadin-fullcalendar/issues/307)). Before, a copy made with `copy`, `copyAsType` or `copyFrom` lost the recurrence rule, including its excluded dates and rules. The same happened to the entry that `getChangesAsEntry()` of a drop or resize event returns.
 
 The entry of a `DropEvent` or `EntryReceiveEvent` still has no `RRule`. To get it, take the `Draggable` from `getDraggable()`. Its `getEntryData()` returns the entry the draggable was created with, including its `RRule`. Both methods return an `Optional`.
+
+An excluded rule with a positional weekday, such as "the last Friday of the month", no longer breaks the calendar ([#382](https://github.com/stefanuebe/vaadin-fullcalendar/issues/382)). Before, the add-on wrote such a rule as a string, which the rrule plugin of the FullCalendar library does not read for excluded rules. So the calendar showed no entries. Excluded rules are now sent in the form the plugin reads, and your code needs no change:
+
+```java
+entry.setRRule(RRule.weekly().byWeekday(DayOfWeek.FRIDAY)
+        .excludeRules(RRule.monthly().byWeekday("-1fr")));   // every Friday except the last one of the month
+```
 
 ### All-day entries without end
 
@@ -236,7 +153,23 @@ An all-day entry without end gets the next calendar day as end, also on the day 
 Two fixes for custom properties ([#278](https://github.com/stefanuebe/vaadin-fullcalendar/issues/278)):
 
 - **Custom properties survive an external drop.** An entry created from a dropped `Draggable` lost the custom properties of the dragged entry data, so `EntryReceiveEvent.getEntry()` had none. The client now sends them under the key the server reads.
-- **`getCustomProperty` on the client returns falsy values.** It returned the default value for a stored `0`, `false` or `""`. It now returns the default only when the key is absent.
+- **`getCustomProperty` on the client returns falsy values.** It returned the default value for a stored `0`, `false` or `""`. It now returns the default only when the key is absent. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#custom-properties-on-the-client) shows how to keep the old result.
+
+### The `entryDidMount` callback
+
+The add-on merges the automatic entry id and the native entry listeners from `addEntryNativeEventListener` into the `Option.ENTRY_DID_MOUNT` callback. This merge now works for any function form. Before, it inserted code between the first and the last brace of the function:
+
+- An arrow function with a block body, such as `info => { … }`, threw an error.
+- An arrow function with an expression body, such as `info => info.el.title = 'x'`, lost the entry id and the native listeners.
+- A brace in the parameters, such as `({el}) => { … }`, broke the merged function.
+
+Besides the entry itself, the FullCalendar library calls the callback for the drag preview, the copy of the entry that follows the mouse. Before, your callback did not run for the drag preview when the automatic entry id was on, which is the default. It now runs, and the drag preview gets the native listeners as well. The drag preview still gets no entry id.
+
+`info.isMirror` is `true` for a drag preview. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#the-entrydidmount-callback-and-drag-previews) says when to check it.
+
+## Fixes for drag and resize
+
+When the user drops or resizes an entry and no listener applies the change, the calendar reverts it. This now also works when no listener for the gesture is registered ([#440](https://github.com/stefanuebe/vaadin-fullcalendar/issues/440)). Before, the browser kept the change in that case, and the server did not learn of it. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#drag-and-resize-without-a-listener) says what to do if your calendar relied on this.
 
 ## Fixes for entry providers
 
@@ -246,9 +179,9 @@ Two fixes for custom properties ([#278](https://github.com/stefanuebe/vaadin-ful
 
 ## Fixes for the time zone option
 
-A time zone set as an id works with `getTimezone()` ([#271](https://github.com/stefanuebe/vaadin-fullcalendar/issues/271)). `setOption(Option.TIMEZONE, "Europe/Berlin")` now stores a `Timezone`. So `getTimezone()` and the entry offset helpers no longer throw a `ClassCastException`.
+A time zone set as a zone id works with `getTimezone()` ([#271](https://github.com/stefanuebe/vaadin-fullcalendar/issues/271)). `setOption(Option.TIMEZONE, "Europe/Berlin")` now stores a `Timezone`. So `getTimezone()` and the entry offset helpers no longer throw a `ClassCastException`.
 
-A string that names no zone, like `"local"`, still reaches the client. `getTimezone()` and the server-side date conversions that need the zone then throw an `IllegalStateException` with a message that tells you to set a zone id or a `Timezone`. Before, they threw a `ClassCastException`.
+A string that names no zone, like `"local"`, still reaches the client. `getTimezone()` and the server-side date conversions that need the zone then throw an `IllegalStateException` with a message that tells you to set a zone id or a `Timezone`. Before, they threw a `ClassCastException`. Code that catches the exception has to catch the new type, see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#time-zone-option).
 
 ## Fixes for remote entry sources
 
@@ -257,6 +190,8 @@ The following fixes apply to the remote entry sources and to the deprecated `Cli
 - **Dropped and resized entries keep the id from the source** ([#284](https://github.com/stefanuebe/vaadin-fullcalendar/issues/284)). The entry of a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent` had a generated id. The same was true for the deprecated `ExternalEntryDroppedEvent` and `ExternalEntryResizedEvent`. `getEntry().getId()` now returns the id the entry has in its source.
 - **The `withFailure` callback runs** ([#275](https://github.com/stefanuebe/vaadin-fullcalendar/issues/275)). Before, the add-on replaced it with its own handler, which only informed the server. The callback now runs first, and then the server receives the failure event. The server-side event is `RemoteEntrySourceFailureEvent`, or the deprecated `EventSourceFailureEvent`.
 - **The `withAllow` callback controls drops** ([#303](https://github.com/stefanuebe/vaadin-fullcalendar/issues/303)). Before, the add-on sent it under the name of the calendar-wide option `eventAllow`, which the FullCalendar library ignores on a source. So entries of the source could be dropped anywhere. The add-on now sends it as `allow`. Inside the callback, the dragged entry offers `getCustomProperty`, as in the calendar-wide `eventAllow`.
+
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#remote-entry-sources) says what to check for these fixes.
 
 ## Fixes for the scheduler
 
@@ -268,13 +203,13 @@ The FullCalendar library cannot delete an extended prop of a shown resource. So 
 
 ### Moving entries between resources
 
-`ResourceEntry` no longer overrides the calendar-wide editability in resource views ([#269](https://github.com/stefanuebe/vaadin-fullcalendar/issues/269)). Before, every `ResourceEntry` sent `resourceEditable: true`. In resource views, the FullCalendar library makes an entry draggable as soon as it may change its resource. So every entry there could be dragged, even with `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCE_EDITABLE` set to `false`.
+`ResourceEntry` no longer overrides the calendar-wide editability in resource views ([#269](https://github.com/stefanuebe/vaadin-fullcalendar/issues/269)). Before, every `ResourceEntry` sent `resourceEditable: true`. In resource views, the FullCalendar library makes an entry draggable as soon as it may change its resource. So every entry there could be dragged to another resource, even with `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCES_EDITABLE` set to `false`.
 
-The flag is now sent only when it is set. An entry that does not set it follows `ENTRY_RESOURCE_EDITABLE` (named `ENTRY_RESOURCES_EDITABLE` before 7.3), which defaults to `Option.EDITABLE` in the FullCalendar library. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before.
+The flag is now sent only when it is set. An entry that does not set it follows `SchedulerOption.ENTRY_RESOURCES_EDITABLE`, which defaults to the value of `Option.EDITABLE` in the FullCalendar library. The add-on sets `Option.EDITABLE` to `true` by default, so calendars that keep the defaults behave as before.
 
-Calendars that set `Option.EDITABLE` or `ENTRY_RESOURCE_EDITABLE` to `false` now keep their entries in place in resource views. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#moving-entries-between-resources) shows how to let single entries move.
+Calendars that set `Option.EDITABLE` or `SchedulerOption.ENTRY_RESOURCES_EDITABLE` to `false` no longer let entries move to another resource in resource views. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#moving-entries-between-resources) shows how to let single entries move.
 
-`setResourceEditable` now takes a `Boolean` instead of a `boolean`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#compiling-against-73) says which code has to be compiled again.
+A new overload `setResourceEditable(Boolean)` takes `null` to remove the flag, so the entry follows `SchedulerOption.ENTRY_RESOURCES_EDITABLE` again. `setResourceEditable(boolean)` stays as it was.
 
 ### Updating a resource
 
@@ -288,6 +223,6 @@ A resource without a title no longer shows the title "null". A resource without 
 
 A drop on the scheduler now creates one event object for all drop listeners ([#306](https://github.com/stefanuebe/vaadin-fullcalendar/issues/306)). On a `FullCalendarScheduler`, a listener added with `addEntryDroppedListener` now receives an `EntryDroppedSchedulerEvent`. That class extends `EntryDroppedEvent`, so existing listeners keep working.
 
-Before, when listeners were added with both `addEntryDroppedListener` and `addEntryDroppedSchedulerListener`, each kind received its own event object. The auto-revert decided per event object, so a listener that did not apply the changes could revert a drop that another listener had applied.
+Before, when listeners were added with both `addEntryDroppedListener` and `addEntryDroppedSchedulerListener`, each kind received its own event object. The automatic revert (`setAutoRevertUnappliedEntryChanges`) decided per event object, so a listener that did not apply the changes could revert a drop that another listener had applied.
 
 The auto-revert now decides once per drop, and the entry stays when any listener applied the changes.
