@@ -1,4 +1,4 @@
-FullCalendar for Flow brings the FullCalendar JavaScript library to Vaadin as a Java component. This guide shows how to add the add-on to your project and build a first calendar that shows one entry, sets a few options and has buttons to navigate.
+FullCalendar for Flow brings the FullCalendar JavaScript library to Vaadin as a Java component. This guide shows how to add the add-on to your project and build a first calendar that shows entries, sets a few options and has buttons to navigate.
 
 > **Note:** The FullCalendar library calls the items of a calendar, such as a meeting, "events". The add-on says "entry", so the term does not clash with the component events of Vaadin. Method names say "entry" where the library says "event". For example, `setEntryOverlap` sets the library option `eventOverlap`. See the [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary#entry).
 
@@ -89,7 +89,29 @@ public class MyCalendarView extends VerticalLayout {
 
 Start the application and open `/calendar` in the browser. The calendar opens in the week view, uses US English for labels and date formats and starts the week on Monday. The entry shows up today from 10:00 to 12:00.
 
-A new calendar gets its entries from an in-memory entry provider, which holds a list of entries. `getEntryProvider().asInMemory().setItems(…)` sets this list, like `setItems` of a Vaadin `Grid`. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes the in-memory entry provider and how to load entries from a backend instead.
+### Modifying entries
+
+By default a calendar gets its entries from an in-memory entry provider, which holds a list of entries. The first example sets this list with `setItems(…)`, like `setItems` of a Vaadin `Grid`.
+
+To change the entries later, for example when a button is clicked, change the entries or the list that `getItems()` returns, then call `refreshAll()`. The sample changes `entry` from the first example and adds a second one:
+
+```java
+var entryProvider = calendar.getEntryProvider().asInMemory();
+
+Entry lunch = new Entry();
+lunch.setTitle("Lunch");
+lunch.setStart(LocalDate.now().atTime(12, 30));
+lunch.setEnd(LocalDate.now().atTime(13, 30));
+entryProvider.getItems().add(lunch);
+
+entry.setTitle("My Meeting");
+
+entryProvider.refreshAll();
+```
+
+The calendar then shows the new entry and the new title. Alternatively you can also set a new list of items to the entry provider using `setItems()`, if you prefer to not mutate the provider list directly.
+
+[Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes the in-memory entry provider and how to load entries from a backend instead.
 
 ### Setting options
 
@@ -99,7 +121,7 @@ Most settings, such as the view the calendar starts with, the locale or the firs
 
 By default the add-on hides the built-in toolbar with the intention to control it using Vaadin components.
 
-Add these lines to the previous example to create a small toolbar above the calendar:
+Add these lines to the first example to create a small toolbar above the calendar:
 
 ```java
 Button previous = new Button("Previous", e -> calendar.previous());
@@ -111,7 +133,7 @@ Button week = new Button("Week", e -> calendar.changeView(CalendarViewImpl.TIME_
 addComponentAsFirst(new HorizontalLayout(previous, today, next, month, week));
 ```
 
-The lines go at the end of the constructor and need imports for `Button` and `HorizontalLayout`.
+Put them at the end of the constructor and import `Button` and `HorizontalLayout`.
 
 - `previous()` and `next()` switch the shown interval, for instance to the previous or next month.
 - `today()` moves to the interval that contains today.
