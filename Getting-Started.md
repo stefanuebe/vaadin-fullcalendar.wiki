@@ -1,4 +1,6 @@
-This guide adds FullCalendar for Flow to your project and shows a first calendar.
+FullCalendar for Flow brings the FullCalendar JavaScript library to Vaadin as a Java component. This guide shows how to add the add-on to your project and build a first calendar that shows one entry, sets a few options and has buttons to navigate.
+
+> **Note:** The FullCalendar library calls the items of a calendar, such as a meeting, "events". The add-on says "entry", so the term does not clash with the component events of Vaadin. Method names say "entry" where the library says "event". For example, `setEntryOverlap` sets the library option `eventOverlap`. See the [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary#entry).
 
 ## Requirements
 
@@ -6,7 +8,7 @@ This guide adds FullCalendar for Flow to your project and shows a first calendar
 - **Version 7.x**: Vaadin 25+ / Java 21+
 - **Version 6.x**: Vaadin 14-24 / Java 11+
 
-## Maven Dependency
+## Maven dependency
 
 Add the Vaadin Directory repository to your `pom.xml`:
 
@@ -29,9 +31,9 @@ Add the core dependency:
 </dependency>
 ```
 
-### Scheduler Extension (Optional)
+### Scheduler extension (optional)
 
-If you need resource views, such as the timeline and the vertical resource views, add the Scheduler extension:
+The Scheduler extension adds resource views. Resource views show entries per resource, such as a room or a person. The timeline views are among them. If you need them, add:
 
 ```xml
 <dependency>
@@ -41,11 +43,11 @@ If you need resource views, such as the timeline and the vertical resource views
 </dependency>
 ```
 
-> **Note:** The Scheduler extension requires a separate [commercial license](https://fullcalendar.io/pricing) from FullCalendar LLC for production use. The MIT license of the add-on only covers the Java integration code. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) for details.
+> **Note:** Commercial use of the Scheduler extension needs a separate [license](https://fullcalendar.io/pricing) from FullCalendar LLC. It is free for open source projects under the AGPLv3 and for non-commercial use. The MIT license of the add-on covers only the code of the add-on. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) for details.
 
-## Your First Calendar
+## Your first calendar
 
-Create a calendar, configure it and add it to a view:
+The following view creates a calendar, sets some of its options, gives it one entry and adds the calendar to the view:
 
 ```java
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -53,7 +55,7 @@ import com.vaadin.flow.router.Route;
 import org.vaadin.stefan.fullcalendar.CalendarViewImpl;
 import org.vaadin.stefan.fullcalendar.Entry;
 import org.vaadin.stefan.fullcalendar.FullCalendar;
-import org.vaadin.stefan.fullcalendar.Option;
+import org.vaadin.stefan.fullcalendar.FullCalendarOptions;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -68,52 +70,66 @@ public class MyCalendarView extends VerticalLayout {
         FullCalendar calendar = new FullCalendar();
         calendar.setSizeFull();
 
-        // Configure the calendar through options
-        calendar.setOption(Option.INITIAL_VIEW, CalendarViewImpl.TIME_GRID_WEEK);
-        calendar.setOption(Option.LOCALE, Locale.US);
-        calendar.setOption(Option.FIRST_DAY, DayOfWeek.MONDAY);
+        FullCalendarOptions options = calendar.options();
+        options.setInitialView(CalendarViewImpl.TIME_GRID_WEEK);
+        options.setLocale(Locale.US);
+        options.setFirstDay(DayOfWeek.MONDAY);
 
-        // Create and add an entry
         Entry entry = new Entry();
         entry.setTitle("My Entry");
         entry.setStart(LocalDate.now().atTime(10, 0));
         entry.setEnd(LocalDate.now().atTime(12, 0));
 
-        calendar.getEntryProvider().asInMemory().getItems().add(entry);
+        calendar.getEntryProvider().asInMemory().setItems(entry);
 
         add(calendar);
     }
 }
 ```
 
-The calendar opens in the week view, uses US English for labels and date formats and starts the week on Monday. The entry shows up today from 10:00 to 12:00.
+Start the application and open `/calendar` in the browser. The calendar opens in the week view, uses US English for labels and date formats and starts the week on Monday. The entry shows up today from 10:00 to 12:00.
 
-### Options
+A new calendar gets its entries from an in-memory entry provider, which holds a list of entries. `getEntryProvider().asInMemory().setItems(…)` sets this list, like `setItems` of a Vaadin `Grid`. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes the in-memory entry provider and how to load entries from a backend instead.
 
-Most of the calendar is configured through the options of the `Option` enum, set with `setOption`. The Javadoc of `Option` describes each option. [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) shows how the option API works.
+### Setting options
 
-> **Note:** `INITIAL_VIEW` has no effect once the calendar is attached. Use `calendar.changeView(CalendarViewImpl.DAY_GRID_MONTH)` to switch the view later.
+Most settings, such as the view the calendar starts with, the locale or the first day of the week, are options of the FullCalendar library. `calendar.options()` returns an object with a setter and a getter for each option. The Javadoc of each setter describes its option. [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) explains how the options work.
 
-### Entries
+### Navigating
 
-An entry is a single item on the calendar, such as a meeting. The FullCalendar library calls it an "event". The add-on says "entry", so the term does not clash with the component events of Vaadin. Methods follow this. `options().setEntryOverlap`, for example, sets the library option `eventOverlap`. See the [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary#entry).
+By default the add-on hides the built-in toolbar with the intention to control it using Vaadin components.
 
-A new calendar keeps its entries in an in-memory entry provider, similar to the `ListDataProvider` of a Vaadin `Grid`. `asInMemory()` gives access to it to add and remove entries. After changing an entry, for example its title, call `refreshItem(entry)` on the entry provider, so the calendar shows the change.
-
-For entries from a backend, `EntryProvider.fromCallbacks` (package `org.vaadin.stefan.fullcalendar.dataprovider`) creates an entry provider that loads only the entries of the shown period:
+Add these lines to the previous example to create a small toolbar above the calendar:
 
 ```java
-calendar.setEntryProvider(EntryProvider.fromCallbacks(
-        query -> backend.streamEntries(query),
-        entryId -> backend.getEntry(entryId).orElse(null)));
+Button previous = new Button("Previous", e -> calendar.previous());
+Button today = new Button("Today", e -> calendar.today());
+Button next = new Button("Next", e -> calendar.next());
+Button month = new Button("Month", e -> calendar.changeView(CalendarViewImpl.DAY_GRID_MONTH));
+Button week = new Button("Week", e -> calendar.changeView(CalendarViewImpl.TIME_GRID_WEEK));
+
+addComponentAsFirst(new HorizontalLayout(previous, today, next, month, week));
 ```
 
-The `query` holds the start and end of the shown period, and the first callback returns the entries in it as a stream.
+The lines go at the end of the constructor and need imports for `Button` and `HorizontalLayout`.
 
-[Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes both kinds in detail.
+- `previous()` and `next()` switch the shown interval, for instance to the previous or next month.
+- `today()` moves to the interval that contains today.
+- `changeView(…)` switches to another view. `CalendarViewImpl` lists the built-in views.
 
-## Next Steps
+The initial view set with `options.setInitialView(…)` applies only when the calendar is shown for the first time.
 
-- Check the [Samples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples) for more code examples
-- Review [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features) for a full feature overview
-- See the [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) for common questions and troubleshooting
+[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) describes more ways to navigate and how to show the current interval in a label, such as "October 2025".
+
+## Next steps
+
+[Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features) gives an overview of what the add-on can do. The topic pages describe each area in detail:
+
+- [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration): the options of the calendar, such as the locale, the time zone and business hours
+- [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation): switching views, moving between dates and custom views
+- [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries): creating and changing entries and their properties
+- [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers): where the calendar gets its entries from
+- [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners): reacting to clicks, selections, drag and drop and navigation
+- [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes): the look of the calendar
+
+The [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) answers common questions and helps with troubleshooting. The [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary) explains the terms the add-on uses.

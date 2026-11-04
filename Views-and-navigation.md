@@ -6,7 +6,7 @@ The calendar shows its entries in a view, such as a month grid, a week with time
 - limit the dates the user can reach
 - define your own views
 
-The calendar has no buttons for this. You build them with Vaadin components and call the calendar's methods.
+By default the add-on hides the built-in toolbar with the intention to control it using Vaadin components. You build these controls with Vaadin components, and they call the methods of the calendar.
 
 ## Navigating
 
@@ -22,7 +22,7 @@ Button next = new Button("Next", e -> calendar.next());
 - `today()` moves to the interval that contains today.
 - `gotoDate(LocalDate)` moves to the interval that contains the given date, for example `calendar.gotoDate(LocalDate.of(2025, 10, 15))` to October 2025 in a month view.
 
-The interval the calendar starts with is set with `options().setInitialDate(…)`. Without it, the calendar starts with the interval that contains today. The option has no effect after the calendar is shown. [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect) explains the alternatives.
+You can set the initial period to be shown with the `options().setInitialDate(…)` option. Please note that it only affects the calendar before attachment.
 
 ## Switching views
 
@@ -36,7 +36,7 @@ Button day = new Button("Day", e -> calendar.changeView(CalendarViewImpl.TIME_GR
 
 `CalendarViewImpl` lists the built-in views. To define your own view, see [Custom views](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation#custom-views).
 
-The view the calendar starts with is set with `options().setInitialView(…)`. Without it, the calendar starts with the month view. Like the initial date, the option has no effect after the calendar is shown.
+You can set the initial view with the `options().setInitialView(…)` option. Without it, the calendar shows the month view. Like the initial date, it only affects the calendar before attachment.
 
 The add-on provides an event to listen to view switches. You can add it with `addViewChangedListener`. The event provides information about the new view when the view is changed. The event is also fired when the calendar has rendered its first view.
 
