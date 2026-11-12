@@ -152,6 +152,7 @@ The initial view set with `options.setInitialView(…)` applies only when the ca
 - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries): creating and changing entries and their properties
 - [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers): where the calendar gets its entries from
 - [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners): reacting to clicks, selections, drag and drop and navigation
+- [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence): entries that repeat, for example every Monday
 - [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes): the look of the calendar
 
 The [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) answers common questions and helps with troubleshooting. The [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary) explains the terms the add-on uses.

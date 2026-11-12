@@ -160,7 +160,7 @@ binder.forField(startPicker)
                 (entry, value) -> entry.setStartWithOffset(value, timezone));
 ```
 
-To repeat an entry, for example every Monday, see [Recurring entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#rrule--rich-recurrence-patterns).
+To repeat an entry, for example every Monday, see [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence).
 
 ### All-day entries
 

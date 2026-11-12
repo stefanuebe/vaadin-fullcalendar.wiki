@@ -21,38 +21,9 @@ not a full list of all features. If you find any library features missing, pleas
 
 [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) describes how to create and change entries and their properties. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes where the calendar gets its entries from.
 
-### RRule — rich recurrence patterns
+### Recurrence
 
-`RRule` provides a fluent Java API for RFC 5545 recurrence rules, backed by the `@fullcalendar/rrule` plugin (bundled automatically).
-
-```java
-// Weekly on Monday, Wednesday, Friday
-Entry standup = new Entry();
-standup.setTitle("Weekly Standup");
-standup.setRRule(RRule.weekly()
-    .byWeekday(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
-    .dtstart(LocalDate.of(2025, 1, 1))
-    .until(LocalDate.of(2025, 12, 31)));
-
-// Last Friday of each month
-// byWeekday accepts RFC 5545 BYDAY strings: "-1fr" = last Friday, "1mo" = first Monday,
-// "-2tu" = second-to-last Tuesday. Positive/negative numbers select the nth occurrence from
-// the start/end of the period.
-Entry endOfMonth = new Entry();
-endOfMonth.setTitle("Monthly Review");
-endOfMonth.setRRule(RRule.monthly().byWeekday("-1fr"));
-
-// Raw RFC 5545 string (for patterns not supported by the fluent builder)
-Entry custom = new Entry();
-custom.setRRule(RRule.ofRaw("FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2"));
-```
-
-**When to use RRule vs. built-in recurrence:**
-- Use the built-in `recurringDaysOfWeek` / `recurringStartDate` / `recurringEndDate` / `recurringStartTime` / `recurringEndTime` for simple weekly patterns. They need less setup and no plugin.
-- Use `RRule` for richer patterns: bi-weekly, monthly-by-weekday, yearly, exclusion dates, limited counts, etc.
-- The two mechanisms are mutually exclusive per entry. `setRRule` removes the built-in recurrence fields, and setting a built-in recurrence field removes the `RRule`. The recurring duration is kept in both cases.
-
-**DTSTART and the entry's start** (7.2.1+ / 6.5.1+): if the RRule has no explicit `dtstart(...)`, the addon uses the entry's `start` as the recurrence anchor — date-only for all-day entries, local datetime otherwise. An explicit `RRule#dtstart(...)` wins. Without an anchor, rrule-js generates zero occurrences, which is why an explicit `dtstart(...)` was effectively required in the earlier patch versions.
+[Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence) describes how to repeat an entry, with the built-in recurrence or a recurrence rule.
 
 ### Accessibility
 
