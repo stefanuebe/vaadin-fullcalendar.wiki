@@ -7,7 +7,7 @@ a feature in the FC library, that this addon not yet supports, please create an 
 - Activation of the Scheduler by creating a `FullCalendarScheduler` instead of a `FullCalendar`.
 - List of possible Scheduler based views (timeline).
 - Showing dates above resources or resources above dates in vertical resource views (`SchedulerOption.DATES_ABOVE_RESOURCES`).
-- Virtualization of timeline rows and printing with FullCalendar's printer-friendly rendering. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#scheduler-features)
+- Virtualization of timeline rows and printing with FullCalendar's printer-friendly rendering. See [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler)
 
 - Event handling for
     - Timeslot clicked

@@ -1,69 +1,105 @@
-This page shows a summary of the most important features of the FullCalendar library, that this addon provides. It is
-not a full list of all features. If you find any library features missing, please create a [feature request](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new?template=BLANK_ISSUE).
+The add-on brings the [FullCalendar library](https://fullcalendar.io) to Vaadin Flow. You configure and fill the calendar in Java, and the add-on shows it in the browser.
 
-## FullCalendar features
-- Adding, updating, and removing calendar entries using a data provider pattern
-- Switching between displayed intervals (next month, previous month, etc.)
-- Navigating to a specific date or today
-- Switching the calendar view (month, basic day/week, agenda day/week, list views, multi-month)
-- Setting a locale for week days, number formatting, and first-day-of-week calculation, or following the UI locale with `withAutoUiLocale()`
-- Overriding the first day of the week independently of the locale
-- Limiting the maximum number of stacked entries per day (except basic views)
-- Activating day/week numbers as navigation links
-- Setting business hours with multiple time ranges per week
-- Creating recurring events (simple recurrence and RFC 5545 RRule)
-- Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
-- FullCalendar themes per calendar: the FullCalendar Vaadin theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
-- Native JavaScript listeners for browser events on entries. See [Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events)
-- Remote entry sources (JSON feeds, Google Calendar, iCalendar)
+[Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started) sets up a first calendar. [Documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation) lists the topic pages with one line each.
 
-### Entries
+## Configuration
 
-[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) describes how to create and change entries and their properties. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) describes where the calendar gets its entries from.
+The options of the library, such as the first day of the week or the business hours, are set with typed Java methods of `options()`:
 
-### Recurrence
+```java
+calendar.options().setFirstDay(DayOfWeek.MONDAY);
+calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17));
+```
 
-[Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence) describes how to repeat an entry, with the built-in recurrence or a recurrence rule.
+[Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) explains how options work and shows the common ones.
 
-### Accessibility
+## Views and navigation
 
-[Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) describes how users reach entries with the keyboard.
+The calendar shows its entries in views such as a month grid, a week with time slots, a list or several months. You switch views and move between intervals from your own Vaadin components:
 
-[Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar#labels-for-screen-readers) describes the labels that screen readers read for the toolbar buttons.
+```java
+Button week = new Button("Week", e -> calendar.changeView(CalendarViewImpl.TIME_GRID_WEEK));
+Button next = new Button("Next", e -> calendar.next());
+```
 
-### Event handling
+[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) explains the views, the navigation and how to define your own views.
 
-[Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes the events of the calendar and when they fire.
+## Entries
 
-### Remote entry sources
+An entry is a single item on the calendar, such as a meeting. The calendar gets its entries from an entry provider, which keeps them in memory or loads them from your backend. An entry provider for a backend can load only the entries of the shown period:
 
-[Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) describes how the browser loads entries from JSON feeds, Google Calendar and iCalendar URLs.
+```java
+calendar.setEntryProvider(EntryProvider.fromCallbacks(
+        query -> backend.streamEntries(query.getStart(), query.getEnd()),
+        entryId -> backend.getEntry(entryId).orElse(null)));
+```
 
-### Navigation
+[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to create and change entries and their properties. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains the kinds of entry providers.
 
-[Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) describes how to navigate, switch views, show the current interval and define custom views.
+## Event listeners
 
-### Options, toolbar buttons and render hooks
+When the user clicks an entry or a day, selects a time span, or drags or resizes an entry, the calendar fires a Java event on the server:
 
-The options and render hooks of the FullCalendar library 7.1 have constants in `Option` (and `SchedulerOption` for the scheduler). The Javadoc of the constants has type, default and an example for each, so look there for the full list. Options that only exist inside a custom view have no constant. Set those with `setOption(String, Object)`.
+```java
+calendar.addEntryClickedListener(event -> Notification.show(event.getEntry().getTitle()));
+```
 
-[Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes how to set and remove options and when a change takes effect.
+[Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) lists the events and when they fire.
 
-[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) describes how to change the look of the parts of the calendar with render hooks and JavaScript callbacks.
+## Time zones and locale
 
-[Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) describes how to attach JavaScript listeners for browser events to the entries.
+The calendar shows its entries in a time zone, and its texts and date formats in a locale. Both can be set per calendar:
 
-[Subclassing FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Subclassing-FullCalendar) describes how to extend the client side of the calendar in a subclass.
+```java
+calendar.options().setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
+calendar.options().setLocale(Locale.GERMANY);
+```
 
-[Tooltips with tippy.js](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Tooltips-with-tippy) describes how to show tooltips for entries.
+The time zone can also follow the user's browser, and the locale can follow the locale of the UI. [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale) explains both, and in which time zone your server code gets times.
 
-#### Toolbar buttons
+## Recurrence
 
-[Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) describes how to show the toolbar of the library and change or add its buttons.
+An entry can repeat in two ways: on certain days of the week, or by a recurrence rule of the iCalendar standard (RFC 5545):
 
-## Scheduler features
+```java
+entry.setRRule(RRule.weekly().byWeekday(DayOfWeek.MONDAY));
+```
 
-[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) describes the Scheduler extension: resources, resource entries, resource views and dragging entries between resources. [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) adds columns and Vaadin components to the resource area.
+[Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence) explains both ways.
+
+## Themes
+
+By default, the calendar takes its look from your Vaadin application theme. A stock theme of the library or a theme of your own can be set per calendar:
+
+```java
+calendar.setTheme(FullCalendarTheme.MONARCH);
+```
+
+[Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) explains the themes and their colors. [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists the class names for your own CSS.
+
+## Scheduler
+
+The Scheduler extension shows entries per resource, such as a room, a person or a machine, for example in a timeline. A scheduler with one resource:
+
+```java
+FullCalendarScheduler calendar = new FullCalendarScheduler();
+calendar.options().setSchedulerLicenseKey(Scheduler.DEVELOPER_LICENSE_KEY);
+calendar.addResources(new Resource("room-a", "Room A", null));
+```
+
+[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) explains.
+
+## Advanced
+
+For needs that the typed options do not cover, the add-on offers more tools, for example JavaScript callbacks that change how parts of the calendar look:
+
+```java
+// adds the CSS class "urgent" to entries with the extended prop "urgent"
+calendar.options().setEntryClass(JsCallback.of(
+        "function(arg) { return arg.event.extendedProps.urgent ? 'urgent' : ''; }"));
+```
+
+[Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced) lists the advanced topics, such as drag and drop from Vaadin components, remote entry sources and subclassing the calendar.
 
 ## Developer Tools
 
