@@ -1,34 +1,40 @@
-This page contains some samples to get you started with the FullCalendar addon. The samples are always based on the
-latest version of the addon.
+The examples that were on this page are now on the topic pages listed under [Documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation). The table shows where each former section of this page moved to. Subsections moved with their section, unless the table names them.
 
-Some samples use an in-memory entry provider when modifying the calendar data to keep things simple. You may
-need to adapt those parts, if you use a different entry provider.
-
-Also we tried to keep things short. So you may see variables like `calendar`, `entry` or `entryProvider`
-without any declaration. In those cases these represent the basic types `FullCalendar`, `Entry` or `EntryProvider`.
-
-If you find an outdated sample, please create an issue for that.
-
-## Creating a basic calendar instance and add an entry
-
-The FullCalendar is a normal Vaadin component, that can be added to your view as any other component. By default it uses
-an eager loading in memory entry provider, with which you simply can add, update or remove calendar entries.
-
-```java
-// Create a new calendar instance and attach it to our layout
-FullCalendar calendar = new FullCalendar();
-calendar.setSizeFull();
-container.add(calendar);
-
-// Create an initial sample entry
-Entry entry = new Entry();
-entry.setTitle("Some event");
-entry.setColor("#ff3333");
-
-// the given times will be interpreted as utc based - useful when the times are fetched from your database
-entry.setStart(LocalDate.now().withDayOfMonth(3).atTime(10, 0));
-entry.setEnd(entry.getStart().plusHours(2));
-
-// By default the calendar uses an in-memory entry provider, which works like Vaadin's ListDataProvider.
-calendar.getEntryProvider().asInMemory().getItems().add(entry); // getItems().addAll(…) adds several entries
-```
+| Former section | Moved to |
+|---|---|
+| Creating a basic calendar instance and add an entry | [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started) |
+| Add, update or remove a calendar entry | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
+| Calendar event handling | [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) |
+| Entry providers | [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) |
+| Setting the calendar's dimensions | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
+| Using timezones | [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale) |
+| Passing custom initial options in Java | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
+| Style the calendar | [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) |
+| Show the current shown time interval (e. g. month) with Vaadin components | [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) |
+| Creating a background entry | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
+| Adding business hours | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
+| Using the Scheduler | [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
+| Using component resource area columns (in Using the Scheduler) | [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) |
+| Using tippy.js for description tooltips | [Tooltips with tippy.js](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Tooltips-with-tippy) |
+| Customize entry rendering (render hooks) | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
+| Use native javascript events for entries | [Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) |
+| Creating a subclass of FullCalendar for custom mods | [Subclassing FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Subclassing-FullCalendar) |
+| Entry data utilities | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
+| RRule — RFC 5545 recurrence rules | [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence) |
+| Entry URL and keyboard accessibility | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
+| Entry overlap control | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
+| View-specific options | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
+| Force calendar to recalculate its size | Removed in 8.0. The calendar resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages) in the migration guide from 7.3 to 8.0. |
+| Accessibility hints for toolbar buttons | [Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) |
+| Client-side event sources | [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) |
+| External drag and drop | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
+| Drag and resize lifecycle events | [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) |
+| Resource area columns (Scheduler) | [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) |
+| Entry constraints with BusinessHours | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
+| Global event overlap control | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
+| Render hook callbacks | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
+| Resource-level display overrides (Scheduler) | [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
+| JsCallback usage | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
+| fixedMirrorParent — controlling the drag-mirror container | Removed in 8.0. The copy of the entry that follows the pointer is always attached to `<body>`. See [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-options) in the migration guide from 7.3 to 8.0. |
+| moreLinkClick callback | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) and [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
+| Restricting navigation with valid range | [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) |
