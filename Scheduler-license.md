@@ -16,7 +16,7 @@ Set the key with `SchedulerOption.LICENSE_KEY` (`schedulerLicenseKey`).
 
 FullCalendar 7 no longer accepts the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 
-## Activating the Scheduler - [Example](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Samples#activating-the-scheduler)
+## Activating the Scheduler - [Example](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#creating-a-scheduler)
 
 A `FullCalendar` has no scheduler features. To use them, add the `fullcalendar2-scheduler` dependency and create a `FullCalendarScheduler` instead.
 

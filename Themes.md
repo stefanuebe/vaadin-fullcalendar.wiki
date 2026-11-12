@@ -99,17 +99,17 @@ To change the colors of the whole application, change the Lumo or Aura variables
 
 ### Color scheme
 
-The calendar follows the color scheme of your application:
+With this theme, the calendar follows the color scheme of your application:
 
 ```java
 UI.getCurrent().getPage().setColorScheme(ColorScheme.Value.DARK);
 ```
 
-`Option.COLOR_SCHEME` overrides the color scheme for one calendar. FullCalendar sets it on the calendar, its popover and a dragged entry, so all three change:
+One calendar can use its own color scheme (`options().setColorScheme(…)`). The option also changes the "+n more" popover and a dragged entry:
 
 ```java
-calendar.setOption(Option.COLOR_SCHEME, "dark");   // dark calendar in a light application
-calendar.setOption(Option.COLOR_SCHEME, null);     // follows the application again
+calendar.options().setColorScheme("dark");   // dark calendar in a light application
+calendar.options().setColorScheme(null);     // follows the application again
 ```
 
 With Lumo, the option cannot make a calendar light while the application is dark. Lumo's dark mode sets fixed dark colors on the page, and the calendar inherits them. A dark calendar in a light Lumo application works, and with Aura both directions work.
@@ -151,13 +151,36 @@ public class MyView extends VerticalLayout {
 
 `FullCalendarPalette.availablePalettesFor(themeName)` returns the palette names of a stock theme, the default palette first, e.g. to offer them in a menu. It returns an empty list for the FullCalendar Vaadin theme, for classic, whose only palette has no name, and for custom themes.
 
-A stock theme switches to its dark colors only through a `data-color-scheme="dark"` attribute, set on the calendar with `Option.COLOR_SCHEME` or on a parent element. `Page#setColorScheme` does not switch it.
+Unlike the FullCalendar Vaadin theme, a stock theme does not follow the color scheme of the application. To show it in its dark colors, call `options().setColorScheme("dark")` or set `data-color-scheme="dark"` on an element that contains the calendar.
 
 Palettes act page-wide, not per calendar. The variables sit on `:root`, and FullCalendar renders the more-link popover and the dragged entry outside the calendar element. Two calendars with the same stock theme therefore always share its colors.
 
 Overriding a variable on one calendar element (`#my-calendar { --fc-monarch-primary: … }`) reaches the calendar, but not its popover or dragged entries.
 
 For the palette files and the variables of each theme, see [Color palettes](https://fullcalendar.io/docs/color-palettes) in the FullCalendar docs.
+
+## Styling single elements
+
+Your own CSS can restyle single parts of the calendar, for example to give the day numbers more space or a hover effect.
+
+Put the rules into the stylesheet of your application, and select the parts by the class names listed on [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
+
+The following rules give the day numbers of the month view a button-like look when hovered:
+
+```css
+/* application stylesheet */
+.fc .fc-daygrid-day-number {
+    border-radius: 3px;
+    padding-inline: 6px;
+    transition: background 200ms;
+}
+
+.fc .fc-daygrid-day-number:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+```
+
+To change colors, set the [theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables) of the FullCalendar Vaadin theme or change the [palette](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes) of a stock theme instead of writing your own rules.
 
 ## Custom themes
 

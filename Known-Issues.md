@@ -35,7 +35,7 @@ ERROR(TypeScript) TS2724: 'React' has no exported member named 'ReactElement'. D
 
 They point at Vaadin's generated file `src/main/frontend/generated/jsx-dev-transform/jsx-dev-runtime.ts`. The application still works — this is a type-check issue only.
 
-**Who is affected:** only projects that have their own TypeScript in `src/main/frontend` importing the addon's client-side code, for example a custom subclass of the calendar web component (see [Notes for Custom Subclasses](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues#notes-for-custom-subclasses)). A plain `new FullCalendar()` on the Java side is not affected.
+**Who is affected:** only projects that have their own TypeScript in `src/main/frontend` importing the addon's client-side code, for example a custom subclass of the calendar web component (see [Subclassing FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Subclassing-FullCalendar)). A plain `new FullCalendar()` on the Java side is not affected.
 
 **Cause:** FullCalendar's type definitions pull in Preact (`preact/compat`), which declares a global `React` namespace of its own. Vaadin 25.3 ships TypeScript 7, which resolves the unimported `React` in Vaadin's generated file to Preact's namespace instead of `@types/react`. Earlier Vaadin versions used TypeScript 5.9 and are not affected.
 
@@ -49,11 +49,3 @@ They point at Vaadin's generated file `src/main/frontend/generated/jsx-dev-trans
 ```
 
 Vaadin keeps a modified `tsconfig.json` and does not overwrite it. Commit the file, as Vaadin recommends.
-
-## Notes for Custom Subclasses
-
-When creating custom TypeScript/JavaScript subclasses of FullCalendar:
-
-1. **Prevent duplicate event handler registration**: Use a flag (e.g., `_tooltipInitialized`) to ensure event handlers are only registered once, even if `initCalendar()` is called multiple times.
-
-2. **Clean up resources**: If you add ResizeObservers or other resources, clean them up in `disconnectedCallback()` to prevent memory leaks.

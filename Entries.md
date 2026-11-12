@@ -137,11 +137,11 @@ An entry has a title, a start and an end, an id and further properties that cont
 | Constraint | `setConstraint(String)`, `setConstraint(BusinessHours)`, `setConstraintToBusinessHours()` | Limits where the user may drop or resize the entry, for example to the business hours or to the time of the entries with a given group id |
 | Interactive | `setInteractive(Boolean)` | Whether the user can reach the entry with the keyboard. See [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) |
 | URL | `setUrl(String)` | A URL the browser opens when the user clicks the entry. Do not combine it with a click listener, because the page may already be unloading when the listener runs |
-| Extended props | `setExtendedProp(String, Object)` | Custom properties for your own JavaScript callbacks and render hooks, which can read them in the browser. The Javadoc of `setExtendedProp` describes how the values are sent |
+| Extended props | `setExtendedProp(String, Object)` | Custom properties for your own JavaScript callbacks and render hooks, which can read them in the browser, see [Extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#entry-content-and-extended-props) |
 
 ### Dates and times
 
-The start and the end decide where the calendar places an entry. They are UTC times, which the calendar shows in its own time zone. See [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone).
+The start and the end decide where the calendar places an entry. They are UTC times, which the calendar shows in its own time zone. See [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#time-zone).
 
 Start and end can be set as a `LocalDateTime`, `LocalDate` or `Instant`. A `LocalDate` stands for 00:00 UTC of that day.
 

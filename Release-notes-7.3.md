@@ -90,7 +90,7 @@ Each new class replaces an old one:
 
 All three extend `RemoteEntrySource`, formerly `ClientSideEventSource`. It holds the settings they share, such as the color, whether their entries are editable, and the callbacks. The calendar methods use the new name as well, for example `addRemoteEntrySource` and `refetchRemoteEntrySource`.
 
-Entries of a remote entry source are read-only unless you call `withEditable(true)`. When the user then drops or resizes such an entry, the calendar fires a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent`:
+Whether the user may drag and resize the entries of a remote entry source follows the editable setting of the calendar, and `withEditable(…)` overrides it for a source. When the user drops or resizes such an entry, the calendar fires a `RemoteEntryDroppedEvent` or `RemoteEntryResizedEvent`:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("/api/entries")

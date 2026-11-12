@@ -94,7 +94,7 @@ calendar.setEntryProvider(entryProvider);
 ```
 
 - The first callback receives an `EntryQuery` and returns the entries of its period as a stream. The query covers the shown period, widened by the prefetch mode, which is on by default. See [Prefetch mode](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#prefetch-mode).
-- `query.getStart()` and `query.getEnd()` are `LocalDateTime` values in UTC, like the start and end of an entry. The end is exclusive. See [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone).
+- `query.getStart()` and `query.getEnd()` are `LocalDateTime` values in UTC, like the start and end of an entry. The end is exclusive. See [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#time-zone).
 - The query also has `getAllDay()`. The calendar always queries with `EntryQuery.AllDay.BOTH`, so a callback does not need to check it.
 - The second callback returns the entry with the given id, or `null` when there is none. The calendar uses it to look up the current state of an entry when you call `refreshItem(entry)`.
 - `fromCallbacks` throws a `NullPointerException` when a callback is `null`.

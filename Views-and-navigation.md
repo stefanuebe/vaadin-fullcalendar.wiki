@@ -6,7 +6,7 @@ The calendar shows its entries in a view, such as a month grid, a week with time
 - limit the dates the user can reach
 - define your own views
 
-By default the add-on hides the built-in toolbar with the intention to control it using Vaadin components. You build these controls with Vaadin components, and they call the methods of the calendar.
+By default the add-on hides the built-in toolbar with the intention to control it using Vaadin components. You build these controls with Vaadin components, and they call the methods of the calendar. [Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) explains how to show the built-in toolbar instead.
 
 ## Navigating
 

@@ -203,7 +203,7 @@ scheduler.options().setResourceColumns(List.of(
 
 The former names are removed, and a component column is no longer a `ResourceColumn`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns) shows what to change.
 
-[Scheduler features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#scheduler-features) lists the other features of the scheduler.
+[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) describes the other features of the scheduler.
 
 ## Themes
 
@@ -249,7 +249,7 @@ calendar.options().setHeaderToolbar(ToolbarValue.ofStartEnd(
 
 The toolbar model of the previous version, such as `Header` and `Footer`, is deprecated, because `ToolbarValue` covers every item the library allows in a toolbar.
 
-`toolbarElements` adds content that is not a button, see [New options and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#new-options-and-render-hooks). [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features#toolbar-buttons) has more examples.
+`toolbarElements` adds content that is not a button, see [New options and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#new-options-and-render-hooks). [Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) has more examples.
 
 ## Changes that need action
 

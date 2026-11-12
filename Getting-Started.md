@@ -147,12 +147,14 @@ The initial view set with `options.setInitialView(…)` applies only when the ca
 
 [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features) gives an overview of what the add-on can do. The topic pages describe each area in detail:
 
-- [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration): the options of the calendar, such as the locale, the time zone and business hours
+- [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration): the options of the calendar, such as the first day of the week and business hours
 - [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation): switching views, moving between dates and custom views
 - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries): creating and changing entries and their properties
 - [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers): where the calendar gets its entries from
 - [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners): reacting to clicks, selections, drag and drop and navigation
+- [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale): the time zone and the language of the calendar, and the times on the server
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence): entries that repeat, for example every Monday
 - [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes): the look of the calendar
+- [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): resources such as rooms or people, and the resource views
 
 The [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) answers common questions and helps with troubleshooting. The [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary) explains the terms the add-on uses.

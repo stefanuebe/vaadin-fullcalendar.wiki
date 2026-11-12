@@ -26,7 +26,7 @@ Some options are already set by the add-on when the calendar is created, among t
 | Option | Initial value | Effect |
 |---|---|---|
 | `getLocale()` | `LocaleValue.of(CalendarLocale.getDefaultLocale())` | the default locale of the server JVM if the library supports it, otherwise the language of that locale, or English |
-| `getTimeZone()` | `Timezone.UTC` | entries are shown in UTC, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#time-zone) |
+| `getTimeZone()` | `Timezone.UTC` | entries are shown in UTC, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#time-zone) |
 
 ## Options with several forms
 
@@ -90,38 +90,9 @@ Most changes reach the shown calendar right away. These are the exceptions, due 
 
 Here you see some of the most often used options and examples of how to configure them.
 
-### Locale
+### Locale and time zone
 
-The locale sets the language of the texts and the date formats. The first day of the week and the week numbers follow it too:
-
-```java
-options.setLocale(Locale.GERMANY);
-```
-
-A locale the library does not support falls back to its language, then to English. `CalendarLocale` lists the locales of the library.
-
-Please note that the locale of the calendar is not necessarily the same as the locale of the UI. Therefore `calendar.options().getLocale()` and `calendar.getLocale()` (Vaadin's built-in locale method) can differ.
-
-### Time zone
-
-The time zone decides at which time of day the calendar shows an entry.
-
-Internally, entry times are stored in UTC. The calendar takes care of converting them between their internal UTC time and the shown time zone. Entries and the `Timezone` class also offer methods to convert times with the offset of a zone, which this page does not cover.
-
-The initial value is `Timezone.UTC`. You can set another time zone:
-
-```java
-options.setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
-```
-
-To show entries in the time zone of the user's browser, set `Timezone.LOCAL`:
-
-```java
-options.setTimeZone(Timezone.LOCAL);
-```
-
-- Once the browser has reported its zone, the calendar and its entries apply the offset of that zone where needed. `getTimeZone()` then returns the zone sent by the browser.
-- Before that, for example before the calendar is attached for the first time, no zone is known yet. The add-on then uses UTC internally.
+The locale sets the language of the texts and the date formats, and the time zone decides at which time of day the calendar shows an entry. [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale) explains both.
 
 ### First day of the week
 
@@ -203,6 +174,8 @@ calendar.addMoreLinkClickedListener(event -> {
     // open your own dialog
 });
 ```
+
+Screen readers read a label for the link and for the close button of the popover. `options().setMoreLinkHint(…)` changes the label of the link, where `$0` stands for the number of hidden entries. `options().setCloseHint(…)` changes the label of the close button.
 
 ## Advanced options
 

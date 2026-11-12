@@ -14,7 +14,7 @@ not a full list of all features. If you find any library features missing, pleas
 - Creating recurring events (simple recurrence and RFC 5545 RRule)
 - Setting a client-side timezone, or following the browser's time zone with `withAutoBrowserTimezone()`
 - FullCalendar themes per calendar: the FullCalendar Vaadin theme (default), FullCalendar's stock themes classic, monarch, breezy, forma and pulse, or your own. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes)
-- Custom native JS event handlers for entries
+- Native JavaScript listeners for browser events on entries. See [Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events)
 - Remote entry sources (JSON feeds, Google Calendar, iCalendar)
 
 ### Entries
@@ -29,10 +29,7 @@ not a full list of all features. If you find any library features missing, pleas
 
 [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) describes how users reach entries with the keyboard.
 
-Accessibility options for the toolbar and links (set via `setOption`):
-- `Option.TODAY_HINT` / `Option.PREV_HINT` / `Option.NEXT_HINT` — `aria-label` values for the today, prev and next toolbar buttons (use `$0` as a placeholder for the unit text of the current view, e.g. `"Previous $0"`)
-- `Option.NAV_LINK_HINT` / `Option.MORE_LINK_HINT` / `Option.VIEW_HINT` — screen-reader labels for navigation links, "+N more" overflow links, and view-switcher buttons (use `$0` as a runtime placeholder for the count or date value, e.g. `"$0 more entries"`)
-- `Option.CLOSE_HINT` — label for the popover close button
+[Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar#labels-for-screen-readers) describes the labels that screen readers read for the toolbar buttons.
 
 ### Event handling
 
@@ -40,26 +37,7 @@ Accessibility options for the toolbar and links (set via `setOption`):
 
 ### Remote entry sources
 
-In addition to the server-managed `EntryProvider`, the calendar supports remote entry sources that load data directly in the browser:
-
-```java
-// JSON feed — FullCalendar fetches from your REST endpoint with start/end query parameters
-JsonFeedEntrySource jsonFeed = new JsonFeedEntrySource("https://example.com/events");
-// .withEditable(true)  // optional: enable drag/drop for entries from this source
-calendar.addRemoteEntrySource(jsonFeed);
-
-// Google Calendar
-GoogleCalendarEntrySource google = new GoogleCalendarEntrySource("calendarId@gmail.com");
-google.withApiKey("YOUR_API_KEY");  // or set globally: calendar.setOption(Option.ENTRY_SOURCE_GOOGLE_CALENDAR_API_KEY, key)
-calendar.addRemoteEntrySource(google);
-
-// iCalendar (.ics) feed
-ICalendarEntrySource ical = new ICalendarEntrySource("https://example.com/calendar.ics");
-calendar.addRemoteEntrySource(ical);
-```
-
-Entries of a remote entry source are read-only by default (`editable = false`). To enable drag/drop and resize for a source, call `.withEditable(true)` on the source instance before adding it to the calendar. A drag-drop fires a `RemoteEntryDroppedEvent`, and a resize fires a `RemoteEntryResizedEvent` (both instead of their server-managed counterparts `EntryDroppedEvent` / `EntryResizedEvent`). `event.getEntry().getId()` is the id the entry has in its source, so you can find the record there and persist the change.
-
+[Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) describes how the browser loads entries from JSON feeds, Google Calendar and iCalendar URLs.
 
 ### Navigation
 
@@ -71,83 +49,21 @@ The options and render hooks of the FullCalendar library 7.1 have constants in `
 
 [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes how to set and remove options and when a change takes effect.
 
-Render hooks come as `*_CLASS` / `*_INNER_CLASS` (a class name string or a `JsCallback` returning one), `*_CONTENT`, `*_DID_MOUNT` and `*_WILL_UNMOUNT` for entries, "+more" links, day cells, headers, slots, list views, the toolbar and more.
+[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) describes how to change the look of the parts of the calendar with render hooks and JavaScript callbacks.
 
-```java
-calendar.setOption(Option.DAY_CELL_CLASS,
-    JsCallback.of("function(info) { return info.isToday ? 'my-today' : ''; }"));
-```
+[Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) describes how to attach JavaScript listeners for browser events to the entries.
+
+[Subclassing FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Subclassing-FullCalendar) describes how to extend the client side of the calendar in a subclass.
+
+[Tooltips with tippy.js](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Tooltips-with-tippy) describes how to show tooltips for entries.
 
 #### Toolbar buttons
 
-`Option.BUTTONS` overrides built-in buttons and defines custom ones. A custom button shows up when its name is used in `HEADER_TOOLBAR` or `FOOTER_TOOLBAR`. The `click` callback runs in the browser, so it cannot call server code by itself.
-
-```java
-calendar.setOption(Option.BUTTONS, Map.of(
-    // override the text of a built-in button
-    NativeToolbarParts.TODAY, Map.<String, Object>of("text", "Go to today", "display", NativeToolbarButtonDisplay.TEXT),
-    // custom button with a click handler
-    "refresh", Map.<String, Object>of(
-        "text", "Refresh",
-        "click", JsCallback.of("function(ev) { console.log('refresh clicked'); }"))));
-
-// show the custom button in the toolbar
-calendar.setOption(Option.HEADER_TOOLBAR, Map.of(
-    NativeToolbarParts.START, NativeToolbarParts.PREV + "," + NativeToolbarParts.NEXT + " " + NativeToolbarParts.TODAY + " refresh",
-    NativeToolbarParts.CENTER, NativeToolbarParts.TITLE));
-```
-
-`Option.BUTTON_DISPLAY` (`NativeToolbarButtonDisplay`) sets icon, text or both for all buttons. `Option.TOOLBAR_ELEMENTS` defines custom toolbar content that is not a button.
+[Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) describes how to show the toolbar of the library and change or add its buttons.
 
 ## Scheduler features
-The scheduler extension integrates the features of the commercial FullCalendar Scheduler plugin.
-A valid license key is required for production use. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license).
 
-- Adding and removing resources (including hierarchical resource trees)
-- Linking one or multiple resources to entries (`ResourceEntry`)
-- Resource grouping by field value (`setOption(SchedulerOption.RESOURCE_GROUP_FIELD, ...)`) with customisable group headers
-- Multiple resource columns with support for static text and interactive Vaadin components (`setResourceColumns`)
-- Timeline views and vertical resource views (`SchedulerView`)
-- Filtering and ordering resources on the server side
-- `SchedulerOption.VIRTUALIZATION`: render only the visible rows of a timeline view with many resources
-- Printing with FullCalendar's printer-friendly rendering (the `adaptive` plugin is loaded by the scheduler), with `SchedulerOption.ENTRY_PRINT_LAYOUT` and `SchedulerOption.PRINT_MAX_ROWS`
-
-Event handling:
-- Timeslot clicked / selected
-- Entry dropped (including the resource assignment after drop)
-
-### Component Resource Columns
-
-In addition to static text columns, the resource columns (the sidebar of timeline views) can display interactive Vaadin components (DatePicker, TextField, ComboBox, etc.), one component instance per resource. This pattern mirrors Vaadin Grid's `ComponentColumn` and is useful for:
-
-- Inline editing of resource metadata (deadlines, priority, owner, notes)
-- One-way binding to entry properties (display entry start/end dates, duration)
-- Two-way binding (component change updates entry; entry change updates component)
-
-Components are created by a callback that receives the `Resource` and returns a component instance. They are fully interactive — users can type, select, open dropdowns, etc. — and survive FullCalendar view changes and re-renders. Type-safe runtime access is provided at any time via `getComponent(resource)`.
-
-```java
-// Define a component column with a callback
-ComponentResourceColumn<DatePicker> deadlineCol = new ComponentResourceColumn<>(
-    "deadline", "Deadline",
-    resource -> {
-        DatePicker picker = new DatePicker();
-        picker.setWidth("130px");
-        return picker;
-    }
-);
-
-// Mix with regular text columns
-scheduler.setResourceColumns(
-    new ResourceColumn("title", "Name").withWidth(200),
-    deadlineCol.withWidth(160)
-);
-
-// Update a component at any time (type-safe, no casting)
-deadlineCol.getComponent(resource).ifPresent(picker ->
-    picker.setValue(LocalDate.now())
-);
-```
+[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) describes the Scheduler extension: resources, resource entries, resource views and dragging entries between resources. [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) adds columns and Vaadin components to the resource area.
 
 ## Developer Tools
 
