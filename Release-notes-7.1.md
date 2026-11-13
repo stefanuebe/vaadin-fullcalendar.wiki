@@ -12,8 +12,7 @@ Version 7.1 is driven by the following goals:
 3. New event types to allow more fine-grain control over what happens on the client side
 
 No APIs have been removed in this release. Deprecated methods continue to work and will be removed in a future
-major version. See the [migration guide](Migration-guides#migration-notes-70--71) for the one behaviour change
-involving `Entry.overlap` and the full list of deprecated methods.
+major version.
 
 ## Entry model enhancements
 
@@ -58,8 +57,7 @@ calendar.setOption(Option.ENTRY_CONTENT, JsCallback.of(userProvidedFunction));  
 ```
 
 The individual callback setter methods from 7.0 (`setEntryClassNamesCallback`, `setEntryDidMountCallback`,
-etc.) are deprecated. See the [migration guide](Migration-guides#deprecated-individual-callback-methods-use-setoption--jscallback-instead) for
-the complete replacement table.
+etc.) are deprecated.
 
 ## Draggable API
 
@@ -212,8 +210,6 @@ calendar.setOption(Option.SLOT_MIN_TIME, LocalTime.of(9, 0));
 calendar.setOption(Option.ENTRY_DID_MOUNT, JsCallback.of("function(info) { ... }"));
 scheduler.setOption(SchedulerOption.RESOURCE_LABEL_CLASS_NAMES, JsCallback.of("function(arg) { ... }"));
 ```
-
-See the [migration guide](Migration-guides#migration-notes-70--71) for the complete replacement table.
 
 ## Bug fixes
 
