@@ -3,6 +3,12 @@ This page gives you an overview of the major changes that came with the release 
 
 **Platform (unchanged from 7.1):** FullCalendar JS 6.1.20, Vaadin 25.x, Java 21, Jackson 3. 7.2 is a source-compatible minor release; see the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) for the binary-compat caveats and migration notes.
 
+## 7.2.4 — The MCP server is discontinued
+
+The FullCalendar MCP server, which served the content of this wiki to AI assistants, is shut down. Its endpoint `https://v-herd.eu/vaadin-fullcalendar-mcp/mcp` no longer answers. If your AI assistant has this endpoint in its configuration, for example in a `.mcp.json`, remove the entry. Point your assistant at the [wiki](https://github.com/stefanuebe/vaadin-fullcalendar/wiki) instead.
+
+The add-on and the scheduler are unchanged from 7.2.3. Your code needs no change.
+
 ## 7.2.3 — Serializable: client-side event sources and Draggable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
 Follow-up to the 7.2.2 fix. A field audit of the whole `FullCalendar` component graph surfaced two more reachable types that were still not serializable, so session passivation kept failing with `NotSerializableException` for calendars using them:

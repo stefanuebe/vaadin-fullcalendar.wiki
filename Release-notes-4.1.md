@@ -1,6 +1,6 @@
 This page gives you an overview of the major changes, that came with the release of [FullCalendar for Flow, version 4.1](https://vaadin.com/directory/component/full-calendar-flow).
 
-Please also have a look on our [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-MigrationGuides#migrating-from-40--41) and our [examples](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FullCalendar-Examples).
+Please also have a look on our [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-4.0-to-4.1) and our [documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation).
 
 ## Entry Provider
 With 4.1 we introduced a new way of providing calendar items. Up to now the official supported way was to register all known entries to the server side, which itself would push it then to the client. This means that both, the server and the client, needed to keep all the data in memory.

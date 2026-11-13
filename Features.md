@@ -100,7 +100,3 @@ calendar.options().setEntryClass(JsCallback.of(
 ```
 
 [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced) lists the advanced topics, such as drag and drop from Vaadin components, remote entry sources and subclassing the calendar.
-
-## Developer Tools
-
-- **MCP Server**: discontinued — see [MCP-Server](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/MCP-Server) for why and what to use instead.

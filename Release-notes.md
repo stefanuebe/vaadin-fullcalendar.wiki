@@ -36,6 +36,9 @@
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)
 
+**7.2.4**
+- discontinued the FullCalendar MCP server (the add-on is unchanged from 7.2.3)
+
 **7.2.3**
 - fixed `ClientSideEventSource` (`JsonFeed`, `ICalendar`, `GoogleCalendar`) and `Draggable` breaking session passivation (#239)
 
