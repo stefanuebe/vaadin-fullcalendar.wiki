@@ -1,10 +1,14 @@
-FullCalendar 7 renders only build-generated class names, so the semantic `fc-*` class names of FullCalendar 6 are gone from its DOM. The addon adds the class names on this page back to the same elements. They are public API and stay stable across FullCalendar upgrades within a major version of the addon. Class names that are not on this page do not exist anymore.
+The FullCalendar library 7 renders only build-generated class names, so the semantic `fc-*` class names of the FullCalendar library 6 are gone from its DOM. The add-on adds the class names on this page back to the same elements.
 
-The classes are joined with the classes of the FullCalendar theme and with your own class name options, so they never replace them.
+They are public API and stay stable across library upgrades within a major version of the add-on.
+
+The classes are joined with the classes of the FullCalendar theme and with your own class name options, so the add-on's classes never replace them.
+
+> **Note:** The library calls entries "events", so the class names of entries contain `event`, such as `fc-event` or `fc-daygrid-event`.
 
 ## What still breaks
 
-Only the class names themselves survive. Selectors that depend on the FullCalendar 6 DOM structure do not work anymore, because FullCalendar 7 renders a different structure (flex layout instead of nested tables):
+Only the class names themselves survive. Selectors that depend on the DOM structure of the FullCalendar library 6 do not work anymore, because the library 7 renders a different structure (flex layout instead of nested tables):
 
 ```css
 /* does not work anymore */
@@ -17,15 +21,13 @@ Only the class names themselves survive. Selectors that depend on the FullCalend
 .fc-daygrid-day-number { }
 ```
 
-For browser tests, use the stable classes together with the `data-date`, `data-time` and `data-resource-id` attributes and the ARIA roles FullCalendar renders.
-
 ## Calendar and views
 
 | Class | Element |
 |---|---|
 | `fc` | calendar root (the `vaadin-full-calendar` element) |
 | `fc-view` | view container |
-| `fc-<viewType>-view` | view container, e.g. `fc-dayGridMonth-view`, `fc-timeGridWeek-view` |
+| `fc-<viewType>-view` | view container such as `fc-dayGridMonth-view`, `fc-timeGridWeek-view` |
 | `fc-daygrid`, `fc-timegrid`, `fc-list`, `fc-multimonth` | view container of a view of that type |
 
 ## Toolbar
@@ -36,7 +38,7 @@ For browser tests, use the stable classes together with the `data-date`, `data-t
 | `fc-header-toolbar`, `fc-footer-toolbar` | the respective toolbar |
 | `fc-toolbar-title` | title |
 | `fc-button` | every toolbar button |
-| `fc-<name>-button` | button by name, e.g. `fc-prev-button`, `fc-today-button`, `fc-dayGridMonth-button` |
+| `fc-<name>-button` | button by name such as `fc-prev-button`, `fc-today-button`, `fc-dayGridMonth-button` |
 | `fc-button-active` | selected view button |
 
 ## Entries
@@ -49,7 +51,7 @@ For browser tests, use the stable classes together with the `data-date`, `data-t
 | `fc-event-selected` | selected entry |
 | `fc-event-draggable`, `fc-event-dragging` | draggable entry / entry being dragged (also the element that follows the pointer) |
 | `fc-event-resizable`, `fc-event-resizing` | resizable entry / entry being resized |
-| `fc-event-mirror` | mirror rendered while resizing |
+| `fc-event-mirror` | copy of the entry rendered while resizing |
 | `fc-event-main` | inner content |
 | `fc-event-time`, `fc-event-title` | time and title |
 | `fc-event-resizer`, `fc-event-resizer-start`, `fc-event-resizer-end` | resize handles |
@@ -108,7 +110,7 @@ For browser tests, use the stable classes together with the `data-date`, `data-t
 | `fc-multimonth-month` | one month |
 | `fc-multimonth-title` | month title |
 
-## Other
+## Selection and business hours
 
 | Class | Element |
 |---|---|
@@ -130,3 +132,7 @@ For browser tests, use the stable classes together with the `data-date`, `data-t
 | `fc-resource` | resource cell, resource lane, resource day header, and day cells and columns of a resource |
 | `fc-resource-group` | resource group header and group lane |
 | `fc-resource-timeline-divider` | divider between resource area and timeline |
+
+## Browser tests
+
+For browser tests, use the stable classes together with the `data-date`, `data-time` and `data-resource-id` attributes and the ARIA roles the library renders.
