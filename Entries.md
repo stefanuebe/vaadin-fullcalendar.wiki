@@ -1,7 +1,9 @@
 An entry is a single item on the calendar, such as a meeting or a holiday. This page explains how to:
 
 - create an entry
-- change entries, in an event listener or from your own code such as a form, and copy them
+- change entries from your own code, for example in a form
+- apply the changes the user makes in the browser
+- copy entries
 - set the properties of an entry, for example its dates, its colors and how it is rendered
 - control the keyboard access to entries
 
@@ -30,50 +32,11 @@ The sample creates an entry with a title, a start and an end, here a meeting on 
 
 ## Changing an entry
 
-To change an entry, you simply modify the object using its setters. After modifying an entry, you have to inform the calendar about this change, unless the browser already shows it.
-
-### In an event listener
-
-The calendar has several entry-related event listeners. Some of them report a change the user made to an entry in the browser, for example the entry resized listener. The entry on the server keeps its old values until you apply the change.
-
-The easiest way is to use `applyChangesOnEntry()`. The browser already shows the change, so no refresh is needed:
-
-```java
-// allows the user to drag and resize entries
-calendar.options().setEditable(true);
-
-calendar.addEntryResizedListener(event -> {
-    event.applyChangesOnEntry();
-
-    // ... save the entry in your backend
-});
-```
-
-Additionally, you can modify the entry properties, for instance if you have to normalize values. Then call `refreshItem`, so that the browser shows the modified entry:
-
-```java
-calendar.addEntryResizedListener(event -> {
-    Entry resized = event.applyChangesOnEntry();
-
-    // Example: limit an entry to the end of the year
-    LocalDateTime endOfYear = LocalDate.of(resized.getStart().getYear() + 1, 1, 1).atStartOfDay();
-    if (resized.getEnd().isAfter(endOfYear)) {
-        resized.setEnd(endOfYear);
-    }
-
-    calendar.getEntryProvider().refreshItem(resized);
-
-    // ... save the entry in your backend
-});
-```
-
-If you do not apply a change by calling `applyChangesOnEntry()`, the browser reverts it by default. See [Reverting an unapplied change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#reverting-an-unapplied-change).
-
-[Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes these listeners in detail, for example how to [check a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it).
+To change an entry, use its setters. How the calendar learns about the change depends on where it happens.
 
 ### From your own code
 
-You may change entries at other places than event listeners, for instance when the user edits them in a form.
+You may change entries in your own code, for instance when the user edits them in a form.
 
 Obtain the entry from your entry provider or backend (see [Entry ids](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#entry-ids)). Then change it, for example with a binder in a form, and refresh it when the user saves:
 
@@ -91,18 +54,51 @@ Button save = new Button("Save", e -> {
 });
 ```
 
-Once the calendar is shown, it displays such changes only after you call one of the refresh methods of the entry provider. Before the calendar is shown for the first time, no refresh is needed.
+The sample calls `refreshItem` so that the calendar shows the change at once. The entry provider has two refresh methods:
 
-- `refreshItem(entry)` tells the calendar that this one entry has changed. Use it after you change an entry that is already shown.
+- `refreshItem(entry)` tells the calendar that this one entry has changed.
 - `refreshAll()` tells the calendar that its entries have changed as a whole. Use it after adding or removing entries, or after changing many entries at once.
 
 [Refreshing the calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#refreshing-the-calendar) describes the refresh methods in detail.
 
+### In an event listener
+
+When the user drags or resizes an entry, the calendar fires an `EntryDroppedEvent` or an `EntryResizedEvent`. The listener applies and confirms the change with `applyChangesOnEntry()`. The browser already shows the change, so no refresh is needed:
+
+```java
+// allows the user to drag and resize entries
+calendar.options().setEditable(true);
+
+calendar.addEntryResizedListener(event -> {
+    event.applyChangesOnEntry();
+
+    // ... save the entry in your backend
+});
+```
+
+Your listener can also change the entry further, for instance to normalize values. After such a change, call `refreshItem` so that the browser shows the modified entry:
+
+```java
+calendar.addEntryResizedListener(event -> {
+    Entry resized = event.applyChangesOnEntry();
+
+    // Example: limit an entry to the end of the year
+    LocalDateTime endOfYear = LocalDate.of(resized.getStart().getYear() + 1, 1, 1).atStartOfDay();
+    if (resized.getEnd().isAfter(endOfYear)) {
+        resized.setEnd(endOfYear);
+    }
+
+    calendar.getEntryProvider().refreshItem(resized);
+
+    // ... save the entry in your backend
+});
+```
+
+Here you find details on [event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) and how [applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert) work.
+
 ### Copying an entry
 
-The form above changes the entry only on save. When the values pass through several steps before they are saved, for example several dialogs, work on a copy.
-
-`copy()` creates one, which keeps the id. `copyFrom(other)` writes the values of the copy back into the entry you call it on:
+If you need a copy of an entry to work on it in several steps, for example in several dialogs, before the change is final, create one with `copy()`. `copyFrom(other)` writes the values of the copy back into the entry you call it on:
 
 ```java
 Entry draft = entry.copy();
@@ -112,8 +108,9 @@ entry.copyFrom(draft);
 calendar.getEntryProvider().refreshItem(entry);
 ```
 
+- The copy keeps the id of the entry.
 - `copyFrom` throws an `IllegalArgumentException` when the ids or the classes of the entries differ. `copyFrom(other, true)` skips only the id check. The entry you call it on keeps its own id.
-- Copies are not registered at the calendar's entry provider automatically. They are temporary copies that you have to manage yourself if you want to store them or show them in the calendar.
+- A copy is not added to the entry provider. It is a temporary object that you manage yourself if you want to store it or show it in the calendar.
 - The Javadoc of `copy` and `copyAsType` describes further details, such as how collections are copied and how to copy an entry as another type of entry.
 
 ## Entry properties
@@ -137,7 +134,7 @@ An entry has a title, a start and an end, an id and further properties that cont
 | Constraint | `setConstraint(String)`, `setConstraint(BusinessHours)`, `setConstraintToBusinessHours()` | Limits where the user may drop or resize the entry, for example to the business hours or to the time of the entries with a given group id |
 | Interactive | `setInteractive(Boolean)` | Whether the user can reach the entry with the keyboard. See [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) |
 | URL | `setUrl(String)` | A URL the browser opens when the user clicks the entry. Do not combine it with a click listener, because the page may already be unloading when the listener runs |
-| Extended props | `setExtendedProp(String, Object)` | Custom properties for your own JavaScript callbacks and render hooks, which can read them in the browser, see [Extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#entry-content-and-extended-props) |
+| Extended props | `setExtendedProp(String, Object)` | Custom properties for your own JavaScript callbacks and render hooks, which can read them in the browser. See [Extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#entry-content-and-extended-props) |
 
 ### Dates and times
 

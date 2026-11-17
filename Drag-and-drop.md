@@ -1,7 +1,5 @@
 Inside a calendar, the user can drag entries to another time, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. This page covers drag and drop beyond that: dropping Vaadin components onto the calendar, dragging entries from one calendar to another, and limiting where entries may be dropped.
 
-> **Note:** The FullCalendar library calls entries "events". Its documentation, linked on this page, uses that term.
-
 ## Dropping components onto the calendar
 
 The user can drag a Vaadin component onto the calendar, for example an item from a list of tasks, and the drop creates an entry.
