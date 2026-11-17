@@ -4,7 +4,7 @@ The add-on brings the [FullCalendar library](https://fullcalendar.io) to Vaadin 
 
 ## Configuration
 
-The options of the library, such as the first day of the week or the business hours, are set with typed Java methods of `options()`:
+The options of the library, such as the first day of the week or the business hours, are set with typed Java methods:
 
 ```java
 calendar.options().setFirstDay(DayOfWeek.MONDAY);
@@ -87,7 +87,7 @@ calendar.options().setSchedulerLicenseKey(Scheduler.DEVELOPER_LICENSE_KEY);
 calendar.addResources(new Resource("room-a", "Room A", null));
 ```
 
-[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) explains.
+[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#license) explains.
 
 ## Advanced
 

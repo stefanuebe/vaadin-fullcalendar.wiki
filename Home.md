@@ -5,10 +5,9 @@ You configure and control the calendar with a type-safe Java API. Entry provider
 ## Using the add-on
 
 - [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started): requirements, setup and a first calendar
-- [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features): an overview of what the calendar can do
-- [Documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation): one page per topic, such as entries, views, themes or the Scheduler
+- [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features): a brief overview of what the calendar can do, with links to the pages that explain each feature
+- [Documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation): how to configure the calendar, provide its entries, react to user input, change its look and use the Scheduler
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced): topics for special needs, such as dropping Vaadin components onto the calendar or JavaScript callbacks
-- [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license): the Scheduler extension is free for open source projects under the AGPLv3 and for non-commercial use, while commercial use needs a license from FullCalendar LLC
 
 ## Help and reference
 

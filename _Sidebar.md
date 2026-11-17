@@ -26,4 +26,3 @@
 ### [Release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes)
 ### [Migration guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides)
 ### [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary)
-### [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license)

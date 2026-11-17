@@ -1,4 +1,22 @@
-The Scheduler extension shows entries per resource. A resource is anything entries can be booked on, such as a room, a person or a machine. This page explains how to create a scheduler, choose its views, add resources, link entries with them and set how the entries of a resource look and behave.
+The Scheduler extension shows entries per resource. A resource is anything entries can be booked on, such as a room, a person or a machine. This page explains the license of the FullCalendar Scheduler library and how to create a scheduler, choose its views, add resources, link entries with them and set how the entries of a resource look and behave.
+
+## License
+
+The Scheduler extension builds on the FullCalendar Scheduler library, which has its own license model, separate from that of the FullCalendar library. The [FullCalendar license page](https://fullcalendar.io/license) explains it, and the [plugin index](https://fullcalendar.io/docs/plugin-index) shows which plugins belong to the Scheduler library.
+
+**The add-on does not give you a commercial license for the Scheduler library.** The MIT license of the add-on covers only the add-on's own files, not the files of the FullCalendar libraries.
+
+### License keys
+
+The Scheduler library needs a license key. Set it with `options().setSchedulerLicenseKey(…)`. Without a valid key, the library shows a warning on the calendar. Which key you use depends on how you use the library:
+
+| Case | Key |
+|---|---|
+| Open source project, frontend and backend under the AGPLv3 | `Scheduler.AGPL_V3_LICENSE_KEY` |
+| Non-commercial use under the Creative Commons license, and development | `Scheduler.NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` or `Scheduler.DEVELOPER_LICENSE_KEY` |
+| Commercial use | The key you bought from FullCalendar. It works only if its free upgrade period covers the release of the FullCalendar Scheduler library 7. See [An Outdated License Key](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
+
+The FullCalendar Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 
 ## Creating a scheduler
 
@@ -6,9 +24,7 @@ The scheduler is a calendar with resources. To use it, add the `fullcalendar2-sc
 
 `FullCalendarScheduler` has all features of `FullCalendar`, so the other pages of this wiki apply to it too. It uses the same entry providers as `FullCalendar` to hold its entries. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains them.
 
-The scheduler builds on the FullCalendar Scheduler library, which has its own license. The library needs a license key, set with `options().setSchedulerLicenseKey(…)`. Without a valid key, the library shows a warning on the calendar. The sample below uses `Scheduler.DEVELOPER_LICENSE_KEY`, the key for development and non-commercial use. [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-license) explains when the library is free and which key to use.
-
-The following scheduler shows two rooms as rows and a meeting in the first room:
+The following scheduler shows two rooms as rows and a meeting in the first room. It uses `Scheduler.DEVELOPER_LICENSE_KEY` from the table above:
 
 ```java
 FullCalendarScheduler calendar = new FullCalendarScheduler();
