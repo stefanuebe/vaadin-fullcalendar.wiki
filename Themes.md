@@ -14,9 +14,7 @@ calendar.setTheme(FullCalendarTheme.MONARCH);
 String theme = calendar.getTheme();               // "monarch"
 ```
 
-The theme can be changed at any time, even while the calendar is shown. View, date and entries stay. Calendars with different themes can share a page, and each keeps its own colors.
-
-Each stock theme takes its colors from a palette. The table lists the themes and the palette each starts with:
+The table lists the themes that ship with the add-on. Each stock theme takes its colors from a palette, a stylesheet of color variables, and the table names the palette it starts with:
 
 | Constant | Theme | Default palette |
 |---|---|---|
@@ -28,6 +26,12 @@ Each stock theme takes its colors from a palette. The table lists the themes and
 | `FullCalendarTheme.PULSE` | A minimal Apple-like design | red |
 
 See all stock themes in every palette on the [FullCalendar demos page](https://fullcalendar.io/demos).
+
+The theme can be changed at any time, even while the calendar is shown. View, date and entries stay.
+
+A theme change re-renders the calendar. Like other option changes, it fires no `DatesRenderedEvent` unless you call `allowDatesRenderEventOnOptionChange(true)`.
+
+Calendars with different themes can share a page, and each keeps its own colors.
 
 ## FullCalendar Vaadin theme
 
@@ -122,7 +126,7 @@ With Lumo, the option cannot make a calendar light while the application is dark
 
 ## Colors and palettes
 
-The FullCalendar Vaadin theme takes its colors from Lumo or Aura instead of a palette. Each stock theme comes with its default palette, a stylesheet that sets the theme's color variables (`--fc-<theme>-*`) on `:root`.
+The palette of a stock theme sets the theme's color variables (`--fc-<theme>-*`) on `:root`.
 
 The add-on loads the palette inside the cascade layer `fc-palette`, the same layer as the classic variables (`--fc-classic-*`) of the FullCalendar Vaadin theme. CSS of yours that is not in a cascade layer wins over it, whatever the load order and without extra specificity. A cascade layer of your own ranks against `fc-palette` by the order in which the layers are declared, so keep color overrides unlayered:
 
@@ -218,18 +222,16 @@ Register before a calendar selects the theme. Registering a name that is already
 
 A name that is not registered logs an error to the browser console, for example `FullCalendar: unknown theme "corprate"`. The calendar keeps the theme it had, or shows without a theme if it had none yet.
 
-The [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) are on the elements with every theme, your own included.
+The [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) are on the elements with every theme, your own included. The exception is `fc-vaadin`, which only the FullCalendar Vaadin theme sets.
 
 ## Loading themes
 
 The FullCalendar Vaadin theme ships with the add-on. A calendar with the default theme is shown at once, without loading a theme and without being invisible first.
 
-The other themes load on demand. The browser loads them the first time a calendar on the page selects them, and only then. An application that uses the default theme only does not download the others.
+The stock themes and your own themes load on demand. The browser loads them the first time a calendar on the page selects them, and only then. An application that uses the default theme only does not download the others.
 
 Until its first theme has loaded, a calendar with any other theme is rendered but invisible (`visibility: hidden`), so it never shows unstyled. When you change the theme later, the calendar keeps the previous theme until the new one has loaded.
 
 Do not set `visibility` on the calendar element yourself, because the add-on removes that style once the theme is there.
 
 If a theme fails to load, for example because its file cannot be fetched, the browser console shows `FullCalendar: could not load theme "<name>"` and a calendar that was waiting for it shows without a theme. Selecting the theme again tries again.
-
-Each theme change re-renders the calendar. Like other option changes it fires no `DatesRenderedEvent`, unless you call `allowDatesRenderEventOnOptionChange(true)`.

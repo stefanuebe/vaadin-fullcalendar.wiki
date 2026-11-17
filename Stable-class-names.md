@@ -1,22 +1,19 @@
-The FullCalendar library 7 renders only build-generated class names, so the semantic `fc-*` class names of the FullCalendar library 6 are gone from its DOM. The add-on adds the class names on this page back to the same elements.
-
-They are public API and stay stable across library upgrades within a major version of the add-on.
+The FullCalendar library renders class names that are generated at build time and can change with any library update. The add-on adds the stable class names on this page to the elements the library renders. They are public API and stay stable across library upgrades within a major version of the add-on.
 
 The classes are joined with the classes of the FullCalendar theme and with your own class name options, so the add-on's classes never replace them.
 
 > **Note:** The library calls entries "events", so the class names of entries contain `event`, such as `fc-event` or `fc-daygrid-event`.
 
-## What still breaks
+## Class names, not structure
 
-Only the class names themselves survive. Selectors that depend on the DOM structure of the FullCalendar library 6 do not work anymore, because the library 7 renders a different structure (flex layout instead of nested tables):
+Only the class names on this page are stable, not the DOM structure around them. Select an element by its class, not by where it sits in the DOM or by its tag:
 
 ```css
-/* does not work anymore */
-.fc-daygrid-day-frame { }
-.fc td.fc-daygrid-day > div { }
-.fc a.fc-daygrid-day-number { }
+/* depends on the structure, can break with a library update */
+.fc-daygrid-day > div { }
+.fc-daygrid-day-top > div { }
 
-/* works */
+/* stable */
 .fc-daygrid-day { }
 .fc-daygrid-day-number { }
 ```
@@ -29,6 +26,7 @@ Only the class names themselves survive. Selectors that depend on the DOM struct
 | `fc-view` | view container |
 | `fc-<viewType>-view` | view container such as `fc-dayGridMonth-view`, `fc-timeGridWeek-view` |
 | `fc-daygrid`, `fc-timegrid`, `fc-list`, `fc-multimonth` | view container of a view of that type |
+| `fc-vaadin` | calendar root, "+N more" popover and entries, only with the [FullCalendar Vaadin theme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#fullcalendar-vaadin-theme) |
 
 ## Toolbar
 

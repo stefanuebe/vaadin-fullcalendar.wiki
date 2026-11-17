@@ -1,18 +1,12 @@
 This page lists problems with a known cause or workaround. [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ) answers questions that come up often.
 
-## Scrollbar loses its position after dragging multi-line entries
-
-The problem appears when you remove the entries and add them back. Without entries, the calendar is much shorter and resizes itself, so the scroll position changes.
-
-[Issue #76](https://github.com/stefanuebe/vaadin-fullcalendar/issues/76) describes a workaround.
-
-Another way to avoid it is to load the entries from a [remote entry source](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) and refetch them, instead of removing them and adding them back.
-
 ## Build problems / JS (client side) errors
 
 The calendar needs its npm dependencies in the frontend bundle. In Spring Boot, Vaadin finds them by scanning the class path, and a scan that skips the add-on's package misses them.
 
 If you set `vaadin.allowed-packages`, add the package of the add-on, `org.vaadin.stefan` (or simply `org.vaadin`).
+
+If you set `vaadin.blocked-packages`, make sure it does not list `org.vaadin.stefan` or a package that contains it, such as `org.vaadin`.
 
 If you set no allowed or blocked packages and still have the problem, check whether your Spring application class has the `@EnableVaadin` annotation:
 
@@ -20,16 +14,6 @@ If you set no allowed or blocked packages and still have the problem, check whet
 - If the annotation is missing or lists no packages, add it with `org.vaadin.stefan` and the other packages that Vaadin has to scan.
 
 With another dependency injection framework, make its scan include `org.vaadin.stefan` in the same way.
-
-## Server-defined JavaScript callbacks
-
-The add-on uses `new Function()` to evaluate the JavaScript callbacks that the server defines, for example for the render hooks of entries. This is intentional and lets the server define behaviour in the browser. See [Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature of the library.
-
-## Single-month mount hooks in multi-month views
-
-The FullCalendar library 7.1.3 never calls `singleMonthDidMount` (`options().setSingleMonthDidMount(…)`), and `singleMonthWillUnmount` (`options().setSingleMonthWillUnmount(…)`) receives no element. The multi-month view of the library does not pass the month element to these hooks.
-
-`options().setSingleMonthClass(…)` works and can mark the month elements instead.
 
 ## TypeScript errors in `jsx-dev-runtime.ts` with Vaadin 25.3+ (custom client-side subclasses)
 
@@ -57,3 +41,15 @@ They point at Vaadin's generated file `src/main/frontend/generated/jsx-dev-trans
 ```
 
 Vaadin keeps a modified `tsconfig.json` and does not overwrite it. Commit the file, as Vaadin recommends.
+
+## Server-defined JavaScript callbacks need `unsafe-eval`
+
+The add-on uses `new Function()` to evaluate the JavaScript callbacks that the server defines, for example for the render hooks of entries. See [Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature of the library.
+
+A Content Security Policy without `unsafe-eval` blocks `new Function()`, so options with a JavaScript callback do not work. If your application sets a Content Security Policy and you use such callbacks, add `'unsafe-eval'` to its `script-src`.
+
+## Single-month mount hooks in multi-month views
+
+The FullCalendar library 7.1.3 never calls `singleMonthDidMount` (`options().setSingleMonthDidMount(…)`), and `singleMonthWillUnmount` (`options().setSingleMonthWillUnmount(…)`) receives no element. The multi-month view of the library does not pass the month element to these hooks.
+
+`options().setSingleMonthClass(…)` works and can mark the month elements instead.
