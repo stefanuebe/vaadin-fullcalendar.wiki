@@ -1,12 +1,8 @@
-The calendar is a Vaadin component with a web component on the client side, called the client part on this page. A subclass of the calendar extends the Java class and the client part. Its client part changes what the add-on does in the browser, for example to add a plugin of the FullCalendar library or JavaScript methods of your own. This page explains how to create such a subclass and which methods of the client part to override.
+The calendar is a Vaadin component with a web component on the client side, the client part. A subclass of the calendar extends the Java class and the client part. The client part of the subclass changes what the add-on does in the browser, for example to add a plugin of the FullCalendar library or JavaScript methods of your own. This page explains how to create such a subclass, which methods of the client part to override and how to call your own methods from the server.
 
-Check first whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
+Before you write a subclass, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
 
-A subclass relies on internals of the add-on:
-
-- The methods of the client part can change in any version of the add-on. Check your subclass after each update.
-- Mark the methods you override with `override`. In a TypeScript file, the type check then reports a method that the add-on has renamed or removed.
-- Support for subclasses is limited, and you extend the client part at your own risk.
+A subclass relies on internals of the add-on. The methods of the client part can change in any version of the add-on, so check your subclass after each update. Support for subclasses is limited, and you extend the client part at your own risk.
 
 ## Creating a subclass
 
@@ -36,27 +32,28 @@ public class MyFullCalendar extends FullCalendar {
 }
 ```
 
-Use `MyFullCalendar` in place of `FullCalendar`. For the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler), extend `FullCalendarScheduler` in both parts. Its client part is imported from `Frontend/generated/jar-resources/vaadin-full-calendar/full-calendar-scheduler`.
+Mark the methods you override with `override`, as above. In a TypeScript file, the type check then reports a method that the add-on has renamed or removed.
+
+Use `MyFullCalendar` in place of `FullCalendar`. For the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler), extend `FullCalendarScheduler` in both parts. The client part of `FullCalendarScheduler` is imported from `Frontend/generated/jar-resources/vaadin-full-calendar/full-calendar-scheduler`.
 
 With Vaadin 25.3 or newer, the type check of the frontend can report errors in a generated file once your own TypeScript imports the client part. [Known issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues#typescript-errors-in-jsx-dev-runtimets-with-vaadin-253-custom-client-side-subclasses) describes the workaround.
 
 ## Methods to override
 
-The first four of these methods run in this order when the element is first added to the page:
+The client part runs a fixed set of methods when it is added to the page, and a subclass changes its behavior by overriding them:
 
-- `connectedCallback()` runs each time the element is added to the page. The first time, it calls `initCalendar()`. It also reports the time zone of the browser to the server.
-- `initCalendar()` creates the calendar object of the library, `this.calendar`. It runs once per element, even when the element is removed from the page and added again.
+- `connectedCallback()` runs each time the element is added to the page. The first time, it calls `initCalendar()`. Call `super.connectedCallback()` in an override. Without it, the server does not get the time zone of the browser.
+- `initCalendar()` creates the calendar object of the library, `this.calendar`, and calls the next two methods to get its event handlers and options. It runs once per element, even when the element is removed from the page and added again.
 - `createEventHandlers()` returns the functions that turn the callbacks of the library into the events the server receives. It can be called more than once, so keep no state in it.
 - `createInitOptions(initialOptions)` returns the options the calendar object is created with.
-- `disconnectedCallback()` runs when the element is removed from the page.
 
-Use `this.calendar` only after `super.initCalendar()`. While `createEventHandlers` or `createInitOptions` runs, the calendar object is still being created, and reading `this.calendar` there calls `initCalendar()` again. The functions these methods return run later and can use it.
+`disconnectedCallback()` runs when the element is removed from the page. If you add resources of your own, such as a `ResizeObserver`, create them in `connectedCallback()` and release them in `disconnectedCallback()`. Call the method of the superclass in both.
 
-If you add resources of your own, such as a `ResizeObserver`, create them in `connectedCallback()` and release them in `disconnectedCallback()`. Call the method of the superclass in both.
+Use `this.calendar` only after `super.initCalendar()`. While `createEventHandlers` or `createInitOptions` runs, the calendar object is still being created, and reading `this.calendar` there starts `initCalendar()` again and ends in an endless recursion. The functions these methods return run later and can use it.
 
 ### Adding a plugin
 
-Options the server can pass are set in Java with `options()`. Use `createInitOptions` only for what the server cannot pass, such as a plugin of the library that the add-on does not include. Call the method of the superclass and change its result:
+The FullCalendar library adds features, such as extra views, through plugins. To use a plugin that the add-on does not include, add it in `createInitOptions`. Call the method of the superclass and change its result:
 
 ```ts
 import myPlugin from 'my-fullcalendar-plugin';
@@ -69,7 +66,17 @@ override createInitOptions(initialOptions: any) {
 }
 ```
 
-Add the npm package with `@NpmPackage` to the Java class.
+The Java class loads the npm package of the plugin:
+
+```java
+@Tag("my-full-calendar")
+@JsModule("./my-full-calendar.ts")
+@NpmPackage(value = "my-fullcalendar-plugin", version = "1.0.0")
+public class MyFullCalendar extends FullCalendar {
+}
+```
+
+Set the options of the plugin in Java with `options()`. For an option the add-on has no setter for, use `options().setRawOption(…)`.
 
 ### Adding code to a callback
 

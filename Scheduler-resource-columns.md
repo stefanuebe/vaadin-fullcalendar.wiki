@@ -16,13 +16,13 @@ calendar.addResources(alice);
 
 `withWidth` takes a width in pixels, or a percentage as `WidthValue.ofPercent(…)`.
 
-Each column needs its own property. Setting two columns with the same property throws an `IllegalArgumentException`.
+Each column needs its own property. `setResourceColumns` throws an exception when two columns share a property.
 
 The cells show the current values of the resources. When an extended prop of a resource changes, the cell of that property shows the new value right away, as [Changing a resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#changing-a-resource) explains.
 
 ### Cell content and render hooks
 
-A cell shows the value of its property as text. `withCellContent` replaces it, with a fixed text or with a JavaScript callback that builds the content from the resource:
+`withCellContent` replaces the text of a cell, with a fixed text or with a JavaScript callback that builds the content from the resource:
 
 ```java
 new ResourceColumn("status", "Status")
@@ -37,10 +37,10 @@ Columns also have render hooks for the header and the cells, such as CSS classes
 
 ## Component columns
 
-A `ComponentResourceColumn` shows a Vaadin component in each row, for example a `DatePicker` with a deadline of the resource. It works like the `ComponentColumn` of a Vaadin `Grid`. A callback gets the resource and creates its component. The column creates the component when the resource is added to the calendar, and removes it when the resource is removed.
+A `ComponentResourceColumn` shows a Vaadin component in each row, for example a `DatePicker` with a deadline of the resource. It works like the `ComponentColumn` of a Vaadin `Grid`, with a callback that gets the resource and creates its component:
 
 ```java
-ComponentResourceColumn<DatePicker> deadline = new ComponentResourceColumn<>("deadline", "Deadline",
+ComponentResourceColumn<DatePicker> deadline = new ComponentResourceColumn<>("deadline-picker", "Deadline",
         resource -> {
             DatePicker picker = new DatePicker((LocalDate) resource.getExtendedProps().get("deadline"));
             picker.addValueChangeListener(event -> {
@@ -54,36 +54,36 @@ calendar.options().setResourceColumns(List.of(
         deadline.withWidth(160)));
 ```
 
-The first argument is a key that only identifies the column. It must be unique among the columns. The column shows no value of its own, only the component.
+The first argument is a key that identifies the column. It is not a resource property, and the column shows no value of its own, only the component. Its key must differ from the keys and properties of the other columns.
 
-A component column can be used in one calendar only. Setting it as a column of a second calendar throws an `IllegalStateException`.
+The column creates a component for each resource in the calendar and for each resource added later, and removes it when the resource is removed. A component column can be set on one calendar at a time.
 
 ### Working with the components
 
-`getComponent(resource)` returns the component of a resource, typed as the component class, for example to set a new value from your code. `getComponents()` returns all components in a map keyed by resource id.
+`getComponent(resource)` returns the component of a resource as an `Optional`, already typed, so no cast is needed. It is empty when the resource has no component. Use it, for example, to set a new value from your code. `getComponents()` returns all components in a map keyed by resource id.
 
-A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries. The following column shows the start of the entry that was moved last:
+`refresh(resource)` replaces the component of a resource with a new one from the callback. `refreshAll()` does this for all resources. The state of the old components is lost. Refresh when resource data that the callback reads to build the component has changed. To change only its value, `getComponent` is enough.
+
+A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. The following column shows which entry of the resource the user moved last:
 
 ```java
-ComponentResourceColumn<DatePicker> lastMoved = new ComponentResourceColumn<>("last-moved", "Last moved",
-        resource -> new DatePicker());
-calendar.options().setResourceColumns(List.of(new ResourceColumn("title", "Name"), lastMoved));
+ComponentResourceColumn<Span> lastChange = new ComponentResourceColumn<>("last-change", "Last change",
+        resource -> new Span());
+calendar.options().setResourceColumns(List.of(new ResourceColumn("title", "Name"), lastChange));
 
 calendar.addEntryDroppedListener(event -> {
     ResourceEntry entry = (ResourceEntry) event.applyChangesOnEntry();
     for (Resource resource : entry.getResourcesOrEmpty()) {
-        lastMoved.getComponent(resource).ifPresent(picker -> picker.setValue(entry.getStart().toLocalDate()));
+        lastChange.getComponent(resource).ifPresent(span -> span.setText(entry.getTitle() + " moved"));
     }
 });
 ```
 
-Update the components the same way in a resize listener (`addEntryResizedListener`).
-
-`refresh(resource)` replaces the component of a resource with a new one from the callback. `refreshAll()` does this for all resources. The state of the old components is lost. Refresh when resource data that the callback reads to build the component has changed. To change only the value, use `getComponent`.
+Update the components the same way in a resize listener (`addEntryResizedListener`), with a text such as "resized".
 
 ## Grouping by a column
 
-A grouped column groups the resources by its values. It shows each value once, in one cell that spans all resources with that value.
+A column can group the resources by its values. It then shows each value once, in one cell that spans all resources with that value.
 
 To group by a column, mark it with `withGroup(true)`:
 
@@ -97,4 +97,4 @@ calendar.options().setResourceColumns(List.of(
 
 ## Child resources
 
-With [hierarchical resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#hierarchical-resources), the columns decide where the children are indented. They are indented in the first column that is not grouped. This column also shows the button to expand and collapse them. In the grouping sample, it is the name column.
+With [hierarchical resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#hierarchical-resources), the columns decide where the children are indented. They are indented in the first column that is not grouped, the name column in the grouping sample. This column also shows the button to expand and collapse them.

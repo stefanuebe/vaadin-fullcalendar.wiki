@@ -231,6 +231,24 @@ A timeline with very many resources can get slow, because the browser renders ev
 
 Another way to shorten a long list is to show only the resources that have entries. To do so, set `options().setFilterResourcesWithEntries(true)`. A resource then appears once its entries are loaded.
 
+## Stable class names
+
+The add-on adds stable class names to the elements of the scheduler views too, beside those that [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists for all views. That page explains what they are for and how to use them.
+
+| Class | Element |
+|---|---|
+| `fc-timeline`, `fc-resource-timeline` | view container of a timeline / resource timeline view |
+| `fc-timeline-slot`, `fc-timeline-slot-label`, `fc-timeline-slot-lane`, `fc-timeline-slot-minor` | timeline slots |
+| `fc-timeline-header-row` | row of slot labels |
+| `fc-timeline-event` | entry in the timeline |
+| `fc-timeline-lane` | resource lane and resource group lane |
+| `fc-timeline-more-link` | "+N more" link in the timeline |
+| `fc-timeline-now-indicator-line`, `fc-timeline-now-indicator-arrow` | now indicator |
+| `fc-datagrid-cell`, `fc-datagrid-cell-cushion` | resource area cells and their content |
+| `fc-resource` | resource cell, resource lane, resource day header, and day cells and columns of a resource |
+| `fc-resource-group` | resource group header and group lane |
+| `fc-resource-timeline-divider` | divider between resource area and timeline |
+
 ## Printing
 
 When the browser prints the calendar, the scheduler switches to a layout for printing.
