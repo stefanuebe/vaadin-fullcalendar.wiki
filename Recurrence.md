@@ -1,4 +1,4 @@
-An entry can repeat, for example every Monday or on the last Friday of each month. You create one entry, and the calendar shows the following entries automatically, based on the rules you define. These repetitions are called occurrences.
+An entry can repeat, for example every Monday or on the last Friday of each month. You create one entry, and the calendar shows its repetitions automatically, based on the recurrence you define. These repetitions are called occurrences.
 
 There are two ways to define a recurrence:
 
