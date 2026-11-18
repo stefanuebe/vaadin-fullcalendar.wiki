@@ -9,4 +9,6 @@ Each page of the documentation explains one topic of the add-on. The pages go fr
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence): create entries that repeat, for example every Monday or on the last Friday of each month.
 - [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling): choose the look of the calendar and its colors, and restyle single parts with your own CSS.
 - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): show entries per resource, such as a room, a person or a machine. Commercial use needs a license, see [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#license).
+  - [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources): add resources, arrange them in a hierarchy or in groups, and show more columns beside their titles.
+  - [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries): link entries with resources and react when the user moves them between resources.
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced): topics for special needs, such as dropping Vaadin components onto the calendar, JavaScript callbacks or subclassing the calendar.

@@ -14,7 +14,7 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Creating a background entry | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
 | Adding business hours | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
 | Using the Scheduler | [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
-| Using component resource area columns (in Using the Scheduler) | [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) |
+| Using component resource area columns (in Using the Scheduler) | [Component columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#component-columns) |
 | Using tippy.js for description tooltips | [Tooltips with tippy.js](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Tooltips-with-tippy) |
 | Customize entry rendering (render hooks) | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
 | Use native javascript events for entries | [Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) |
@@ -29,11 +29,11 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Client-side event sources | [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) |
 | External drag and drop | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
 | Drag and resize lifecycle events | [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) |
-| Resource area columns (Scheduler) | [Scheduler resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-columns) |
+| Resource area columns (Scheduler) | [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#resource-columns) |
 | Entry constraints with BusinessHours | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
 | Global event overlap control | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
 | Render hook callbacks | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
-| Resource-level display overrides (Scheduler) | [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
+| Resource-level display overrides (Scheduler) | [Settings per resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#settings-per-resource) |
 | JsCallback usage | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |
 | fixedMirrorParent — controlling the drag-mirror container | Removed in 8.0. The copy of the entry that follows the pointer is always attached to `<body>`. See [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-options) in the migration guide from 7.3 to 8.0. |
 | moreLinkClick callback | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) and [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |

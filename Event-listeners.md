@@ -9,7 +9,7 @@ The calendar fires Java events on the server when the user works with it in the 
 
 This page covers the listeners most views need. Listeners that belong to a specific topic are described on that topic's page, for example the listener for the browser's time zone on [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#following-the-browsers-time-zone).
 
-[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to add and change entries and their properties. The scheduler fires variants of some of these events that also carry the resource, which [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#events-with-resources) describes.
+[Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to add and change entries and their properties. The scheduler fires variants of some of these events that also carry the resource, which [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#events-with-resources) describes.
 
 ## Adding a listener
 
