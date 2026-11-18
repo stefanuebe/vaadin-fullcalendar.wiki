@@ -49,15 +49,20 @@ Listeners get their times in UTC too, for example for a click on a time slot. Th
 
 ### Following the browser's time zone
 
-To show the entries in the time zone of the user's browser, set the time zone to `Timezone.LOCAL` with `options().setTimeZone(…)`.
+To show the entries in the time zone of the user's browser, set the time zone to `Timezone.LOCAL` with `options().setTimeZone(…)`. With another zone, the calendar no longer follows the browser.
 
-Each time the calendar is attached, the browser reports its zone. From then on, `options().getTimeZone()` returns that zone, and the form sample above converts the times with it.
+Each time the calendar is attached, the browser reports its zone. From then on, with `Timezone.LOCAL` set, `options().getTimeZone()` returns that zone, and the form sample above converts the times with it.
 
-Before the first report, for example in the constructor of a view, no zone is known yet. `options().getTimeZone()` then returns `Timezone.LOCAL`, which the `…WithOffset` methods treat as UTC. Read the times for a form after the calendar is attached.
+Before the first report, for example in the constructor of a view or in an attach listener, no zone is known yet. `options().getTimeZone()` then returns `Timezone.LOCAL`, which the `…WithOffset` methods treat as UTC. Read the times for a form once the browser has reported its zone.
 
-Setting another zone stops following the browser.
+The calendar fires a `BrowserTimezoneObtainedEvent` each time the browser reports its zone, regardless of the calendar's own time zone. Use it, for example, to show times in the browser's zone in your own components:
 
-[Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#browser-time-zone) explains how to react when the browser reports its zone.
+```java
+calendar.addBrowserTimezoneObtainedListener(event -> {
+    ZoneId zone = event.getTimezone().getZoneId();
+    lastLogin.setText(lastLoginInstant.atZone(zone).toLocalDateTime().toString());
+});
+```
 
 ## Locale
 

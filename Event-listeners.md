@@ -1,12 +1,13 @@
-The calendar fires Java events on the server when the user works with it in the browser, when it renders, and when the browser reports something back, such as its time zone. This page explains how to react to:
+The calendar fires Java events on the server when the user works with it in the browser and when it renders. This page explains how to react to:
 
 - clicks and selections on time slots
 - clicks on entries
 - entries the user drags or resizes, and the steps of each gesture
 - the mouse moving over entries
 - rendering and navigation
-- the browser's time zone
 - browser events without a Java event
+
+This page covers the listeners most views need. Listeners that belong to a specific topic are described on that topic's page, for example the listener for the browser's time zone on [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#following-the-browsers-time-zone).
 
 [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to add and change entries and their properties. The scheduler fires variants of some of these events that also carry the resource, which [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#events-with-resources) describes.
 
@@ -234,21 +235,6 @@ calendar.addDayNumberClickedListener(event -> {
 `getDate()` returns the clicked day. For a week number, it returns the first day of the week, so a week listener can go to `CalendarViewImpl.TIME_GRID_WEEK` the same way.
 
 Screen readers read a label for these links. `options().setNavLinkHint(…)` changes it, where `$0` stands for the date, for example `"Go to $0"`.
-
-## Browser time zone
-
-Each time the calendar is attached, the browser reports its time zone to the server, and the calendar fires a `BrowserTimezoneObtainedEvent`. Use it, for example, to show the times of your own components in this zone:
-
-```java
-calendar.addBrowserTimezoneObtainedListener(event -> {
-    ZoneId zone = event.getTimezone().getZoneId();
-    lastLogin.setText(lastLoginInstant.atZone(zone).toLocalDateTime().toString());
-});
-```
-
-During the first attach, for example in an attach listener or `onAttach`, no zone is known yet, and `calendar.getBrowserTimezone()` returns an empty `Optional`. Once the event has fired, it returns the reported zone.
-
-[Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#time-zone) explains how the calendar can show entries in this zone.
 
 ## Browser events without a Java event
 
