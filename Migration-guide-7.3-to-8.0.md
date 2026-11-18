@@ -844,7 +844,7 @@ If your CSS sets a `--vaadin-fc-*` variable of the previous version, rename it a
 | `--vaadin-fc-contrast-color-200` | none, because the previous version did not use it |
 | `--vaadin-fc-contrast-color-500` | `--vaadin-fc-now-indicator-color` |
 | `--vaadin-fc-contrast-color-800` | none, because the previous version did not use it |
-| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Set `--fc-classic-muted` on `.fc-vaadin` for them, in CSS that is not in a cascade layer. Setting it also changes the background of selected dot entries, the focus color in day rows and the pressed color of list view entries. To keep these colors as they are, set `--vaadin-fc-focus-color` and `--vaadin-fc-active-color` as well |
+| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Style them with your own CSS, not in a cascade layer, on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names), for example `.fc-vaadin .fc-list-day { background: … }`. Set `background`, not `background-color`, because the theme paints these backgrounds as an image |
 | `--vaadin-fc-hover-color` | `--vaadin-fc-hover-color` |
 | `--vaadin-fc-font-size-s` | `--vaadin-fc-font-size-s` |
 | `--vaadin-fc-line-height-xs` | none, because the previous version did not use it |
@@ -857,7 +857,7 @@ html {
 }
 ```
 
-If you set `--vaadin-fc-highlight-color-800` for background entries, check their look. The previous version showed this color at 30% opacity. The theme shows `--vaadin-fc-background-entry-color` at 15%. To keep 30%, set classic's opacity variable on `.fc-vaadin`, in CSS that is not in a cascade layer:
+If you set `--vaadin-fc-highlight-color-800` for background entries, check their look. The previous version showed this color at 30% opacity. The theme shows `--vaadin-fc-background-entry-color` at 15%. To keep 30%, color the background entries with your own CSS, not in a cascade layer:
 
 ```css
 /* was: html { --vaadin-fc-highlight-color-800: #2e7d32; } */
@@ -865,8 +865,8 @@ html {
     --vaadin-fc-background-entry-color: #2e7d32;
 }
 
-.fc-vaadin {
-    --fc-classic-background-event-opacity: 30%;
+.fc-vaadin .fc-bg-event {
+    background-color: color-mix(in srgb, var(--fc-event-color) 30%, transparent);
 }
 ```
 
