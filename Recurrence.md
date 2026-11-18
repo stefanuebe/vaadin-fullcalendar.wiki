@@ -170,13 +170,11 @@ A change to the entry, such as a new title or a different recurrence, applies to
 
 To move all occurrences, change the recurrence, for example the days of the week of the basic recurrence or the `dtstart(…)` of a rule.
 
-Dragging or resizing changes a single occurrence. Do not call `applyChangesOnEntry()` when the user drags or resizes an occurrence. It writes the start and end of that one occurrence into the entry, which holds the whole recurrence. With a rule without `dtstart(…)`, for example, the entry start is the start of the recurrence, so the whole recurrence moves to the new date and the occurrences before it disappear.
+Dragging or resizing changes a single occurrence. Do not call `applyChangesOnEntry()` when the user drags or resizes an occurrence. It writes the start and end of that one occurrence into the entry, which holds the whole recurrence.
 
 ### Changing a single occurrence
 
-In an editable calendar, the user can drag and resize occurrences. The calendar then shows the changed occurrence at its new place or with its new length. The others stay where they are. As long as no listener calls `applyChangesOnEntry()`, the add-on moves the occurrence back, as described in [Applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert). To keep the user from dragging and resizing the occurrences of an entry at all, call `setEditable(false)` on the entry.
-
-To keep the change for this one occurrence, exclude its old date from the rule and add a separate entry for the changed occurrence. The following listeners do this when the user drops an occurrence on another day or resizes it. They work for an entry with a rule. The basic recurrence cannot exclude dates, so [give an entry with the basic recurrence a rule instead](#switching-between-the-basic-recurrence-and-a-rule).
+In an editable calendar, the user can drag and resize occurrences. To keep the change of one occurrence, exclude its old date from the rule and add a separate entry for the changed occurrence. The following listeners do this when the user drops an occurrence on another day or resizes it. Please note that this only works with rules, as the basic recurrence cannot exclude certain dates or times.
 
 ```java
 calendar.addEntryDroppedListener(event -> {
