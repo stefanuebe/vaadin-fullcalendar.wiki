@@ -5,7 +5,7 @@ There are two ways to define a recurrence:
 - The basic recurrence repeats an entry every day or on certain days of the week, as an all-day entry or at the same time of day, optionally within a date range. You set it with a few setters on the entry.
 - A recurrence rule (`RRule`) covers every other pattern, such as monthly, every second week, the last Friday of a month or a fixed number of occurrences. It can also skip single dates or dates that follow a pattern.
 
-Start with the basic recurrence. Switch to a rule when your pattern needs more, or when you exchange recurrences with other calendar systems, which use the iCalendar rule format.
+Start with the basic recurrence. Switch to a rule when your pattern needs more, or when you exchange recurrences with other calendar systems that use the iCalendar rule format.
 
 [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to create entries and add them to the calendar.
 
@@ -162,42 +162,52 @@ calendar.addEntryClickedListener(event -> {
 });
 ```
 
-How to change only this occurrence is described in [Moving a single occurrence](#moving-a-single-occurrence).
+How to change only this occurrence is described in [Changing a single occurrence](#changing-a-single-occurrence).
 
 ### Changing all occurrences
 
-A change to the entry, for example from that editor, applies to all occurrences, whether a new title or a different recurrence. After the change, call `refreshItem(…)` of the entry provider, as for any other entry.
+A change to the entry, such as a new title or a different recurrence, applies to all occurrences. After the change, call `refreshItem(…)` of the entry provider, as for any other entry.
 
 ### Dragging and resizing an occurrence
 
-In an editable calendar, the user can drag and resize occurrences. The calendar then shows the dragged occurrence at its new place or size. The others stay where they are.
+In an editable calendar, the user can drag and resize occurrences. The calendar then shows the changed occurrence at its new place or with its new length. The others stay where they are.
 
-Unless a listener applies the change, the add-on moves the occurrence back to its old place, as described in [Applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert). To keep the change for this occurrence only, see [Moving a single occurrence](#moving-a-single-occurrence).
+Unless a listener applies the change, the add-on moves the occurrence back to its old place and length, as described in [Applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert).
 
-Do not call `applyChangesOnEntry()` for a recurring entry. It writes the start and end of the dragged occurrence into the entry, which holds the whole recurrence. For a rule without `dtstart(…)`, the entry start is the start of the recurrence, so the whole recurrence moves to the new date and the earlier occurrences disappear.
+For a recurring entry, do not call `applyChangesOnEntry()`. It writes the start and end of the changed occurrence into the entry, which holds the whole recurrence. For a rule without `dtstart(…)`, the entry start is the start of the recurrence, so the whole recurrence moves to the new date and the occurrences before the new date disappear. To keep the change for this occurrence only, see [Changing a single occurrence](#changing-a-single-occurrence).
 
 To keep the user from dragging and resizing the occurrences of an entry at all, call `setEditable(false)` on the entry.
 
-### Moving a single occurrence
+### Changing a single occurrence
 
-A common case is to move one occurrence to another day and leave the others in place. To do this, exclude the old date from the rule and add a separate entry at the new place. Other changes to a single occurrence, for example from an editor, work the same way.
+A common case is to move one occurrence to another day, or to change its length, and leave the others as they are. To do this, exclude the old date from the rule and add a separate entry for the changed occurrence.
 
-The following listener does this when the user drops an occurrence on another day. It works for an entry with a rule. The basic recurrence cannot exclude dates, so [give an entry with the basic recurrence a rule instead](#switching-between-the-basic-recurrence-and-a-rule).
+The following listeners do this when the user drops an occurrence on another day or resizes it. They work for an entry with a rule. The basic recurrence cannot exclude dates, so [give an entry with the basic recurrence a rule instead](#switching-between-the-basic-recurrence-and-a-rule).
 
 ```java
 calendar.addEntryDroppedListener(event -> {
-    Entry recurring = event.getEntry();
+    Entry moved = event.getChangesAsEntry(); // the occurrence at its new place
+    LocalDateTime oldStart = event.getDelta().subtractFrom(moved.getStart()); // the start before the drop
+    splitOff(event.getEntry(), moved, oldStart);
+});
+
+calendar.addEntryResizedListener(event -> {
+    Entry resized = event.getChangesAsEntry(); // the occurrence with its new length
+    splitOff(event.getEntry(), resized, resized.getStart()); // the old start, as long as resizing from the start is disabled
+});
+```
+
+Both hand the changed occurrence and its old start to this method:
+
+```java
+private void splitOff(Entry recurring, Entry changed, LocalDateTime oldStart) {
     RRule rule = recurring.getRRule();
     if (rule == null) {
         return; // not an entry with a rule
     }
 
-    // the dropped occurrence, at its new place
-    Entry moved = event.getChangesAsEntry();
-
-    // the date the occurrence had before the drop, in the time zone of the calendar
-    LocalDateTime oldStart = event.getDelta().subtractFrom(moved.getStart());
-    LocalDate oldDate = moved.isAllDay()
+    // the date of the occurrence before the change, in the time zone of the calendar
+    LocalDate oldDate = recurring.isAllDay()
             ? oldStart.toLocalDate()
             : calendar.options().getTimeZone().applyTimezoneOffset(oldStart).toLocalDate();
 
@@ -209,24 +219,26 @@ calendar.addEntryDroppedListener(event -> {
     excluded.add(oldDate);
     recurring.setRRule(rule.excludeDates(excluded));
 
-    // add a single entry at the new place
+    // add a single entry for the changed occurrence
     Entry single = new Entry();
     single.setTitle(recurring.getTitle());
-    single.setAllDay(moved.isAllDay());
-    single.setStart(moved.getStart());
-    single.setEnd(moved.getEnd());
+    single.setAllDay(changed.isAllDay());
+    single.setStart(changed.getStart());
+    single.setEnd(changed.getEnd());
 
     InMemoryEntryProvider<Entry> provider = calendar.getEntryProvider().asInMemory();
     provider.getItems().add(single);
     provider.refreshAll();
-});
+}
 ```
 
-- `excludeDates(…)` replaces the dates excluded so far, so the listener passes the old ones along with the new one.
+- `excludeDates(…)` replaces the dates excluded so far, so the method passes the old ones along with the new one.
 - The entry takes over the excluded dates only when you pass the rule to `setRRule(…)` again.
-- The listener does not call `applyChangesOnEntry()`, so the add-on moves the dropped occurrence back. The refresh then shows the recurring entry without the old date and the new entry at the new place.
+- The listeners do not call `applyChangesOnEntry()`, so the add-on moves the changed occurrence back. The refresh then shows the recurring entry without the old date, and the new entry where the user dropped or resized the occurrence.
 - The new entry gets only the title of the recurring entry. Copy further properties, such as the color, the same way.
-- The sample uses the in-memory entry provider of the calendar. With another provider, save the changes in your backend and refresh the calendar.
+- The method uses the in-memory entry provider of the calendar. With another provider, save the changes in your backend and refresh the calendar.
+
+Other changes to a single occurrence, for example from an editor, work the same way. Pass the start of the clicked occurrence as `oldStart` and an entry with the new values as `changed`.
 
 ## Switching between the basic recurrence and a rule
 

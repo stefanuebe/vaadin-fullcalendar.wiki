@@ -9,7 +9,8 @@ By default, the FullCalendar library shows times in the time zone of the browser
 To show the entries in another zone, set it with `options().setTimeZone(…)`:
 
 ```java
-Entry entry = new Entry("Meeting");
+Entry entry = new Entry();
+entry.setTitle("Meeting");
 entry.setStart(LocalDateTime.of(2025, 1, 15, 8, 0)); // UTC
 entry.setEnd(LocalDateTime.of(2025, 1, 15, 9, 0));
 calendar.getEntryProvider().asInMemory().setItems(entry);
