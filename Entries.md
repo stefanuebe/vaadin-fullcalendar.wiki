@@ -194,7 +194,7 @@ entry.setColor("#d33");
 entry.setContrastColor("white");
 ```
 
-The FullCalendar library sets both colors on the element of the entry as the CSS variables `--fc-event-color` and `--fc-event-contrast-color`. Which parts of the entry use these colors depends on the [FullCalendar theme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
+The FullCalendar library sets both colors on the element of the entry as the CSS variables `--fc-event-color` and `--fc-event-contrast-color`. Which parts of the entry use these colors depends on the [FullCalendar theme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling).
 
 For CSS, give the entry a class name. Your CSS can then style it and read the variables too:
 
@@ -208,7 +208,7 @@ entry.addClassNames("important");
 }
 ```
 
-`fc-event` marks the element of an entry. [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists the class names you can rely on.
+`fc-event` marks the element of an entry. [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes) lists the class names you can rely on.
 
 ### Display modes
 

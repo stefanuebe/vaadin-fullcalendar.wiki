@@ -75,7 +75,7 @@ By default, the calendar takes its look from your Vaadin application theme. A st
 calendar.setTheme(FullCalendarTheme.MONARCH);
 ```
 
-[Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) explains the themes and their colors. [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists the class names for your own CSS.
+[Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling) explains the themes and their colors. [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes) lists the class names for your own CSS.
 
 ## Scheduler
 

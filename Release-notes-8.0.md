@@ -227,9 +227,9 @@ html {
 }
 ```
 
-[Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables) lists all variables with their defaults.
+[Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#theme-variables) lists all variables with their defaults.
 
-The [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) page describes the themes, their palettes, the color scheme and custom themes.
+The [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling) page describes the themes, their palettes, the color scheme and custom themes.
 
 ## Toolbar buttons
 
@@ -319,7 +319,7 @@ One entry instance can now be shown by several calendars. In the previous versio
 
 ### Theming and CSS
 
-The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names).
+The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes).
 
 `FullCalendarVariant` is removed, and `FullCalendar` no longer implements `HasTheme`, because FullCalendar themes replace theme variants. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants).
 

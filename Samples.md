@@ -9,7 +9,7 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Setting the calendar's dimensions | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
 | Using timezones | [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale) |
 | Passing custom initial options in Java | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
-| Style the calendar | [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes) |
+| Style the calendar | [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling) |
 | Show the current shown time interval (e. g. month) with Vaadin components | [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) |
 | Creating a background entry | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
 | Adding business hours | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |

@@ -7,7 +7,6 @@ Each page of the documentation explains one topic of the add-on. The pages go fr
 - [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners): react on the server when the user clicks or selects a date or drags or resizes an entry, when the calendar renders, and when the browser reports its time zone.
 - [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale): set the time zone and the locale of the calendar, or follow the user's browser.
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence): create entries that repeat, for example every Monday or on the last Friday of each month.
-- [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes): choose the look of the calendar and its colors.
-  - [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names): use class names in your own CSS that stay the same within a major version of the add-on.
+- [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling): choose the look of the calendar and its colors, and restyle single parts with your own CSS.
 - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): show entries per resource, such as a room, a person or a machine. Commercial use needs a license, see [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#license).
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced): topics for special needs, such as dropping Vaadin components onto the calendar, JavaScript callbacks or subclassing the calendar.

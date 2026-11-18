@@ -559,7 +559,7 @@ If your own CSS reads the colors of an entry, for example with `var(--fc-event-b
 
 Where the color shows depends on the FullCalendar theme in use. See [Custom themes](https://fullcalendar.io/docs/custom-themes#event-colors) in the docs of the library.
 
-If you used `setBorderColor` with a color different from the background color, style the border with CSS. Add a class name to the entry and set the border color in your CSS. `fc-event` is one of the [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names):
+If you used `setBorderColor` with a color different from the background color, style the border with CSS. Add a class name to the entry and set the border color in your CSS. `fc-event` is one of the [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes):
 
 ```java
 entry.addClassNames("important");
@@ -779,7 +779,7 @@ calendar.options().setEntryDidMount(JsCallback.of(
 
 The library 7.1 renders different HTML and class names and ships its styling as themes. If your application styles the calendar, check this section.
 
-If your CSS targets `fc-*` class names, check your selectors against [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names). The add-on adds the class names listed there to the elements the library renders, the popover and the dragged entry included. CSS that targets these classes keeps working.
+If your CSS targets `fc-*` class names, check your selectors against [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes). The add-on adds the class names listed there to the elements the library renders, the popover and the dragged entry included. CSS that targets these classes keeps working.
 
 CSS that targets any other `fc-*` class, or that depends on the former DOM structure (`td`, `.fc-daygrid-day-frame`, `> a`), has to move to the stable class names or to the [class name options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#class-name-options-take-a-string):
 
@@ -809,7 +809,7 @@ The calendar element has no `theme` attribute anymore. Rewrite selectors such as
 
 - the element name `vaadin-full-calendar`
 - a class you add with `addClassName`
-- the [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names)
+- the [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes)
 
 ```css
 /* was: vaadin-full-calendar[theme~="vaadin"] { … } */
@@ -818,7 +818,7 @@ vaadin-full-calendar { … }
 
 ### Theme variables
 
-If your CSS sets the variables of the library 6.1, such as `--fc-border-color` or `--fc-event-bg-color`, it has no effect anymore. The themes of the library 7.1 use their own variables. Restyle the FullCalendar Vaadin theme with its `--vaadin-fc-*` variables. See [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#theme-variables).
+If your CSS sets the variables of the library 6.1, such as `--fc-border-color` or `--fc-event-bg-color`, it has no effect anymore. The themes of the library 7.1 use their own variables. Restyle the FullCalendar Vaadin theme with its `--vaadin-fc-*` variables. See [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#theme-variables).
 
 ```css
 /* was: .vaadin-full-calendar.fc[theme~="vaadin"] { --fc-event-bg-color: #2e7d32; } */

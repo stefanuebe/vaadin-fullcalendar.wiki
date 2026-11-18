@@ -48,7 +48,7 @@ An option set by its name in the library with `setRawOption`, bypassing the type
 
 ### FullCalendar theme
 
-A complete visual design for the calendar, chosen per calendar. The FullCalendar library brings five of them, and the add-on adds the FullCalendar Vaadin theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes).
+A complete visual design for the calendar, chosen per calendar. The FullCalendar library brings five of them, and the add-on adds the FullCalendar Vaadin theme. See [Themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling).
 
 ### FullCalendar Vaadin theme
 
@@ -60,8 +60,8 @@ The Vaadin theme of the surrounding application, Lumo or Aura. It is not part of
 
 ### Palette
 
-A color set of a FullCalendar theme. One theme can offer several palettes. See [Colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#colors-and-palettes).
+A color set of a FullCalendar theme. One theme can offer several palettes. See [Stock theme colors and palettes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stock-theme-colors-and-palettes).
 
 ### Color scheme
 
-Light or dark rendering of a calendar's palette. See [Color scheme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes#color-scheme).
+Light or dark rendering of a calendar's palette. See [Color scheme](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#color-scheme).

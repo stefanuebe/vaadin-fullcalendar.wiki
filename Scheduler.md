@@ -233,7 +233,7 @@ Another way to shorten a long list is to show only the resources that have entri
 
 ## Stable class names
 
-The add-on adds stable class names to the elements of the scheduler views too, beside those that [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Stable-class-names) lists for all views. That page explains what they are for and how to use them.
+The add-on adds stable class names to the elements of the scheduler views too, beside those that [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes) lists for all views. That section explains what they are for and how to use them.
 
 | Class | Element |
 |---|---|
