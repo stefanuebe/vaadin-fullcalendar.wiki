@@ -2,6 +2,8 @@ FullCalendar can be styled with themes. Each theme brings its own set of colors 
 
 The add-on ships the stock themes of the FullCalendar library and a Vaadin theme, which makes the calendar match your current Lumo or Aura theme. Besides that, you can also register your own theme.
 
+Alternatively, you can also style the calendar directly with CSS. See [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes) for details.
+
 ## Selecting a theme
 
 Each calendar selects its theme with `setTheme(…)`, either with a `FullCalendarTheme` constant or with the name of a registered theme:
@@ -31,11 +33,11 @@ A theme change re-renders the calendar. Like other option changes, it fires no `
 
 ## FullCalendar Vaadin theme
 
-The FullCalendar Vaadin theme is the classic theme of the library, colored and sized by the Vaadin application theme.
+The FullCalendar Vaadin theme is colored and sized by the Vaadin application theme.
 
 The calendar inherits the font size and line height of your application and takes its colors and its small font size from the Vaadin CSS custom properties. Day headers, day numbers, time slot labels and week numbers use that small font size. Today's day number and day header are shown as a badge in the accent color.
 
-Entries take the accent color, unless an entry or its resource has a color of its own. Hovering a dot entry (an entry shown as a dot in a day grid view, such as the month view), a "+N more" link in a day cell or an entry of the list view shows a light accent.
+Entries take the accent color, unless an entry or its resource has a color of its own. A day cell shows a "+N more" link when the day has more entries than fit. Hovering a dot entry (an entry shown as a dot in a day grid view, such as the month view), a "+N more" link or an entry of the list view shows a light accent.
 
 ### Theme variables
 
@@ -98,18 +100,6 @@ If your application uses neither Lumo nor Aura, the theme falls back to the `--v
 - the text on entries is white
 - the small font size is `0.875rem`
 
-### Classic theme variables
-
-The FullCalendar Vaadin theme is built on the classic theme of the library and sets its color variables (`--fc-classic-*`). The toolbar buttons and the finer neutral tones, such as the background of a pressed button, have no `--vaadin-fc-*` variable of their own. For them, set the classic variables on `.fc-vaadin`, the class the theme puts on the calendar, its "+N more" popover and its entries:
-
-```css
-.fc-vaadin {
-    --fc-classic-button: #e8f5e9;
-}
-```
-
-The theme sets the classic variables inside the CSS cascade layer `fc-palette`. CSS of yours that is not in a cascade layer wins over it, whatever the load order and without extra specificity. Inside a cascade layer of your own, the order in which the layers are declared decides which wins, so keep color overrides outside any layer.
-
 ### Color scheme
 
 With this theme, the calendar follows the color scheme of your application (`Page.setColorScheme(…)`).
@@ -134,7 +124,7 @@ public class MyView extends VerticalLayout {
 }
 ```
 
-A palette sets the color variables of its theme (`--fc-<theme>-*`) on `:root`.
+A palette sets the light colors of its theme as variables (`--fc-<theme>-*`) on `:root`.
 
 To change single colors, set these variables in your application stylesheet:
 
@@ -146,11 +136,22 @@ To change single colors, set these variables in your application stylesheet:
 }
 ```
 
-The add-on loads the palettes inside the cascade layer `fc-palette`, like the classic variables of the FullCalendar Vaadin theme. CSS of yours that is not in a cascade layer wins over them without extra specificity.
+The add-on loads the default palette of each stock theme inside the CSS cascade layer `fc-palette`. Color variables you set in CSS that is not in a cascade layer win over it, whatever the load order and without extra specificity. Inside a cascade layer of your own, they lose to it if your layer is declared before `fc-palette`, so keep color overrides outside any layer.
+
+A palette you import with `@CssImport` is not in that layer. Between it and your own color variables, the one that loads later wins.
 
 Palettes act page-wide, not per calendar, so two calendars with the same stock theme share its colors. As with the theme variables, a variable set on one calendar (`.team-calendar { --fc-monarch-primary: … }`) does not reach its "+N more" popover or a dragged entry.
 
-Unlike the FullCalendar Vaadin theme, a stock theme does not follow the color scheme of the application. To show it in its dark colors, call `options().setColorScheme("dark")` or set `data-color-scheme="dark"` on an element that contains the calendar.
+Unlike the FullCalendar Vaadin theme, a stock theme does not follow the color scheme of the application. To show it in its dark colors, call `options().setColorScheme("dark")` or set `data-color-scheme="dark"` on an element that contains the calendar, such as `<html>`. If you set the attribute on an element inside `<body>`, the "+N more" popover and a dragged entry keep their light colors, because the library renders them directly into `<body>`.
+
+A palette sets its dark colors on the element that carries `data-color-scheme="dark"`. A variable you set on `:root` therefore does not change a dark calendar. To change a dark color, set the variable on `[data-color-scheme="dark"]`:
+
+```css
+/* application stylesheet */
+[data-color-scheme="dark"] {
+    --fc-monarch-primary: #a8c7fa;
+}
+```
 
 `FullCalendarPalette.availablePalettesFor(themeName)` returns the names of the palettes of a stock theme, the default palette first. For the FullCalendar Vaadin theme, for custom themes and for classic (its only palette has no name), it returns an empty list.
 
@@ -218,7 +219,7 @@ If a theme fails to load, for example because its file cannot be fetched, the br
 
 ## Style without themes
 
-Your own CSS can restyle single parts of the calendar, for example to give the day numbers more space or a hover effect. To change colors, set the [theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#theme-variables) of the FullCalendar Vaadin theme or change the [palette](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stock-theme-colors-and-palettes) of a stock theme instead.
+Your own CSS can restyle single parts of the calendar, for example to give the day numbers more space or a hover effect. However, we recommend using themes to style the overall look and changing only small parts with your own CSS that a theme does not cover.
 
 Put the rules into the stylesheet of your application and select the parts by the class names listed in this section. The following rules give the day numbers of the month view a button-like look when hovered:
 
@@ -235,11 +236,11 @@ Put the rules into the stylesheet of your application and select the parts by th
 }
 ```
 
+### Stable class names
+
 The FullCalendar library renders class names that are generated at build time and can change with any library update. Only the class names listed in the tables below are stable. The add-on adds them to the elements the library renders. They are public API and stay stable across library upgrades within a major version of the add-on. They stand beside the classes the library renders and the class names you set yourself, and never replace them.
 
-They are on the elements with every theme, your own included, except `fc-vaadin`, which only the FullCalendar Vaadin theme sets. The class names of the scheduler views are on the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#stable-class-names) page.
-
-### Class names, not structure
+They are on the elements with every theme, your own included. The class names of the scheduler views are on the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#stable-class-names) page.
 
 The DOM structure around these class names is not stable. Select an element by its class, not by where it sits in the DOM or by its tag:
 
@@ -337,7 +338,7 @@ An entry that spans several weeks or day columns is drawn as several pieces, cal
 
 ### More-links and popover
 
-When a day has more entries than fit, the library shows a "+N more" link that opens a popover with all of them.
+A "+N more" link opens a popover with all entries of its day.
 
 | Class | Element |
 |---|---|
@@ -365,13 +366,3 @@ The classes of the entries in the list view are listed in the [entries table](ht
 | `fc-multimonth-title` | month title |
 
 The months are day grids. Their days, entries and "+N more" links carry the same classes as in the day grid view, such as `fc-daygrid-day` and `fc-daygrid-event`. The view itself carries `fc-multimonth`, not `fc-daygrid`.
-
-### Browser tests
-
-The stable class names also serve as selectors in browser tests. A class names a kind of element, such as a day cell. To find one specific element in a browser test, combine a class with the `data-date` or `data-time` attribute the library renders, or in the scheduler with `data-resource-id`:
-
-```js
-page.locator('.fc-daygrid-day[data-date="2025-03-10"] .fc-event')
-```
-
-These attributes are not part of the add-on's stable API. They come from the library and can change with a library update.
