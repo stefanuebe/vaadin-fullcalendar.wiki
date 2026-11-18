@@ -11,10 +11,11 @@ Start with the basic recurrence. Switch to a rule when your pattern needs more, 
 
 ## Basic recurrence
 
-The basic recurrence repeats an entry every day or on the days of the week you choose, at the same time of day. The following entry takes place every Monday and Wednesday from 10:00 to 11:00 in the first quarter of 2025:
+The basic recurrence feature allows you to easily define recurring entries. The following entry takes place every Monday and Wednesday from 10:00 to 11:00 in the first quarter of 2025:
 
 ```java
-Entry meeting = new Entry("Team meeting");
+Entry meeting = new Entry();
+meeting.setTitle("Team meeting");
 meeting.setRecurringDaysOfWeek(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY);
 meeting.setRecurringStartTime(LocalTime.of(10, 0));
 meeting.setRecurringEndTime(LocalTime.of(11, 0));
@@ -32,12 +33,13 @@ To repeat an all-day entry, call `setAllDay(true)` and leave out the start and e
 
 ## Recurrence rules
 
-Recurrence rules follow the iCalendar standard (RFC 5545), which iCalendar files (`.ics`) also use. The add-on includes the [RRule plugin](https://fullcalendar.io/docs/rrule-plugin) of the FullCalendar library, so you need no extra dependency.
+Recurrence rules, or RRules, provide a more complex configuration to set up recurring entries and are based on the [RRule plugin](https://fullcalendar.io/docs/rrule-plugin) of the FullCalendar library. They follow the iCalendar standard (RFC 5545), which iCalendar files (`.ics`) also use. The add-on includes the plugin, so you need no extra dependency.
 
 Create a rule with a factory method for its frequency, such as `RRule.weekly()`, add its parts, such as the weekdays and the end date, and set it on the entry:
 
 ```java
-Entry standup = new Entry("Standup");
+Entry standup = new Entry();
+standup.setTitle("Standup");
 standup.setAllDay(true);
 standup.setRRule(RRule.weekly()
         .byWeekday(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
@@ -56,7 +58,8 @@ Further parts, such as `byMonth` and `byMonthday`, are described in the Javadoc 
 A rule without `dtstart(…)` starts at the start of its entry. The occurrences then take the time of day of the entry start, or are all-day for an all-day entry:
 
 ```java
-Entry review = new Entry("Review");
+Entry review = new Entry();
+review.setTitle("Review");
 review.setStart(LocalDateTime.of(2025, 1, 6, 14, 0));
 review.setRRule(RRule.weekly().interval(2));
 ```
@@ -68,7 +71,8 @@ The entry takes place every second Monday at 14:00, starting January 6. A rule w
 Some entries repeat on a position within the month, such as the first Monday or the last Friday. For these, `byWeekday` also takes the day codes of the standard, `"mo"` to `"su"`, with a number before the code. A positive number counts from the start of the month, a negative one from the end:
 
 ```java
-Entry monthlyReview = new Entry("Monthly review");
+Entry monthlyReview = new Entry();
+monthlyReview.setTitle("Monthly review");
 monthlyReview.setAllDay(true);
 monthlyReview.setRRule(RRule.monthly()
         .byWeekday("-1fr")
@@ -82,7 +86,8 @@ monthlyReview.setRRule(RRule.monthly()
 To leave out single occurrences, for example on a holiday, pass their dates to `excludeDates(…)`:
 
 ```java
-Entry planning = new Entry("Planning");
+Entry planning = new Entry();
+planning.setTitle("Planning");
 planning.setAllDay(true);
 planning.setRRule(RRule.weekly()
         .byWeekday(DayOfWeek.TUESDAY)
@@ -93,7 +98,8 @@ planning.setRRule(RRule.weekly()
 To leave out occurrences that follow a pattern of their own, pass a second rule to `excludeRules(…)`. The following entry repeats every Friday except on the last Friday of each month:
 
 ```java
-Entry sync = new Entry("Team sync");
+Entry sync = new Entry();
+sync.setTitle("Team sync");
 sync.setAllDay(true);
 sync.setRRule(RRule.weekly()
         .byWeekday(DayOfWeek.FRIDAY)
@@ -110,7 +116,8 @@ The excluding rule needs a `dtstart(…)` of its own. Unlike the rule of the ent
 A rule that comes as text, for example from an imported calendar file, can be created with `RRule.ofRaw(…)`. The text follows the standard, with its parts in upper case:
 
 ```java
-Entry imported = new Entry("Imported");
+Entry imported = new Entry();
+imported.setTitle("Imported");
 imported.setAllDay(true);
 imported.setRRule(RRule.ofRaw("FREQ=MONTHLY;BYDAY=1MO,3MO;COUNT=12;DTSTART=20250106"));
 ```
@@ -122,18 +129,104 @@ To store a rule built with the factory methods, for example in a database, turn 
 
 ## Duration of an occurrence
 
-An occurrence of the basic recurrence lasts from its start time to its end time. An occurrence of a rule, or of the basic recurrence without an end time, lasts the default duration the calendar sets for entries. By default, that is one hour, or one day for an all-day entry. The end set with `setEnd(…)` is ignored for a recurring entry.
+An occurrence of the basic recurrence lasts from its recurrence start time to its recurrence end time. An end time set with `setEnd(…)` is ignored in that case.
+
+With a rule, or with the basic recurrence without an end time, each occurrence lasts the default duration the calendar sets for entries. By default, that is one hour, or one day for an all-day entry. `setEnd(…)` is ignored here as well.
 
 To change the default for all entries, use `options().setDefaultTimedEntryDuration(…)` and `options().setDefaultAllDayEntryDuration(…)`.
 
 To give the occurrences of one entry another length, for example several days, set a duration with `setRecurringDuration(…)`. It applies to both the basic recurrence and a rule. The following entry starts every Friday and lasts over the weekend:
 
 ```java
-Entry weekend = new Entry("On call");
+Entry weekend = new Entry();
+weekend.setTitle("On call");
 weekend.setAllDay(true);
 weekend.setRecurringDaysOfWeek(DayOfWeek.FRIDAY);
 weekend.setRecurringDuration(Duration.ofDays(3));
 ```
+
+## Interaction with a recurring entry
+
+All occurrences belong to one entry. The entry events described on [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) therefore always carry that entry, whichever occurrence the user clicks, drags or resizes.
+
+### Clicking an occurrence
+
+A click on an occurrence fires an `EntryClickedEvent`. `getEntry()` returns the recurring entry. To find out which occurrence the user clicked, call `getChangesAsEntry()`. It returns a copy of the entry with the start and end of that occurrence, in UTC:
+
+```java
+calendar.addEntryClickedListener(event -> {
+    Entry recurring = event.getEntry();
+    LocalDateTime occurrenceStart = event.getChangesAsEntry().getStart(); // in UTC
+
+    // ... show an editor for the recurring entry or for this occurrence
+});
+```
+
+How to change only this occurrence is described in [Moving a single occurrence](#moving-a-single-occurrence).
+
+### Changing all occurrences
+
+A change to the entry, for example from that editor, applies to all occurrences, whether a new title or a different recurrence. After the change, call `refreshItem(…)` of the entry provider, as for any other entry.
+
+### Dragging and resizing an occurrence
+
+In an editable calendar, the user can drag and resize occurrences. The calendar then shows the dragged occurrence at its new place or size. The others stay where they are.
+
+Unless a listener applies the change, the add-on moves the occurrence back to its old place, as described in [Applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert). To keep the change for this occurrence only, see [Moving a single occurrence](#moving-a-single-occurrence).
+
+Do not call `applyChangesOnEntry()` for a recurring entry. It writes the start and end of the dragged occurrence into the entry, which holds the whole recurrence. For a rule without `dtstart(…)`, the entry start is the start of the recurrence, so the whole recurrence moves to the new date and the earlier occurrences disappear.
+
+To keep the user from dragging and resizing the occurrences of an entry at all, call `setEditable(false)` on the entry.
+
+### Moving a single occurrence
+
+A common case is to move one occurrence to another day and leave the others in place. To do this, exclude the old date from the rule and add a separate entry at the new place. Other changes to a single occurrence, for example from an editor, work the same way.
+
+The following listener does this when the user drops an occurrence on another day. It works for an entry with a rule. The basic recurrence cannot exclude dates, so [give an entry with the basic recurrence a rule instead](#switching-between-the-basic-recurrence-and-a-rule).
+
+```java
+calendar.addEntryDroppedListener(event -> {
+    Entry recurring = event.getEntry();
+    RRule rule = recurring.getRRule();
+    if (rule == null) {
+        return; // not an entry with a rule
+    }
+
+    // the dropped occurrence, at its new place
+    Entry moved = event.getChangesAsEntry();
+
+    // the date the occurrence had before the drop, in the time zone of the calendar
+    LocalDateTime oldStart = event.getDelta().subtractFrom(moved.getStart());
+    LocalDate oldDate = moved.isAllDay()
+            ? oldStart.toLocalDate()
+            : calendar.options().getTimeZone().applyTimezoneOffset(oldStart).toLocalDate();
+
+    // exclude the old date from the rule
+    List<LocalDate> excluded = new ArrayList<>();
+    if (rule.getExcludedDates() != null) {
+        excluded.addAll(rule.getExcludedDates());
+    }
+    excluded.add(oldDate);
+    recurring.setRRule(rule.excludeDates(excluded));
+
+    // add a single entry at the new place
+    Entry single = new Entry();
+    single.setTitle(recurring.getTitle());
+    single.setAllDay(moved.isAllDay());
+    single.setStart(moved.getStart());
+    single.setEnd(moved.getEnd());
+
+    InMemoryEntryProvider<Entry> provider = calendar.getEntryProvider().asInMemory();
+    provider.getItems().add(single);
+    provider.refreshAll();
+});
+```
+
+- `excludeDates(…)` replaces the dates excluded so far, so the listener passes the old ones along with the new one.
+- The entry takes over the excluded dates only when you pass the rule to `setRRule(…)` again.
+- The listener does not call `applyChangesOnEntry()`, so the add-on moves the dropped occurrence back. The refresh then shows the recurring entry without the old date and the new entry at the new place.
+- The new entry gets only the title of the recurring entry. Copy further properties, such as the color, the same way.
+- The sample uses the in-memory entry provider of the calendar. With another provider, save the changes in your backend and refresh the calendar.
 
 ## Switching between the basic recurrence and a rule
 
