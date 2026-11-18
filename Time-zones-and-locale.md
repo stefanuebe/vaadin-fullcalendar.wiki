@@ -55,13 +55,11 @@ Each time the calendar is attached, the browser reports its zone. From then on, 
 
 Before the first report, for example in the constructor of a view or in an attach listener, no zone is known yet. `options().getTimeZone()` then returns `Timezone.LOCAL`, which the `…WithOffset` methods treat as UTC. Read the times for a form once the browser has reported its zone.
 
-The calendar fires a `BrowserTimezoneObtainedEvent` each time the browser reports its zone, regardless of the calendar's own time zone. Use it, for example, to show times in the browser's zone in your own components:
+The calendar fires a `BrowserTimezoneObtainedEvent` each time the browser reports its zone, regardless of the calendar's own time zone. Use it when you want to handle the time zone configuration of the calendar on your own or display the time zone info somewhere else:
 
 ```java
-calendar.addBrowserTimezoneObtainedListener(event -> {
-    ZoneId zone = event.getTimezone().getZoneId();
-    lastLogin.setText(lastLoginInstant.atZone(zone).toLocalDateTime().toString());
-});
+calendar.addBrowserTimezoneObtainedListener(event ->
+        zoneLabel.setText(event.getTimezone().getZoneId().getId()));
 ```
 
 ## Locale
@@ -76,14 +74,9 @@ The constants of `CalendarLocale` name the locales the library supports. `Calend
 
 A locale the library does not support falls back to its language, for example `de-LU` to `de`. If the library does not support the language either, the calendar uses English.
 
-The first day of the week, the week numbering and the text direction can also be set on their own:
-
-- The first day of the week and the week numbering, with the options in [First day of the week](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#first-day-of-the-week) and [Week numbers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#week-numbers).
-- The text direction, with `options().setDirection(Direction.RTL)` or `Direction.LTR`.
-
 ### Following the UI locale
 
-The locale of the calendar does not follow the Vaadin locale of the UI. `calendar.options().getLocale()` and the component locale `calendar.getLocale()` can differ.
+By default, the locale of the calendar does not follow the Vaadin locale of the UI. `calendar.options().getLocale()` and the component locale `calendar.getLocale()` can differ.
 
 To let the calendar follow the UI locale, set its locale in a view that implements `LocaleChangeObserver`. Vaadin calls `localeChange` when the view is attached and each time the locale of the UI changes:
 
@@ -112,7 +105,7 @@ Set it with `CalendarLocale.setDefault(…)`, which takes a constant of `Calenda
 
 ### Custom locale
 
-A custom locale brings its own texts. It is useful for a language the library does not support, such as Low German.
+A custom locale brings its own texts and settings. It is useful for a language the library does not support, such as Low German.
 
 `LocaleValue.ofCustom(…)` takes a locale and a map of the library's locale options, such as `todayText`:
 
@@ -124,4 +117,11 @@ calendar.options().setLocale(LocaleValue.ofCustom(Locale.of("nds"), Map.of(
 
 The [library documentation](https://fullcalendar.io/docs/locale) lists the options.
 
-Texts not set in the map are shown in English, even when the library supports the language of the locale.
+Options not set in the map, such as `noEventsText` or the first day of the week, take their English values, even when the library supports the language of the locale.
+
+### Customizing locale-related options
+
+The first day of the week, the week numbering and the text direction come from the locale. Each of them can also be set on its own:
+
+- The first day of the week and the week numbering, with the options in [First day of the week](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#first-day-of-the-week) and [Week numbers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#week-numbers).
+- The text direction, with `options().setDirection(Direction.RTL)` or `Direction.LTR`.
