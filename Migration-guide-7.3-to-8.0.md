@@ -572,10 +572,10 @@ entry.addClassNames("important");
 
 ### Entry recurrence
 
-An entry repeats either through the built-in recurrence or through an `RRule`. If you set both kinds on one entry, the later call now removes the other kind, so set only one:
+An entry repeats either through the basic recurrence or through an `RRule`. The basic recurrence is the days of the week, the start and end date and the start and end time, set with the `setRecurring…` setters other than `setRecurringDuration`. If you set both kinds on one entry, the later call now removes the other kind, so set only one:
 
-- `setRRule` with a rule removes the built-in recurrence.
-- Each setter of the built-in recurrence, called with a value, removes the `RRule`, including its excluded dates and rules.
+- `setRRule` with a rule removes the basic recurrence.
+- Each setter of the basic recurrence, called with a value, removes the `RRule`, including its excluded dates and rules.
 - The recurring duration applies to both and is kept.
 
 ```java

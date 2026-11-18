@@ -59,7 +59,7 @@ The time zone can also follow the user's browser, and the locale can follow the 
 
 ## Recurrence
 
-An entry can repeat in two ways: on certain days of the week, or by a recurrence rule of the iCalendar standard (RFC 5545):
+An entry can repeat in two ways: through the basic recurrence every day or on certain days of the week, or by a recurrence rule of the iCalendar standard (RFC 5545):
 
 ```java
 entry.setRRule(RRule.weekly().byWeekday(DayOfWeek.MONDAY));

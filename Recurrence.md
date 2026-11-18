@@ -1,13 +1,17 @@
-An entry can repeat, for example every Monday or on the last Friday of each month. You create one entry, and the calendar shows each repetition. A repetition is called an occurrence. There are two ways to define a recurrence:
+An entry can repeat, for example every Monday or on the last Friday of each month. You create one entry, and the calendar shows the following entries automatically, based on the rules you define. These repetitions are called occurrences.
 
-- the built-in recurrence, for entries that repeat daily or on certain days of the week
-- a recurrence rule (`RRule`), for any other pattern, such as monthly or every second week
+There are two ways to define a recurrence:
+
+- The basic recurrence repeats an entry every day or on certain days of the week, as an all-day entry or at the same time of day, optionally within a date range. You set it with a few setters on the entry.
+- A recurrence rule (`RRule`) covers every other pattern, such as monthly, every second week, the last Friday of a month or a fixed number of occurrences. It can also skip single dates or dates that follow a pattern.
+
+Start with the basic recurrence. Switch to a rule when your pattern needs more, or when you exchange recurrences with other calendar systems, which use the iCalendar rule format.
 
 [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) explains how to create entries and add them to the calendar.
 
-## Repeating on days of the week
+## Basic recurrence
 
-The built-in recurrence repeats an entry on the days of the week you choose, at the same time of day. The following entry takes place every Monday and Wednesday from 10:00 to 11:00 in the first quarter of 2025:
+The basic recurrence repeats an entry every day or on the days of the week you choose, at the same time of day. The following entry takes place every Monday and Wednesday from 10:00 to 11:00 in the first quarter of 2025:
 
 ```java
 Entry meeting = new Entry("Team meeting");
@@ -28,7 +32,7 @@ To repeat an all-day entry, call `setAllDay(true)` and leave out the start and e
 
 ## Recurrence rules
 
-A recurrence rule describes patterns the built-in recurrence cannot, such as the last Friday of a month or ten occurrences in a row. The rules follow the iCalendar standard (RFC 5545), which iCalendar files (`.ics`) also use. The add-on includes the [RRule plugin](https://fullcalendar.io/docs/rrule-plugin) of the FullCalendar library, so you need no extra dependency.
+Recurrence rules follow the iCalendar standard (RFC 5545), which iCalendar files (`.ics`) also use. The add-on includes the [RRule plugin](https://fullcalendar.io/docs/rrule-plugin) of the FullCalendar library, so you need no extra dependency.
 
 Create a rule with a factory method for its frequency, such as `RRule.weekly()`, add its parts, such as the weekdays and the end date, and set it on the entry:
 
@@ -118,11 +122,11 @@ To store a rule built with the factory methods, for example in a database, turn 
 
 ## Duration of an occurrence
 
-An occurrence of the built-in recurrence lasts from its start time to its end time. An occurrence of a rule, or of a built-in recurrence without an end time, lasts the default duration the calendar sets for entries. By default, that is one hour, or one day for an all-day entry. The end set with `setEnd(…)` is ignored for a recurring entry.
+An occurrence of the basic recurrence lasts from its start time to its end time. An occurrence of a rule, or of the basic recurrence without an end time, lasts the default duration the calendar sets for entries. By default, that is one hour, or one day for an all-day entry. The end set with `setEnd(…)` is ignored for a recurring entry.
 
 To change the default for all entries, use `options().setDefaultTimedEntryDuration(…)` and `options().setDefaultAllDayEntryDuration(…)`.
 
-To give the occurrences of one entry another length, for example several days, set a duration with `setRecurringDuration(…)`. It applies to both the built-in recurrence and a rule. The following entry starts every Friday and lasts over the weekend:
+To give the occurrences of one entry another length, for example several days, set a duration with `setRecurringDuration(…)`. It applies to both the basic recurrence and a rule. The following entry starts every Friday and lasts over the weekend:
 
 ```java
 Entry weekend = new Entry("On call");
@@ -131,8 +135,8 @@ weekend.setRecurringDaysOfWeek(DayOfWeek.FRIDAY);
 weekend.setRecurringDuration(Duration.ofDays(3));
 ```
 
-## Switching between built-in recurrence and rule
+## Switching between the basic recurrence and a rule
 
-An entry has either the built-in recurrence or a rule, never both. Setting a rule with `setRRule(…)` removes the values of the built-in recurrence: the days of the week, the start and end date and the start and end time. Setting a value for one of these removes the rule, including its exclusions. The duration stays in both cases.
+An entry has either the basic recurrence or a rule, never both. Setting a rule with `setRRule(…)` removes the values of the basic recurrence: the days of the week, the start and end date and the start and end time. Setting a value for one of these removes the rule, including its exclusions. The duration stays in both cases.
 
-To check whether an entry repeats, call `isRecurring()`. It returns `true` when a rule or one of the values of the built-in recurrence is set. The duration alone does not count.
+To check whether an entry repeats, call `isRecurring()`. It returns `true` when a rule or one of the values of the basic recurrence is set. The duration alone does not count.

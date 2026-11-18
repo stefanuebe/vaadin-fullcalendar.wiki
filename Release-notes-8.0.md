@@ -291,7 +291,7 @@ The FullCalendar library 7.1 has a unified entry color (instead of background an
 
 ### Entry recurrence
 
-The built-in recurrence of an entry and an `RRule` exclude each other now. Setting one removes the other. The recurring duration applies to both and stays when you switch.
+The basic recurrence of an entry is the days of the week, the start and end date and the start and end time, set with the `setRecurring…` setters other than `setRecurringDuration`. The basic recurrence and an `RRule` exclude each other now. Setting one removes the other. The recurring duration applies to both and stays when you switch.
 
 `setRecurringDuration` takes a `java.time.Duration` instead of a `String`. The Javadoc of earlier versions suggested ISO 8601 strings, but these had no effect.
 
