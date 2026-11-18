@@ -129,7 +129,7 @@ The classes of the entries in the list view are listed under [Entries](https://g
 | `fc-multimonth-month` | one month |
 | `fc-multimonth-title` | month title |
 
-Entries and "+N more" links in the multi-month view carry `fc-event`, `fc-h-event` and `fc-more-link`, but not the `fc-daygrid-*` classes of entries and "+N more" links.
+The months are day grids. Their days, entries and "+N more" links carry the same classes as in the day grid view, such as `fc-daygrid-day` and `fc-daygrid-event`. The view itself carries `fc-multimonth`, not `fc-daygrid`.
 
 ## Browser tests
 
