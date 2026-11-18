@@ -122,7 +122,7 @@ To keep unapplied changes in the browser, turn the revert off with `calendar.set
 
 Sometimes a listener applies a change only under specific conditions, to ensure entries stay in certain boundaries, like "not before today". `getChangesAsEntry()` returns a copy of the entry with the new times and the all-day flag. It lets you use the `Entry` API to check the change without parsing raw JSON.
 
-This sample shows a listener that only applies entries that start today or in the future:
+This sample shows a listener that only applies changes where the entry starts today or in the future:
 
 ```java
 calendar.addEntryDroppedListener(event -> {
@@ -137,7 +137,7 @@ calendar.addEntryDroppedListener(event -> {
 
 ### Drag and resize lifecycle
 
-There are more lifecycle events that allow reacting to all aspects of dragging and resizing entries. A drag fires these events in this order:
+There are more lifecycle events that let your code react to the start and the end of a drag or resize. A drag fires these events in this order:
 
 1. `EntryDragStartEvent` when the user starts dragging the entry.
 2. `EntryDragStopEvent` when the user releases it, whether it moved or not.
