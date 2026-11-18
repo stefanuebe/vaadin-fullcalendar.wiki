@@ -81,7 +81,7 @@ The other variables each set one part of the calendar. In the table, "accent at 
 |---|---|---|
 | `--vaadin-fc-entry-color` | Entries | accent |
 | `--vaadin-fc-entry-text-color` | Text on entries | `--lumo-primary-contrast-color` / `--aura-accent-contrast-color` |
-| `--vaadin-fc-background-entry-color` | Background entries | accent |
+| `--vaadin-fc-background-entry-color` | Background entries, shown at 15% opacity | accent |
 | `--vaadin-fc-selection-color` | Selected dates and time slots | accent at 20% |
 | `--vaadin-fc-today-color` | Background of the today badge | accent at 10% |
 | `--vaadin-fc-today-text-color` | Text of the today badge | accent text |
@@ -99,6 +99,23 @@ If your application uses neither Lumo nor Aura, the theme falls back to the `--v
 - the accent text is the accent color
 - the text on entries is white
 - the small font size is `0.875rem`
+
+Some parts have no variable of their own, such as the neutral backgrounds of the day headers in the list view, or the opacity of background entries. Change them with your own CSS on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names), in CSS that is not in a cascade layer. Where a theme variable exists, use it instead, in line with the recommendation in [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes).
+
+For the neutral backgrounds, set `background`, not `background-color`, because the theme paints them as a gradient, which is a background image. The second rule shows background entries at 30% instead of 15%:
+
+```css
+/* application stylesheet */
+.fc-vaadin .fc-list-day {
+    background: #f1f8e9;
+}
+
+.fc-vaadin .fc-bg-event {
+    background-color: color-mix(in srgb, var(--fc-event-color) 30%, transparent);
+}
+```
+
+`--fc-event-color` is the color of the entry, which the library sets on the element of the entry. [Colors and class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#colors-and-class-names) explains it.
 
 ### Color scheme
 

@@ -56,7 +56,7 @@ A selection works the same way with `addTimeslotsSelectedSchedulerListener`, who
 
 ### Dropping an entry onto another resource
 
-When the user drops an entry, the scheduler fires an `EntryDroppedSchedulerEvent`. When the entry lands on another resource, its `applyChangesOnEntry()` also moves the entry there:
+When the user drops an entry, the scheduler fires an `EntryDroppedSchedulerEvent`. A listener added with `addEntryDroppedListener` receives the same event. When the entry lands on another resource, its `applyChangesOnEntry()` also moves the entry there:
 
 ```java
 calendar.options().setEditable(true); // allows dragging and resizing entries
