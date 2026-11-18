@@ -151,12 +151,12 @@ All occurrences belong to one entry. The entry events described on [Event listen
 
 ### Clicking an occurrence
 
-A click on an occurrence fires an `EntryClickedEvent`. `getEntry()` returns the recurring entry. To find out which occurrence the user clicked, call `getChangesAsEntry()`. It returns a copy of the entry with the start and end of that occurrence, in UTC:
+A click on an occurrence fires an `EntryClickedEvent`. `getEntry()` returns the recurring entry. To find out which occurrence the user clicked, call `getDetailsAsEntry()`. It returns a copy of the entry with the start and end of that occurrence, in UTC:
 
 ```java
 calendar.addEntryClickedListener(event -> {
     Entry recurring = event.getEntry();
-    LocalDateTime occurrenceStart = event.getChangesAsEntry().getStart(); // in UTC
+    LocalDateTime occurrenceStart = event.getDetailsAsEntry().getStart(); // in UTC
 
     // ... show an editor for the recurring entry or for this occurrence
 });

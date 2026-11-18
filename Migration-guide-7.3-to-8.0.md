@@ -60,6 +60,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
    - [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) and [Resource entry colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-entry-colors), for the text color methods
    - [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license), for `Scheduler.GPL_V3_LICENSE_KEY`
    - [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters), for the toolbar model, such as `Header` and `Footer`, which `ToolbarValue` replaces
+   - [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change), for `getChangesAsEntry()` on events such as `EntryClickedEvent`
 
 ## FullCalendar
 
@@ -603,7 +604,7 @@ These methods were deprecated in the previous version or earlier, and 8.0 remove
 | `Entry.unassignClassName(String)`, `unassignClassNames(String...)` | `removeClassNames(String...)` |
 | `Entry.unassignClassNames(Collection)` | `removeClassNames(Collection)` |
 | `Entry.unassignAllClassNames()` | `removeClassNames()` |
-| `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()` |
+| `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()`, or `getDetailsAsEntry()` on [events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change) |
 | `ViewRenderEvent.getName()` | `getViewName()` |
 
 ```java
@@ -629,6 +630,21 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
 8.0 also removes `Entry.isKnownToTheClient()` and `setKnownToTheClient(boolean)` without a replacement. The previous version did not deprecate them. The calendar set this flag on every fetch, and the add-on no longer reads it. If you call one of them, remove the call.
+
+### Entry events without a change
+
+`applyChangesOnEntry()` is now only available on the events that carry a change. These are the subclasses of `EntryChangedEvent`, such as `EntryDroppedEvent`, `EntryResizedEvent` and `EntryDroppedSchedulerEvent`. The other entry events, such as `EntryClickedEvent` or the drag start and stop events, no longer offer it, because they carry no change. If you call it on one of them, remove the call. To read the values of such an event, use `getDetailsAsEntry()` as shown below.
+
+On the events without a change, `getChangesAsEntry()` is deprecated. Use `getDetailsAsEntry()` instead. It returns the same as `getChangesAsEntry()`: a copy of the entry with the values the browser sent with the event, for example the start and end of a clicked occurrence:
+
+```java
+// was: Entry clicked = event.getChangesAsEntry();
+Entry clicked = event.getDetailsAsEntry();
+```
+
+On `EntryDroppedEvent` and `EntryResizedEvent`, `getChangesAsEntry()` stays as it is.
+
+If a subclass of `FullCalendar` passes an entry event that is not an `EntryChangedEvent` to the protected `addAutoRevertAwareListener`, that call no longer compiles. The method now accepts only subclasses of `EntryChangedEvent`. Register such a listener with `addListener` instead.
 
 ### Entries hold no calendar
 

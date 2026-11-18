@@ -303,6 +303,10 @@ See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mi
 
 `DisplayMode.NONE` hides the entry now. In the previous version, the entry stayed visible. `Entry.getDisplayMode()` returns `null` while no display mode is set, instead of `DisplayMode.AUTO`. Check code that sets `NONE` or compares the display mode with `AUTO`. See [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries).
 
+### Entry events
+
+`applyChangesOnEntry()` is now only available on the events that carry a change, such as `EntryDroppedEvent` and `EntryResizedEvent`. On the other entry events, such as `EntryClickedEvent`, `getChangesAsEntry()` is deprecated, because these events carry no change. The new `getDetailsAsEntry()` replaces it. It returns a copy of the entry with the values the browser sent with the event, for example the start and end of a clicked occurrence. See [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change).
+
 ### Entries hold no calendar
 
 An entry no longer refers to its calendar. The methods of `Entry` that convert a time with the calendar's time zone, such as `getStartWithOffset`, take the time zone as a parameter now, and `getCalendar()` is removed. In the previous version, the methods without a time zone used UTC until the entry belonged to a calendar, so code that called them on a new entry got UTC times. Pass the calendar's time zone, `calendar.options().getTimeZone()`. See [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar).
@@ -371,6 +375,7 @@ The other deprecations are described in their areas:
 - the toolbar model under [Toolbar buttons](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar-buttons)
 - the text color methods under [Entry colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#entry-colors)
 - the GPL key under [Scheduler license key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#scheduler-license-key)
+- `getChangesAsEntry()` on events without a change under [Entry events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#entry-events)
 
 ## Fixes for options
 
