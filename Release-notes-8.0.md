@@ -11,7 +11,7 @@ This page gives you an overview of the major changes that came with the release 
 - FullCalendar themes, with the FullCalendar Vaadin theme active by default
 - custom buttons for the built-in toolbar
 
-The options object replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. This version also deprecates some API and fixes bugs around options, entry providers and the scheduler.
+The options object replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. This version also deprecates some API and fixes bugs around options, entry providers, recurring entries and the scheduler.
 
 This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. They also describe the fixes that 8.0 shares with 7.3. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
@@ -391,6 +391,10 @@ A negative duration, such as a negative `slotDuration`, is sent with one leading
 `InMemoryEntryProvider` returns a recurring entry for a range if its last occurrence lasts into that range. Earlier versions ignored the recurring duration, so an occurrence that lasted beyond the recurring end date was missing in a view that started after that date.
 
 Setting another entry provider on a calendar that is already shown now refreshes the client. Earlier versions kept showing the entries of the previous entry provider until the client fetched again, for example after navigating. A `refreshAll()` call after `setEntryProvider(…)` is no longer needed, but it does no harm, because the two calls together lead to a single fetch.
+
+## Fixes for recurring entries
+
+Excluded dates (`RRule.excludeDates(…)`) now also remove the occurrences on those dates of a timed recurring entry. Earlier versions sent the excluded dates without a time, so they only removed occurrences of all-day entries.
 
 ## Fixes for the scheduler
 
