@@ -9,7 +9,8 @@ This page explains how to:
 - add a source
 - set the options of a source
 - refresh and remove sources
-- react when a source fails or the user drags or resizes one of its entries
+- react when a source fails
+- react when the user clicks, hovers over, drags or resizes an entry of a source
 
 > **Note:** The FullCalendar library calls remote entry sources "event sources". Its documentation, linked on this page, uses this term.
 
@@ -99,7 +100,7 @@ Each source has an id. You need it to:
 
 - refresh a single source
 - remove a source without its `Registration`
-- tell which source a failure, a drop or a resize comes from
+- tell which source a failure or an event of an entry comes from
 
 Every kind of source has `withId(…)` to set the id. Without `withId(…)`, the source gets a random id.
 
@@ -146,6 +147,32 @@ calendar.addRemoteEntrySourceFailureListener(event ->
 
 To react in the browser as well, set a callback with `withFailure(…)` on the source. The `RemoteEntrySourceFailureEvent` fires either way.
 
+## Events of the entries of a source
+
+The server does not know the entries of a source, so their events have types of their own. A click on an entry of a source fires a `RemoteEntryClickedEvent` instead of the `EntryClickedEvent`:
+
+```java
+calendar.addRemoteEntryClickedListener(event -> {
+    String id = event.getEntry().getId(); // the id the entry has in the data of the source
+    // ... show the record with this id from the system the source comes from
+});
+```
+
+On every event of an entry of a source, `getEntry()` returns an `Entry` with the id, the start, the end and whether the entry is all-day. Without an end in the data of the source, the end is one hour after the start, or one day for an all-day entry. `getSourceId()` returns the id of the source.
+
+The entry of `getEntry()` is temporary. Do not add it to your entry provider.
+
+The following entry events each have a counterpart for the entries of a source. The listener method of a counterpart is named after the event, for example `addRemoteEntryMouseEnterListener`:
+
+| Entries of the entry provider | Entries of a source |
+|---|---|
+| `EntryClickedEvent` | `RemoteEntryClickedEvent` |
+| `EntryMouseEnterEvent`, `EntryMouseLeaveEvent` | `RemoteEntryMouseEnterEvent`, `RemoteEntryMouseLeaveEvent` |
+| `EntryDragStartEvent`, `EntryDragStopEvent` | `RemoteEntryDragStartEvent`, `RemoteEntryDragStopEvent` |
+| `EntryResizeStartEvent`, `EntryResizeStopEvent` | `RemoteEntryResizeStartEvent`, `RemoteEntryResizeStopEvent` |
+| `EntryDroppedEvent`, `EntryResizedEvent` | `RemoteEntryDroppedEvent`, `RemoteEntryResizedEvent`, see the next section |
+| `EntryLeaveEvent` | `RemoteEntryLeaveEvent` |
+
 ## Dragging and resizing entries of a source
 
 The calendar does not save changes to the entries of a source. When the user drags an entry of a source to another timeslot, the calendar fires a `RemoteEntryDroppedEvent`. Save the change in the system the source comes from:
@@ -175,13 +202,10 @@ Whether the user may drag and resize the entries of a source follows the setting
 - `withStartEditable(…)` allows or blocks only dragging.
 - `withDurationEditable(…)` allows or blocks only resizing.
 
-The `RemoteEntryDroppedEvent` and the `RemoteEntryResizedEvent` take the place of the `EntryDroppedEvent` and `EntryResizedEvent` that [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) describes for the entries of your entry provider. They have no `applyChangesOnEntry()`.
+Unlike the `EntryDroppedEvent` and `EntryResizedEvent` that [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) describes, these events have no `applyChangesOnEntry()`. Use these methods instead:
 
-- `getEntry()` gives the new times as an `Entry`, with the id the entry has in the data of the source.
-- `getSourceId()` returns the id of the source.
+- `getEntry()` returns the entry with its new times.
 - `getDelta()` returns how far the entry moved, or for a resize how far its end moved.
 - `RemoteEntryDroppedEvent.getOldStart()` and `getOldEnd()` return the times before the drag. `RemoteEntryResizedEvent.getOldEnd()` returns the end before the resize.
-
-The entry of `getEntry()` is temporary. Do not add it to your entry provider.
 
 The calendar shows the entry with its new times until the source is loaded again. Then it shows what the source returns.

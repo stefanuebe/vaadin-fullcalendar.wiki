@@ -91,6 +91,8 @@ calendar.addEntryClickedListener(event -> {
 });
 ```
 
+An entry of a remote entry source fires a `RemoteEntryClickedEvent` instead. [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources#events-of-the-entries-of-a-source) describes it and the other events of such entries.
+
 ## Dragging and resizing entries
 
 The user can move an entry to another time slot or change its length, once the calendar is editable. When the user drops an entry on another time slot, the calendar fires an `EntryDroppedEvent`:
