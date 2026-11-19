@@ -219,7 +219,7 @@ Update the components the same way in a resize listener (`addEntryResizedListene
 
 ## Grouping resources
 
-In a resource timeline, resources that share a value, such as a department, can be grouped. The value comes either from an extended prop, called the group field, or from a resource column.
+In a resource timeline, resources that share a value, such as a department, can be grouped. The timeline then shows the resources of each group together, under a header row, which makes a long list easier to read. The value comes either from an extended prop, called the group field, or from a resource column.
 
 ### Grouping by a field
 
