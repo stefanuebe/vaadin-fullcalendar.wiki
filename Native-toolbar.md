@@ -35,7 +35,7 @@ The buttons of the toolbar change the shown interval or view in the browser, wit
 
 ### Footer toolbar
 
-The calendar can show a second toolbar below it. Use `options().setFooterToolbar(…)` to configure it in the same way as the header.
+The calendar can show a second toolbar below it. Use `options().setFooterToolbar(…)` to configure it in the same way as the header toolbar.
 
 ## Changing the buttons
 

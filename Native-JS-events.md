@@ -1,4 +1,4 @@
-Clicks on entries and other user actions fire Java events, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. Some browser events have no Java event, such as a right click or a double click on an entry. For these, a native event listener attaches a JavaScript function to the element of each entry, which you then can listen to on the server side.
+Clicks on entries and other user actions fire Java events, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. Some browser events have no Java event, such as a right click or a double click on an entry. For these, a native event listener attaches a JavaScript function to the element of each entry. The function can then notify the server.
 
 This page explains how to add such a listener and how to call server code from it, for example to open a context menu.
 
@@ -80,7 +80,7 @@ A Vaadin `ContextMenu` needs a component as its target, but an entry is only an 
 
 The add-on gives the element of an entry the id `entry-` followed by the id of the entry. This is the id to pass to `setFor`.
 
-The following code adds a popover to the view and replaces the empty `onEntryRightClick` method of the `@ClientCallable` sample. It uses the `@ClientCallable` approach, but can be implemented with a `CustomEvent` similarly:
+The following code adds a popover to the view and replaces the empty `onEntryRightClick` method of the `@ClientCallable` sample. It uses the `@ClientCallable` approach. With a `CustomEvent`, the element listener of the calendar runs the same code instead:
 
 ```java
 // field
