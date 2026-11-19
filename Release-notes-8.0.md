@@ -5,13 +5,13 @@ This page gives you an overview of the major changes that came with the release 
 
 8.0 wraps the FullCalendar library 7.1 and brings these new features:
 
-- an options object with a typed field for each option of the library, for the whole calendar and per view
+- `FullCalendarOptions`, a type-safe way to configure the calendar with setters and getters for each option of the library, for the whole calendar and per view
 - value types for options that take several forms, such as a number, a keyword or a JavaScript callback
 - printer-friendly rendering and virtualization for the scheduler
 - FullCalendar themes, with the FullCalendar Vaadin theme active by default
 - custom buttons for the built-in toolbar
 
-The options object replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. [Changes that need action](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#changes-that-need-action) and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) describe these changes. This version also deprecates some API and fixes bugs around options, entry providers, recurring entries and the scheduler.
+`FullCalendarOptions` replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) describes these changes, and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) names the main removals. This version also deprecates some API and fixes bugs around options, entry providers, recurring entries and the scheduler.
 
 This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. They also describe the fixes that 8.0 shares with 7.3. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
@@ -27,23 +27,24 @@ The version numbers of the add-on and the library sometimes overlap. On this pag
 
 ## Options
 
-The FullCalendar library has many options, such as the first day of the week, the business hours or the texts of a locale. In 8.0, `calendar.options()` returns an options object with a field for each of them. Each field has a typed setter and getter, so the compiler checks each value, and your IDE lists every option with its Javadoc:
+The FullCalendar library has many options, such as the first day of the week, the business hours or the texts of a locale. In 8.0, `calendar.options()` returns the `FullCalendarOptions` of the calendar, with a field for each of them. Each field has a typed setter and getter, so the compiler checks each value, and your IDE lists every option with its Javadoc:
 
 ```java
-calendar.options().setFirstDay(DayOfWeek.MONDAY);
-calendar.options().setEditable(true);
-calendar.options().setSlotDuration(Duration.ofMinutes(15));
+FullCalendarOptions options = calendar.options();
+options.setFirstDay(DayOfWeek.MONDAY);
+options.setEditable(true);
+options.setSlotDuration(Duration.ofMinutes(15));
 ```
 
-A field is named after the option in the FullCalendar library 7.1, with "entry" in place of "event". For example, the library option `dayMaxEvents` is the field `dayMaxEntries`. The Javadoc of each field says what the option does and what the library uses while it is not set, and links to the docs of the library. On a `FullCalendarScheduler`, `options()` also has the fields of the scheduler, such as `resourceColumnsWidth`.
+A field is named after the option in the FullCalendar library 7.1, with "entry" in place of "event". For example, the library option `dayMaxEvents` is the field `dayMaxEntries`. On a `FullCalendarScheduler`, `options()` returns `FullCalendarSchedulerOptions`, which also has the fields of the scheduler, such as `resourceColumnsWidth`.
 
-Some options, such as `initialDate`, have no effect once the browser shows the calendar. The Javadoc of such a field says so.
+Some options, such as `initialDate`, have no effect once the calendar is attached. The Javadoc of such a field says so.
 
-8.0 removes `setOption`, `getOption`, the option enums and the typed setters of the calendar, such as `setTimezone`. Code that uses them moves to the options object. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) maps each former constant and method to its replacement. [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes the options object in detail.
+8.0 removes `setOption`, `getOption`, the option enums and the typed setters of the calendar, such as `setTimezone`. Code that uses them moves to `options()`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) maps each former constant and method to its replacement. [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes `FullCalendarOptions` in detail.
 
 ### Removing an option
 
-Setting a field to `null` removes the option. The calendar then behaves as if the option had never been set:
+Setting a field to `null` removes the option. The calendar then behaves as if the option had not been set and uses its default, if it has one:
 
 ```java
 calendar.options().setWeekends(false);
@@ -73,6 +74,8 @@ calendar.options().setRawOption("myPluginOption", true);
 
 Both also exist on `options().view(…)`, where `getRawOption` reads back the value set for that view.
 
+We strongly recommend to use raw options in rare cases only and to rely on the type-safe `FullCalendarOptions` instead.
+
 ### New options and render hooks
 
 The fields cover the options and render hooks that the FullCalendar library 7.1 documents. A render hook changes how a part of the calendar is rendered, such as an entry or a day cell. Among the options that are new to the add-on are:
@@ -90,9 +93,9 @@ Each render hook is usually a set of options: one for class names, one for conte
 calendar.options().setDayCellClass(JsCallback.of("info => info.isToday ? 'my-today' : ''"));
 ```
 
-### Options with several forms
+### Value type options
 
-Some options take values of different forms. For example, the library's `dayMaxEvents` takes a number, or `true` for "as many as fit into the cell", or `false` for "no limit". The field for such an option has a value type, here `EntryLimitValue`, with a constant or a factory for each form. Setters for the common forms take a plain Java value:
+Some options take values of different forms. For such an option, 8.0 has a value type: a class with a constant or a factory method for each form. For example, the library's `dayMaxEvents` takes a number, `true` for "as many as fit into the cell", or `false` for "no limit". Its value type is `EntryLimitValue`. Setters for the common forms also take a plain Java value:
 
 ```java
 calendar.options().setDayMaxEntries(3);                          // short setter for a number
@@ -101,13 +104,15 @@ calendar.options().setDayMaxEntries(EntryLimitValue.NONE);        // no limit
 calendar.options().setContentHeight(HeightValue.AUTO);
 ```
 
-Where the library also takes a JavaScript function, `JsCallback` is one of the forms:
+Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
+
+Some options also allow to define JavaScript callbacks:
 
 ```java
-calendar.options().setWeekNumberCalculation(JsCallback.of("date => 1"));
+calendar.options().setEntryOverlap(false); // a simple value
+calendar.options().setEntryOverlap(JsCallback.of(
+        "(stillEntry, movingEntry) => stillEntry.display === 'background'")); // or a callback
 ```
-
-Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
 
 Apart from a few, such as `JsCallback`, `Timezone` and `BusinessHours`, the value types are new in 8.0. Some of them need a word of explanation:
 
@@ -168,7 +173,7 @@ The previous version set some options to its own values, which differed from the
 
 The time zone stays `UTC`, the header toolbar stays hidden, and the calendar still takes the full height of its parent. Your code needs no change for these.
 
-> **Why an options object instead of setters on the calendar?** The FullCalendar library has a large number of options, and they change from version to version. On the calendar class, they would bury the API of the component itself. The options object keeps them in one place, so a library update changes the options classes and leaves the calendar alone. `setRawOption` covers an option that has no field yet.
+> **Why `FullCalendarOptions` instead of setters on the calendar?** The FullCalendar library has a large number of options, and they change from version to version. On the calendar class, they would bury the API of the component itself. `FullCalendarOptions` keeps them in one place, so a library update changes the options classes and leaves the calendar alone. `setRawOption` covers an option that has no field yet.
 
 ## Scheduler
 
@@ -253,111 +258,11 @@ The toolbar model of the previous version, such as `Header` and `Footer`, is dep
 
 ## Changes that need action
 
-Most of these changes result from the options object or from changes in the library. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) shows what to do for each.
-
-### Option API
-
-Code that calls `setOption`, `getOption`, `setViewSpecificOption` or a typed setter of the calendar, such as `setTimezone`, moves to the fields of `options()`. See [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options).
-
-Some options changed with the library 7.1:
-
-- Class name options such as `entryClass` take a string of space-separated class names instead of an array.
-- The library split some render hooks into one hook per part of a view, for example the now indicator, the week numbers and the resource cells. The options object has one field for each of these hooks.
-- Options that the library removed without a successor have no field.
-
-`WeekNumberCalculation.ISO8601`, which sent the same value as `ISO`, is removed. Use `ISO`.
-
-The value types, including `JsCallback`, `Timezone` and `BusinessHours`, which existed before, are in the package `org.vaadin.stefan.fullcalendar.option` now, so their imports change. See [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options-with-several-forms).
-
-The options that the previous version set to its own values now follow the library. See [Dropped defaults](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#dropped-defaults).
-
-### Locale
-
-Every calendar now starts with `CalendarLocale.getDefaultLocale()` as its locale, so `options().getLocale()` is never empty. In the previous version, the no-arg constructors set no locale.
-
-If the add-on has no calendar locale for the Java VM locale, such as `fr_FR`, the default locale now falls back to its language, `fr`. This also applies to calendars created with initial options. The new start locale and this fallback can both change the language that the calendar shows. See [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale).
-
-`calendar.getLocale()` no longer compiles outside a subclass, because the calendar no longer overrides the protected `Component.getLocale()` of Vaadin. Read the calendar locale with `options().getLocale()`, which returns a `LocaleValue`.
-
-`withAutoBrowserLocale()` of the removed `FullCalendarBuilder` has no successor. See [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale).
-
-### Extended props of resources
-
-`Resource.getExtendedProps()` returns a read-only map. In the previous version, it returned a modifiable `HashMap`, but a change to it reached the client only with `Scheduler.updateResource`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately. See [Extended props of resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#extended-props-of-resources).
-
-### Entry colors
-
-The FullCalendar library 7.1 has a unified entry color (instead of background and border colors) and a contrast color for the text on it. So `setColor`, or `withColor` on an entry source, replaces the background and border color methods of entries, entry sources and resources, which are removed. On a resource these are `setEntryBackgroundColor` and `setEntryBorderColor`. The text color methods are deprecated in favor of the contrast color methods. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors).
-
-### Entry recurrence
-
-The basic recurrence of an entry is the days of the week, the start and end date and the start and end time, set with the `setRecurring…` setters other than `setRecurringDuration`. The basic recurrence and an `RRule` exclude each other now. Setting one removes the other. The recurring duration applies to both and stays when you switch.
-
-`setRecurringDuration` takes a `java.time.Duration` instead of a `String`. The Javadoc of earlier versions suggested ISO 8601 strings, but these had no effect.
-
-The methods that combined the recurrence date and time into a `LocalDateTime`, such as `setRecurringStart` and `getRecurringEnd`, are removed.
-
-See [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence).
-
-### Display mode of entries
-
-`DisplayMode.NONE` hides the entry now. In the previous version, the entry stayed visible. `Entry.getDisplayMode()` returns `null` while no display mode is set, instead of `DisplayMode.AUTO`. Check code that sets `NONE` or compares the display mode with `AUTO`. See [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries).
-
-### Entry events
-
-`applyChangesOnEntry()` is now only available on the events that carry a change, such as `EntryDroppedEvent` and `EntryResizedEvent`. On the other entry events, such as `EntryClickedEvent`, `getChangesAsEntry()` is deprecated, because these events carry no change. The new `getDetailsAsEntry()` replaces it. It returns a copy of the entry with the values the browser sent with the event, for example the start and end of a clicked occurrence. See [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change).
-
-### Entries hold no calendar
-
-An entry no longer refers to its calendar. The methods of `Entry` that convert a time with the calendar's time zone, such as `getStartWithOffset`, take the time zone as a parameter now, and `getCalendar()` is removed. In the previous version, the methods without a time zone used UTC until the entry belonged to a calendar, so code that called them on a new entry got UTC times. Pass the calendar's time zone, `calendar.options().getTimeZone()`. See [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar).
-
-One entry instance can now be shown by several calendars. In the previous version, a calendar threw an exception when it fetched an entry that another calendar still held.
-
-### Business hours
-
-`RecurringTime` is renamed to `ExtendedLocalTime`, which also changes the recurring times of an entry. `BusinessHours.getStart()` and `getEnd()` return an `ExtendedLocalTime` instead of a `LocalTime`. The end of the day is `ExtendedLocalTime.of(24)` now, not `LocalTime.MAX`. See [Recurring times and business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#recurring-times-and-business-hours).
-
-### Theming and CSS
-
-The library 7.1 renders different HTML and ships its styling as themes. A documented set of the former class names stays on the rendered elements, so CSS written against them keeps working. CSS that uses other class names has to move to the stable class names. See [Stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes).
-
-`FullCalendarVariant` is removed, and `FullCalendar` no longer implements `HasTheme`, because FullCalendar themes replace theme variants. See [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants).
-
-The `--vaadin-fc-*` CSS variables are named by purpose now. Three keep their name, and the theme does not read the names that changed. For example, `--vaadin-fc-highlight-color` is now `--vaadin-fc-accent-color`. Some former variables have no successor, because the library 7.1 has no counterpart or the previous version did not use them for what their name says. The migration guide maps every former variable in [Theme variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#theme-variables).
-
-### Entry providers
-
-`InMemoryEntryProvider` works like the `ListDataProvider` of Vaadin now. It holds the collection you pass to the constructor or to `setItems`, and `getItems()` returns that collection itself. The previous version copied the entries you passed. The hooks for subclasses are removed, and so are its methods to add, remove and update entries and to look up an entry by id. To add or remove entries, change the collection and call `refreshAll()`. To look one up, use `fetchById`. See [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider).
-
-Two entries with the same id now make the next fetch throw an exception. The previous version ignored the second entry.
-
-One entry provider instance can serve several calendars now. The previous version threw an exception when it was set on a second calendar while another calendar used it. `EntryProvider.setCalendar(FullCalendar)` and `AbstractEntryProvider.getCalendar()` are removed. See [Entry providers hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-providers-hold-no-calendar).
-
-### Scheduler license key
-
-The library 7.1 treats the GPL key of the scheduler as invalid, because the library replaced the GPL key with an AGPLv3 key. The add-on provides it as `Scheduler.AGPL_V3_LICENSE_KEY`. `Scheduler.GPL_V3_LICENSE_KEY` is deprecated. It compiles, but the library rejects the key. See [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license).
-
-### Scheduler API
-
-The scheduler grouping API, such as `setGroupEntriesBy`, is removed. The previous version deprecated it. See [Removed scheduler methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-scheduler-methods).
-
-The resource column classes and `setResourceAreaColumns` have new names, and a component column is no longer a `ResourceColumn`. See [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#resource-columns).
-
-`FullCalendar.addTimeslotClickedListener` and `addTimeslotsSelectedListener` take a listener for exactly `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Earlier versions also accepted a listener for `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` on a plain `FullCalendar`, where the listener failed at runtime. See [Scheduler listener types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-listener-types).
-
-`updateFromJson` no longer changes the resources of a `ResourceEntry`, and `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta` is removed. When a dragged entry is dropped onto another resource, `applyChangesOnEntry()` will move that entry and may also reassign it to that new resource (if the entry is allowed to be reassigned). See [Resources from JSON](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resources-from-json).
-
-### Client API and packages
-
-The library 7.1 ships as one npm package, `fullcalendar`, with subpaths such as `fullcalendar/daygrid`. The scheduler ships as `fullcalendar-scheduler`. The add-on declares these packages itself, so an application that only uses the Java API needs no change.
-
-Frontend code of your own that imports `@fullcalendar/core` or the view plugins has to switch to the subpaths.
-
-The client element's `updateSize()` is removed, because the library 7.1 resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
+Some changes need action when you upgrade, mostly because of `FullCalendarOptions` and the changes in the library 7.1. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) lists them and shows what to do for each.
 
 ## Removed API
 
-8.0 removes most of the API that the previous version deprecated. The sections above name what was removed in their area, such as the `Option` enums under [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options) and `FullCalendarBuilder` under [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale). Among the other removed API are:
+8.0 removes most of the API that the previous version deprecated. Some sections above name what was removed in their area, such as the `Option` enums under [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options) and `FullCalendarBuilder` under [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale). Among the other removed API are:
 
 - the custom property API
 - the former names of the remote entry source classes and events
@@ -365,18 +270,18 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 - the years and months of `Delta`, with their constructor, builder methods and getters
 - the deprecated class name methods of `Entry`, such as `assignClassName`, and smaller deprecated methods
 
-The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) names the replacement of each, in the section of its area.
+The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps) lists every removal and names its replacement.
 
 ## Deprecated API
 
 `JsonPropertyConverter` is deprecated, because no method of the add-on accepts it. Use `JsonItemPropertyConverter` instead. Deprecated API compiles and will be removed in a future major version.
 
-The other deprecations are described in their areas:
+The other deprecations are described in these places:
 
 - the toolbar model under [Toolbar buttons](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar-buttons)
-- the text color methods under [Entry colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#entry-colors)
-- the GPL key under [Scheduler license key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#scheduler-license-key)
-- `getChangesAsEntry()` on events without a change under [Entry events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#entry-events)
+- the text color methods under [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) in the migration guide
+- the GPL key under [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license) in the migration guide
+- `getChangesAsEntry()` on events without a change under [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change) in the migration guide
 
 ## Fixes for options
 

@@ -15,10 +15,13 @@
 ## 8.0.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
 - updated to [FullCalendar 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release)
-- renamed option constants to the FullCalendar 7 names, with deprecated aliases for one-to-one renames
-- removed all API deprecated in 7.x
+- replaced the option API with `FullCalendarOptions`, which has type-safe setters and getters for every option, for the whole calendar and per view
+- added value types for options that take several forms
 - added FullCalendar themes via `setTheme(String)`
+- added printer-friendly rendering and virtualization for the scheduler
+- added custom buttons for the built-in toolbar
 - added `Scheduler.AGPL_V3_LICENSE_KEY` and deprecated `GPL_V3_LICENSE_KEY`
+- removed most of the API deprecated in 7.x
 - bugfixes
 - see [Migration Guide 7.3 → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) for upgrade instructions
 
