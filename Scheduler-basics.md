@@ -52,7 +52,7 @@ calendar.getEntryProvider().asInMemory().setItems(meeting);
 
 ## Scheduler views
 
-Most views of the scheduler show the resources beside the dates. `changeView` and `options().setInitialView(…)` take the scheduler views like any other view. `SchedulerView` lists the views of the scheduler:
+Most views of the scheduler show the resources together with the dates. `SchedulerView` lists the views of the scheduler:
 
 | Views | Layout |
 |---|---|
@@ -60,11 +60,13 @@ Most views of the scheduler show the resources beside the dates. `changeView` an
 | `RESOURCE_TIME_GRID_DAY`, `_WEEK` | A time grid with a column for each resource. |
 | `TIMELINE_DAY`, `_WEEK`, `_MONTH`, `_YEAR` | A timeline without resources. All entries share the rows below the time axis. |
 
+`changeView` and `options().setInitialView(…)` take the scheduler views like any other view.
+
 In the resource time grid, the resources are shown above the dates. To show the dates above the resources instead, set `options().setDatesAboveResources(true)`.
 
 By default, the area with the resource titles takes 30% of the width of a resource timeline. `options().setResourceColumnsWidth(…)` sets another width, in pixels or as a percentage (`WidthValue.ofPercent(…)`).
 
-The area can show more columns than the title, for example a role or a Vaadin component for each resource. [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#resource-columns) explains how.
+The area can show more columns than the title column, for example a role or a Vaadin component for each resource. [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#resource-columns) explains how.
 
 The library documentation describes the views in detail: [Timeline view](https://fullcalendar.io/docs/timeline-view) and [Vertical resource view](https://fullcalendar.io/docs/vertical-resource-view).
 
