@@ -11,7 +11,7 @@ This page gives you an overview of the major changes that came with the release 
 - FullCalendar themes, with the FullCalendar Vaadin theme active by default
 - custom buttons for the built-in toolbar
 
-`FullCalendarOptions` replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) describes these changes, and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) names the main removals. This version also deprecates some API and fixes bugs around options, entry providers, recurring entries and the scheduler.
+`FullCalendarOptions` replaces the `Option` and `SchedulerOption` enums, `setOption` and the typed setters on the calendar. This major version also changes API where the library changed, and removes most of the deprecated API. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) describes these changes, and [Removed API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removed-api) names the main removals. This version also deprecates some API and fixes bugs around options, entry providers, recurring entries, drag and drop and the scheduler.
 
 This page describes the changes from 7.3. Where it says "the previous version", it means 7.3. If you upgrade from 7.2 or earlier, we recommend reading the [7.3 release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3), too. They also describe the fixes that 8.0 shares with 7.3. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) starts with the upgrade to 7.3 and lists every step.
 
@@ -305,6 +305,16 @@ Excluded dates (`RRule.excludeDates(…)`) now also remove the occurrences on th
 An RRule without `dtstart(…)` takes the start of its entry as its own start. In a calendar with a named time zone other than UTC, the occurrences of a timed entry now begin at the time of day of the entry start in that time zone. Earlier versions shifted them by the offset of that time zone. If you shifted the entry start to make up for this, remove that shift. Otherwise your code needs no change. An RRule with `dtstart(…)` and an RRule from `RRule.ofRaw(…)` behave as before.
 
 An RRule with a positional weekday, such as `byWeekday("2we")` for the second Wednesday of the month, now takes the start of its entry as well when it has no `dtstart(…)`. Earlier versions sent it without a start, and the calendar did not show its occurrences. Your code needs no change.
+
+## Fixes for drag and drop
+
+The drop of a `Draggable` without entry data, that is without an `Entry` and without an entry data callback, fires only the `DropEvent`. Earlier versions also fired an `EntryReceiveEvent` with an entry that had no data but the time of the drop. If you reacted to such drops in an `EntryReceiveEvent` listener, move that code to a `DropEvent` listener, as the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#drops-without-entry-data) shows. If your listener skipped such entries, that check is no longer needed. Otherwise your code needs no change.
+
+`getCreatedEntry()` of the `DropEvent` now carries the data of an entry data callback (`Draggable.withEventDataCallback(…)`). Earlier versions built it only from an `Entry`.
+
+For a child of a container (`Draggable.withItemSelector(…)`), `getDraggable()` of the `DropEvent` and the `EntryReceiveEvent` now returns the `Draggable` of the container, and the created entry carries the entry data of the container, from its `Entry` or its callback. Earlier versions returned no `Draggable` for such a child. Your code needs no change.
+
+The `DropEvent` has the new methods `getDateTime()` and `getDateTimeWithOffset()`, which return the time of the slot or day of the drop. For a drop without entry data on a time slot, and for an entry dragged in from another calendar, `getCreatedEntry()` now starts at the time of the slot. Earlier versions kept only the day, so that entry started at 00:00. Your code needs no change.
 
 ## Fixes for the scheduler
 

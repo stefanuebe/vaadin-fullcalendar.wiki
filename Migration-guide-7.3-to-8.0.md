@@ -34,6 +34,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - the JavaScript that reads [custom properties](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#custom-properties-become-extended-props)
      - [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-recurrence)
      - [Display mode of entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#display-mode-of-entries)
+     - an `EntryReceiveEvent` listener that reacts to [drops without entry data](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#drops-without-entry-data)
      - the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider), for the collection it keeps, for duplicate ids and for `fetchById`, `refreshItem` or `getEntries` after a change
      - after replacing the offset and time zone methods of `Entry`, code that read or set the times of a new entry, see [Entries hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries-hold-no-calendar)
      - a custom entry provider whose `setCalendar` has no `@Override`, see [Entry providers hold no calendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-providers-hold-no-calendar)
@@ -645,6 +646,17 @@ Entry clicked = event.getDetailsAsEntry();
 On `EntryDroppedEvent` and `EntryResizedEvent`, `getChangesAsEntry()` stays as it is.
 
 If a subclass of `FullCalendar` passes an entry event that is not an `EntryChangedEvent` to the protected `addAutoRevertAwareListener`, that call no longer compiles. The method now accepts only subclasses of `EntryChangedEvent`. Register such a listener with `addListener` instead.
+
+### Drops without entry data
+
+A `Draggable` without entry data, that is without an `Entry` and without an entry data callback, no longer fires an `EntryReceiveEvent`. Its drop fires only the `DropEvent`. If you reacted to such drops in an `EntryReceiveEvent` listener, move that code to a `DropEvent` listener:
+
+```java
+// was: calendar.addEntryReceiveListener(event -> openDialog(event.getEntry().getStart()));
+calendar.addDropListener(event -> openDialog(event.getDateTime()));
+```
+
+A `Draggable` with entry data fires both events as before.
 
 ### Entries hold no calendar
 

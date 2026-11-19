@@ -141,22 +141,31 @@ The drop fires an `EntryReceiveEvent` as above, so the same listener adds the en
 
 ### Where something was dropped
 
-Most applications only need the `EntryReceiveEvent`. In addition, a `DropEvent` fires for every drop from outside the calendar, including an entry dragged in from another calendar. It tells on which day and in which area something was dropped. Listen to it with `addDropListener`:
+A drop does not have to create an entry. The user can, for example, drop a person on a day, and the application opens a dialog to plan a meeting with that person. For such a drop, register a `Draggable` without entry data, that is without an `Entry` and without an entry data callback. Its drop fires only a `DropEvent`, which you listen to with `addDropListener`, and no entry appears in the calendar:
 
 ```java
 calendar.options().setDroppable(true);
 
-calendar.addDropListener(event ->
-        Notification.show("Dropped on " + event.getDate()));
+Div person = new Div("Anna");
+calendar.addDraggable(new Draggable(person)); // no Entry and no callback
+add(person, calendar);
+
+calendar.addDropListener(event -> {
+    Optional<Component> dropped = event.getDraggable().map(Draggable::getComponent);
+    LocalDateTime time = event.getDateTimeWithOffset();
+    // ... open a dialog to plan a meeting with the dropped person at this time
+});
 ```
 
-The `DropEvent` provides:
+The `DropEvent` fires for every drop from outside the calendar, also for a drop with entry data and for an entry dragged in from another calendar. It provides:
 
-- `getDate()` returns the day of the drop, and `isAllDay()` whether the drop was in the all-day area.
-- `getCreatedEntry()` returns a new entry. For a `Draggable` with an `Entry`, it is built from that `Entry`. For other drops, such as an entry from another calendar or a `Draggable` without an `Entry` whose entry data comes from a callback, the entry starts at 00:00 on the day of the drop and lasts one hour, or one day for a drop in the all-day area.
-- `getDraggable()` returns the `Draggable` the drop comes from, as for the `EntryReceiveEvent`.
+- `getDateTime()` returns the time of the slot or day the element was dropped on, in UTC, the same way entries store their times. In a time grid, that is the time of the slot. For a drop in the all-day area, it is the start of the day.
+- `getDateTimeWithOffset()` returns that time in the time zone of the calendar. For a drop in the all-day area, it returns the start of the day unconverted.
+- `getDate()` returns only the day, and `isAllDay()` whether the drop was in the all-day area.
+- `getCreatedEntry()` returns a new entry. For a `Draggable` with an `Entry` or with an entry data callback, it is built from that data alone, so its start is the start in that data. For other drops, the entry starts at the time of the drop and lasts one hour, or one day for a drop in the all-day area.
+- `getDraggable()` returns the `Draggable` the drop comes from, as for the `EntryReceiveEvent`. For a child of a container, it is the `Draggable` of the container.
 
-The entry that `getCreatedEntry()` returns is not added to your entry provider. Every drop that fires a `DropEvent` also fires the `EntryReceiveEvent`, whether it comes from a `Draggable` or from another calendar. Add the new entry in the `EntryReceiveEvent` listener only, so it is not added twice.
+A drop with entry data and an entry dragged in from another calendar also fire the `EntryReceiveEvent`. The entry that `getCreatedEntry()` returns is not added to your entry provider. Add the new entry in the `EntryReceiveEvent` listener only, so it is not added twice.
 
 ## Dragging entries between calendars
 
