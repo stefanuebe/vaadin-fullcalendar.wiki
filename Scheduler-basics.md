@@ -1,10 +1,8 @@
-This page explains the license of the Scheduler library, how to create a scheduler and choose its views, and how to style and print it.
-
-[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) lists the other pages of the Scheduler extension.
+This page explains the license of the Scheduler library, how to add the Scheduler extension, how to create a scheduler and choose its views, and how to style and print it.
 
 ## License
 
-The used Scheduler library (FullCalendar Premium Plugins) is a commercial addon of the FullCalendar library. You may need to purchase a separate license to use it depending on your project. See the FullCalendar library's [license page](https://fullcalendar.io/license) for details.
+The used Scheduler library (FullCalendar Premium Plugins) is a commercial part of the FullCalendar library. You may need to purchase a separate license to use it depending on your project. See the FullCalendar library's [license page](https://fullcalendar.io/license) for details.
 
 **The add-on does not give you a commercial license for the Scheduler library.** The MIT license of the add-on covers only the add-on's own files, not the files of the FullCalendar libraries.
 
@@ -22,13 +20,23 @@ To set the license key, call `options().setSchedulerLicenseKey(…)`. Which key 
 
 The Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 
+This table reflects the documentation of the FullCalendar library at the time of writing and may be outdated. See the [license page](https://fullcalendar.io/license) and [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey) for the current state.
+
+## Adding the dependency
+
+The Scheduler extension is a Maven dependency of its own. It brings `fullcalendar2` with it, so you do not need to add the core dependency as well:
+
+```xml
+<dependency>
+    <groupId>org.vaadin.stefan</groupId>
+    <artifactId>fullcalendar2-scheduler</artifactId>
+    <version>8.0.0</version>
+</dependency>
+```
+
 ## Creating a scheduler
 
-The scheduler is a calendar with resources.
-
-To use it, add the `fullcalendar2-scheduler` dependency as [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started#scheduler-extension-premium-plugins-optional) shows. Then create a `FullCalendarScheduler` instead of a `FullCalendar`.
-
-`FullCalendarScheduler` has all features of `FullCalendar`, so the other pages of this wiki apply to it too. It uses the same entry providers as `FullCalendar` to hold its entries. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains them.
+To create a scheduler, use `FullCalendarScheduler` instead of `FullCalendar`. `FullCalendarScheduler` extends `FullCalendar` and thus inherits its API and features.
 
 The following scheduler shows two rooms as rows and a meeting in the first room. It uses `Scheduler.DEVELOPER_LICENSE_KEY` from the table above:
 
@@ -52,7 +60,7 @@ calendar.getEntryProvider().asInMemory().setItems(meeting);
 
 ## Scheduler views
 
-Most views of the scheduler show the resources together with the dates. `SchedulerView` lists the views of the scheduler:
+The scheduler brings its own set of views. The resource time grid adds resources to the time grid known from the calendar. The timelines are new view types, with or without resources. `SchedulerView` lists them:
 
 | Views | Layout |
 |---|---|
@@ -62,13 +70,17 @@ Most views of the scheduler show the resources together with the dates. `Schedul
 
 `changeView` and `options().setInitialView(…)` take the scheduler views like any other view.
 
+The library documentation describes the views in detail: [Timeline view](https://fullcalendar.io/docs/timeline-view) and [Vertical resource view](https://fullcalendar.io/docs/vertical-resource-view).
+
+### Resource time grid
+
 In the resource time grid, the resources are shown above the dates. To show the dates above the resources instead, set `options().setDatesAboveResources(true)`.
 
-By default, the area with the resource titles takes 30% of the width of a resource timeline. `options().setResourceColumnsWidth(…)` sets another width, in pixels or as a percentage (`WidthValue.ofPercent(…)`).
+### Resource area of the timeline
+
+A resource timeline shows the resource titles in an area beside the time axis. By default, this area takes 30% of the width of the timeline. `options().setResourceColumnsWidth(…)` sets another width, in pixels or as a percentage (`WidthValue.ofPercent(…)`).
 
 The area can show more columns than the title column, for example a role or a Vaadin component for each resource. [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#resource-columns) explains how.
-
-The library documentation describes the views in detail: [Timeline view](https://fullcalendar.io/docs/timeline-view) and [Vertical resource view](https://fullcalendar.io/docs/vertical-resource-view).
 
 ## Stable class names
 

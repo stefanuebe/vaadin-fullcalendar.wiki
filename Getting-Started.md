@@ -33,17 +33,9 @@ Add the core dependency:
 
 ### Scheduler extension (Premium Plugins, optional)
 
-The Scheduler extension adds resource views. Resource views show entries per resource, such as a room or a person. The timeline views are among them. If you need them, add:
+The Scheduler extension integrates the FullCalendar Premium Plugins, also known as "FullCalendar Scheduler". It adds resource views, which show entries per resource, such as a room or a person. It is a dependency of its own. [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#adding-the-dependency) shows how to add it.
 
-```xml
-<dependency>
-    <groupId>org.vaadin.stefan</groupId>
-    <artifactId>fullcalendar2-scheduler</artifactId>
-    <version>8.0.0</version>
-</dependency>
-```
-
-> **Note:** The used Scheduler library (FullCalendar Premium Plugins) is a commercial addon of the FullCalendar library. See [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
+> **Note:** The used Scheduler library (FullCalendar Premium Plugins) is a commercial part of the FullCalendar library. See [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
 
 ## Your first calendar
 
