@@ -153,9 +153,7 @@ To change single colors, set these variables in your application stylesheet:
 }
 ```
 
-The add-on loads the default palette of each stock theme inside the CSS cascade layer `fc-palette`. Color variables you set in CSS that is not in a cascade layer win over it, whatever the load order and without extra specificity. Inside a cascade layer of your own, they lose to it if your layer is declared before `fc-palette`, so keep color overrides outside any layer.
-
-A palette you import with `@CssImport` is not in that layer. Between it and your own color variables, the one that loads later wins.
+Between a palette you import with `@CssImport` and your own color variables, the one that loads later wins.
 
 Palettes act page-wide, not per calendar, so two calendars with the same stock theme share its colors. As with the theme variables, a variable set on one calendar (`.team-calendar { --fc-monarch-primary: … }`) does not reach its "+N more" popover or a dragged entry.
 
