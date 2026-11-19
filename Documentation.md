@@ -11,5 +11,6 @@ Each page of the documentation explains one topic of the add-on. The pages go fr
 - [Scheduler (Premium Plugins)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): show entries per resource, such as a room, a person or a machine. Commercial use needs a license, see [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license).
   - [Basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics): the license, create a scheduler, choose its views, style and print it, and subclass it.
   - [Resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources): add resources, arrange them in a hierarchy or in groups, and show more columns beside their titles.
-  - [Resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries): link entries with resources and react when the user moves them between resources.
+  - [Resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries): link entries with resources and allow or block moving them between resources.
+  - [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-event-listeners): react when the user clicks or selects time slots of a resource, or drags an entry to another resource.
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced): topics for special needs, such as dropping Vaadin components onto the calendar, JavaScript callbacks or subclassing the calendar.

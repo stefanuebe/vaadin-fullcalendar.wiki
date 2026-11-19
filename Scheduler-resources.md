@@ -199,7 +199,7 @@ When resource data that the callback reads has changed, `refresh(resource)` repl
 
 ### Showing entry data in a component
 
-A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries ([Dragging entries between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dragging-entries-between-resources) explains what a drop changes). The following column shows which entry of the resource the user moved last:
+A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries ([Dragging entries between resources on Scheduler event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-event-listeners#dragging-entries-between-resources) explains what a drop changes). The following column shows which entry of the resource the user moved last:
 
 ```java
 ComponentResourceColumn<Span> lastChangeColumn = new ComponentResourceColumn<>("last-change", "Last change",
