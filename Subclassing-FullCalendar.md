@@ -1,8 +1,8 @@
-Before you start reading: this page targets subclassing the client side of the calendar. If you just want to subclass the Java class, you can skip this page. The Java side of the calendar can be subclassed like any other Vaadin component.
+Before you start reading: this page targets subclassing the client part of the calendar. If you just want to subclass the Java class, you can skip this page. The Java side of the calendar can be subclassed like any other Vaadin component.
 
 The calendar is a Vaadin component with a web component on the client side, the client part. A subclass of the calendar can extend the client part as well as the Java class. The client part of the subclass changes what the add-on does in the browser, for example to add a plugin of the FullCalendar library or JavaScript methods of your own.
 
-This page explains how to create a subclass that extends the client part, which methods of the client part to override and how to call your own methods from the server.
+This page explains how to create such a subclass, which methods of the client part to override and how to call your own methods from the server.
 
 Before you extend the client part, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
 
