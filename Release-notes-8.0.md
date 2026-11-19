@@ -42,6 +42,8 @@ Some options, such as `initialDate`, have no effect once the calendar is attache
 
 8.0 removes `setOption`, `getOption`, the option enums and the typed setters of the calendar, such as `setTimezone`. Code that uses them moves to `options()`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) maps each former constant and method to its replacement. [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) describes `FullCalendarOptions` in detail.
 
+> **Why `FullCalendarOptions` instead of setters on the calendar?** The FullCalendar library has a large number of options, and they change from version to version. On the calendar class, they would bury the API of the component itself. `FullCalendarOptions` keeps them in one place, so a library update changes the options classes and leaves the calendar alone. `setRawOption` covers an option that has no field yet.
+
 ### Removing an option
 
 Setting a field to `null` removes the option. The calendar then behaves as if the option had not been set and uses its default, if it has one:
@@ -74,7 +76,37 @@ calendar.options().setRawOption("myPluginOption", true);
 
 Both also exist on `options().view(…)`, where `getRawOption` reads back the value set for that view.
 
-We strongly recommend to use raw options in rare cases only and to rely on the type-safe `FullCalendarOptions` instead.
+We strongly recommend using raw options in rare cases only and to rely on the type-safe `FullCalendarOptions` instead.
+
+### Value type options
+
+Some options take values of different forms. For such an option, 8.0 has a value type: a class with a constant or a factory method for each form. For example, the library's `dayMaxEvents` takes a number, `true` for "as many as fit into the cell", or `false` for "no limit". Its value type is `EntryLimitValue`. Setters for the common forms also take a plain Java value:
+
+```java
+calendar.options().setDayMaxEntries(3);                          // short setter for a number
+calendar.options().setDayMaxEntries(EntryLimitValue.CELL_HEIGHT); // setter that takes the value type
+calendar.options().setDayMaxEntries(EntryLimitValue.NONE);        // no limit
+calendar.options().setContentHeight(HeightValue.AUTO);
+```
+
+Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
+
+Some options also allow you to define JavaScript callbacks:
+
+```java
+calendar.options().setEntryOverlap(false); // a simple value
+calendar.options().setEntryOverlap(JsCallback.of(
+        "(stillEntry, movingEntry) => stillEntry.display === 'background'")); // or a callback
+```
+
+Apart from a few, such as `JsCallback`, `Timezone` and `BusinessHours`, the value types are new in 8.0. Some of them need a word of explanation:
+
+- `CalendarDuration` for durations. It keeps weeks and months apart from days. Java stores `Period.ofWeeks(1)` as 7 days, while `CalendarDuration.ofWeeks(1)` stays one week.
+- `TextValue` for texts and hints that the library also takes as a callback, such as `moreLinkText`. It takes plain text or a `JsCallback`, no HTML.
+- `WidthValue` for `resourceColumnsWidth` of the scheduler, in pixels or as a percentage.
+- `Order` for `entryOrder`. It combines property names and compare functions in one sort order.
+
+The value types are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the ones that existed before, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
 
 ### New options and render hooks
 
@@ -92,36 +124,6 @@ Each render hook is usually a set of options: one for class names, one for conte
 ```java
 calendar.options().setDayCellClass(JsCallback.of("info => info.isToday ? 'my-today' : ''"));
 ```
-
-### Value type options
-
-Some options take values of different forms. For such an option, 8.0 has a value type: a class with a constant or a factory method for each form. For example, the library's `dayMaxEvents` takes a number, `true` for "as many as fit into the cell", or `false` for "no limit". Its value type is `EntryLimitValue`. Setters for the common forms also take a plain Java value:
-
-```java
-calendar.options().setDayMaxEntries(3);                          // short setter for a number
-calendar.options().setDayMaxEntries(EntryLimitValue.CELL_HEIGHT); // setter that takes the value type
-calendar.options().setDayMaxEntries(EntryLimitValue.NONE);        // no limit
-calendar.options().setContentHeight(HeightValue.AUTO);
-```
-
-Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
-
-Some options also allow to define JavaScript callbacks:
-
-```java
-calendar.options().setEntryOverlap(false); // a simple value
-calendar.options().setEntryOverlap(JsCallback.of(
-        "(stillEntry, movingEntry) => stillEntry.display === 'background'")); // or a callback
-```
-
-Apart from a few, such as `JsCallback`, `Timezone` and `BusinessHours`, the value types are new in 8.0. Some of them need a word of explanation:
-
-- `CalendarDuration` for durations. It keeps weeks and months apart from days. Java stores `Period.ofWeeks(1)` as 7 days, while `CalendarDuration.ofWeeks(1)` stays one week.
-- `TextValue` for texts and hints that the library also takes as a callback, such as `moreLinkText`. It takes plain text or a `JsCallback`, no HTML.
-- `WidthValue` for `resourceColumnsWidth` of the scheduler, in pixels or as a percentage.
-- `Order` for `entryOrder`. It combines property names and compare functions in one sort order.
-
-The value types are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the ones that existed before, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
 
 ### New forms of existing options
 
@@ -172,8 +174,6 @@ The previous version set some options to its own values, which differed from the
 | `footerScrollbarSticky` | `true` | the scrollbar sticks only when the calendar height is automatic | `options().setFooterScrollbarSticky(AutoBoolean.TRUE);` |
 
 The time zone stays `UTC`, the header toolbar stays hidden, and the calendar still takes the full height of its parent. Your code needs no change for these.
-
-> **Why `FullCalendarOptions` instead of setters on the calendar?** The FullCalendar library has a large number of options, and they change from version to version. On the calendar class, they would bury the API of the component itself. `FullCalendarOptions` keeps them in one place, so a library update changes the options classes and leaves the calendar alone. `setRawOption` covers an option that has no field yet.
 
 ## Scheduler
 
@@ -236,7 +236,7 @@ html {
 
 The [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling) page describes the themes, their palettes, the color scheme and custom themes.
 
-## Toolbar buttons
+## Toolbar
 
 `setButtons` defines custom buttons for the built-in toolbar of the library and can change its standard buttons, such as `today`. A custom button shows up when its name is part of the toolbar. Its callbacks run in the browser.
 
@@ -278,7 +278,7 @@ The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mig
 
 The other deprecations are described in these places:
 
-- the toolbar model under [Toolbar buttons](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar-buttons)
+- the toolbar model under [Toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar)
 - the text color methods under [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) in the migration guide
 - the GPL key under [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license) in the migration guide
 - `getChangesAsEntry()` on events without a change under [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change) in the migration guide
