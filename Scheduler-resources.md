@@ -1,4 +1,6 @@
-Resources are what the entries of a [scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) are booked on, such as rooms, people or machines. This page explains how to add resources, arrange them in a hierarchy or in groups, set how their entries look and behave, show more columns beside their titles, and keep a timeline with many resources fast. [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains how to link entries with them.
+Resources are what the entries of a [scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) are booked on, such as rooms, people or machines.
+
+This page explains how to add resources, arrange them in a hierarchy or in groups, set how their entries look and behave, show more columns beside their titles, and keep a timeline with many resources fast. [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains how to link entries with them.
 
 ## Adding and removing resources
 
@@ -36,7 +38,9 @@ building.removeChild(room);
 
 ## Grouping and ordering resources
 
-Resources can be grouped by a value they share, such as a department. Store the value as an extended prop of each resource and name the prop with `options().setResourceGroupField(…)`. The timeline view then shows a header row above each group:
+Resources can be grouped by a value they share, such as a department.
+
+Store the value as an extended prop of each resource and name the prop with `options().setResourceGroupField(…)`. The timeline view then shows a header row above each group:
 
 ```java
 Resource anna = new Resource("anna", "Anna", null);
@@ -157,9 +161,15 @@ The column creates a component for each resource in the calendar and for each re
 
 `getComponent(resource)` returns the component of a resource as an `Optional`, already typed, so no cast is needed. It is empty when the resource has no component. Use it, for example, to set a new value from your code. `getComponents()` returns all components in a map keyed by resource id.
 
-`refresh(resource)` replaces the component of a resource with a new one from the callback. `refreshAll()` does this for all resources. The state of the old components is lost. Refresh when resource data that the callback reads to build the component has changed. To change only its value, `getComponent` is enough.
+`refresh(resource)` replaces the component of a resource with a new one from the callback. `refreshAll()` does this for all resources. The state of the old components is lost.
 
-A component can also show data of the entries of its resource. These are resource entries, which [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains. To keep it current, update it in the listeners that apply the user's changes to entries, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. `addEntryDroppedListener` also receives the scheduler event, so `applyChangesOnEntry()` moves the entry to the resource it was dropped on, as [Dropping an entry onto another resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dropping-an-entry-onto-another-resource) explains. The following column shows which entry of the resource the user moved last:
+Refresh when resource data that the callback reads to build the component has changed. To change only its value, `getComponent` is enough.
+
+A component can also show data of the entries of its resource. These are resource entries, which [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains.
+
+To keep it current, update it in the listeners that apply the user's changes to entries, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. `addEntryDroppedListener` also receives the scheduler event, so `applyChangesOnEntry()` moves the entry to the resource it was dropped on, as [Dropping an entry onto another resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dropping-an-entry-onto-another-resource) explains.
+
+The following column shows which entry of the resource the user moved last:
 
 ```java
 ComponentResourceColumn<Span> lastChange = new ComponentResourceColumn<>("last-change", "Last change",

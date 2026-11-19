@@ -1,4 +1,6 @@
-The Scheduler extension shows entries per resource. A resource is anything entries can be booked on, such as a room, a person or a machine. This page explains the license of the FullCalendar Scheduler library, how to create a scheduler and choose its views, and how to style and print it.
+The Scheduler extension shows entries per resource. A resource is anything entries can be booked on, such as a room, a person or a machine.
+
+This page explains the license of the FullCalendar Scheduler library, how to create a scheduler and choose its views, and how to style and print it.
 
 [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources) explains how to add and arrange resources and what they show. [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains how to link entries with resources and how the user moves them between resources.
 
@@ -22,7 +24,9 @@ The FullCalendar Scheduler library 7 does not accept the GPL key (`Scheduler.GPL
 
 ## Creating a scheduler
 
-The scheduler is a calendar with resources. To use it, add the `fullcalendar2-scheduler` dependency as [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started#scheduler-extension-optional) shows. Then create a `FullCalendarScheduler` instead of a `FullCalendar`.
+The scheduler is a calendar with resources.
+
+To use it, add the `fullcalendar2-scheduler` dependency as [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started#scheduler-extension-optional) shows. Then create a `FullCalendarScheduler` instead of a `FullCalendar`.
 
 `FullCalendarScheduler` has all features of `FullCalendar`, so the other pages of this wiki apply to it too. It uses the same entry providers as `FullCalendar` to hold its entries. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains them.
 

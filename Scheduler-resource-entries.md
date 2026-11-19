@@ -1,8 +1,12 @@
-A resource entry is an entry that belongs to one or more resources of a [scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler). This page explains how to link entries with resources, how the user drags them between resources and which events carry the resource. [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources) explains the resources themselves.
+A resource entry is an entry that belongs to one or more resources of a [scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler).
+
+This page explains how to link entries with resources, how the user drags them between resources and which events carry the resource. [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources) explains the resources themselves.
 
 ## Linking entries with resources
 
-To link an entry with a resource, use `ResourceEntry`, a subclass of `Entry`, and add the resource to the entry with `entry.addResources(…)`. An entry can belong to several resources. It is then shown once for each of them. The sample in [Creating a scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#creating-a-scheduler) links a meeting with a room.
+To link an entry with a resource, use `ResourceEntry`, a subclass of `Entry`, and add the resource to the entry with `entry.addResources(…)`. The sample in [Creating a scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#creating-a-scheduler) links a meeting with a room.
+
+An entry can belong to several resources. It is then shown once for each of them.
 
 `getResourcesOrEmpty()` returns the resources of an entry, and `removeResources` and `removeAllResources` unlink the entry from them. `getEntries()` of a resource returns the entries linked with it.
 
@@ -35,7 +39,9 @@ A single entry can override the calendar setting for resource changes (`Resource
 
 ## Events with resources
 
-The scheduler fires variants of some calendar events that also carry the resource. [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes the events of the calendar. The plain listeners, such as `addTimeslotClickedListener`, also work on the scheduler, but their event type has no resource getter.
+The scheduler fires variants of some calendar events that also carry the resource. [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes the events of the calendar.
+
+The plain listeners, such as `addTimeslotClickedListener`, also work on the scheduler, but their event type has no resource getter.
 
 ### Clicking a time slot of a resource
 
