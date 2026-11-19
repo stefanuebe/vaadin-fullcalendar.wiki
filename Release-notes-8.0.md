@@ -302,8 +302,14 @@ Setting another entry provider on a calendar that is already shown now refreshes
 
 Excluded dates (`RRule.excludeDates(…)`) now also remove the occurrences on those dates of a timed recurring entry. Earlier versions sent the excluded dates without a time, so they only removed occurrences of all-day entries.
 
+An RRule without `dtstart(…)` takes the start of its entry as its own start. In a calendar with a named time zone other than UTC, the occurrences of a timed entry now begin at the time of day of the entry start in that time zone. Earlier versions shifted them by the offset of that time zone. If you shifted the entry start to make up for this, remove that shift. Otherwise your code needs no change. An RRule with `dtstart(…)` and an RRule from `RRule.ofRaw(…)` behave as before.
+
+An RRule with a positional weekday, such as `byWeekday("2we")` for the second Wednesday of the month, now takes the start of its entry as well when it has no `dtstart(…)`. Earlier versions sent it without a start, and the calendar did not show its occurrences. Your code needs no change.
+
 ## Fixes for the scheduler
 
 The group header hooks of the scheduler take effect now. Earlier versions sent them under keys such as `resourceGroupClassNames`, which the library does not read.
 
 An entry that may not change its resource (`ResourceEntry.setResourceEditable(false)`, or `options().setEntryResourceEditable(false)` for the calendar) keeps its resources when the user drops it over another resource. `getOldResource()` and `getNewResource()` of `EntryDroppedSchedulerEvent` are empty then, so `applyChangesOnEntry()` changes only start, end and all-day. Earlier versions moved such an entry to the other resource on the server when `applyChangesOnEntry()` was called.
+
+Removing a resource from the calendar now also removes its child resources from the entries of an in-memory entry provider. Earlier versions removed the children from the calendar but kept the entries linked to them.
