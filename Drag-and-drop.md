@@ -1,6 +1,89 @@
 Inside a calendar, the user can drag entries to another time slot, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains.
 
-This page covers drag and drop beyond that: dropping Vaadin components onto the calendar, dragging entries from one calendar to another, and limiting where entries may be dropped.
+This page covers drag and drop beyond that: limiting where entries may be dropped, dropping Vaadin components onto the calendar, and dragging entries from one calendar to another.
+
+## Limiting where entries may be dropped
+
+The calendar can limit where the user may drop or resize an entry: by forbidding overlaps, by a time constraint or by a check of your own.
+
+### Overlapping entries
+
+By default, an entry may overlap other entries after a drag or resize. `options().setEntryOverlap(false)` forbids it for all entries.
+
+A single entry can forbid it with `setOverlap(false)`. No other entry may then be dragged or resized over it, and it may not be dragged or resized over others:
+
+```java
+calendar.options().setEditable(true); // entries can be dragged and resized
+
+Entry fixed = new Entry();
+fixed.setTitle("Fixed slot");
+fixed.setOverlap(false); // may not overlap any other entry
+```
+
+`options().setEntryOverlap(…)` also takes a JavaScript callback that decides for each pair of entries whether they may overlap. [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-with-several-forms) shows an example.
+
+### Constraints
+
+A constraint lets the user drop or resize an entry only within certain times. The constraint can be:
+
+- the [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#business-hours) of the calendar
+- your own time windows, given as `BusinessHours`
+- the time spans of the entries that share a given group id
+
+A constraint can apply to all entries or to a single one. An entry with a constraint of its own must meet both its own constraint and the calendar-wide one:
+
+```java
+calendar.options().setEditable(true); // entries can be dragged and resized
+calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17));
+calendar.options().setEntryConstraint(ConstraintValue.BUSINESS_HOURS);
+
+Entry meeting = new Entry();
+meeting.setTitle("Client meeting");
+meeting.setConstraint(BusinessHours.businessWeek().start(9).end(12)); // only mornings
+```
+
+For a single entry, `setConstraintToBusinessHours()` is a shortcut that uses the business hours of the calendar as its constraint. The calendar must have business hours set.
+
+A group id (`setGroupId`) marks entries that belong together. With a group id as its constraint, an entry must lie fully within one of the entries of that group.
+
+Show the entries of the group as background entries, so the user sees where such an entry may go. The calendar draws them behind the other entries:
+
+```java
+calendar.options().setEditable(true); // entries can be dragged and resized
+
+Entry teamSlot = new Entry();
+teamSlot.setStart(LocalDateTime.of(2025, 3, 10, 13, 0));
+teamSlot.setEnd(LocalDateTime.of(2025, 3, 10, 17, 0));
+teamSlot.setGroupId("team-a");
+teamSlot.setDisplayMode(DisplayMode.BACKGROUND);
+
+Entry teamMeeting = new Entry();
+teamMeeting.setTitle("Team meeting");
+teamMeeting.setStart(LocalDateTime.of(2025, 3, 10, 14, 0));
+teamMeeting.setEnd(LocalDateTime.of(2025, 3, 10, 15, 0));
+teamMeeting.setConstraint("team-a"); // only within the team-a slots
+
+calendar.getEntryProvider().asInMemory().getItems().addAll(List.of(teamSlot, teamMeeting));
+calendar.getEntryProvider().refreshAll();
+```
+
+The constraint setters also take other forms of `ConstraintValue`, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
+
+### Custom drop checks
+
+For a rule that the limits above cannot express, there are two ways. The server can check a drop after it has happened, or a JavaScript callback can check each position while the user is still dragging.
+
+The server check can use any data of your application, such as a database. The listener of the `EntryDroppedEvent` or `EntryResizedEvent` applies a change only when the rule allows it. Otherwise the entry jumps back, as [Checking a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it) explains.
+
+The JavaScript callback forbids a position before the user drops the entry, so nothing jumps back. Set it with `options().setEntryAllow(…)`. In a time grid view such as the week view, this callback lets entries be dropped only into timed slots, not into the all-day row:
+
+```java
+calendar.options().setEditable(true); // entries can be dragged and resized
+calendar.options().setEntryAllow(JsCallback.of(
+        "function(dropInfo, draggedEntry) { return !dropInfo.allDay; }"));
+```
+
+The callback returns `true` when the entry may be dropped at the position. It runs in the browser and gets only the drop position and the dragged entry. The library describes the callback and the properties of `dropInfo` in [eventAllow](https://fullcalendar.io/docs/eventAllow).
 
 ## Dropping components onto the calendar
 
@@ -96,86 +179,3 @@ target.addEntryReceiveListener(event -> {
 ```
 
 The entry that the `EntryLeaveEvent` carries comes from the entries the source calendar last loaded from its entry provider. With an in-memory entry provider, that is the same instance as in the provider's list, so `remove` finds it. The entry of the `EntryReceiveEvent` is a new instance, built from the data the browser has about the dragged entry.
-
-## Limiting where entries may be dropped
-
-The calendar can limit where the user may drop or resize an entry: by forbidding overlaps, by a time constraint or by a check of your own.
-
-### Overlapping entries
-
-By default, an entry may overlap other entries after a drag or resize. `options().setEntryOverlap(false)` forbids it for all entries.
-
-A single entry can forbid it with `setOverlap(false)`. No other entry may then be dragged or resized over it, and it may not be dragged or resized over others:
-
-```java
-calendar.options().setEditable(true); // entries can be dragged and resized
-
-Entry fixed = new Entry();
-fixed.setTitle("Fixed slot");
-fixed.setOverlap(false); // may not overlap any other entry
-```
-
-`options().setEntryOverlap(…)` also takes a JavaScript callback that decides for each pair of entries whether they may overlap. [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-with-several-forms) shows an example.
-
-### Constraints
-
-A constraint lets the user drop or resize an entry only within certain times. The constraint can be:
-
-- the [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#business-hours) of the calendar
-- your own time windows, given as `BusinessHours`
-- the time spans of the entries that share a given group id
-
-A constraint can apply to all entries or to a single one. An entry with a constraint of its own must meet both its own constraint and the calendar-wide one:
-
-```java
-calendar.options().setEditable(true); // entries can be dragged and resized
-calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17));
-calendar.options().setEntryConstraint(ConstraintValue.BUSINESS_HOURS);
-
-Entry meeting = new Entry();
-meeting.setTitle("Client meeting");
-meeting.setConstraint(BusinessHours.businessWeek().start(9).end(12)); // only mornings
-```
-
-For a single entry, `setConstraintToBusinessHours()` is a shortcut that uses the business hours of the calendar as its constraint. The calendar must have business hours set.
-
-A group id (`setGroupId`) marks entries that belong together. With a group id as its constraint, an entry must lie fully within one of the entries of that group.
-
-Show the entries of the group as background entries, so the user sees where such an entry may go. The calendar draws them behind the other entries:
-
-```java
-calendar.options().setEditable(true); // entries can be dragged and resized
-
-Entry teamSlot = new Entry();
-teamSlot.setStart(LocalDateTime.of(2025, 3, 10, 13, 0));
-teamSlot.setEnd(LocalDateTime.of(2025, 3, 10, 17, 0));
-teamSlot.setGroupId("team-a");
-teamSlot.setDisplayMode(DisplayMode.BACKGROUND);
-
-Entry teamMeeting = new Entry();
-teamMeeting.setTitle("Team meeting");
-teamMeeting.setStart(LocalDateTime.of(2025, 3, 10, 14, 0));
-teamMeeting.setEnd(LocalDateTime.of(2025, 3, 10, 15, 0));
-teamMeeting.setConstraint("team-a"); // only within the team-a slots
-
-calendar.getEntryProvider().asInMemory().getItems().addAll(List.of(teamSlot, teamMeeting));
-calendar.getEntryProvider().refreshAll();
-```
-
-The constraint setters also take other forms of `ConstraintValue`, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
-
-### Custom drop checks
-
-For a rule that the limits above cannot express, there are two ways. The server can check a drop after it has happened, or a JavaScript callback can check each position while the user is still dragging.
-
-The server check can use any data of your application, such as a database. The listener of the `EntryDroppedEvent` or `EntryResizedEvent` applies a change only when the rule allows it. Otherwise the entry jumps back, as [Checking a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it) explains.
-
-The JavaScript callback forbids a position before the user drops the entry, so nothing jumps back. Set it with `options().setEntryAllow(…)`. In a time grid view such as the week view, this callback lets entries be dropped only into timed slots, not into the all-day row:
-
-```java
-calendar.options().setEditable(true); // entries can be dragged and resized
-calendar.options().setEntryAllow(JsCallback.of(
-        "function(dropInfo, draggedEntry) { return !dropInfo.allDay; }"));
-```
-
-The callback returns `true` when the entry may be dropped at the position. It runs in the browser and gets only the drop position and the dragged entry. The library describes the callback and the properties of `dropInfo` in [eventAllow](https://fullcalendar.io/docs/eventAllow).
