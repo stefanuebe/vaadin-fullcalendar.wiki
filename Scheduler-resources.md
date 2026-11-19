@@ -165,7 +165,7 @@ Columns also have render hooks for the header and the cells, such as CSS classes
 A `ComponentResourceColumn` shows a Vaadin component in each row, for example a `DatePicker` with a deadline of the resource. It works like the `ComponentColumn` of a Vaadin `Grid`, with a callback that gets the resource and creates its component:
 
 ```java
-ComponentResourceColumn<DatePicker> deadline = new ComponentResourceColumn<>("deadline-picker", "Deadline",
+ComponentResourceColumn<DatePicker> deadlineColumn = new ComponentResourceColumn<>("deadline-picker", "Deadline",
         resource -> {
             DatePicker picker = new DatePicker((LocalDate) resource.getExtendedProps().get("deadline"));
             picker.addValueChangeListener(event -> {
@@ -176,7 +176,7 @@ ComponentResourceColumn<DatePicker> deadline = new ComponentResourceColumn<>("de
 
 calendar.options().setResourceColumns(List.of(
         new ResourceColumn("title", "Name"),
-        deadline.withWidth(160)));
+        deadlineColumn.withWidth(160)));
 ```
 
 The first argument is a key that identifies the column. It is not a resource property, and the column shows no value of its own, only the component. The key must differ from the keys and properties of the other columns.
@@ -190,7 +190,7 @@ A component column can be set on one calendar at a time.
 To change a component after the column has created it, for example to set a new value from your code, get it with `getComponent(resource)`. It returns the component as a typed `Optional`, so no cast is needed:
 
 ```java
-deadline.getComponent(roomA).ifPresent(picker -> picker.setValue(LocalDate.now().plusDays(7)));
+deadlineColumn.getComponent(roomA).ifPresent(picker -> picker.setValue(LocalDate.now().plusDays(7)));
 ```
 
 The `Optional` is empty when the resource has no component. `getComponents()` returns all components in a map keyed by resource id.
@@ -202,15 +202,15 @@ When resource data that the callback reads has changed, `refresh(resource)` repl
 A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries ([Dragging entries between resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dragging-entries-between-resources) explains what a drop changes). The following column shows which entry of the resource the user moved last:
 
 ```java
-ComponentResourceColumn<Span> lastChange = new ComponentResourceColumn<>("last-change", "Last change",
+ComponentResourceColumn<Span> lastChangeColumn = new ComponentResourceColumn<>("last-change", "Last change",
         resource -> new Span());
-calendar.options().setResourceColumns(List.of(new ResourceColumn("title", "Name"), lastChange));
+calendar.options().setResourceColumns(List.of(new ResourceColumn("title", "Name"), lastChangeColumn));
 calendar.options().setEditable(true); // entries can be dragged and resized
 
 calendar.addEntryDroppedListener(event -> {
     ResourceEntry entry = (ResourceEntry) event.applyChangesOnEntry();
     for (Resource resource : entry.getResourcesOrEmpty()) {
-        lastChange.getComponent(resource).ifPresent(span -> span.setText(entry.getTitle() + " moved"));
+        lastChangeColumn.getComponent(resource).ifPresent(span -> span.setText(entry.getTitle() + " moved"));
     }
 });
 ```
