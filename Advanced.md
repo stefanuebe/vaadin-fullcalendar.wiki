@@ -1,4 +1,4 @@
-These pages cover topics that most applications do not need. Several of them need JavaScript that runs in the browser.
+This section covers advanced topics or edge cases. Several of them need JavaScript that runs in the browser.
 
 - [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop): drop Vaadin components onto the calendar, drag entries from one calendar to another, and limit where the user may drop entries.
 - [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks): pass JavaScript functions to options, for example to change how entries and day cells look.
