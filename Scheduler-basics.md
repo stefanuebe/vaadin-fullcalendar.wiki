@@ -18,7 +18,7 @@ To set the license key, call `options().setSchedulerLicenseKey(…)`. Which key 
 |---|---|
 | Open source project, frontend and backend under the AGPLv3 | `Scheduler.AGPL_V3_LICENSE_KEY` |
 | Non-commercial use under the Creative Commons license, and evaluation | `Scheduler.NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` or `Scheduler.DEVELOPER_LICENSE_KEY` |
-| Commercial use | The key you bought from FullCalendar. It works only if its free upgrade period covers the release of the Scheduler library 7. See [An Outdated License Key](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
+| Commercial use | The key you bought from FullCalendar. See [An Outdated License Key](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
 
 This table reflects the documentation of the FullCalendar library at the time of writing and may be outdated. See the [license page](https://fullcalendar.io/license) and [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey) for the current state.
 
@@ -46,6 +46,7 @@ The following sample shows a scheduler with two rooms as rows and a meeting in t
 FullCalendarScheduler calendar = new FullCalendarScheduler();
 calendar.options().setSchedulerLicenseKey(Scheduler.DEVELOPER_LICENSE_KEY);
 calendar.options().setInitialView(SchedulerView.RESOURCE_TIMELINE_WEEK);
+calendar.options().setInitialDate(LocalDate.of(2025, 1, 15)); // the week of the meeting
 
 Resource roomA = new Resource("room-a", "Room A", null);
 Resource roomB = new Resource("room-b", "Room B", null);
@@ -117,7 +118,9 @@ The scheduler views have these stable class names:
 
 ## Printing
 
-When the browser prints the calendar, the scheduler switches to a layout for printing. In the time grid views, the entries are then either stacked one below the other or kept in the grid. By default (`EntryPrintLayout.AUTO`), they are stacked in Firefox and kept in the grid in other browsers. A printed timeline has at most 1000 rows.
+When the browser prints the calendar, the scheduler switches to a layout for printing. In the time grid views, the entries are then either stacked one below the other or kept in the grid. By default (`EntryPrintLayout.AUTO`), they are stacked in Firefox and kept in the grid in other browsers.
+
+A printed timeline has at most 1000 rows.
 
 The following sample always stacks the entries and allows up to 2000 rows:
 
