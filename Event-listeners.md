@@ -160,7 +160,7 @@ The start and stop events report the entry at its old place and carry no change.
 
 ### More on drag and drop
 
-[Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) explains how to drop Vaadin components onto the calendar, drag entries between calendars and limit where entries may be dropped. Entries of a remote entry source fire events of their own, which [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources#dragging-and-resizing-entries-of-a-source) describes.
+[Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) explains how to limit where entries may be dropped, drop Vaadin components onto the calendar and drag entries between calendars. Entries of a remote entry source fire events of their own, which [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources#dragging-and-resizing-entries-of-a-source) describes.
 
 ### Hovering an entry
 
