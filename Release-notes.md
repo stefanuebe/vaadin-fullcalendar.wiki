@@ -1,4 +1,6 @@
 ## Index
+* [8.0.x](#80x)
+* [7.3.x](#73x)
 * [7.2.x](#72x)
 * [7.1.x](#71x)
 * [7.0.x](#70x)
@@ -10,8 +12,35 @@
 * [4.1.x](#41x)
 * [4.0.x](#40x)
 
+## 8.0.x
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
+- updated to [FullCalendar 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release)
+- replaced the option API with `FullCalendarOptions`, which has type-safe setters and getters for every option, for the whole calendar and per view
+- added value types for options that take several forms
+- added FullCalendar themes via `setTheme(String)`
+- added printer-friendly rendering and virtualization for the scheduler
+- added custom buttons for the built-in toolbar
+- added `Scheduler.AGPL_V3_LICENSE_KEY` and deprecated `GPL_V3_LICENSE_KEY`
+- removed most of the API deprecated in 7.x
+- bugfixes
+- see [Migration Guide 7.3 → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) for upgrade instructions
+
+## 7.3.x
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
+
+**7.3.0**
+- added extended props for entries, `NativeToolbarParts`, `DateRange` and `getOptionOrDefault` (#295)
+- renamed the client-side event sources to remote entry sources, and option constants after their FullCalendar option (#295)
+- deprecated the API these replace, the scheduler grouping API and the years and months of a `Delta` (#282, #295)
+- fixed bugs around entries, entry providers, the time zone option, remote entry sources and the scheduler (#268, #269, #270, #271, #272, #274, #275, #276, #278, #279, #284, #303, #306, #307)
+- updated to the FullCalendar library 6.1.21 and Vaadin 25.3.0
+- moved the frontend files to `META-INF/frontend` (#252)
+
 ## 7.2.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.2)
+
+**7.2.4**
+- discontinued the FullCalendar MCP server (the add-on is unchanged from 7.2.3)
 
 **7.2.3**
 - fixed `ClientSideEventSource` (`JsonFeed`, `ICalendar`, `GoogleCalendar`) and `Draggable` breaking session passivation (#239)

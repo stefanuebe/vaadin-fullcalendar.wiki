@@ -2,7 +2,7 @@
 
 Version 6.4 modernizes the addon for Vaadin 24.10 while backporting v7 features. This guide covers the upgrade path and breaking changes.
 
-> For earlier versions (6.2 or 6.1), see the [v6.0 migration guide](Migration-guides.md#migrating-from-41--60) first.
+> For earlier versions (6.2 or 6.1), see the [migration guide from 4.1 to 6.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-4.1-to-6.0) first.
 
 ## Prerequisites
 
@@ -224,7 +224,7 @@ mvn clean install
 
 ## Next Steps
 
-- Review the [Release Notes](release-notes-detail/Release-notes-6.4.md) for new features
+- Review the [Release Notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.4) for new features
 - Check the [demo module](https://github.com/stefanuebe/vaadin-fullcalendar) for usage examples
 - File issues on [GitHub](https://github.com/stefanuebe/vaadin-fullcalendar/issues) if problems arise
 

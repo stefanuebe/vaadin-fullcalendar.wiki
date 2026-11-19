@@ -1,13 +1,28 @@
-Welcome to the FullCalendar for Flow documentation. Here you will find different information about
-the Flow integration of the [FullCalendar library](https://fullcalendar.io).
+FullCalendar for Flow brings the complete [FullCalendar library](https://fullcalendar.io) to Vaadin Flow. You build anything from a simple appointment view to a full scheduling application in Java, and the add-on takes care of the browser side. The optional Scheduler extension adds resource views, such as a timeline of rooms or people.
 
-## Quick Links
+You configure and control the calendar with a type-safe Java API. Entry providers, similar to the data providers of Vaadin components, give the calendar its entries. For advanced needs you keep full control, for example over how entries are rendered, with JavaScript callbacks that run in the browser.
 
-- [Getting Started](Getting-Started) - Installation and basic setup
-- [Samples](Samples) - Code examples
-- [Features](Features) - Feature overview
-- [FAQ](FAQ) - Common questions and troubleshooting
-- [Migration Guides](Migration-guides) - Upgrading between versions
+## Using the add-on
 
-For general information about the project, please check to the
-[project's readme](https://github.com/stefanuebe/vaadin-fullcalendar).
+- [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started): requirements, setup and a first calendar
+- [Features](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Features): a brief overview of what the calendar can do, with links to the pages that explain each feature
+- [Documentation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Documentation): how to configure the calendar, provide its entries, react to user input, change its look and use the Scheduler (Premium Plugins)
+- [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced): topics for special needs, such as dropping Vaadin components onto the calendar or JavaScript callbacks
+
+## Help and reference
+
+- [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ): common questions and troubleshooting
+- [Known Issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues): problems with a known cause or workaround
+- [Glossary](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Glossary): the terms this wiki uses
+- [Report an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues): bugs and feature requests on GitHub
+
+## Versions
+
+- [Release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes): what is new in each version
+- [Migration guides](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guides): how to update from one version to the next
+
+## About the project
+
+The [README](https://github.com/stefanuebe/vaadin-fullcalendar) of the project has general information, for example on supported versions and the license.
+
+The add-on and the Scheduler extension are listed in the Vaadin Directory as [FullCalendar for Flow](https://vaadin.com/directory/component/full-calendar-flow) and [FullCalendar Scheduler for Flow](https://vaadin.com/directory/component/full-calendar-scheduler-flow).

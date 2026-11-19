@@ -1,18 +1,15 @@
-We know that migrations suck. Not only developers fear the appearance of a new major version but also every
-product or project manager of an application, that uses 3rd party software, knows, that it can be a stressful and time consuming horror to
-integrate a new major version.
+A new version can have breaking changes that require you to review your code. Each guide shows what changed between two versions and what you need to do.
 
-Unfortunately this applies also for this addon. There will be breaking changes here and there, that requires you to get back
-into your code and review everything. Nevertheless, we hope, that this migration guide helps you as good as possible
-to get a detailed insight of what has changed and what needs to be done to get you back on track.
+If we missed something or anything is unclear, please let us know on [GitHub](https://github.com/stefanuebe/vaadin-fullcalendar/issues).
 
-If we missed something or anything is unclear, please ping us on GitHub. We hope, that your upgrade goes through
-as smoothly as possible.
+## Upgrading to v8
+
+- [7.3 → 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0) — the FullCalendar library 7.1, FullCalendar themes, option renames, removal of most of the API that 7.x deprecated, scheduler AGPL license key
 
 ## Upgrading within 7.x
 
+- [7.2 → 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) — renamed option constants in a `switch` and in `valueOf`, `setResourceEditable` recompile (#269), changed exception for a time zone that names no zone, callbacks of remote entry sources that now run, `ResourceEntry` editability in resource views, replacements for the deprecated API (#295)
 - [7.1 → 7.2](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.1-to-7.2) — client-side entry IDs (#202), auto-revert (#225), `FullCalendarBuilder` deprecation (#232), `Entry.setEditable` binary-compat caveat (#212), `Delta.getYears/getMonths` deprecation (#191), `createCopyBasedOnChanges` → `getChangesAsEntry` rename
-
 
 ## Upgrading to v7 / Vaadin 25
 
