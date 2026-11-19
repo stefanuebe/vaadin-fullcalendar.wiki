@@ -18,13 +18,13 @@ To set the license key, call `options().setSchedulerLicenseKey(…)`. Which key 
 | Non-commercial use under the Creative Commons license, and evaluation | `Scheduler.NON_COMMERCIAL_CREATIVE_COMMONS_LICENSE_KEY` or `Scheduler.DEVELOPER_LICENSE_KEY` |
 | Commercial use | The key you bought from FullCalendar. It works only if its free upgrade period covers the release of the Scheduler library 7. See [An Outdated License Key](https://fullcalendar.io/docs/schedulerLicenseKey#outdated). |
 
-The Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
-
 This table reflects the documentation of the FullCalendar library at the time of writing and may be outdated. See the [license page](https://fullcalendar.io/license) and [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey) for the current state.
+
+The Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_KEY`, deprecated). It treats it as invalid and shows its license warning.
 
 ## Adding the dependency
 
-The Scheduler extension is a Maven dependency of its own. It brings `fullcalendar2` with it, so you do not need to add the core dependency as well:
+The Scheduler extension is a Maven dependency of its own.:
 
 ```xml
 <dependency>
@@ -38,7 +38,7 @@ The Scheduler extension is a Maven dependency of its own. It brings `fullcalenda
 
 To create a scheduler, use `FullCalendarScheduler` instead of `FullCalendar`. `FullCalendarScheduler` extends `FullCalendar` and thus inherits its API and features.
 
-The following scheduler shows two rooms as rows and a meeting in the first room. It uses `Scheduler.DEVELOPER_LICENSE_KEY` from the table above:
+The following sample shows a scheduler with two rooms as rows and a meeting in the first room. It uses `Scheduler.DEVELOPER_LICENSE_KEY` from the table above:
 
 ```java
 FullCalendarScheduler calendar = new FullCalendarScheduler();
@@ -102,10 +102,14 @@ The add-on adds stable class names to the elements of the scheduler views too, b
 
 ## Printing
 
-When the browser prints the calendar, the scheduler switches to a layout for printing.
+When the browser prints the calendar, the scheduler switches to a layout for printing. In the time grid views, the entries are then either stacked one below the other or kept in the grid. By default (`EntryPrintLayout.AUTO`), they are stacked in Firefox and kept in the grid in other browsers. A printed timeline has at most 1000 rows.
 
-- `options().setEntryPrintLayout(…)` sets how the time grid views lay out entries on paper. `EntryPrintLayout.STACK` lists them one below the other. `GRID` keeps the grid. The default, `AUTO`, stacks them in Firefox and keeps the grid in other browsers.
-- A printed timeline has at most 1000 rows. `options().setPrintMaxRows(…)` sets another limit.
+The following sample always stacks the entries and allows up to 2000 rows:
+
+```java
+calendar.options().setEntryPrintLayout(EntryPrintLayout.STACK);
+calendar.options().setPrintMaxRows(2000);
+```
 
 ## Subclassing the scheduler
 
