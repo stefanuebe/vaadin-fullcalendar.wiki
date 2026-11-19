@@ -19,7 +19,7 @@ The 7.x line stays available and keeps receiving fixes.
 
 ## FullCalendar library 7.1
 
-The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release), version 7.1.3. For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
+The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release), version 7.1.5. For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
 
 Vaadin 25.3 and Java 21 stay the same as in 7.3.
 

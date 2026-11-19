@@ -50,6 +50,6 @@ A Content Security Policy without `unsafe-eval` blocks `new Function()`, so opti
 
 ## Single-month mount hooks in multi-month views
 
-The FullCalendar library 7.1.3 never calls `singleMonthDidMount` (`options().setSingleMonthDidMount(…)`), and `singleMonthWillUnmount` (`options().setSingleMonthWillUnmount(…)`) receives no element. The multi-month view of the library does not pass the month element to these hooks.
+The FullCalendar library 7.1.5 never calls `singleMonthDidMount` (`options().setSingleMonthDidMount(…)`), and `singleMonthWillUnmount` (`options().setSingleMonthWillUnmount(…)`) receives no element. The multi-month view of the library does not pass the month element to these hooks.
 
 `options().setSingleMonthClass(…)` works and can mark the month elements instead.
