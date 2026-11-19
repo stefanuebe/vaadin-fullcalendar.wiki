@@ -34,7 +34,7 @@ public class MyFullCalendar extends FullCalendar {
 
 Mark the methods you override with `override`, as above. In a TypeScript file, the type check then reports a method that the add-on has renamed or removed.
 
-Use `MyFullCalendar` in place of `FullCalendar`. For the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler), extend `FullCalendarScheduler` in both parts. The client part of `FullCalendarScheduler` is imported from `Frontend/generated/jar-resources/vaadin-full-calendar/full-calendar-scheduler`.
+Use `MyFullCalendar` in place of `FullCalendar`.
 
 With Vaadin 25.3 or newer, the type check of the frontend can report errors in a generated file once your own TypeScript imports the client part. [Known issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues#typescript-errors-in-jsx-dev-runtimets-with-vaadin-253-custom-client-side-subclasses) describes the workaround.
 

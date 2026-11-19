@@ -1,4 +1,4 @@
-This page explains the license of the Scheduler library, how to add the Scheduler extension, how to create a scheduler and choose its views, and how to style and print it.
+This page explains the license of the Scheduler library, how to add the Scheduler extension, how to create a scheduler and choose its views, how to style and print it, and how to subclass it.
 
 ## License
 
@@ -106,3 +106,7 @@ When the browser prints the calendar, the scheduler switches to a layout for pri
 
 - `options().setEntryPrintLayout(…)` sets how the time grid views lay out entries on paper. `EntryPrintLayout.STACK` lists them one below the other. `GRID` keeps the grid. The default, `AUTO`, stacks them in Firefox and keeps the grid in other browsers.
 - A printed timeline has at most 1000 rows. `options().setPrintMaxRows(…)` sets another limit.
+
+## Subclassing the scheduler
+
+To change the client part of the scheduler, subclass it as [Subclassing FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Subclassing-FullCalendar) describes, but extend `FullCalendarScheduler` instead of `FullCalendar` in both parts. Import the client part from `Frontend/generated/jar-resources/vaadin-full-calendar/full-calendar-scheduler`.

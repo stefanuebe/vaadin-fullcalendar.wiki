@@ -37,7 +37,7 @@ The FullCalendar Vaadin theme is colored and sized by the Vaadin application the
 
 The calendar inherits the font size and line height of your application and takes its colors and its small font size from the Vaadin CSS custom properties. Day headers, day numbers, time slot labels and week numbers use that small font size. Today's day number and day header are shown as a badge in the accent color.
 
-Entries take the accent color, unless an entry or its resource has a color of its own. A day cell shows a "+N more" link when the day has more entries than fit. Hovering a dot entry (an entry shown as a dot in a day grid view, such as the month view), a "+N more" link or an entry of the list view shows a light accent.
+Entries take the accent color, unless an entry has a color of its own. A day cell shows a "+N more" link when the day has more entries than fit. Hovering a dot entry (an entry shown as a dot in a day grid view, such as the month view), a "+N more" link or an entry of the list view shows a light accent.
 
 ### Theme variables
 
