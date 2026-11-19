@@ -36,7 +36,7 @@ options.setEditable(true);
 options.setSlotDuration(Duration.ofMinutes(15));
 ```
 
-A field is named after the option in the FullCalendar library 7.1, with "entry" in place of "event". For example, the library option `dayMaxEvents` is the field `dayMaxEntries`. On a `FullCalendarScheduler`, `options()` returns `FullCalendarSchedulerOptions`, which also has the fields of the scheduler, such as `resourceColumnsWidth`.
+A field is named after the option in the FullCalendar library 7.1, with "entry" in place of "event". For example, the library option `dayMaxEvents` is the field `dayMaxEntries`.
 
 Some options, such as `initialDate`, have no effect once the calendar is attached. The Javadoc of such a field says so.
 
@@ -80,7 +80,9 @@ We strongly recommend using raw options in rare cases only and to rely on the ty
 
 ### Value type options
 
-Some options take values of different forms. For such an option, 8.0 has a value type: a class with a constant or a factory method for each form. For example, the library's `dayMaxEvents` takes a number, `true` for "as many as fit into the cell", or `false` for "no limit". Its value type is `EntryLimitValue`. Setters for the common forms also take a plain Java value:
+Some options take values of different forms. For such an option, 8.0 has a value type: a class with a constant or a factory method for each form.
+
+For example, the library's `dayMaxEvents` takes a number, `true` for "as many as fit into the cell", or `false` for "no limit". Its value type is `EntryLimitValue`. Setters for the common forms also take a plain Java value:
 
 ```java
 calendar.options().setDayMaxEntries(3);                          // short setter for a number
@@ -91,7 +93,7 @@ calendar.options().setContentHeight(HeightValue.AUTO);
 
 Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
 
-Some options also allow you to define JavaScript callbacks:
+Some options also allow you to define [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#javascript-callbacks):
 
 ```java
 calendar.options().setEntryOverlap(false); // a simple value
@@ -99,14 +101,7 @@ calendar.options().setEntryOverlap(JsCallback.of(
         "(stillEntry, movingEntry) => stillEntry.display === 'background'")); // or a callback
 ```
 
-Apart from a few, such as `JsCallback`, `Timezone` and `BusinessHours`, the value types are new in 8.0. Some of them need a word of explanation:
-
-- `CalendarDuration` for durations. It keeps weeks and months apart from days. Java stores `Period.ofWeeks(1)` as 7 days, while `CalendarDuration.ofWeeks(1)` stays one week.
-- `TextValue` for texts and hints that the library also takes as a callback, such as `moreLinkText`. It takes plain text or a `JsCallback`, no HTML.
-- `WidthValue` for `resourceColumnsWidth` of the scheduler, in pixels or as a percentage.
-- `Order` for `entryOrder`. It combines property names and compare functions in one sort order.
-
-The value types are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the ones that existed before, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
+The value types are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the value types that existed before, such as `JsCallback`, `Timezone` and `BusinessHours`, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
 
 ### New options and render hooks
 

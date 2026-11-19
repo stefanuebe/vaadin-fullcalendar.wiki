@@ -80,7 +80,7 @@ A Vaadin `ContextMenu` needs a component as its target, but an entry is only an 
 
 The add-on gives the element of an entry the id `entry-` followed by the id of the entry. This is the id to pass to `setFor`.
 
-The following code adds a popover to the view and replaces the empty `onEntryRightClick` method of the `@ClientCallable` sample. It uses the `@ClientCallable` approach. With a `CustomEvent`, the element listener of the calendar runs the same code instead:
+The following code adds a popover to the view and replaces the empty `onEntryRightClick` method of the `@ClientCallable` sample. It uses the `@ClientCallable` approach, but can be implemented using a `CustomEvent` in a similar way:
 
 ```java
 // field
