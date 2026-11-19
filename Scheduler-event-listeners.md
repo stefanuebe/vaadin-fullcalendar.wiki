@@ -1,10 +1,12 @@
-A scheduler fires the same events as a calendar, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. For clicks on time slots, selections and drops, it fires a scheduler variant of the calendar event, which also tells which resource the user worked with. The plain listeners, such as `addTimeslotClickedListener`, also work on the scheduler, but their events have no resource getters.
+A scheduler fires the same events as a calendar, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. For some of them, it also offers a scheduler variant, whose event also tells which resources are affected.
+
+You can use either variant, for example `addTimeslotClickedListener` or `addTimeslotClickedSchedulerListener`, depending on the information you need.
 
 This page explains how to react when the user clicks or selects time slots of a resource or drags an entry to another resource, and how to allow or block such drags.
 
 ## Clicking and selecting time slots
 
-When the user clicks or selects time slots in the row or column of a resource, your listener can create an entry for that resource.
+In a scheduler, time slots belong to resources. The scheduler variants of the click and selection listeners tell which resource the clicked or selected time slots belong to. With this, your listener can, for example, create an entry for that resource.
 
 ### Clicking a time slot
 
