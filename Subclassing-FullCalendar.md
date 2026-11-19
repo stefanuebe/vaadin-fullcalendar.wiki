@@ -1,10 +1,12 @@
-The calendar is a Vaadin component with a web component on the client side, the client part. A subclass of the calendar extends the Java class and the client part. The client part of the subclass changes what the add-on does in the browser, for example to add a plugin of the FullCalendar library or JavaScript methods of your own.
+The calendar is a Vaadin component with a web component on the client side, the client part. A subclass of the calendar can extend the client part as well as the Java class. The client part of the subclass changes what the add-on does in the browser, for example to add a plugin of the FullCalendar library or JavaScript methods of your own.
 
-This page explains how to create such a subclass, which methods of the client part to override and how to call your own methods from the server.
+A subclass that only extends the Java class needs nothing special. The calendar can be subclassed like any other Vaadin component.
 
-Before you write a subclass, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
+This page explains how to create a subclass that extends the client part, which methods of the client part to override and how to call your own methods from the server.
 
-A subclass relies on internals of the add-on. The methods of the client part can change in any version of the add-on, so check your subclass after each update. Support for subclasses is limited, and you extend the client part at your own risk.
+Before you extend the client part, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
+
+A subclass that extends the client part relies on internals of the add-on. The methods of the client part can change in any version of the add-on, so check your subclass after each update. Support for subclasses is limited, and you extend the client part at your own risk.
 
 ## Creating a subclass
 

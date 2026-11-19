@@ -775,6 +775,15 @@ calendar.options().setEntryDidMount(JsCallback.of(
 
 7.3 renamed the client-side event sources to remote entry sources, together with their methods and event classes. 8.0 removes the old names. If you still use them, replace them. Examples are `ClientSideEventSource`, `addClientSideEventSource` and `ExternalEntryDroppedEvent`. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) has the table of the old and the new names.
 
+### Renamed refresh methods
+
+Two methods of the calendar now use the word *refresh*, like the methods of the entry providers. The old names are removed. Replace them:
+
+| Removed | Replacement |
+|---|---|
+| `refetchEvents()` | `refreshAllEntries()` |
+| `refetchRemoteEntrySource(String)` | `refreshRemoteEntrySource(String)` |
+
 ## Theming and CSS
 
 The library 7.1 renders different HTML and class names and ships its styling as themes. If your application styles the calendar, check this section.

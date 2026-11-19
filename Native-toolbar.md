@@ -9,9 +9,9 @@ This page explains how to:
 
 ## Showing the toolbar
 
-The toolbar has three sections: one at the start, one in the center and one at the end.
+`options().setHeaderToolbar(…)` shows the toolbar above the calendar. Passing `ToolbarValue.NONE` hides it again.
 
-`options().setHeaderToolbar(…)` shows it above the calendar, and `ToolbarValue.ofStartEnd(…)` takes the content of the start, center and end sections, in this order:
+The toolbar has three sections: one at the start, one in the center and one at the end. `ToolbarValue.ofStartEnd(…)` takes the content of the start, center and end sections, in this order:
 
 ```java
 calendar.options().setHeaderToolbar(ToolbarValue.ofStartEnd(
@@ -29,15 +29,13 @@ Names separated by a comma are shown next to each other, and names separated by 
 
 `NativeToolbarParts` has constants for the built-in names, such as `NativeToolbarParts.TODAY`. The library documentation of [headerToolbar](https://fullcalendar.io/docs/headerToolbar) describes the sections in detail.
 
-The buttons of the toolbar change the shown interval or view in the browser, without a round trip to the server. The server learns of the new interval only through events such as the `DatesRenderedEvent`, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#rendering-and-navigation) describes.
-
-`ToolbarValue.NONE` hides the toolbar again.
-
 In a right-to-left calendar, the start section is on the right. With `ToolbarValue.ofLeftRight(…)`, the first section stays on the left and the last on the right, even in a right-to-left calendar.
+
+The buttons of the toolbar change the shown interval or view in the browser, without a round trip to the server. The server learns of the new interval only through events such as the `DatesRenderedEvent`, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#rendering-and-navigation) describes.
 
 ### Footer toolbar
 
-The calendar can show a second toolbar below it. `options().setFooterToolbar(…)` sets it in the same way as the header toolbar.
+The calendar can show a second toolbar below it. Use `options().setFooterToolbar(…)` to configure it in the same way as the header.
 
 ## Changing the buttons
 

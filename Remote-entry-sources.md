@@ -95,21 +95,27 @@ calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/e
 
 ## Refreshing and removing sources
 
-Refreshing a source, removing it without its `Registration`, and telling which source a failure, drop or resize event comes from all need the id of the source. Every kind of source has `withId(…)` to set it. Without one, the source gets a random id.
+Each source has an id. You need it to:
+
+- refresh a single source
+- remove a source without its `Registration`
+- tell which source a failure, a drop or a resize comes from
+
+Every kind of source has `withId(…)` to set the id. Without `withId(…)`, the source gets a random id.
 
 ### Refreshing a source
 
-When the data behind a source changes, the calendar keeps showing the entries it has already loaded. `refetchRemoteEntrySource(id)` loads the source again:
+When the data behind a source changes, the calendar keeps showing the entries it has already loaded. `refreshRemoteEntrySource(id)` loads the source again:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/holidays")
         .withId("holidays"));
 
 // later, after the holidays have changed
-calendar.refetchRemoteEntrySource("holidays");
+calendar.refreshRemoteEntrySource("holidays");
 ```
 
-`refetchEvents()` loads all entries again, those of all remote entry sources and those of the entry provider. Use it when more than one source has changed. When only one source has changed, `refetchRemoteEntrySource(id)` leaves the others alone.
+`refreshAllEntries()` loads all entries again, those of all remote entry sources and those of the entry provider. Use it when more than one source has changed. When only one source has changed, `refreshRemoteEntrySource(id)` leaves the others alone.
 
 ### Removing a source
 
@@ -123,9 +129,9 @@ Registration holidays = calendar.addRemoteEntrySource(
 holidays.remove();
 ```
 
-Keep the `Registration` when the code that adds the source also removes it. When other code removes the source, it passes the id to `removeRemoteEntrySource(id)`.
+`removeRemoteEntrySource(id)` removes a source by its id. Use it where the code that removes the source does not have the `Registration`.
 
-When the user switches to another set of feeds, `setRemoteEntrySources(…)` replaces all sources of the calendar in one call.
+`setRemoteEntrySources(…)` replaces all sources of the calendar in one call, for example when the user switches to another set of feeds.
 
 ## When a source fails to load
 

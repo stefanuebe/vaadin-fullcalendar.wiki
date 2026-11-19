@@ -361,6 +361,7 @@ The client element's `updateSize()` is removed, because the library 7.1 resizes 
 
 - the custom property API
 - the former names of the remote entry source classes and events
+- `refetchEvents()` and `refetchRemoteEntrySource(…)`, renamed without a deprecation to `refreshAllEntries()` and `refreshRemoteEntrySource(…)`
 - the years and months of `Delta`, with their constructor, builder methods and getters
 - the deprecated class name methods of `Entry`, such as `assignClassName`, and smaller deprecated methods
 
