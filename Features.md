@@ -77,7 +77,7 @@ calendar.setTheme(FullCalendarTheme.MONARCH);
 
 [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling) explains the themes and their colors. [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes) lists the class names for your own CSS.
 
-## Scheduler
+## Scheduler (Premium Plugins)
 
 The Scheduler extension shows entries per resource, such as a room, a person or a machine, for example in a timeline. A scheduler with one resource:
 
@@ -87,7 +87,7 @@ calendar.options().setSchedulerLicenseKey(Scheduler.DEVELOPER_LICENSE_KEY);
 calendar.addResources(new Resource("room-a", "Room A", null));
 ```
 
-[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) explains.
+[Scheduler (Premium Plugins)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) explains.
 
 ## Advanced
 

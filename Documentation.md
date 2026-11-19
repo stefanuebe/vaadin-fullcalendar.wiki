@@ -8,7 +8,7 @@ Each page of the documentation explains one topic of the add-on. The pages go fr
 - [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale): set the time zone and the locale of the calendar, or follow the user's browser.
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence): create entries that repeat, for example every Monday or on the last Friday of each month.
 - [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling): choose the look of the calendar and its colors, and restyle single parts with your own CSS.
-- [Premium / Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): show entries per resource, such as a room, a person or a machine. Commercial use needs a license, see [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license).
+- [Scheduler (Premium Plugins)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler): show entries per resource, such as a room, a person or a machine. Commercial use needs a license, see [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license).
   - [Basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics): the license, create a scheduler, choose its views, and style and print it.
   - [Resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources): add resources, arrange them in a hierarchy or in groups, and show more columns beside their titles.
   - [Resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries): link entries with resources and react when the user moves them between resources.

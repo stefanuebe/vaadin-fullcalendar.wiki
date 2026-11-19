@@ -4,7 +4,7 @@ This page explains the license of the Scheduler library, how to create a schedul
 
 ## License
 
-The used Scheduler library is a commercial addon of the FullCalendar library. You may need to purchase a separate license to use it depending on your project. See the FullCalendar library's [license page](https://fullcalendar.io/license) for details.
+The used Scheduler library (FullCalendar Premium Plugins) is a commercial addon of the FullCalendar library. You may need to purchase a separate license to use it depending on your project. See the FullCalendar library's [license page](https://fullcalendar.io/license) for details.
 
 **The add-on does not give you a commercial license for the Scheduler library.** The MIT license of the add-on covers only the add-on's own files, not the files of the FullCalendar libraries.
 
@@ -26,7 +26,7 @@ The Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_K
 
 The scheduler is a calendar with resources.
 
-To use it, add the `fullcalendar2-scheduler` dependency as [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started#scheduler-extension-optional) shows. Then create a `FullCalendarScheduler` instead of a `FullCalendar`.
+To use it, add the `fullcalendar2-scheduler` dependency as [Getting Started](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Getting-Started#scheduler-extension-premium-plugins-optional) shows. Then create a `FullCalendarScheduler` instead of a `FullCalendar`.
 
 `FullCalendarScheduler` has all features of `FullCalendar`, so the other pages of this wiki apply to it too. It uses the same entry providers as `FullCalendar` to hold its entries. [Entry providers](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers) explains them.
 

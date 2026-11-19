@@ -31,7 +31,7 @@ Add the core dependency:
 </dependency>
 ```
 
-### Scheduler extension (optional)
+### Scheduler extension (Premium Plugins, optional)
 
 The Scheduler extension adds resource views. Resource views show entries per resource, such as a room or a person. The timeline views are among them. If you need them, add:
 
@@ -43,7 +43,7 @@ The Scheduler extension adds resource views. Resource views show entries per res
 </dependency>
 ```
 
-> **Note:** The used Scheduler library is a commercial addon of the FullCalendar library. See [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
+> **Note:** The used Scheduler library (FullCalendar Premium Plugins) is a commercial addon of the FullCalendar library. See [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
 
 ## Your first calendar
 

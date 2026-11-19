@@ -13,7 +13,7 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Show the current shown time interval (e. g. month) with Vaadin components | [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) |
 | Creating a background entry | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
 | Adding business hours | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
-| Using the Scheduler | [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
+| Using the Scheduler | [Scheduler (Premium Plugins)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) |
 | Using component resource area columns (in Using the Scheduler) | [Component columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#component-columns) |
 | Using tippy.js for description tooltips | [Tooltips with tippy.js](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Tooltips-with-tippy) |
 | Customize entry rendering (render hooks) | [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) |

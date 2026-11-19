@@ -10,7 +10,7 @@
 - [Time zones and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale)
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence)
 - [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling)
-- [Premium / Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler)
+- [Scheduler (Premium Plugins)](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler)
   - [Basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics)
   - [Resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources)
   - [Resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries)
