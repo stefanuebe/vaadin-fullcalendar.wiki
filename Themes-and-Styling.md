@@ -255,7 +255,7 @@ Put the rules into the stylesheet of your application and select the parts by th
 
 The FullCalendar library renders class names that are generated at build time and can change with any library update. Only the class names listed in the tables below are stable. The add-on adds them to the elements the library renders. They are public API and stay stable across library upgrades within a major version of the add-on.
 
-They are on the elements with every theme, your own included. The class names of the scheduler views are on the [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#stable-class-names) page.
+They are on the elements with every theme, your own included. The class names of the scheduler views are on the [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#stable-class-names) page.
 
 The DOM structure around these class names is not stable. Select an element by its class, not by where it sits in the DOM or by its tag:
 

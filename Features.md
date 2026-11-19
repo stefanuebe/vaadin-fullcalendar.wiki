@@ -87,7 +87,7 @@ calendar.options().setSchedulerLicenseKey(Scheduler.DEVELOPER_LICENSE_KEY);
 calendar.addResources(new Resource("room-a", "Room A", null));
 ```
 
-[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#license) explains.
+[Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) explains resources, resource views and entries on resources. Commercial use needs a license, which [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) explains.
 
 ## Advanced
 

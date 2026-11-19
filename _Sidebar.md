@@ -11,6 +11,7 @@
 - [Recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Recurrence)
 - [Themes and Styling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling)
 - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler)
+  - [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics)
   - [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources)
   - [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries)
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced)

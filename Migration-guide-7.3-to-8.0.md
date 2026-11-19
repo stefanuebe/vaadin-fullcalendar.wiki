@@ -885,7 +885,7 @@ calendar.options().setSchedulerLicenseKey(Scheduler.AGPL_V3_LICENSE_KEY);
 
 `Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles. The library rejects the key, though.
 
-If your project used the GPL key and cannot move to the AGPLv3, pick another key from the [license keys](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#license-keys), such as a commercial key. If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
+If your project used the GPL key and cannot move to the AGPLv3, pick another key from the [license keys](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license-keys), such as a commercial key. If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
 
 ### Printing
 

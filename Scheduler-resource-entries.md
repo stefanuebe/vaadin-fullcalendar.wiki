@@ -4,7 +4,7 @@ This page explains how to link entries with resources, how the user drags them b
 
 ## Linking entries with resources
 
-To link an entry with a resource, use `ResourceEntry`, a subclass of `Entry`, and add the resource to the entry with `entry.addResources(…)`. The sample in [Creating a scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler#creating-a-scheduler) links a meeting with a room.
+To link an entry with a resource, use `ResourceEntry`, a subclass of `Entry`, and add the resource to the entry with `entry.addResources(…)`. The sample in [Creating a scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#creating-a-scheduler) links a meeting with a room.
 
 An entry can belong to several resources. It is then shown once for each of them.
 
@@ -21,7 +21,7 @@ ResourceEntry maintenance = new ResourceEntry();
 maintenance.setStart(LocalDateTime.of(2025, 1, 15, 13, 0));
 maintenance.setEnd(LocalDateTime.of(2025, 1, 15, 17, 0));
 maintenance.setDisplayMode(DisplayMode.BACKGROUND);
-maintenance.addResources(roomB); // roomB from the sample on the Scheduler page
+maintenance.addResources(roomB); // roomB from the sample on the Scheduler basics page
 ```
 
 ## Dragging entries between resources
