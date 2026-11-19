@@ -24,7 +24,7 @@ The Scheduler library 7 does not accept the GPL key (`Scheduler.GPL_V3_LICENSE_K
 
 ## Adding the dependency
 
-The Scheduler extension is a Maven dependency of its own.:
+The Scheduler extension is a Maven dependency of its own:
 
 ```xml
 <dependency>
