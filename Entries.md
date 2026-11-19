@@ -131,7 +131,7 @@ An entry has a title, a start and an end, an id and further properties that cont
 | Start or duration editable | `setStartEditable(Boolean)`, `setDurationEditable(Boolean)` | `setStartEditable` overrides the editable property for dragging, `setDurationEditable` for resizing |
 | Group | `setGroupId(String)` | Entries with the same group id are dragged and resized together |
 | Overlap | `setOverlap(Boolean)` | Whether other entries may be dragged or resized over this entry, and this entry over others. `null` takes the calendar's setting (`options().setEntryOverlap(…)`) |
-| Constraint | `setConstraint(String)`, `setConstraint(BusinessHours)`, `setConstraintToBusinessHours()` | Limits where the user may drop or resize the entry, for example to the business hours or to the time of the entries with a given group id |
+| Constraint | `setConstraint(ConstraintValue)` | Limits where the user may drop or resize the entry, for example to the business hours or to the time of the entries with a given group id |
 | Interactive | `setInteractive(Boolean)` | Whether the user can reach the entry with the keyboard. See [Keyboard access](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#keyboard-access) |
 | URL | `setUrl(String)` | A URL the browser opens when the user clicks the entry. Do not combine it with a click listener, because the page may already be unloading when the listener runs |
 | Extended props | `setExtendedProp(String, Object)` | Custom properties for your own JavaScript callbacks and render hooks, which can read them in the browser. See [Extended props](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#entry-content-and-extended-props) |

@@ -128,6 +128,7 @@ Some options take new forms or have new setters:
 - The content of a render hook takes HTML directly, with `ContentValue.ofHtml`, without a callback.
 - `weekNumberCalculation` also takes a `JsCallback`.
 - Constraints, which limit where an entry can be dragged or resized, can mix recurring time windows with fixed date or date-time spans (`ConstraintValue.Window.span`), and can be limited to resources (`ConstraintValue.ofResources`, `ofWindows(…).withResources(…)`).
+- A single entry and a remote entry source take the same constraint values as the calendar, with `Entry.setConstraint(ConstraintValue)` and `RemoteEntrySource.withConstraint(ConstraintValue)`.
 - Business hours can be limited to a date range, with `recurringStartDate` and `recurringEndDate`. This works for `businessHours` and for constraints.
 - Custom locales take the texts of the library's locale object, with `LocaleValue.ofCustom`.
 
@@ -276,6 +277,7 @@ The other deprecations are described in these places:
 - the toolbar model under [Toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar)
 - the text color methods under [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) in the migration guide
 - the GPL key under [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license) in the migration guide
+- the old constraint setters of `Entry` and `RemoteEntrySource` under [Entry constraints](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints) in the migration guide
 - `getChangesAsEntry()` on events without a change under [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change) in the migration guide
 
 ## Fixes for options

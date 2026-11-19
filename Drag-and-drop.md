@@ -39,10 +39,10 @@ calendar.options().setEntryConstraint(ConstraintValue.BUSINESS_HOURS);
 
 Entry meeting = new Entry();
 meeting.setTitle("Client meeting");
-meeting.setConstraint(BusinessHours.businessWeek().start(9).end(12)); // only mornings
+meeting.setConstraint(ConstraintValue.ofWindows(BusinessHours.businessWeek().start(9).end(12))); // only mornings
 ```
 
-For a single entry, `setConstraintToBusinessHours()` is a shortcut that uses the business hours of the calendar as its constraint. The calendar must have business hours set.
+A single entry can also use the business hours of the calendar as its constraint, with `setConstraint(ConstraintValue.BUSINESS_HOURS)`. The calendar must have business hours set.
 
 A group id (`setGroupId`) marks entries that belong together. With a group id as its constraint, an entry must lie fully within one of the entries of that group.
 
@@ -61,13 +61,15 @@ Entry teamMeeting = new Entry();
 teamMeeting.setTitle("Team meeting");
 teamMeeting.setStart(LocalDateTime.of(2025, 3, 10, 14, 0));
 teamMeeting.setEnd(LocalDateTime.of(2025, 3, 10, 15, 0));
-teamMeeting.setConstraint("team-a"); // only within the team-a slots
+teamMeeting.setConstraint(ConstraintValue.ofGroupId("team-a")); // only within the team-a slots
 
 calendar.getEntryProvider().asInMemory().getItems().addAll(List.of(teamSlot, teamMeeting));
 calendar.getEntryProvider().refreshAll();
 ```
 
-The constraint setters also take other forms of `ConstraintValue`, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
+A remote entry source sets a constraint for all its entries with `withConstraint(…)`, which takes the same values.
+
+The constraint methods also take other forms of `ConstraintValue`, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
 
 ### Custom drop checks
 

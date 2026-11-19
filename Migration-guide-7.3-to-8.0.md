@@ -11,7 +11,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
 2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
    - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar)
    - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants)
-   - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration` and the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider)
+   - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration`, the return type of [`getConstraint()`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints) and the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider)
    - [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants)
    - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler)
 
@@ -62,6 +62,7 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
    - [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license), for `Scheduler.GPL_V3_LICENSE_KEY`
    - [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters), for the toolbar model, such as `Header` and `Footer`, which `ToolbarValue` replaces
    - [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change), for `getChangesAsEntry()` on events such as `EntryClickedEvent`
+   - [Entry constraints](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints), for the old constraint setters
 
 ## FullCalendar
 
@@ -631,6 +632,24 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
 8.0 also removes `Entry.isKnownToTheClient()` and `setKnownToTheClient(boolean)` without a replacement. The previous version did not deprecate them. The calendar set this flag on every fetch, and the add-on no longer reads it. If you call one of them, remove the call.
+
+### Entry constraints
+
+The constraint of an entry and of a remote entry source takes a `ConstraintValue`, like the constraint of the calendar. `Entry.getConstraint()` returns a `ConstraintValue` instead of an `Object`, and `RemoteEntrySource.getConstraint()` one instead of a `String`. If your code reads the constraint, change the type you assign it to.
+
+The old setters are deprecated, because `ConstraintValue` covers all their forms. A call of `withConstraint(null)` on a source now needs a cast, `withConstraint((ConstraintValue) null)`.
+
+```java
+// was: entry.setConstraint("businessHours");
+entry.setConstraint(ConstraintValue.BUSINESS_HOURS);
+```
+
+| Deprecated | Replacement |
+|---|---|
+| `Entry.setConstraint(String)` with a group id | `setConstraint(ConstraintValue.ofGroupId(…))` |
+| `Entry.setConstraint(String)` with `"businessHours"`, `setConstraintToBusinessHours()` | `setConstraint(ConstraintValue.BUSINESS_HOURS)` |
+| `Entry.setConstraint(BusinessHours)` | `setConstraint(ConstraintValue.ofWindows(…))` |
+| `RemoteEntrySource.withConstraint(String)` | `withConstraint(ConstraintValue.ofGroupId(…))` or `withConstraint(ConstraintValue.BUSINESS_HOURS)` |
 
 ### Entry events without a change
 
