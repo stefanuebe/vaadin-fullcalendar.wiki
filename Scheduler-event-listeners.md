@@ -1,6 +1,6 @@
 A scheduler fires the same events as a calendar, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. For clicks on time slots, selections and drops, it fires a scheduler variant of the calendar event, which also tells which resource the user worked with.
 
-This page explains how to react when the user clicks or selects time slots of a resource and when the user drags an entry to another resource.
+This page explains how to react when the user clicks or selects time slots of a resource or drags an entry to another resource, and how to allow or block such drags.
 
 ## Clicking and selecting time slots
 
@@ -67,4 +67,13 @@ calendar.addEntryDroppedSchedulerListener(event -> {
 
 The plain `addEntryDroppedListener` also works on the scheduler, but its event has no resource getters. Its `applyChangesOnEntry()` still moves the entry to the new resource.
 
-To allow or block dragging to another resource, see [Allowing or blocking resource changes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#allowing-or-blocking-resource-changes).
+### Allowing or blocking resource changes
+
+By default, an editable entry can be dragged to other resources as well as to other time slots. To allow dragging between resources but not to another time slot, turn off editing and turn on resource changes:
+
+```java
+calendar.options().setEditable(false);
+calendar.options().setEntryResourceEditable(true);
+```
+
+A single entry can override the calendar setting for resource changes with `ResourceEntry.setResourceEditable(…)`. With `false`, the entry cannot be moved to another resource. Moving it to another time slot still works when entries are editable.

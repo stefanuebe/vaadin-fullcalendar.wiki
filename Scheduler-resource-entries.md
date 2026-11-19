@@ -1,6 +1,6 @@
 A resource entry is an entry that belongs to one or more resources of a scheduler, for example a meeting in a room.
 
-This page explains how to link entries with resources and how to allow or block moving them between resources. [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources) explains the resources themselves.
+This page explains how to link entries with resources. [Scheduler resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources) explains the resources themselves.
 
 ## Linking entries with resources
 
@@ -51,15 +51,4 @@ calendar.getEntryProvider().refreshItem(meeting);
 
 ## Dragging entries between resources
 
-The user can drag an entry to another resource in the same way as to another time slot. [Dragging entries between resources on Scheduler event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-event-listeners#dragging-entries-between-resources) explains the event a drop fires and how to apply the change.
-
-### Allowing or blocking resource changes
-
-By default, an editable entry can be dragged to other resources as well as to other time slots. To allow dragging between resources but not to another time slot, turn off editing and turn on resource changes:
-
-```java
-calendar.options().setEditable(false);
-calendar.options().setEntryResourceEditable(true);
-```
-
-A single entry can override the calendar setting for resource changes with `ResourceEntry.setResourceEditable(…)`. With `false`, the entry cannot be moved to another resource. Moving it to another time slot still works when entries are editable.
+The user can drag an entry to another resource in the same way as to another time slot. [Dragging entries between resources on Scheduler event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-event-listeners#dragging-entries-between-resources) explains the event a drop fires and how to allow or block such a drop.
