@@ -1,4 +1,6 @@
-Inside a calendar, the user can drag entries to another time slot, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. This page covers drag and drop beyond that: dropping Vaadin components onto the calendar, dragging entries from one calendar to another, and limiting where entries may be dropped.
+Inside a calendar, the user can drag entries to another time slot, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains.
+
+This page covers drag and drop beyond that: dropping Vaadin components onto the calendar, dragging entries from one calendar to another, and limiting where entries may be dropped.
 
 ## Dropping components onto the calendar
 
@@ -12,6 +14,7 @@ Entry meetingData = new Entry();
 meetingData.setTitle("New meeting");
 
 calendar.addDraggable(new Draggable(meeting, meetingData));
+add(meeting, calendar); // the component must be in the view to be dragged
 
 calendar.addEntryReceiveListener(event -> {
     calendar.getEntryProvider().asInMemory().getItems().add(event.getEntry());
@@ -19,15 +22,15 @@ calendar.addEntryReceiveListener(event -> {
 });
 ```
 
-To make a component draggable, wrap it in a `Draggable` and register it with `addDraggable`. The `Entry` you pass to the `Draggable` holds the entry data, a template for the new entry, for example with its title.
+To make a component draggable, wrap it in a `Draggable` and register it with `addDraggable`. The `Entry` you pass to the `Draggable` is a template for the new entry. It holds the values the new entry gets, such as the title.
 
 The calendar does not keep the new entry on its own. Unless the listener adds it to the entry provider, it disappears right after the drop.
 
-`event.getDraggable()` returns the `Draggable` the drop comes from, as an `Optional`. Use it, for example, to remove the dropped task from its list.
+`event.getDraggable()` returns the `Draggable` the drop comes from, as an `Optional`. With the `Draggable`, you can, for example, remove the dropped task from its list. The `Optional` is empty when the drop does not come from a `Draggable` registered on this calendar, for example when the user drags an entry over from another calendar.
 
 ### Containers with draggable children
 
-A `Draggable` can also make only the children of a container draggable, for example the rows of a task list. `withItemSelector` names the children with a CSS selector. `withEventDataCallback` sets a JavaScript callback that builds the entry data in the browser from the dragged child, here from its text:
+A `Draggable` can also make only the children of a container draggable, for example the rows of a task list. `withItemSelector` names the children with a CSS selector. `withEventDataCallback` sets a JavaScript callback that builds the entry data in the browser from the dragged child, here from its text. The `Draggable` then needs no `Entry`:
 
 ```java
 calendar.options().setDroppable(true);
@@ -39,6 +42,7 @@ calendar.addDraggable(new Draggable(taskList)
         .withItemSelector(".task-item")
         .withEventDataCallback(JsCallback.of(
                 "function(el) { return { title: el.innerText, duration: '01:00' }; }")));
+add(taskList, calendar);
 
 // a method of the view
 private Div task(String name) {
@@ -48,13 +52,13 @@ private Div task(String name) {
 }
 ```
 
-The drop fires an `EntryReceiveEvent` as above, so the same listener keeps the entry.
+The callback returns the data of the new entry in the format of the FullCalendar library. [Event parsing](https://fullcalendar.io/docs/event-parsing) lists the properties.
 
-The callback returns the data of the new entry in the format of the library. [Event parsing](https://fullcalendar.io/docs/event-parsing) lists its properties.
+The drop fires an `EntryReceiveEvent` as above, so the same listener adds the entry to the entry provider.
 
-### Reacting to every drop
+### Where something was dropped
 
-A `DropEvent` fires for every accepted drop from outside the calendar, in addition to the `EntryReceiveEvent`. It tells where the component was dropped. Listen to it with `addDropListener`:
+Most applications only need the `EntryReceiveEvent`. In addition, a `DropEvent` fires for every drop from outside the calendar, including an entry dragged in from another calendar. It tells on which day and in which area something was dropped. Listen to it with `addDropListener`:
 
 ```java
 calendar.options().setDroppable(true);
@@ -65,9 +69,11 @@ calendar.addDropListener(event ->
 
 The `DropEvent` provides:
 
-- `getDate()` returns the day the component was dropped on, and `isAllDay()` whether it was dropped in the all-day area.
-- `getCreatedEntry()` returns a new entry. It is built from the entry data of the `Draggable` or, if there is none, starts on the day of the drop and lasts one hour, or one day for a drop in the all-day area. It is not added to your entry provider. Add new entries in the `EntryReceiveEvent` listener only, so they are not added twice.
-- `getDraggable()` returns the `Draggable` the drop comes from, as an `Optional`. It is empty when the drop does not come from a `Draggable` registered on this calendar.
+- `getDate()` returns the day of the drop, and `isAllDay()` whether the drop was in the all-day area.
+- `getCreatedEntry()` returns a new entry. For a `Draggable` with an `Entry`, it is built from that `Entry`. For other drops, such as an entry from another calendar or a `Draggable` without an `Entry` whose entry data comes from a callback, the entry starts at 00:00 on the day of the drop and lasts one hour, or one day for a drop in the all-day area.
+- `getDraggable()` returns the `Draggable` the drop comes from, as for the `EntryReceiveEvent`.
+
+The entry that `getCreatedEntry()` returns is not added to your entry provider. Every drop that fires a `DropEvent` also fires the `EntryReceiveEvent`, whether it comes from a `Draggable` or from another calendar. Add the new entry in the `EntryReceiveEvent` listener only, so it is not added twice.
 
 ## Dragging entries between calendars
 
@@ -75,6 +81,7 @@ The user can drag an entry from one calendar to another. On the drop, the target
 
 ```java
 source.options().setEditable(true);   // entries can be dragged
+target.options().setEditable(true);   // both calendars must be editable
 target.options().setDroppable(true);  // accepts drops from outside
 
 source.addEntryLeaveListener(event -> {
@@ -88,39 +95,41 @@ target.addEntryReceiveListener(event -> {
 });
 ```
 
-The entry of the `EntryLeaveEvent` comes from the entries the source calendar last loaded from its entry provider. With an in-memory entry provider, that is the instance in its list, so `remove` finds it. The entry of the `EntryReceiveEvent` is a new instance, built from the data the browser has about the dragged entry.
+The entry that the `EntryLeaveEvent` carries comes from the entries the source calendar last loaded from its entry provider. With an in-memory entry provider, that is the same instance as in the provider's list, so `remove` finds it. The entry of the `EntryReceiveEvent` is a new instance, built from the data the browser has about the dragged entry.
 
 ## Limiting where entries may be dropped
 
-The calendar can limit where the user may drop or resize an entry.
+The calendar can limit where the user may drop or resize an entry: by forbidding overlaps, by a time constraint or by a check of your own.
 
 ### Overlapping entries
 
-By default, an entry may overlap other entries after a drag or resize. `options().setEntryOverlap(false)` forbids it for all entries. A single entry can override the calendar setting with `setOverlap(…)`:
+By default, an entry may overlap other entries after a drag or resize. `options().setEntryOverlap(false)` forbids it for all entries.
+
+A single entry can forbid it with `setOverlap(false)`. No other entry may then be dragged or resized over it, and it may not be dragged or resized over others:
 
 ```java
 calendar.options().setEditable(true); // entries can be dragged and resized
-calendar.options().setEntryOverlap(false);
 
-Entry flexible = new Entry();
-flexible.setTitle("Flexible slot");
-flexible.setOverlap(true); // may overlap other entries
+Entry fixed = new Entry();
+fixed.setTitle("Fixed slot");
+fixed.setOverlap(false); // may not overlap any other entry
 ```
 
-The calendar setting can also be a JavaScript callback that decides for each pair of entries. [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-with-several-forms) shows an example.
+`options().setEntryOverlap(…)` also takes a JavaScript callback that decides for each pair of entries whether they may overlap. [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-with-several-forms) shows an example.
 
 ### Constraints
 
-A constraint limits an entry to certain times. An entry with a constraint can only be dropped or resized within it. The constraint can be:
+A constraint lets the user drop or resize an entry only within certain times. The constraint can be:
 
 - the [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#business-hours) of the calendar
 - your own time windows, given as `BusinessHours`
 - the time spans of the entries that share a given group id
 
-A constraint can apply to all entries or to a single one. The entry's own constraint wins:
+A constraint can apply to all entries or to a single one. An entry with a constraint of its own must meet both its own constraint and the calendar-wide one:
 
 ```java
 calendar.options().setEditable(true); // entries can be dragged and resized
+calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17));
 calendar.options().setEntryConstraint(ConstraintValue.BUSINESS_HOURS);
 
 Entry meeting = new Entry();
@@ -128,11 +137,11 @@ meeting.setTitle("Client meeting");
 meeting.setConstraint(BusinessHours.businessWeek().start(9).end(12)); // only mornings
 ```
 
-For a single entry, `setConstraintToBusinessHours()` is a shortcut for the business hours of the calendar.
+For a single entry, `setConstraintToBusinessHours()` is a shortcut that uses the business hours of the calendar as its constraint. The calendar must have business hours set.
 
 A group id (`setGroupId`) marks entries that belong together. With a group id as its constraint, an entry must lie fully within one of the entries of that group.
 
-So that the user sees where such an entry may go, show the entries of the group as background entries. The calendar draws them behind the other entries:
+Show the entries of the group as background entries, so the user sees where such an entry may go. The calendar draws them behind the other entries:
 
 ```java
 calendar.options().setEditable(true); // entries can be dragged and resized
@@ -144,11 +153,29 @@ teamSlot.setGroupId("team-a");
 teamSlot.setDisplayMode(DisplayMode.BACKGROUND);
 
 Entry teamMeeting = new Entry();
+teamMeeting.setTitle("Team meeting");
+teamMeeting.setStart(LocalDateTime.of(2025, 3, 10, 14, 0));
+teamMeeting.setEnd(LocalDateTime.of(2025, 3, 10, 15, 0));
 teamMeeting.setConstraint("team-a"); // only within the team-a slots
+
+calendar.getEntryProvider().asInMemory().getItems().addAll(List.of(teamSlot, teamMeeting));
+calendar.getEntryProvider().refreshAll();
 ```
 
-`ConstraintValue` has further forms, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
+The constraint setters also take other forms of `ConstraintValue`, such as windows from a recurrence rule or a fixed span. Its Javadoc describes them.
 
 ### Custom drop checks
 
-For a rule that the limits above cannot express, the server can revert a drop inside the calendar after it happened. The entry then jumps back, as [Checking a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it) explains. To forbid a drop while the user is still dragging, set a JavaScript callback with `options().setEntryAllow(…)`. The library describes it in [eventAllow](https://fullcalendar.io/docs/eventAllow).
+For a rule that the limits above cannot express, there are two ways. The server can check a drop after it has happened, or a JavaScript callback can check each position while the user is still dragging.
+
+The server check can use any data of your application, such as a database. The listener of the `EntryDroppedEvent` or `EntryResizedEvent` applies a change only when the rule allows it. Otherwise the entry jumps back, as [Checking a change before applying it](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#checking-a-change-before-applying-it) explains.
+
+The JavaScript callback forbids a position before the user drops the entry, so nothing jumps back. Set it with `options().setEntryAllow(…)`. In a time grid view such as the week view, this callback lets entries be dropped only into timed slots, not into the all-day row:
+
+```java
+calendar.options().setEditable(true); // entries can be dragged and resized
+calendar.options().setEntryAllow(JsCallback.of(
+        "function(dropInfo, draggedEntry) { return !dropInfo.allDay; }"));
+```
+
+The callback returns `true` when the entry may be dropped at the position. It runs in the browser and gets only the drop position and the dragged entry. The library describes the callback and the properties of `dropInfo` in [eventAllow](https://fullcalendar.io/docs/eventAllow).
