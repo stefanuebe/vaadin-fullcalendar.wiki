@@ -17,7 +17,7 @@ In the callback, `info.event` is the entry, because the library calls entries "e
 
 The browser turns the text into a function and the library calls it there, without a round trip to the server. The library documentation of each option describes the arguments of its function.
 
-Keep in mind when writing a callback:
+**Attention:** Keep in mind when writing a callback:
 
 - The add-on sends the text as it is and does not check it. A syntax error shows in the console of the browser.
 - The function text must not contain unchecked user input.
