@@ -1,62 +1,52 @@
-Resources are what the entries of a [scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) are booked on, such as rooms, people or machines.
+Resources represent anything an entry can be assigned to, such as rooms, people or machines.
 
-This page explains how to add resources, arrange them in a hierarchy or in groups, set how their entries look and behave, show more columns beside their titles, and keep a timeline with many resources fast. [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains how to link entries with them.
+This page explains how to add and remove resources, set how their entries look and behave, change resources after adding them, arrange them in a hierarchy, order them, show more columns beside their titles, group them, and keep a timeline with many resources fast. [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains how to link entries with them.
 
-## Adding and removing resources
+## Adding resources
 
-A resource has an id, a title and an optional color for its entries. `new Resource(id, title, color)` creates one. Without an id (`null` or `new Resource()`), the resource gets a generated one. The id has to be unique in the calendar.
+A resource has an id, a title and an optional color for its entries. It can carry more data as extended props, which ordering, columns and grouping can use.
 
-`addResource` and `addResources` add resources to the calendar. `removeResource`, `removeResources` and `removeAllResources` remove them. `getResources()` returns all resources of the calendar, and `getResourceById` finds one by its id.
-
-## Hierarchical resources
-
-A resource can have child resources, for example the rooms of a building. In a timeline view, the user can expand and collapse a parent to show or hide its children.
-
-The children are expanded when the view loads. To start with them collapsed, set `options().setResourcesInitiallyExpanded(false)`.
-
-Add children with `addChildren(…)` or `addChild(…)`, or pass them to the constructor `new Resource(id, title, color, children)`. When a parent is added to the calendar, the children it already has are added with it:
+To add resources, create them with `new Resource(id, title, color)` and pass them to `addResources`:
 
 ```java
-Resource building = new Resource("building-1", "Building 1", null);
-building.addChildren(
-        new Resource("room-101", "Room 101", null),
-        new Resource("room-102", "Room 102", null));
+Resource roomA = new Resource("room-a", "Room A", "#4caf50");
+Resource roomB = new Resource("room-b", "Room B", null);
 
-calendar.addResource(building); // adds the children too
+roomA.setExtendedProp("department", "Sales");
+
+calendar.addResources(roomA, roomB);
 ```
 
-When you add a child to a parent that is already in the calendar, add the child to the calendar too. When you remove the child, remove it from both:
+`addResource` adds a single resource.
+
+The id has to be unique in the calendar. A resource with an id that is already in the calendar is ignored. A resource without an id (`null` or `new Resource()`) gets a generated one.
+
+By default, after adding, the calendar scrolls to the last added resource. To keep the scroll position, pass `false`, as in `addResource(resource, false)` or `addResources(false, roomA, roomB)`.
+
+## Finding and removing resources
+
+To remove a resource, look it up by its id and pass it to `removeResource`. `getResourceById` returns it as an `Optional`:
 
 ```java
-Resource room = new Resource("room-103", "Room 103", null);
-building.addChild(room);
-calendar.addResource(room);
-
-calendar.removeResource(room);
-building.removeChild(room);
+calendar.getResourceById("room-b").ifPresent(calendar::removeResource);
 ```
 
-## Grouping and ordering resources
+`removeResources` removes several resources, and `removeAllResources` removes all of them. `getResources()` returns all resources of the calendar.
 
-Resources can be grouped by a value they share, such as a department.
-
-Store the value as an extended prop of each resource and name the prop with `options().setResourceGroupField(…)`. The timeline view then shows a header row above each group:
-
-```java
-Resource anna = new Resource("anna", "Anna", null);
-anna.setExtendedProp("department", "Sales");
-Resource ben = new Resource("ben", "Ben", null);
-ben.setExtendedProp("department", "Support");
-calendar.addResources(anna, ben);
-
-calendar.options().setResourceGroupField("department");
-```
-
-By default, the resources are ordered by id, then by title. `options().setResourceOrder(…)` takes the names of the resource properties to order by, for example `setResourceOrder("title")`, or `"-title"` for descending order.
+With an in-memory entry provider, removing a resource also unlinks its entries from it.
 
 ## Settings per resource
 
-A resource can set how its entries look and behave, for example a color for all entries of a room. An entry's own color wins over the color of its resource, and the color of the resource wins over the color the calendar sets for all entries.
+A resource can set how its entries look and behave, for example a color and a text color for all entries of a lab:
+
+```java
+Resource lab = new Resource("lab", "Lab", "#4caf50");
+lab.setEntryContrastColor("#ffffff");
+lab.setEntryOverlap(false); // entries in the lab cannot overlap other entries when dragged or resized
+
+calendar.options().setEditable(true); // entries can be dragged and resized
+calendar.addResource(lab);
+```
 
 | Setting | What it does |
 |---|---|
@@ -67,17 +57,13 @@ A resource can set how its entries look and behave, for example a color for all 
 | `setEntryConstraint` | Where the user may drop or resize the entries, for example `"businessHours"`. |
 | `setEntryAllow` | A JavaScript function that decides whether a drop is allowed. |
 
-```java
-Resource roomA = new Resource("room-a", "Room A", "#4caf50");
-roomA.setEntryContrastColor("#ffffff");
+An entry's own color wins over the color of its resource, and the color of the resource wins over the color the calendar sets for all entries.
 
-Resource roomB = new Resource("room-b", "Room B", null);
-roomB.setEntryOverlap(false); // entries in room B cannot be dropped or resized onto other entries
+### Business hours of a resource
 
-calendar.addResources(roomA, roomB);
-```
+A resource can also have its own [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#business-hours). They replace the business hours of the calendar in the row or column of this resource.
 
-A resource can also have its own [business hours](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#business-hours). They can only be passed to the constructor, as the last argument after the color and the child resources. They replace the business hours of the calendar in the row or column of this resource:
+They can only be passed to the constructor, as the last argument after the color and the child resources:
 
 ```java
 Resource roomC = new Resource("room-c", "Room C", null, null, // no color, no children
@@ -86,7 +72,9 @@ Resource roomC = new Resource("room-c", "Room C", null, null, // no color, no ch
 
 ## Changing a resource
 
-The title, the color, the extended props and the other entry settings of a resource can change after the resource is added to the calendar. When the title, the color or the extended props change, the calendar shows the change right away. The other settings take effect after a call to `updateResource`:
+Most properties of a resource can change after the resource is added to the calendar. The id and the business hours cannot.
+
+Changes to the title, the color and the extended props show right away. Changes to the other settings in the table, such as the entry class names, take effect after a call to `updateResource`:
 
 ```java
 roomA.setTitle("Room A (large)"); // shows right away
@@ -95,9 +83,49 @@ roomA.setEntryClassNames(Set.of("large-room"));
 calendar.updateResource(roomA);
 ```
 
+## Hierarchical resources
+
+A resource can have child resources, for example the rooms of a building. In a resource timeline, the user can expand and collapse a parent to show or hide its children.
+
+To build a hierarchy, add the children to the parent with `addChildren(…)` or `addChild(…)`, or pass them to the constructor `new Resource(id, title, color, children)`. Adding the parent to the calendar adds its children with it:
+
+```java
+Resource building = new Resource("building-1", "Building 1", null);
+building.addChildren(
+        new Resource("room-101", "Room 101", null),
+        new Resource("room-102", "Room 102", null));
+
+calendar.addResource(building); // adds the children too
+```
+
+When you add a child to a parent that is already in the calendar, add the child to the calendar too. To remove such a child, remove it from the calendar and from the parent:
+
+```java
+Resource room = new Resource("room-103", "Room 103", null);
+building.addChild(room);
+calendar.addResource(room);
+
+calendar.removeResource(room);
+building.removeChild(room);
+```
+
+Removing a parent from the calendar also removes its children.
+
+`getResources()` includes the children. `getTopLevelResources()` returns only the resources without a parent, and `getParent()` returns the parent of a resource.
+
+The children are expanded when the view loads. To start with them collapsed, set `options().setResourcesInitiallyExpanded(false)`.
+
+## Ordering resources
+
+The order decides in which row or column each resource appears. By default, the calendar orders the resources by id, then by title.
+
+To order them by other properties, pass the property names to `options().setResourceOrder(…)`. A name can also be an extended prop. For example, `setResourceOrder("department", "title")` orders by the extended prop `department`, then by title.
+
+A minus sign before a name, as in `"-title"`, sorts that property in descending order.
+
 ## Resource columns
 
-In a resource timeline, the resource area beside the time axis lists the resources. By default, it has one column with their titles. Resource columns show more, such as a role, a department or a Vaadin component in each row.
+In a resource timeline, the resource area shows one column with the resource titles by default. Resource columns show more, such as a role, a department or a Vaadin component in each row.
 
 ### Text columns
 
@@ -115,13 +143,11 @@ calendar.addResources(alice);
 
 `withWidth` takes a width in pixels, or a percentage as `WidthValue.ofPercent(…)`.
 
-Each column needs its own property. `setResourceColumns` throws an exception when two columns share a property.
+Each column needs its own property, and `setResourceColumns` throws an exception when two columns share one.
 
-The cells show the current values of the resources. When an extended prop of a resource changes, the cell of that property shows the new value right away, as [Changing a resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#changing-a-resource) explains.
+### Cell content
 
-#### Cell content and render hooks
-
-`withCellContent` replaces the text of a cell, with a fixed text or with a JavaScript callback that builds the content from the resource:
+By default, a cell shows the value of its property as text. To show something else, pass a fixed text or a JavaScript callback to `withCellContent`. A callback can, for example, show a styled status:
 
 ```java
 new ResourceColumn("status", "Status")
@@ -153,28 +179,33 @@ calendar.options().setResourceColumns(List.of(
         deadline.withWidth(160)));
 ```
 
-The first argument is a key that identifies the column. It is not a resource property, and the column shows no value of its own, only the component. Its key must differ from the keys and properties of the other columns.
+The first argument is a key that identifies the column. It is not a resource property, and the column shows no value of its own, only the component. The key must differ from the keys and properties of the other columns.
 
-The column creates a component for each resource in the calendar and for each resource added later, and removes it when the resource is removed. A component column can be set on one calendar at a time.
+The column creates a component for each resource in the calendar and for each resource added later, and removes it when the resource is removed.
 
-#### Working with the components
+A component column can be set on one calendar at a time.
 
-`getComponent(resource)` returns the component of a resource as an `Optional`, already typed, so no cast is needed. It is empty when the resource has no component. Use it, for example, to set a new value from your code. `getComponents()` returns all components in a map keyed by resource id.
+### Updating components
 
-`refresh(resource)` replaces the component of a resource with a new one from the callback. `refreshAll()` does this for all resources. The state of the old components is lost.
+To change a component after the column has created it, for example to set a new value from your code, get it with `getComponent(resource)`. It returns the component as a typed `Optional`, so no cast is needed:
 
-Refresh when resource data that the callback reads to build the component has changed. To change only its value, `getComponent` is enough.
+```java
+deadline.getComponent(roomA).ifPresent(picker -> picker.setValue(LocalDate.now().plusDays(7)));
+```
 
-A component can also show data of the entries of its resource. These are resource entries, which [Scheduler resource entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries) explains.
+The `Optional` is empty when the resource has no component. `getComponents()` returns all components in a map keyed by resource id.
 
-To keep it current, update it in the listeners that apply the user's changes to entries, as [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) explains. `addEntryDroppedListener` also receives the scheduler event, so `applyChangesOnEntry()` moves the entry to the resource it was dropped on, as [Dropping an entry onto another resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dropping-an-entry-onto-another-resource) explains.
+When resource data that the callback reads has changed, `refresh(resource)` replaces the component of the resource with a new one from the callback, and `refreshAll()` does this for all resources. The state of the old components is lost.
 
-The following column shows which entry of the resource the user moved last:
+### Showing entry data in a component
+
+A component can also show data of the entries of its resource. To keep it current, update it in the listeners that apply the user's changes to entries ([Dropping an entry onto another resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resource-entries#dropping-an-entry-onto-another-resource) explains what a drop changes). The following column shows which entry of the resource the user moved last:
 
 ```java
 ComponentResourceColumn<Span> lastChange = new ComponentResourceColumn<>("last-change", "Last change",
         resource -> new Span());
 calendar.options().setResourceColumns(List.of(new ResourceColumn("title", "Name"), lastChange));
+calendar.options().setEditable(true); // entries can be dragged and resized
 
 calendar.addEntryDroppedListener(event -> {
     ResourceEntry entry = (ResourceEntry) event.applyChangesOnEntry();
@@ -184,13 +215,29 @@ calendar.addEntryDroppedListener(event -> {
 });
 ```
 
-Update the components the same way in a resize listener (`addEntryResizedListener`), with a text such as "resized".
+Update the components the same way in a resize listener (`addEntryResizedListener`).
+
+## Grouping resources
+
+In a resource timeline, resources that share a value, such as a department, can be grouped. The value comes either from an extended prop, called the group field, or from a resource column.
+
+### Grouping by a field
+
+Store the value as an extended prop of each resource and name the prop with `options().setResourceGroupField(…)`. The timeline then shows a header row above each group:
+
+```java
+Resource anna = new Resource("anna", "Anna", null);
+anna.setExtendedProp("department", "Sales");
+Resource ben = new Resource("ben", "Ben", null);
+ben.setExtendedProp("department", "Support");
+calendar.addResources(anna, ben);
+
+calendar.options().setResourceGroupField("department");
+```
 
 ### Grouping by a column
 
-A column can group the resources by its values. It then shows each value once, in one cell that spans all resources with that value.
-
-To group by a column, mark it with `withGroup(true)`:
+A resource column can group the resources by its values. It then shows each value once, in one cell that spans all resources with that value. To group by a column, mark it with `withGroup(true)`:
 
 ```java
 calendar.options().setResourceColumns(List.of(
@@ -198,14 +245,12 @@ calendar.options().setResourceColumns(List.of(
         new ResourceColumn("title", "Name")));
 ```
 
-A [group field](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#grouping-and-ordering-resources) (`options().setResourceGroupField(…)`) shows a header row above each group instead. When both are set, the grouped column wins and the group field is ignored.
+When a group field and a grouped column are both set, the grouped column wins and the group field is ignored.
 
-### Indenting child resources
+With hierarchical resources, the children are indented in the first column that is not grouped. This column also shows the button to expand and collapse them.
 
-With [hierarchical resources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#hierarchical-resources), the columns decide where the children are indented. They are indented in the first column that is not grouped, the Name column in the sample above. This column also shows the button to expand and collapse them.
+## Long resource lists
 
-## Many resources
+A timeline with many resources can get slow, because the browser renders every row. With `options().setVirtualization(true)`, the timeline renders only the visible rows, and the others when the user scrolls to them.
 
-A timeline with very many resources can get slow, because the browser renders every row. With `options().setVirtualization(true)`, the timeline renders only the visible rows and the others as the user scrolls to them.
-
-Another way to shorten a long list is to show only the resources that have entries. To do so, set `options().setFilterResourcesWithEntries(true)`. A resource then appears once its entries are loaded.
+To shorten the list itself, show only the resources that have entries in the shown interval with `options().setFilterResourcesWithEntries(true)`. A resource then appears once its entries are loaded.
