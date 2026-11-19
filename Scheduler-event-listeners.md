@@ -1,4 +1,4 @@
-A scheduler fires the same events as a calendar, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. For clicks on time slots, selections and drops, it fires a scheduler variant of the calendar event, which also tells which resource the user worked with.
+A scheduler fires the same events as a calendar, which [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners) describes. For clicks on time slots, selections and drops, it fires a scheduler variant of the calendar event, which also tells which resource the user worked with. The plain listeners, such as `addTimeslotClickedListener`, also work on the scheduler, but their events have no resource getters.
 
 This page explains how to react when the user clicks or selects time slots of a resource or drags an entry to another resource, and how to allow or block such drags.
 
@@ -23,8 +23,6 @@ calendar.addTimeslotClickedSchedulerListener(event -> {
 
 `getResource()` returns the resource as an `Optional`, which is empty in a view without resources.
 
-The plain `addTimeslotClickedListener` also works on the scheduler, but its event has no resource getter.
-
 ### Selecting time slots
 
 A listener added with `addTimeslotsSelectedSchedulerListener` receives the selected range and the resource of the selection:
@@ -41,8 +39,6 @@ calendar.addTimeslotsSelectedSchedulerListener(event -> {
     // ... show an editor for the new entry
 });
 ```
-
-The plain `addTimeslotsSelectedListener` also works on the scheduler, but its event has no resource getter.
 
 While the calendar is selectable, a click also counts as a selection, so the clicked listener and the selected listener both fire. [Selecting time slots on Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#selecting-time-slots) explains how to get only one of the two events.
 
@@ -65,7 +61,7 @@ calendar.addEntryDroppedSchedulerListener(event -> {
 
 `applyChangesOnEntry()` applies the new times and moves the entry to the new resource. [Applying changes and auto-revert](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#applying-changes-and-auto-revert) explains what happens when no listener applies the change.
 
-The plain `addEntryDroppedListener` also works on the scheduler, but its event has no resource getters. Its `applyChangesOnEntry()` still moves the entry to the new resource.
+In a listener added with the plain `addEntryDroppedListener`, `applyChangesOnEntry()` also moves the entry to the new resource.
 
 ### Allowing or blocking resource changes
 
