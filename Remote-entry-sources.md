@@ -1,4 +1,6 @@
-A remote entry source loads entries in the browser, straight from a URL, without going through the server. Use one for entries that already come from another service, such as a REST API, a Google Calendar or an iCalendar feed. The entries of remote entry sources appear in the calendar beside the entries of your [entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers), but they are not in it, and the server has no `Entry` objects for them.
+A remote entry source loads entries in the browser, straight from a URL, without going through the server. Use one for entries that already come from another service, such as a REST API, a Google Calendar or an iCalendar feed.
+
+The entries of remote entry sources appear in the calendar beside the entries of your [entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers), but they are not in it, and the server has no `Entry` objects for them.
 
 The add-on supports Google Calendar and iCalendar itself, so you need no extra dependency.
 
@@ -19,15 +21,17 @@ A `JsonFeedEntrySource` loads entries from a URL that returns a JSON array of en
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/events"));
 ```
 
-The browser requests the URL itself whenever the calendar needs entries for a new date range, so the URL must be reachable from the browser. On another domain, the server behind the URL must allow the request with CORS headers.
+The browser requests the URL itself whenever the calendar needs entries for a new date range, so the URL must be reachable from the browser. When the URL is on another domain than the application, its server must allow the request with CORS headers.
 
-The browser adds the range as the query parameters `start` and `end`, and the time zone of the calendar as `timeZone` unless the calendar uses the local time zone of the browser.
+The browser adds the range as the query parameters `start` and `end`, and the time zone of the calendar as `timeZone` unless the calendar uses the local time zone of the browser. [JSON feed](https://fullcalendar.io/docs/events-json-feed) describes the request in detail.
 
-The response must list the entries in the format of the library, which [Event parsing](https://fullcalendar.io/docs/event-parsing) describes. [JSON feed](https://fullcalendar.io/docs/events-json-feed) describes the request in detail.
+The response must list the entries in the format of the library, which [Event parsing](https://fullcalendar.io/docs/event-parsing) describes.
 
-For an existing API with other parameter names, `withStartParam(…)`, `withEndParam(…)` and `withTimeZoneParam(…)` rename them. `withMethod(…)` sets the HTTP method.
+For an existing API with other parameter names, `withStartParam(…)`, `withEndParam(…)` and `withTimeZoneParam(…)` rename these parameters.
 
-`withExtraParams` adds parameters of your own to each request:
+`withMethod(…)` sets the HTTP method, such as POST for an API that expects it.
+
+`withExtraParams(…)` adds parameters of your own to each request:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/events")
@@ -56,11 +60,15 @@ An `ICalendarEntrySource` loads entries from an iCalendar (`.ics`) URL:
 calendar.addRemoteEntrySource(new ICalendarEntrySource("https://example.com/calendar.ics"));
 ```
 
-As for a JSON feed, the URL must be reachable from the browser.
+As for a JSON feed, the URL must be reachable from the browser, and a server on another domain must allow the request with CORS headers.
 
 ## Options of a source
 
-Every source has options that apply to all its entries, such as the color (`withColor`), CSS classes (`withClassNames`) or the display mode (`withDisplay`):
+Every source has options that apply to all its entries. The Javadoc of `RemoteEntrySource` and its subclasses lists them all.
+
+### Appearance
+
+The color (`withColor(…)`), CSS classes (`withClassNames(…)`) and the display mode (`withDisplay(…)`) set how the entries of a source look:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/closed-days")
@@ -70,7 +78,9 @@ calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/c
 
 Here the entries of the source show as background highlights, like [background entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#background-entries).
 
-A source also takes JavaScript callbacks. `withEventDataTransform` changes each entry before the calendar shows it, here by putting a prefix before the title:
+### Changing entries before they are shown
+
+`withEventDataTransform(…)` takes a JavaScript callback that changes each entry of a source before the calendar shows it. Use it when the data of a source needs small changes for the calendar, such as a prefix or a renamed field. Here it puts a prefix before the title:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/events")
@@ -81,17 +91,41 @@ calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/e
             }""")));
 ```
 
-[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) explains how callbacks work. The Javadoc of `RemoteEntrySource` and its subclasses lists all options.
+[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) explains how callbacks work.
 
 ## Refreshing and removing sources
 
-To refresh or remove a source, or to tell which source a failure or drag event comes from, you need its id. Every kind of source has `withId` to set it. Without one, the source gets a random id.
+Refreshing a source, removing it without its `Registration`, and telling which source a failure, drop or resize event comes from all need the id of the source. Every kind of source has `withId(…)` to set it. Without one, the source gets a random id.
 
-The calendar loads a source again when the shown dates reach beyond the entries it already has. To load it at another time, for example after the data behind it has changed, pass its id to `refetchRemoteEntrySource(id)`.
+### Refreshing a source
 
-`refetchEvents()` loads all entries again, those of all remote entry sources and those of the entry provider.
+When the data behind a source changes, the calendar keeps showing the entries it has already loaded. `refetchRemoteEntrySource(id)` loads the source again:
 
-`removeRemoteEntrySource(id)` removes a source. `addRemoteEntrySource` also returns a `Registration`, whose `remove()` removes the source. `setRemoteEntrySources(…)` replaces all sources of the calendar.
+```java
+calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/holidays")
+        .withId("holidays"));
+
+// later, after the holidays have changed
+calendar.refetchRemoteEntrySource("holidays");
+```
+
+`refetchEvents()` loads all entries again, those of all remote entry sources and those of the entry provider. Use it when more than one source has changed. When only one source has changed, `refetchRemoteEntrySource(id)` leaves the others alone.
+
+### Removing a source
+
+`addRemoteEntrySource` returns a `Registration`. Its `remove()` removes the source:
+
+```java
+Registration holidays = calendar.addRemoteEntrySource(
+        new JsonFeedEntrySource("https://example.com/api/holidays"));
+
+// later, for example when the user hides the holidays
+holidays.remove();
+```
+
+Keep the `Registration` when the code that adds the source also removes it. When other code removes the source, it passes the id to `removeRemoteEntrySource(id)`.
+
+When the user switches to another set of feeds, `setRemoteEntrySources(…)` replaces all sources of the calendar in one call.
 
 ## When a source fails to load
 
@@ -108,13 +142,7 @@ To react in the browser as well, set a callback with `withFailure(…)` on the s
 
 ## Dragging and resizing entries of a source
 
-Whether the user may drag and resize the entries of a source follows the setting of the calendar for all entries (`options().setEditable(…)`). A source can override it:
-
-- `withEditable(…)` allows or blocks dragging and resizing.
-- `withStartEditable(…)` sets only dragging.
-- `withDurationEditable(…)` sets only resizing.
-
-When the user drags or resizes an entry of a source, the calendar fires a `RemoteEntryDroppedEvent` or a `RemoteEntryResizedEvent`. Save the change in the system the source comes from:
+The calendar does not save changes to the entries of a source. When the user drags an entry of a source to another timeslot, the calendar fires a `RemoteEntryDroppedEvent`. Save the change in the system the source comes from:
 
 ```java
 calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/events")
@@ -126,10 +154,28 @@ calendar.addRemoteEntryDroppedListener(event -> {
 });
 ```
 
-A resize listener is added the same way with `addRemoteEntryResizedListener`.
+When the user resizes an entry of a source, the calendar fires a `RemoteEntryResizedEvent`:
 
-These events take the place of the `EntryDroppedEvent` and `EntryResizedEvent` that [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) describes for the entries of your entry provider. The calendar does not save the change, and these events have no `applyChangesOnEntry()`. The calendar shows the entry with its new times until the source is loaded again. Then it shows what the source returns.
+```java
+calendar.addRemoteEntryResizedListener(event -> {
+    Entry resized = event.getEntry();
+    companyEventService.changeEnd(resized.getId(), resized.getEnd());
+});
+```
 
-- `getEntry()` gives the new times as an `Entry`, with the id the entry has in the data of the source. The entry is temporary, so do not add it to your entry provider.
-- `getSourceId()` returns the id of the source, and `getDelta()` how far the entry moved, or for a resize how far its end moved.
+Whether the user may drag and resize the entries of a source follows the setting of the calendar for all entries (`options().setEditable(…)`). A source can override it:
+
+- `withEditable(…)` allows or blocks dragging and resizing.
+- `withStartEditable(…)` allows or blocks only dragging.
+- `withDurationEditable(…)` allows or blocks only resizing.
+
+The `RemoteEntryDroppedEvent` and the `RemoteEntryResizedEvent` take the place of the `EntryDroppedEvent` and `EntryResizedEvent` that [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Event-listeners#dragging-and-resizing-entries) describes for the entries of your entry provider. They have no `applyChangesOnEntry()`.
+
+- `getEntry()` gives the new times as an `Entry`, with the id the entry has in the data of the source.
+- `getSourceId()` returns the id of the source.
+- `getDelta()` returns how far the entry moved, or for a resize how far its end moved.
 - `RemoteEntryDroppedEvent.getOldStart()` and `getOldEnd()` return the times before the drag. `RemoteEntryResizedEvent.getOldEnd()` returns the end before the resize.
+
+The entry of `getEntry()` is temporary. Do not add it to your entry provider.
+
+The calendar shows the entry with its new times until the source is loaded again. Then it shows what the source returns.
