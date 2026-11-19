@@ -9,7 +9,7 @@ The API that extended props and the new names replace is deprecated, and so is A
 
 Bug fixes cover entries, drag and resize, entry providers, the time zone option, remote entry sources and the scheduler.
 
-Code written for 7.2 compiles against 7.3 unchanged, and jars compiled against 7.2 should keep working. Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
+Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
 ## Platform
 
