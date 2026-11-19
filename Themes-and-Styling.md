@@ -100,7 +100,7 @@ If your application uses neither Lumo nor Aura, the theme falls back to the `--v
 - the text on entries is white
 - the small font size is `0.875rem`
 
-Some parts have no variable of their own, such as the neutral backgrounds of the day headers in the list view, or the opacity of background entries. Change them with your own CSS on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names), in CSS that is not in a cascade layer. Where a theme variable exists, use it instead, in line with the recommendation in [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes).
+Some parts have no variable of their own, such as the neutral backgrounds of the day headers in the list view, or the opacity of background entries. Change them with your own CSS on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names). Where a theme variable exists, use it instead, in line with the recommendation in [Style without themes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#style-without-themes).
 
 For the neutral backgrounds, set `background`, not `background-color`, because the theme paints them as a gradient, which is a background image. The second rule shows background entries at 30% instead of 15%:
 

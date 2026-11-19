@@ -844,7 +844,7 @@ If your CSS sets a `--vaadin-fc-*` variable of the previous version, rename it a
 | `--vaadin-fc-contrast-color-200` | none, because the previous version did not use it |
 | `--vaadin-fc-contrast-color-500` | `--vaadin-fc-now-indicator-color` |
 | `--vaadin-fc-contrast-color-800` | none, because the previous version did not use it |
-| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Style them with your own CSS, not in a cascade layer, on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names), for example `.fc-vaadin .fc-list-day { background: … }`. Set `background`, not `background-color`, because the theme paints these backgrounds as an image |
+| `--vaadin-fc-neutral-color` | `--vaadin-fc-non-business-color` for non-business hours. The other neutral backgrounds, such as the list view's day headers, have no variable of their own. Style them with your own CSS on their [stable class names](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names), for example `.fc-vaadin .fc-list-day { background: … }`. Set `background`, not `background-color`, because the theme paints these backgrounds as an image |
 | `--vaadin-fc-hover-color` | `--vaadin-fc-hover-color` |
 | `--vaadin-fc-font-size-s` | `--vaadin-fc-font-size-s` |
 | `--vaadin-fc-line-height-xs` | none, because the previous version did not use it |
@@ -857,7 +857,7 @@ html {
 }
 ```
 
-If you set `--vaadin-fc-highlight-color-800` for background entries, check their look. The previous version showed this color at 30% opacity. The theme shows `--vaadin-fc-background-entry-color` at 15%. To keep 30%, color the background entries with your own CSS, not in a cascade layer:
+If you set `--vaadin-fc-highlight-color-800` for background entries, check their look. The previous version showed this color at 30% opacity. The theme shows `--vaadin-fc-background-entry-color` at 15%. To keep 30%, color the background entries with your own CSS:
 
 ```css
 /* was: html { --vaadin-fc-highlight-color-800: #2e7d32; } */

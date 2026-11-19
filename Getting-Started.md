@@ -43,7 +43,7 @@ The Scheduler extension adds resource views. Resource views show entries per res
 </dependency>
 ```
 
-> **Note:** Commercial use of the Scheduler extension needs a separate [license](https://fullcalendar.io/pricing) from FullCalendar LLC. It is free for open source projects under the AGPLv3 and for non-commercial use. The MIT license of the add-on covers only the code of the add-on. See [Scheduler license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
+> **Note:** The used Scheduler library is a commercial addon of the FullCalendar library. See [Scheduler basics](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license) for details.
 
 ## Your first calendar
 
