@@ -135,13 +135,10 @@ To get a `Locale` as before:
 
 ```java
 // was: Locale locale = calendar.getLocale();
-Locale locale = switch (calendar.options().getLocale()) {
-    case LocaleValue.Code code -> code.locale();
-    case LocaleValue.Custom custom -> custom.locale();
-};
+Locale locale = calendar.options().getLocale().locale();
 ```
 
-`options().getLocale()` returns a `LocaleValue`. It is either a locale of the library, `LocaleValue.Code`, or a custom locale, `LocaleValue.Custom`. Both have `locale()`.
+`options().getLocale()` returns a `LocaleValue`. It is either a locale of the library, `LocaleValue.Code`, or a custom locale, `LocaleValue.Custom`. `locale()` returns the locale of either form. It needs 8.0.1 or later.
 
 ### Client packages
 
