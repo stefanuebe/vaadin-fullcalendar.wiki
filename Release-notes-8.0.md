@@ -29,6 +29,10 @@ Many getters and setters of the add-on, such as `calendar.options().getLocale()`
 
 Many option setters, such as `setEntryOverlap(boolean)`, only said what they set and pointed to the getter for the details. In the sources jars, these setters now carry the full description of the option, so the IDE shows it on the setter. Your code needs no change.
 
+### Javadoc of the option value types ([#480](https://github.com/stefanuebe/vaadin-fullcalendar/issues/480))
+
+Fixed the Javadoc of the option value types, such as `ContentValue` or `OverlapValue`. Each now lists the forms it accepts, as the option fields already do. Your code needs no change.
+
 ## FullCalendar library 7.1
 
 The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release), version 7.1.5. For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
