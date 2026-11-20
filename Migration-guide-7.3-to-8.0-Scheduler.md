@@ -2,11 +2,11 @@ This page is part of the [Migration guide 7.3 to 8.0](https://github.com/stefanu
 
 ## Scheduler
 
-This section covers what changes for the scheduler and its resources. If you don't use the scheduler, your code needs no change for it.
+If you don't use the scheduler, your code needs no change for it.
 
 ### Scheduler license key
 
-For open-source projects, the library 7.1 uses the AGPLv3 instead of the GPLv3. It does not accept the GPL key and shows its license warning. If the frontend and backend of your project are open source under the AGPLv3, use `Scheduler.AGPL_V3_LICENSE_KEY`:
+For open-source projects, the FullCalendar library 7.1 uses the AGPLv3 instead of the GPLv3. It does not accept the GPL key and shows its license warning. If the frontend and backend of your project are open source under the AGPLv3, use `Scheduler.AGPL_V3_LICENSE_KEY`:
 
 ```java
 // was: calendar.setSchedulerLicenseKey(Scheduler.GPL_V3_LICENSE_KEY);
@@ -15,22 +15,22 @@ calendar.options().setSchedulerLicenseKey(Scheduler.AGPL_V3_LICENSE_KEY);
 
 If your project used the GPL key and does not meet the terms of the AGPLv3, use the key of the license that applies to it. See [license keys](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#license-keys). If you use a commercial key, check whether it is valid for the library 7.1. See [schedulerLicenseKey](https://fullcalendar.io/docs/schedulerLicenseKey#outdated).
 
-`Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles. The library still shows its license warning with it.
+`Scheduler.GPL_V3_LICENSE_KEY` stays as a deprecated constant, so code that uses it compiles.
 
 ### Printing
 
-A printed scheduler now uses the printer-friendly rendering of the library instead of the screen layout. If you print the scheduler, check your printouts. The options `entryPrintLayout` and `printMaxRows` adjust them:
+A printed scheduler now uses the printer-friendly rendering of the library instead of the screen layout. If you print the scheduler, check your printouts. Two options adjust the printout, `entryPrintLayout` and `printMaxRows`:
 
 ```java
 calendar.options().setEntryPrintLayout(EntryPrintLayout.STACK);
-calendar.options().setPrintMaxRows(200);
+calendar.options().setPrintMaxRows(2000);
 ```
 
-See [Printing](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#printing) on the Scheduler page. If you don't print the scheduler, your code needs no change for this.
+See [Printing](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-basics#printing) on the Scheduler basics page. If you don't print the scheduler, your code needs no change for this.
 
 ### Removed scheduler methods
 
-The table lists the methods removed from the scheduler classes and from `Resource`. For a removed calendar method, use the setter of the options object. Some setters take a different type from the removed method:
+For a removed calendar method, use the setter of the options object. Some setters take a different type from the removed method:
 
 ```java
 // was: calendar.setResourceAreaWidth("20%");
@@ -41,6 +41,8 @@ calendar.options().setResourceOrder("title", "id");
 ```
 
 In `setResourceOrder`, a `-` before a name still sorts it descending. A comma-separated string such as `"title,id"` still compiles, but throws an `IllegalArgumentException` at runtime. Split it into one argument per name.
+
+The table lists the methods removed from the scheduler classes and from `Resource`:
 
 | Removed | Replacement |
 |---|---|
@@ -54,10 +56,10 @@ In `setResourceOrder`, a `-` before a name still sorts it descending. A comma-se
 | `setResourceOrder(String)` | `options().setResourceOrder(…)` with one property name per argument |
 | `setEntryResourceEditable(boolean)` | `options().setEntryResourceEditable(…)` |
 | `setResourceAreaColumns(…)` | `options().setResourceColumns(List.of(…))`. See [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#resource-columns) |
-| `setGroupEntriesBy(GroupEntriesBy)`, `GroupEntriesBy` | none, remove the call. It had no effect. If you meant it to show the dates above the resources, `options().setDatesAboveResources(true)` |
+| `setGroupEntriesBy(GroupEntriesBy)`, `GroupEntriesBy` | none, remove the call. It had no effect. If you meant it to show the dates above the resources, use `options().setDatesAboveResources(true)` |
 | `setResourceLabelClassNamesCallback(String)` and the other resource label methods | see [Resource label callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#resource-label-callbacks) |
-| `setResourceLaneClassNamesCallback(String)` | `options().setResourceLaneClass(JsCallback.of(…))`, returning a class name string. A `String` is read as a class name. If you pass the old JavaScript string as a `String`, it compiles but does not run |
-| `setResourceLaneContentCallback(String)` | `options().setResourceLaneTopContent(JsCallback.of(…))` or `setResourceLaneBottomContent(JsCallback.of(…))`. A `String` is shown as plain text. If you pass the old JavaScript string as a `String`, it compiles but does not run |
+| `setResourceLaneClassNamesCallback(String)` | `options().setResourceLaneClass(JsCallback.of(…))`, returning a class name string. A `String` is read as a class name, so pass `JsCallback.of(…)` |
+| `setResourceLaneContentCallback(String)` | `options().setResourceLaneTopContent(JsCallback.of(…))` or `setResourceLaneBottomContent(JsCallback.of(…))`. A `String` is shown as plain text, so pass `JsCallback.of(…)` |
 | `setResourceLaneDidMountCallback(String)`, `setResourceLaneWillUnmountCallback(String)` | `options().setResourceLaneDidMount(JsCallback.of(…))`, `options().setResourceLaneWillUnmount(JsCallback.of(…))` |
 | `Resource.addExtendedProps(key, value)` | `setExtendedProp(key, value)` |
 | `Resource.removeExtendedProps(key)` | `removeExtendedProp(key)` |
@@ -67,44 +69,31 @@ In `setResourceOrder`, a `-` before a name still sorts it descending. A comma-se
 | `ResourceEntry.unassignAllResources()` | `removeAllResources()` |
 | `EntryDroppedSchedulerEvent.updateResourcesFromEventResourceDelta(entry, json)` | `applyChangesOnEntry()` of the event, or `getOldResource()` and `getNewResource()` |
 
-The previous version also declared the option setters, such as `setSchedulerLicenseKey`, and `getOption` on the interface `Scheduler`. This version removes them from the interface, and the interface has no `options()`. If your code calls them on a variable of type `Scheduler`, use a variable of type `FullCalendarScheduler` or cast it:
+### The Scheduler interface
+
+In the previous version, the interface `Scheduler` declared the option setters of the scheduler, such as `setResourceAreaWidth`, and `getOption`. This version removes them from the interface, and the interface has no `options()`. If your code calls them on a variable of type `Scheduler`, use a variable of type `FullCalendarScheduler` or cast it:
 
 ```java
-// was: scheduler.setSchedulerLicenseKey(Scheduler.AGPL_V3_LICENSE_KEY);
-((FullCalendarScheduler) scheduler).options().setSchedulerLicenseKey(Scheduler.AGPL_V3_LICENSE_KEY);
+// was: scheduler.setResourceAreaWidth("20%");
+((FullCalendarScheduler) scheduler).options().setResourceColumnsWidth(WidthValue.ofPercent(20));
 ```
 
-### Resource label callbacks
-
-The library 7.1 replaces the resource label hooks of the previous version with one set of hooks per kind of view. Timeline views use the resource cell hooks. The resource day and time grid views use the resource day header hooks. If your calendar uses both kinds of view, set both replacements.
-
-| Removed | Timeline views | Resource day and time grid views |
-|---|---|---|
-| `setResourceLabelClassNamesCallback(String)`, `SchedulerOption.RESOURCE_LABEL_CLASS_NAMES` | `options().setResourceCellClass(JsCallback.of(…))` | `options().setResourceDayHeaderClass(JsCallback.of(…))` |
-| `setResourceLabelContentCallback(String)`, `SchedulerOption.RESOURCE_LABEL_CONTENT` | `options().setResourceCellContent(JsCallback.of(…))` | `options().setResourceDayHeaderContent(JsCallback.of(…))` |
-| `setResourceLabelDidMountCallback(String)`, `SchedulerOption.RESOURCE_LABEL_DID_MOUNT` | `options().setResourceCellDidMount(JsCallback.of(…))` | `options().setResourceDayHeaderDidMount(JsCallback.of(…))` |
-| `setResourceLablelWillUnmountCallback(String)` (spelled so), `SchedulerOption.RESOURCE_LABEL_WILL_UNMOUNT` | `options().setResourceCellWillUnmount(JsCallback.of(…))` | `options().setResourceDayHeaderWillUnmount(JsCallback.of(…))` |
-
-Pass the callback as `JsCallback.of(…)`. The class and content setters also take a `String`, which they read as a class name or as plain text. If you pass the old JavaScript string as a `String`, it compiles but does not run.
-
-In timeline views, the resource cell callbacks run for every column and for group rows, not only for the title. Check `info.field === 'title'` to handle only the title cell. In a group row, `info.resource` is absent:
-
-```java
-// was: calendar.setResourceLabelClassNamesCallback("info => info.resource.extendedProps.vip ? ['vip'] : []");
-calendar.options().setResourceCellClass(JsCallback.of(
-        "info => info.field === 'title' && info.resource?.extendedProps.vip ? 'vip' : ''"));
-```
+If your code does not call these methods on a variable of type `Scheduler`, it needs no change for this.
 
 ### Scheduler options
 
 The previous version set the scheduler options with `setOption(SchedulerOption.…, value)` and read them with `getOption(SchedulerOption.…)`. Like the constants of `Option`, the constants of `SchedulerOption` are replaced by the setters and getters of `options()`. See [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-constants).
 
-Most setters carry the name of the constant, such as `setResourceGroupField` for `SchedulerOption.RESOURCE_GROUP_FIELD`. The setters follow the option names of the library 7.1, so some of them have a different name:
+Most setters carry the name of the constant, such as `setResourceGroupField` for `SchedulerOption.RESOURCE_GROUP_FIELD`. The setters follow the option names of the library 7.1, so some of them have a different name or take a different type, as listed in [Removed scheduler methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#removed-scheduler-methods):
 
 ```java
 // was: calendar.setOption(SchedulerOption.RESOURCE_AREA_HEADER_CONTENT, "Rooms");
 calendar.options().setResourceColumnHeaderContent("Rooms");
 ```
+
+If a class name callback returns an array, return a string instead. See [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#class-name-options-take-a-string).
+
+The table lists the constants that need more than the setter of the same name:
 
 | Previous constant | Setter |
 |---|---|
@@ -123,15 +112,32 @@ calendar.options().setResourceColumnHeaderContent("Rooms");
 | `SchedulerOption.RESOURCE_LABEL_CLASS_NAMES`, `RESOURCE_LABEL_CONTENT`, `RESOURCE_LABEL_DID_MOUNT`, `RESOURCE_LABEL_WILL_UNMOUNT` | see [Resource label callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#resource-label-callbacks) |
 | `SchedulerOption.GROUP_BY_RESOURCE`, `GROUP_BY_DATE_AND_RESOURCE` | none, remove them. They had no effect |
 
-Some setters also take a different type, such as `setResourceColumnsWidth`. See [Removed scheduler methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#removed-scheduler-methods).
+### Resource label callbacks
 
-The class name setters, such as `setResourceLaneClass`, take a class name string or a callback that returns one. See [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#class-name-options-take-a-string).
+The library 7.1 replaces the resource label hooks with one set of hooks per kind of view. Timeline views use the resource cell hooks. The resource day and time grid views use the resource day header hooks. If your calendar uses both kinds of view, set both replacements.
+
+| Removed | Timeline views | Resource day and time grid views |
+|---|---|---|
+| `setResourceLabelClassNamesCallback(String)`, `SchedulerOption.RESOURCE_LABEL_CLASS_NAMES` | `options().setResourceCellClass(JsCallback.of(…))` | `options().setResourceDayHeaderClass(JsCallback.of(…))` |
+| `setResourceLabelContentCallback(String)`, `SchedulerOption.RESOURCE_LABEL_CONTENT` | `options().setResourceCellContent(JsCallback.of(…))` | `options().setResourceDayHeaderContent(JsCallback.of(…))` |
+| `setResourceLabelDidMountCallback(String)`, `SchedulerOption.RESOURCE_LABEL_DID_MOUNT` | `options().setResourceCellDidMount(JsCallback.of(…))` | `options().setResourceDayHeaderDidMount(JsCallback.of(…))` |
+| `setResourceLablelWillUnmountCallback(String)` (spelled so), `SchedulerOption.RESOURCE_LABEL_WILL_UNMOUNT` | `options().setResourceCellWillUnmount(JsCallback.of(…))` | `options().setResourceDayHeaderWillUnmount(JsCallback.of(…))` |
+
+Pass the callback as `JsCallback.of(…)`. The class and content setters also take a `String`, which they read as a class name or as plain text. If you pass the old JavaScript string as a `String`, it compiles but does not run.
+
+In timeline views, the resource cell callbacks run for every column and for group rows, not only for the title. Check `info.field === 'title'` to handle only the title cell. In a group row, `info.resource` is absent:
+
+```java
+// was: calendar.setResourceLabelClassNamesCallback("info => info.resource.extendedProps.vip ? ['vip'] : []");
+calendar.options().setResourceCellClass(JsCallback.of(
+        "info => info.field === 'title' && info.resource?.extendedProps.vip ? 'vip' : ''"));
+```
 
 ### Resource group hooks
 
 The previous version sent the resource group hooks under keys such as `resourceGroupClassNames`, which the library does not read, so these hooks never ran. This version sets them with `options().setResourceGroupHeaderClass(…)` and the other `setResourceGroupHeader*` setters. If you set one of them, its callback runs now, so check what it does.
 
-If your callback reads the group value, use `info.fieldValue`. This also applies to the resource group lane hooks, such as `setResourceGroupLaneContent`. They already ran in the previous version, where a callback read `info.groupValue`:
+The resource group lane hooks, such as `setResourceGroupLaneContent`, already ran in the previous version, where a callback read `info.groupValue`. If your callback reads the group value, use `info.fieldValue`. The group header hooks pass it the same way:
 
 ```java
 // was: calendar.setOption(SchedulerOption.RESOURCE_GROUP_LANE_CONTENT, JsCallback.of("info => 'Floor ' + info.groupValue"));
@@ -143,10 +149,10 @@ calendar.options().setResourceGroupLaneContent(JsCallback.of("info => 'Floor ' +
 `ResourceAreaColumn` and `ComponentResourceAreaColumn` are removed. Use `ResourceColumn` and `ComponentResourceColumn` from the package `org.vaadin.stefan.fullcalendar.option`, and set them with `options().setResourceColumns(…)`, which takes a list:
 
 ```java
-// was: scheduler.setResourceAreaColumns(
+// was: calendar.setResourceAreaColumns(
 //         new ResourceAreaColumn("title", "Name").withWidth("200px"),
 //         new ComponentResourceAreaColumn<>("action", "Action", resource -> new Button("Edit")));
-scheduler.options().setResourceColumns(List.of(
+calendar.options().setResourceColumns(List.of(
         new ResourceColumn("title", "Name").withWidth(200),
         new ComponentResourceColumn<>("action", "Action", resource -> new Button("Edit"))));
 ```
@@ -171,40 +177,52 @@ The column methods changed as follows:
 
 ### Resources from JSON
 
-`ResourceEntry.updateFromJson(ObjectNode)` no longer changes the resources of the entry. A drop reports the old and the new resource, and `EntryDroppedSchedulerEvent.applyChangesOnEntry()` applies the change. If your code passes JSON with `resourceIds` to `updateFromJson`, set the resources with `addResources` and `removeResources` instead.
+`ResourceEntry.updateFromJson(ObjectNode)` no longer changes the resources of the entry. If your code passes JSON with `resourceIds` to `updateFromJson`, set the resources with `addResources`, `removeResources` or `removeAllResources` instead:
+
+```java
+// was: entry.updateFromJson(json); // json holds "resourceIds": ["room-a"]
+entry.removeAllResources();
+entry.addResources(roomA);
+```
+
+Otherwise your code needs no change for this.
 
 ### Extended props of resources
 
-`Resource.getExtendedProps()` returns a read-only `Map` now instead of a `HashMap`, as `Entry.getExtendedProps()` already did in the previous version. Code that writes into the map throws an `UnsupportedOperationException`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client at once:
+`Resource.getExtendedProps()` returns a read-only `Map` now instead of a `HashMap`, as `Entry.getExtendedProps()` already did in the previous version. A variable of type `HashMap` no longer compiles. Use `Map`. Code that writes into the map throws an `UnsupportedOperationException`. Change the extended props with `setExtendedProp`, `removeExtendedProp` or `setExtendedProps`, which send the change to the client immediately:
 
 ```java
 // was: resource.getExtendedProps().put("room", "B 1.04");
 resource.setExtendedProp("room", "B 1.04");
 ```
 
-### Scheduler listener types
-
-`addTimeslotClickedListener` and `addTimeslotsSelectedListener` no longer accept a listener typed for a subclass of `TimeslotClickedEvent` or `TimeslotsSelectedEvent`. Lambdas without parameter types and method references compile as before. A lambda that declares `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` as its parameter type, or a listener variable typed for one of them, no longer compiles with these methods. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`:
-
-```java
-ComponentEventListener<TimeslotClickedSchedulerEvent> listener = event -> …;
-// was: calendar.addTimeslotClickedListener(listener);
-calendar.addTimeslotClickedSchedulerListener(listener);
-```
-
 ### Resource entry colors
 
-The library 7.1 has one entry color and a contrast color, so the background and border color methods of `Resource` are removed. If you set the background or border color of a resource's entries, use `Resource.setColor(…)` or the constructor. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-and-entry-source-colors).
+The library 7.1 has one entry color and a contrast color, so the background and border color methods of `Resource` are removed. If you set the background or border color of a resource's entries, use `Resource.setColor(…)` or the constructor:
 
 ```java
 // was: resource.setEntryBackgroundColor("#3788d8");
 resource.setColor("#3788d8");
 ```
 
-Replacing the deprecated text color methods is optional ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)).
-
 | Removed or deprecated | Replacement |
 |---|---|
 | `Resource.setEntryBackgroundColor(…)`, `getEntryBackgroundColor()` (removed) | `setColor(…)`, `getColor()` |
 | `Resource.setEntryBorderColor(…)`, `getEntryBorderColor()` (removed) | `setColor(…)`, or CSS through `setEntryClassNames(…)` |
 | `Resource.setEntryTextColor(…)`, `getEntryTextColor()` (deprecated) | `setEntryContrastColor(…)`, `getEntryContrastColor()` |
+
+Replacing the deprecated text color methods is optional. See [step 4 of the upgrade steps](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
+
+See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-and-entry-source-colors).
+
+### Scheduler listener types
+
+`addTimeslotClickedListener` and `addTimeslotsSelectedListener` now take listeners of the core event types `TimeslotClickedEvent` and `TimeslotsSelectedEvent`.
+
+Lambdas without parameter types and method references passed to these methods compile as before. A lambda that declares `TimeslotClickedSchedulerEvent` or `TimeslotsSelectedSchedulerEvent` as its parameter type, or a listener variable typed for one of them, no longer compiles with these methods. Register it with `addTimeslotClickedSchedulerListener` or `addTimeslotsSelectedSchedulerListener`:
+
+```java
+ComponentEventListener<TimeslotClickedSchedulerEvent> listener = event -> …;
+// was: calendar.addTimeslotClickedListener(listener);
+calendar.addTimeslotClickedSchedulerListener(listener);
+```
