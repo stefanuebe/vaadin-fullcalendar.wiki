@@ -15,6 +15,10 @@ This page describes the changes from 7.3. Where it says "the previous version", 
 
 The 7.x line stays available and keeps receiving fixes.
 
+## 8.0.1 — `LocaleValue.locale()` ([#478](https://github.com/stefanuebe/vaadin-fullcalendar/issues/478))
+
+`LocaleValue` has a new method, `locale()`. It returns the locale of both forms, a locale of the library and a custom locale. To get the locale of the calendar, call `calendar.options().getLocale().locale()`. A `switch` over the two forms is no longer needed. An existing `switch` keeps working, so your code needs no change.
+
 ## FullCalendar library 7.1
 
 The add-on wraps the [FullCalendar library 7.1](https://fullcalendar.io/blog/2026/10/new-look-new-major-release), version 7.1.5. For what changed in the library itself, see its [upgrade guide](https://fullcalendar.io/docs/upgrading-from-v6).
