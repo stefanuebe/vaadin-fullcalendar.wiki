@@ -1,12 +1,12 @@
-Most of what the calendar shows and how it behaves is set through the options of the FullCalendar library, such as the first day of the week, the shown time range or whether entries may overlap. `calendar.options()` gives you a type-safe Java API for them.
+Most of what the calendar shows and how it behaves is set through the options of the FullCalendar library, such as the first day of the week, the shown time range or whether entries may overlap. `calendar.options()` returns a `FullCalendarOptions` object, the type-safe Java API for them.
 
 Details of each option can be found in its respective Javadoc. For additional info on an option, we recommend also checking the official [library documentation](https://fullcalendar.io/docs).
 
-The first sections explain how the options object works, including JavaScript callbacks. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers options for one view type, raw options, options passed to the constructor and the calendar size.
+The first sections explain how `FullCalendarOptions` works, including JavaScript callbacks. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers options for one view type, raw options, options passed to the constructor and the calendar size.
 
 ## Setting and reading options
 
-To set an option, you simply call the respective setter on the `options()` instance:
+To set an option, you simply call the respective setter on the `FullCalendarOptions` instance:
 
 ```java
 FullCalendar calendar = new FullCalendar();
@@ -17,7 +17,7 @@ options.setWeekNumbers(true);
 options.setSlotDuration(Duration.ofMinutes(15));
 ```
 
-You can keep the options object and change options later, for example in a listener. The calendar in the browser follows each change, with the exceptions in [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect).
+You can keep the `FullCalendarOptions` instance and change options later, for example in a listener. The calendar in the browser follows each change, with the exceptions in [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect).
 
 Each setter has a getter, which in most cases returns `null` when the option has not been set on the server. The client then uses its own default, named in the Javadoc of the getter.
 
@@ -215,7 +215,7 @@ The following topics are needed less often. They cover options for one view type
 
 The calendar shows its entries in different view types, such as a month grid, a week with time slots or a list. Sometimes an option should only apply to one of them. The month view may need a tighter entry limit than the week view, for example, or the list view its own text for an empty period.
 
-You can set view-specific options with `options().view(…)`. This method returns an options instance for the given view type. A value set there applies only while that view is shown and overrides the value for the whole calendar:
+You can set view-specific options with `options().view(…)`. This method returns a `FullCalendarViewOptions` instance for the given view type. A value set there applies only while that view is shown and overrides the value for the whole calendar:
 
 ```java
 options.setDayMaxEntryRows(5);
@@ -229,11 +229,11 @@ options.view(CalendarViewImpl.LIST_WEEK).setNoEntriesText("No entries this week"
 
 The entry limit and its link are described in [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
 
-`view(…)` takes any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view, which is a view type you define yourself. Note that not all options can be applied per view, so the view options do not offer them. `setFirstDay` is one example.
+`view(…)` takes any `CalendarView`, such as a constant of `CalendarViewImpl` or a custom view, which is a view type you define yourself. Note that not all options can be applied per view, so `FullCalendarViewOptions` does not offer them. `setFirstDay` is one example.
 
-For the getters of a view, the same rules apply as for the calendar options. A getter returns `null` while its value has not been set for that view. The calendar then uses the value set for the whole calendar, or the library default.
+The getters of `FullCalendarViewOptions` follow the same rules as those of `FullCalendarOptions`. A getter returns `null` while its value has not been set for that view. The calendar then uses the value set for the whole calendar, or the library default.
 
-`null` removes one value of the view, so the value for the whole calendar applies again. `NONE` switches an option off for this view only. `clear()` resets the whole options instance of the view, so no value is set for it anymore:
+`null` removes one value of the view, so the value for the whole calendar applies again. `NONE` switches an option off for this view only. `clear()` removes all values set for the view, raw options included:
 
 ```java
 options.view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntryRows(null); // 5 rows again
@@ -269,7 +269,7 @@ options.setRawOption("eventOverlap", true); // the library gets true
 options.setRawOption("eventOverlap", null); // the library gets false again
 ```
 
-The options of a view have raw options too, for example `options.view(myCustomView).setRawOption("myCustomViewOption", 5)`.
+`FullCalendarViewOptions` has raw options too, for example `options.view(myCustomView).setRawOption("myCustomViewOption", 5)`.
 
 #### Options to be careful with
 
