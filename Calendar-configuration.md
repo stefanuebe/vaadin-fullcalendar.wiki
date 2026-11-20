@@ -32,7 +32,7 @@ Some options are already set by the add-on when the calendar is created, among t
 
 Some options take values of different forms. For such an option, the add-on has a value type: a class with a constant or a factory method for each form.
 
-An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually. The setter takes the value type `OverlapValue`, implemented by `Overlap` and `JsCallback`. [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) shows the callback form.
+An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each pair of entries. The setter takes the value type `OverlapValue`, implemented by `Overlap` and `JsCallback`. [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) shows the callback form.
 
 Most of these options also have convenience setters that take a plain Java value, such as a `boolean` or a `Map`. Both lines of each pair do the same:
 
