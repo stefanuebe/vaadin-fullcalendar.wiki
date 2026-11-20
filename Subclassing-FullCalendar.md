@@ -4,7 +4,7 @@ The calendar is a Vaadin component with a web component on the client side, the 
 
 This page explains how to create such a subclass, which methods of the client part to override and how to call your own methods from the server.
 
-Before you extend the client part, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
+Before you extend the client part, check whether [options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration), [callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks), [render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Render-hooks) or [native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events) cover your need.
 
 A subclass that extends the client part relies on internals of the add-on. The methods of the client part can change in any version of the add-on, so check your subclass after each update. Support for subclasses is limited, and you extend the client part at your own risk.
 

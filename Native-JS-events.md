@@ -16,7 +16,7 @@ The calendar keeps one function per browser event name, so a second call with th
 
 `addEntryNativeEventListener` returns a `Registration`, whose `remove()` removes the listener.
 
-The listeners are attached when the library adds the element of an entry to the page. A callback of your own set with [`options().setEntryDidMount(…)`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) keeps working. It runs before the listeners are attached.
+The listeners are attached when the library adds the element of an entry to the page. A callback of your own set with [`options().setEntryDidMount(…)`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Render-hooks) keeps working. It runs before the listeners are attached.
 
 The add-on does not check or sanitize the JavaScript. Never build it from user input.
 

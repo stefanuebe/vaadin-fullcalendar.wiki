@@ -20,7 +20,7 @@ fixed.setTitle("Fixed slot");
 fixed.setOverlap(false); // may not overlap any other entry
 ```
 
-`options().setEntryOverlap(…)` also takes a JavaScript callback that decides for each pair of entries whether they may overlap. [Value type options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#value-type-options) shows an example.
+`options().setEntryOverlap(…)` also takes a JavaScript callback that decides for each pair of entries whether they may overlap. [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) shows an example.
 
 ### Constraints
 

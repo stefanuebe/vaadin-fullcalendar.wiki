@@ -17,7 +17,7 @@
   - [Event listeners](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-event-listeners)
 - [Advanced](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Advanced)
   - [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop)
-  - [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks)
+  - [Render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Render-hooks)
   - [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources)
   - [Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar)
   - [Native JS events](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-JS-events)

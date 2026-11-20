@@ -32,15 +32,7 @@ Some options are already set by the add-on when the calendar is created, among t
 
 Some options take values of different forms. For such an option, the add-on has a value type: a class with a constant or a factory method for each form.
 
-An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually. The setter takes the value type `OverlapValue`, implemented by `Overlap` and `JsCallback`:
-
-```java
-options.setEntryOverlap(Overlap.FORBIDDEN);
-
-// an entry may only overlap background entries
-options.setEntryOverlap(JsCallback.of(
-        "function(stillEntry, movingEntry) { return stillEntry.display === 'background'; }"));
-```
+An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually. The setter takes the value type `OverlapValue`, implemented by `Overlap` and `JsCallback`. [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) shows the callback form.
 
 Most of these options also have convenience setters that take a plain Java value, such as a `boolean` or a `Map`. Both lines of each pair do the same:
 
@@ -52,22 +44,27 @@ options.setDayHeaderFormat(DateFormat.of(Map.of("weekday", "long")));
 options.setDayHeaderFormat(Map.of("weekday", "long"));
 ```
 
-### JavaScript callbacks
+## JavaScript callbacks
 
 Many value types have a JavaScript function as one of their forms, such as `OverlapValue` above. `JsCallback` is that form and wraps the text of a JavaScript function. Other options take only a function, such as the one set with `setEntryDidMount`. Their setters also take a `JsCallback`.
 
-Here a callback runs for each entry once the entry is on the page, and sets its tooltip:
+Here a callback decides whether the entry the user drags or resizes may overlap a given entry:
 
 ```java
-options.setEntryDidMount(JsCallback.of("""
-        function(info) {
-            info.el.title = info.event.title;
-        }"""));
+options.setEditable(true); // entries can be dragged and resized
+
+// an entry may only overlap background entries
+options.setEntryOverlap(JsCallback.of(
+        "function(stillEntry, movingEntry) { return stillEntry.display === 'background'; }"));
 ```
 
-In the callback, `info.event` is the entry, because the library calls entries "events".
-
 The browser turns the text into a function and the library calls it there, without a round trip to the server. The library documentation of each option describes the arguments of its function.
+
+Options that decide something while the user works with the calendar can take a callback, because the browser has to answer at once. Examples:
+
+- `setEntryOverlap` decides whether a dragged or resized entry may overlap another entry, as in the sample above.
+- `setEntryAllow` decides whether the user may drop an entry at a place, see [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop#custom-drop-checks).
+- `setMoreLinkClick` decides what a click on the "+N more" link does, see [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
 
 **Attention:** Keep in mind when writing a callback:
 
@@ -77,7 +74,13 @@ The browser turns the text into a function and the library calls it there, witho
 
 To remove a callback, pass `null` to the setter. `JsCallback.clearCallback()` returns `null` and makes the call easier to read.
 
-[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) goes further: render hooks that change how the calendar looks, extended props in render hooks, callbacks that decide while the user works with the calendar, and `this` in a callback.
+### `this` in a callback
+
+A callback sometimes needs the calendar object of the library, for example to read the current view. The arguments of a callback usually give access to it, such as `arg.view.calendar`.
+
+A callback written as a regular function is called with `this` set to the calendar of the library. Callbacks that run while the calendar is being created can get a different `this`, and an arrow function has no `this` of its own. The Javadoc of `JsCallback` lists the cases where `this` is not the calendar.
+
+Prefer the arguments over `this`.
 
 ## Removing an option
 

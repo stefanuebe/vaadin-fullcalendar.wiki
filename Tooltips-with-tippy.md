@@ -4,7 +4,7 @@ This page explains how to show the browser's own tooltip and how to show richer 
 
 The calendar shows no tooltip for entries by default. The simplest tooltip is the `title` attribute of an entry's HTML element.
 
-A [callback](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) that runs when the element is added to the page sets this attribute. In the callbacks of the FullCalendar library, the entry is `info.event` and its HTML element is `info.el`:
+A [render hook](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Render-hooks) callback that runs when the element is added to the page sets this attribute. In the callbacks of the FullCalendar library, the entry is `info.event` and its HTML element is `info.el`:
 
 ```java
 calendar.options().setEntryDidMount(JsCallback.of("""
