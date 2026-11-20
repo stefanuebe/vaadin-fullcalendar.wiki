@@ -143,7 +143,7 @@ calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17
 
 ### Time zone and locale
 
-`options().setTimeZone(Timezone.LOCAL)` makes the calendar show times in the browser's time zone. Once the browser reports its zone, the server uses it as well, for example for the start and end of an entry. This replaces `withAutoBrowserTimezone()` of `FullCalendarBuilder`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-fullcalendarbuilder) shows how to replace the builder.
+`options().setTimeZone(Timezone.LOCAL)` makes the calendar show times in the browser's time zone. Once the browser reports its zone, the server uses it as well, for example for the start and end of an entry. This replaces `withAutoBrowserTimezone()` of `FullCalendarBuilder`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-fullcalendarbuilder) shows how to replace the builder.
 
 `CalendarLocale` lists every locale the library brings. Earlier versions left out some of them, such as Azerbaijani, Bengali and Welsh.
 
@@ -200,7 +200,7 @@ scheduler.options().setResourceColumns(List.of(
         new ComponentResourceColumn<>("action", "Action", resource -> new Button("Edit"))));
 ```
 
-The former names are removed, and a component column is no longer a `ResourceColumn`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-columns) shows what to change.
+The former names are removed, and a component column is no longer a `ResourceColumn`. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#resource-columns) shows what to change.
 
 [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler) describes the other features of the scheduler.
 
@@ -273,10 +273,10 @@ The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Mig
 The other deprecations are described in these places:
 
 - the toolbar model under [Toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#toolbar)
-- the text color methods under [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) in the migration guide
-- the GPL key under [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license) in the migration guide
-- the old constraint setters of `Entry` and `RemoteEntrySource` under [Entry constraints](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints) in the migration guide
-- `getChangesAsEntry()` on events without a change under [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-events-without-a-change) in the migration guide
+- the text color methods under [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-and-entry-source-colors) in the migration guide
+- the GPL key under [Scheduler license key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#scheduler-license-key) in the migration guide
+- the old constraint setters of `Entry` and `RemoteEntrySource` under [Entry constraints](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-constraints) in the migration guide
+- `getChangesAsEntry()` on events without a change under [Entry events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-events-without-a-change) in the migration guide
 
 ## Fixes for options
 
@@ -312,7 +312,7 @@ Entries of a remote entry source now fire events of their own for a click, for t
 
 ## Fixes for drag and drop
 
-The drop of a `Draggable` without entry data, that is without an `Entry` and without an entry data callback, fires only the `DropEvent`. Earlier versions also fired an `EntryReceiveEvent` with an entry that had no data but the time of the drop. If you reacted to such drops in an `EntryReceiveEvent` listener, move that code to a `DropEvent` listener, as the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#drops-without-entry-data) shows. If your listener skipped such entries, that check is no longer needed. Otherwise your code needs no change.
+The drop of a `Draggable` without entry data, that is without an `Entry` and without an entry data callback, fires only the `DropEvent`. Earlier versions also fired an `EntryReceiveEvent` with an entry that had no data but the time of the drop. If you reacted to such drops in an `EntryReceiveEvent` listener, move that code to a `DropEvent` listener, as the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#drops-without-entry-data) shows. If your listener skipped such entries, that check is no longer needed. Otherwise your code needs no change.
 
 `getCreatedEntry()` of the `DropEvent` now carries the data of an entry data callback (`Draggable.withEventDataCallback(…)`). Earlier versions built it only from an `Entry`.
 

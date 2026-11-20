@@ -24,7 +24,7 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Entry URL and keyboard accessibility | [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries) |
 | Entry overlap control | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
 | View-specific options | [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration) |
-| Force calendar to recalculate its size | Removed in 8.0. The calendar resizes itself. See [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages) in the migration guide from 7.3 to 8.0. |
+| Force calendar to recalculate its size | Removed in 8.0. The calendar resizes itself. See [Client size handling](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#client-size-handling) in the migration guide from 7.3 to 8.0. |
 | Accessibility hints for toolbar buttons | [Native toolbar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar) |
 | Client-side event sources | [Remote entry sources](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Remote-entry-sources) |
 | External drag and drop | [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop) |
@@ -35,6 +35,6 @@ The examples that were on this page are now on the topic pages listed under [Doc
 | Render hook callbacks | [Render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Render-hooks) |
 | Resource-level display overrides (Scheduler) | [Settings per resource](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Scheduler-resources#settings-per-resource) |
 | JsCallback usage | [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) |
-| fixedMirrorParent — controlling the drag-mirror container | Removed in 8.0. The copy of the entry that follows the pointer is always attached to `<body>`. See [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-options) in the migration guide from 7.3 to 8.0. |
+| fixedMirrorParent — controlling the drag-mirror container | Removed in 8.0. The copy of the entry that follows the pointer is always attached to `<body>`. See [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-options) in the migration guide from 7.3 to 8.0. |
 | moreLinkClick callback | [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link) |
 | Restricting navigation with valid range | [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation) |
