@@ -536,6 +536,8 @@ These types moved from the package `org.vaadin.stefan.fullcalendar` to `org.vaad
 - `Timezone`
 - `WeekNumberCalculation`
 
+If you also import `com.vaadin.flow.component.*`, which has a `Direction` of its own, import `Direction` by its full name.
+
 `RecurringTime` moved as well and is renamed, see [Entry recurrence](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-recurrence). The resource column classes are renamed, see [Resource columns](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#resource-columns).
 
 ## Option constants

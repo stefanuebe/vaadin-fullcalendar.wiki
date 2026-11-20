@@ -38,7 +38,7 @@ A value of your own that you attach to an entry or a resource with `setExtendedP
 
 ### Option
 
-A named setting of the FullCalendar library, set on a calendar through its options object, `options()`. Options are the main way to configure a calendar. See [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration).
+A named setting of the FullCalendar library, set on a calendar through `options()`, which returns its `FullCalendarOptions`. Options are the main way to configure a calendar. See [Calendar configuration](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration).
 
 ### Raw option
 

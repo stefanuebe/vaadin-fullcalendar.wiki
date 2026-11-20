@@ -64,7 +64,9 @@ calendar.addClassName("team-calendar");
 }
 ```
 
-The "+N more" popover and a dragged entry are rendered outside the calendar element, so they do not get variables set on that class.
+The "+N more" popover and a dragged entry are rendered outside the calendar element, so they do not get variables set on that class. To style the popover of one calendar, give it a class of its own with `options().setPopoverClass(…)` and set the variables on that class as well.
+
+The entry color variables color all entries of a calendar. They have no effect on the class of a single entry. To color a single entry, use `entry.setColor(…)`.
 
 Four of the variables are base colors: background, text, accent and accent text. The defaults of the other color variables, except the text on entries, are derived from them. A changed accent color, for example, also changes the entries, the selection and the today badge.
 
@@ -91,7 +93,7 @@ The other variables each set one part of the calendar. In the table, "accent at 
 | `--vaadin-fc-active-color` | The same elements while pressed | text at 14%, in the list view 8% |
 | `--vaadin-fc-border-color` | Grid lines | text at 12% |
 | `--vaadin-fc-non-business-color` | Non-business hours | text at 4% |
-| `--vaadin-fc-font-size-s` | Small text, such as day headers, day numbers and time slot labels | `--lumo-font-size-s` / `--aura-font-size-s` |
+| `--vaadin-fc-font-size-s` | Small text, such as day headers, day numbers, time slot labels and week numbers | `--lumo-font-size-s` / `--aura-font-size-s` |
 
 If your application uses neither Lumo nor Aura, the theme falls back to the `--vaadin-*` variables that all Vaadin components share, and to fixed values:
 

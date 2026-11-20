@@ -147,7 +147,7 @@ calendar.options().setBusinessHours(BusinessHours.businessWeek().start(9).end(17
 
 `CalendarLocale` lists every locale the library brings. Earlier versions left out some of them, such as Azerbaijani, Bengali and Welsh.
 
-The builder's `withAutoBrowserLocale()` has no successor. To follow the locale of the UI, implement a `LocaleChangeObserver` in your view and set the locale there:
+The builder's `withAutoBrowserLocale()` set the locale of the UI once. `options().setLocale(UI.getCurrent().getLocale())` does the same. Nothing follows later changes of the UI locale on its own. To follow them, implement a `LocaleChangeObserver` in your view and set the locale there:
 
 ```java
 @Override
