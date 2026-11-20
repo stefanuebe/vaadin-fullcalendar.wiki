@@ -32,7 +32,7 @@ The Scheduler extension is a Maven dependency of its own:
 <dependency>
     <groupId>org.vaadin.stefan</groupId>
     <artifactId>fullcalendar2-scheduler</artifactId>
-    <version>8.0.0</version>
+    <version>8.0.1</version>
 </dependency>
 ```
 
