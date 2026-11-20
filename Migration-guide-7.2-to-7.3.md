@@ -1,5 +1,3 @@
-> This page was written with the help of AI. If you find an error or something that does not add up, please [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new).
-
 This guide covers upgrading from 7.2 to 7.3. The [release notes of 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3) describe the changes in detail.
 
 Some fixes change behavior. The sections from Platform to [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#scheduler) cover what to check when you upgrade. The last section, [Replacing deprecated API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api), shows how to replace the deprecated API, which you can do later.

@@ -2,7 +2,7 @@ Most of what the calendar shows and how it behaves is set through the options of
 
 Details of each option can be found in its respective Javadoc. For additional info on an option, we recommend also checking the official [library documentation](https://fullcalendar.io/docs).
 
-The first sections explain how the options object works. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers options for one view type, raw options, options passed to the constructor and the calendar size.
+The first sections explain how the options object works, including JavaScript callbacks. [Common options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#common-options) then shows some of the most often used options. [Advanced options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#advanced-options) at the end covers options for one view type, raw options, options passed to the constructor and the calendar size.
 
 ## Setting and reading options
 
@@ -28,11 +28,11 @@ Some options are already set by the add-on when the calendar is created, among t
 | `getLocale()` | `LocaleValue.of(CalendarLocale.getDefaultLocale())` | the default locale of the server JVM if the library supports it, otherwise the language of that locale, or English |
 | `getTimeZone()` | `Timezone.UTC` | entries are shown in UTC, see [Time zone](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Time-zones-and-locale#time-zone) |
 
-## Options with several forms
+## Value type options
 
-Most options take one kind of value, such as a number or a date. Some options take values of different kinds. An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually.
+Some options take values of different forms. For such an option, the add-on has a value type: a class with a constant or a factory method for each form.
 
-The setter of such an option takes a value type that covers all its forms. For the overlap, this is `OverlapValue`, implemented by `Overlap` and `JsCallback`:
+An example is the overlapping of entries. It can be set to "allowed" or "forbidden" in general, or you can define a JavaScript callback that decides it for each entry individually. The setter takes the value type `OverlapValue`, implemented by `Overlap` and `JsCallback`:
 
 ```java
 options.setEntryOverlap(Overlap.FORBIDDEN);
@@ -51,6 +51,33 @@ options.setEntryOverlap(false);
 options.setDayHeaderFormat(DateFormat.of(Map.of("weekday", "long")));
 options.setDayHeaderFormat(Map.of("weekday", "long"));
 ```
+
+### JavaScript callbacks
+
+Many value types have a JavaScript function as one of their forms, such as `OverlapValue` above. `JsCallback` is that form and wraps the text of a JavaScript function. Other options take only a function, such as the one set with `setEntryDidMount`. Their setters also take a `JsCallback`.
+
+Here a callback runs for each entry once the entry is on the page, and sets its tooltip:
+
+```java
+options.setEntryDidMount(JsCallback.of("""
+        function(info) {
+            info.el.title = info.event.title;
+        }"""));
+```
+
+In the callback, `info.event` is the entry, because the library calls entries "events".
+
+The browser turns the text into a function and the library calls it there, without a round trip to the server. The library documentation of each option describes the arguments of its function.
+
+**Attention:** Keep in mind when writing a callback:
+
+- The add-on sends the text as it is and does not check it. A syntax error shows in the console of the browser.
+- The function text must not contain unchecked user input.
+- The browser creates the function with `new Function()`. This needs `unsafe-eval` in the Content Security Policy, which the default setup of Vaadin allows. Callbacks do not work with the experimental strict CSP mode of Vaadin.
+
+To remove a callback, pass `null` to the setter. `JsCallback.clearCallback()` returns `null` and makes the call easier to read.
+
+[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) goes further: render hooks that change how the calendar looks, extended props in render hooks, callbacks that decide while the user works with the calendar, and `this` in a callback.
 
 ## Removing an option
 

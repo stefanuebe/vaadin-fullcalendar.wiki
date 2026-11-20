@@ -1,5 +1,3 @@
-> This page was written with the help of AI. If you find an error or something that does not add up, please [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new).
-
 This page gives you an overview of the major changes that came with the release of
 [FullCalendar for Flow, version 8.0](https://vaadin.com/directory/component/full-calendar-flow).
 
@@ -93,7 +91,7 @@ calendar.options().setContentHeight(HeightValue.AUTO);
 
 Most value types that have a "none" form name it `NONE`, such as `ListTextValue.NONE`.
 
-Some options also allow you to define [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks#javascript-callbacks):
+Some options also allow you to define [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks):
 
 ```java
 calendar.options().setEntryOverlap(false); // a simple value
@@ -101,7 +99,7 @@ calendar.options().setEntryOverlap(JsCallback.of(
         "(stillEntry, movingEntry) => stillEntry.display === 'background'")); // or a callback
 ```
 
-The value types are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the value types that existed before, such as `JsCallback`, `Timezone` and `BusinessHours`, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
+The value types and the other classes that options use are in the package `org.vaadin.stefan.fullcalendar.option`. This includes the classes that existed before, such as `JsCallback`, `Timezone` and `BusinessHours`, so their imports change. See the [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps).
 
 ### New options and render hooks
 

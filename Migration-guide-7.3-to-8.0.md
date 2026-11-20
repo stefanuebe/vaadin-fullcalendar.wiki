@@ -1,5 +1,3 @@
-> This page was written with the help of AI. If you find an error or something that does not add up, please [open an issue](https://github.com/stefanuebe/vaadin-fullcalendar/issues/new).
-
 This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes of 8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0) for a general overview of changes and new features. Where this guide says "the previous version", it means 7.3, the version that step 0 brings you to.
 
 8.0 wraps the FullCalendar library 7.1, up from the library 6.1. Vaadin 25.3 and Java 21 stay the same as in 7.3.
@@ -7,8 +5,8 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
 ## Upgrade steps
 
 0. **Upgrade to 7.3 first and replace the deprecated API.** 8.0 removes most of the API that the previous version deprecated. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) covers the upgrade to 7.3 and shows how to replace what 7.3 deprecates. The Javadoc of each deprecated class, method or constant names its replacement. Compiling against 7.3 with `-Xlint:deprecation` lists every use.
-1. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types). Also change the imports of the [moved value types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#moved-value-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
-2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. These sections name what replaces the removed API:
+1. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types). Also change the [imports of option types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#changed-imports-of-option-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
+2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. Many replacements take a value type, which [Value type options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#value-type-options) explains. These sections name what replaces the removed API:
    - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar)
    - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants)
    - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration`, the return type of [`getConstraint()`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints) and the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider)
@@ -253,7 +251,7 @@ The previous version also called `setMaxEntriesPerDayUnlimited()` in the constru
 
 The time zone stays `UTC`, the header toolbar stays hidden, and the calendar still takes the full height of its parent. Your code needs no change for these.
 
-### Moved value types
+### Changed imports of option types
 
 These types moved from the package `org.vaadin.stefan.fullcalendar` to `org.vaadin.stefan.fullcalendar.option`. Change their imports:
 

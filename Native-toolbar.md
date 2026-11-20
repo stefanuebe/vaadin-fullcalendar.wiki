@@ -81,7 +81,7 @@ calendar.options().setHeaderToolbar(ToolbarValue.ofStartEnd("prev,next today", "
 
 `text` is the text of the button, and `hint` is the label that screen readers read for it. Without a `hint`, they read the `text`.
 
-The callback runs in the browser and does not call server code. [Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) explains how callbacks work. For a button that runs server code, use a Vaadin component outside the calendar.
+The callback runs in the browser and does not call server code. [JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) explains how callbacks work. For a button that runs server code, use a Vaadin component outside the calendar.
 
 ### Other content
 

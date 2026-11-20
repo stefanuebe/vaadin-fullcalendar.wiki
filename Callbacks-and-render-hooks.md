@@ -1,29 +1,8 @@
 Some options of the calendar take a JavaScript function that runs in the browser. Render hooks change how the parts of the calendar look, with a fixed value or with such a function, for example to add a class to a day cell or to build the content of an entry. Other options use such a function to decide something, for example whether an entry may be dropped at a place.
 
-This page explains how to pass such a function, how to use the render hooks, how to pass your own entry data to them, which options decide something with a callback and what `this` is in a callback.
+This page explains how to use the render hooks, how to pass your own entry data to them, which options decide something with a callback and what `this` is in a callback.
 
-## JavaScript callbacks
-
-A `JsCallback` wraps the text of a JavaScript function. Every setter of an option that takes a function accepts a `JsCallback`. Here a callback runs for each entry once the entry is on the page, and sets its tooltip:
-
-```java
-calendar.options().setEntryDidMount(JsCallback.of("""
-        function(info) {
-            info.el.title = info.event.title;
-        }"""));
-```
-
-In the callback, `info.event` is the entry, because the library calls entries "events".
-
-The browser turns the text into a function and the library calls it there, without a round trip to the server. The library documentation of each option describes the arguments of its function.
-
-**Attention:** Keep in mind when writing a callback:
-
-- The add-on sends the text as it is and does not check it. A syntax error shows in the console of the browser.
-- The function text must not contain unchecked user input.
-- The browser creates the function with `new Function()`. This needs `unsafe-eval` in the Content Security Policy, which the default setup of Vaadin allows. Callbacks do not work with the experimental strict CSP mode of Vaadin.
-
-To remove a callback, pass `null` to the setter. `JsCallback.clearCallback()` returns `null` and makes the call easier to read.
+[JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) explains how to pass such a function.
 
 ## Render hooks
 
@@ -52,13 +31,13 @@ calendar.options().setDayCellClass(JsCallback.of(
 }
 ```
 
-A `…DidMount` hook, such as `setEntryDidMount` above, runs only for elements that are rendered after it is set. [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect) explains this for all options.
+A `…DidMount` hook, such as `setEntryDidMount`, runs only for elements that are rendered after it is set. [When a change takes effect](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#when-a-change-takes-effect) explains this for all options.
 
 Background entries have hooks of their own, such as `setBackgroundEntryClass`. [Background entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entries#background-entries) describes them.
 
 ### Entry content and extended props
 
-Extended props are custom properties, stored on the entry under a key of your choice. The library does not use them itself, but your callbacks read them as `info.event.extendedProps`. Extended prop values reach the browser as JSON, so objects of your own classes must be serializable with Jackson.
+Extended props are custom properties, stored on the entry under a key of your choice. The library does not use them itself. In a callback, `info.event` is the entry, because the library calls entries "events". Your callbacks read the extended props as `info.event.extendedProps`. Extended prop values reach the browser as JSON, so objects of your own classes must be serializable with Jackson.
 
 To show data of your own in an entry, store it as an extended prop and read it in a content hook. Here, a callback for `setEntryContent` builds the content of each entry, its title in bold and a description below it:
 
@@ -93,7 +72,7 @@ calendar.options().setEntryOverlap(JsCallback.of(
 
 These options take a callback:
 
-- `setEntryOverlap` decides whether a dragged or resized entry may overlap another entry, see [Options with several forms](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#options-with-several-forms).
+- `setEntryOverlap` decides whether a dragged or resized entry may overlap another entry, see [Value type options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#value-type-options).
 - `setEntryAllow` decides whether the user may drop an entry at a place, see [Drag and drop](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Drag-and-drop#custom-drop-checks).
 - `setMoreLinkClick` decides what a click on the "+N more" link does, see [The "+N more" link](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#the-n-more-link).
 

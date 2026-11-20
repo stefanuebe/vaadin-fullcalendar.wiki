@@ -92,7 +92,7 @@ calendar.addRemoteEntrySource(new JsonFeedEntrySource("https://example.com/api/e
             }""")));
 ```
 
-[Callbacks and render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Callbacks-and-render-hooks) explains how callbacks work.
+[JavaScript callbacks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#javascript-callbacks) explains how callbacks work.
 
 ## Refreshing and removing sources
 
