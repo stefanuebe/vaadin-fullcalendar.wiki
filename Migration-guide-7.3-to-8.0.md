@@ -5,10 +5,11 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
 ## Upgrade steps
 
 0. **Upgrade to 7.3 first and replace the deprecated API.** 8.0 removes most of the API that the previous version deprecated. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) covers the upgrade to 7.3 and shows how to replace what 7.3 deprecates. The Javadoc of each deprecated class, method or constant names its replacement. Compiling against 7.3 with `-Xlint:deprecation` lists every use.
-1. **Raise the add-on dependency to 8.0 and change the imports** of `Option` and `SchedulerOption`. See [Option enums are top-level types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-enums-are-top-level-types). Also change the [imports of option types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#changed-imports-of-option-types). If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
+1. **Raise the add-on dependency to 8.0 and change the [imports of option types](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#changed-imports-of-option-types).** If your own frontend code imports FullCalendar packages, see [Platform and client packages](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#platform-and-client-packages).
 2. **Fix the remaining compile errors.** With the new library, 8.0 also removes or changes API that the previous version did not deprecate. Many replacements take a value type, which [Value type options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#value-type-options) explains. These sections name what replaces the removed API:
-   - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar)
-   - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants)
+   - [FullCalendar](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#fullcalendar), including the [removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-option-methods), such as `setOption`, which `options()` replaces
+   - [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option), for a time zone that you set as a string
+   - [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants), for the field that replaces each constant of `Option` and `SchedulerOption`
    - [Entries](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entries), including the `Duration` parameter of `setRecurringDuration`, the return type of [`getConstraint()`](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-constraints) and the [in-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider)
    - [Removed theme variants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-theme-variants)
    - [Scheduler](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler)
@@ -19,13 +20,15 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
      - [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-values-sent-to-the-client)
      - [Time serialization](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-serialization)
      - [Options set to null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#options-set-to-null)
+     - [Initial options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#initial-options)
+     - [Callbacks for options the add-on handles](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#callbacks-for-options-the-add-on-handles)
      - [More link click event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#more-link-click-event)
      - [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option)
      - getters that returned a default and return `null` now, see [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters)
      - [Dropped defaults](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#dropped-defaults)
      - [Calendar locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#calendar-locale) in a subclass of `FullCalendar`
      - [Default locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#default-locale)
-     - the Note column of [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames), which also applies to the deprecated aliases
+     - the Note column of [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames)
      - option names that you write as a string, see [Options set with a string key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#options-set-with-a-string-key)
      - [Class name options take a string](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#class-name-options-take-a-string)
      - [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#split-render-hooks)
@@ -51,11 +54,9 @@ This guide covers the upgrade from 7.3 to 8.0. Please check the [release notes o
    - the GPL license key
    - class name values that are arrays, or callbacks that return an array
    - callbacks of the resource group hooks
-   - aliases of split render hooks, such as `Option.DAY_CELL_CLASS_NAMES`, which cover fewer parts of the view
 
    The deprecation notes in the Javadoc name the replacements, and so do these sections:
    - [Deprecated JsonPropertyConverter](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#deprecated-jsonpropertyconverter)
-   - [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-renames) and [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-options), for the renamed option constants
    - [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#entry-and-entry-source-colors) and [Resource entry colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#resource-entry-colors), for the text color methods
    - [Scheduler and license](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#scheduler-and-license), for `Scheduler.GPL_V3_LICENSE_KEY`
    - [Removed setters and getters](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-setters-and-getters), for the toolbar model, such as `Header` and `Footer`, which `ToolbarValue` replaces
@@ -88,7 +89,7 @@ scheduler.options().setLocale(Locale.GERMAN);
 | `FullCalendarBuilder.create().build()` | `new FullCalendar()` |
 | `.withScheduler().build()` | `new FullCalendarScheduler()` |
 | `.withScheduler(key).build()` | `new FullCalendarScheduler()`, then `options().setSchedulerLicenseKey(key)` |
-| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)`. An initial option now wins over a field of the options object with the same name. In the previous version, `setOption` overrode the initial option. To change an initial option later, use `options().setRawOption(…)` |
+| `.withInitialOptions(obj).build()` | `new FullCalendar(obj)` or `new FullCalendarScheduler(obj)`, see [Initial options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#initial-options) |
 | `.withEntryLimit(n)` | `options().setDayMaxEntries(n)` |
 | `.withEntryProvider(p)` | `setEntryProvider(p)` |
 | `.withInitialEntries(entries)` | `getEntryProvider().asInMemory().setItems(entries)`, as long as the default in-memory entry provider is in place. The entry provider keeps the given list, see [In-memory entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#in-memory-entry-provider) |
@@ -105,13 +106,13 @@ scheduler.options().setLocale(Locale.GERMAN);
 
 ### Removed option methods
 
-The `Option` enum and every method built on it are removed. The options object of `calendar.options()` replaces them. It has a typed field for each option, see [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options) in the release notes.
+The `Option` enum and every method built on it are removed. The options object of `calendar.options()` replaces them. It has a typed field for each option the add-on knows, see [Options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#options) in the release notes.
 
 ```java
 // was: calendar.setOption(Option.FIRST_DAY, DayOfWeek.MONDAY);
 calendar.options().setFirstDay(DayOfWeek.MONDAY);
 
-// was: calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH, Option.DAY_MAX_ENTRIES, 4);
+// was: calendar.setViewSpecificOption(CalendarViewImpl.DAY_GRID_MONTH, Option.MAX_ENTRIES_PER_DAY, 4);
 calendar.options().view(CalendarViewImpl.DAY_GRID_MONTH).setDayMaxEntries(4);
 
 // was: calendar.setOption("myPluginOption", true);
@@ -121,12 +122,19 @@ calendar.options().setRawOption("myPluginOption", true);
 | Removed | Replacement |
 |---|---|
 | `setOption(Option, …)` | the setter of the field, such as `options().setFirstDay(…)` |
-| `getOption(Option)` | the getter of the field, such as `options().getFirstDay()`. It returns the value or `null`, not an `Optional` |
+| `getOption(Option)`, `getOption(Option, false)` | the getter of the field, such as `options().getFirstDay()`. It returns the value or `null`, not an `Optional` |
+| `getOption(Option, true)` | no counterpart, see below |
 | `setOption(String, …)` | `options().setRawOption(String, …)` |
-| `getOption(String)` | `options().getRawOption(String)` |
-| `setViewSpecificOption(…)`, `setViewSpecificOptions(…)` | `options().view(view)` with the setter of the field, or `setRawOption` for an option without a field. `view(…)` takes a `CalendarView`, not a view name |
+| `getOption(String)`, `getOption(String, boolean)` | `options().getRawOption(String)` |
+| `setViewSpecificOption(…)`, `setViewSpecificOptions(…)` | `options().view(view)` with the setter of the field, or `setRawOption` for an option without a field |
 | the overloads with a separate server-side value, such as `setOption(Option, Object, Object)` | the setter of the field, with the typed value |
-| the overloads with a `JsonItemPropertyConverter` | `setRawOption`, which converts the value with Jackson |
+| the overloads with a `JsonItemPropertyConverter` | convert the value yourself and pass the JSON, `setRawOption(key, converter.toClientModel(value, null))`, on `options()` or on `options().view(…)`. With several converters, use the one whose `supports(value)` returns true, as the previous version did. `setRawOption` passes a `JsonNode` on unchanged. Given a Java value, `setRawOption` converts it with Jackson, and the JSON can differ from what the converter built. `getRawOption` then returns that JSON, not the Java value |
+
+- `getRawOption` returns an `Optional<JsonNode>` with the JSON the client gets, not the Java value. It only finds options set with `setRawOption` or in the initial options. An option with a field, such as `locale`, comes back empty, unless it was in the initial options, see [Initial options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#initial-options). Read such an option through the getter of its field. The time zone is the exception. `getRawOption("timeZone")` is always empty, so read it with `options().getTimeZone()`.
+- `getOption(Option, true)` returned the value the client got. No method returns that value now. Read the getter of the field, or `getRawOption` for a raw option.
+- Each map key of `setViewSpecificOptions` becomes one setter call or one `setRawOption` call.
+- `view(…)` takes a `CalendarView`, not a view name. For a view name, pass the `CalendarViewImpl` constant of a built-in view or your `CustomCalendarView`. `calendar.lookupViewName(name)` returns the view as an `Optional`, which is empty for a view the calendar does not know.
+- `lookupViewName` is also empty for a view type such as `"dayGrid"` or `"timeGrid"`, which `setViewSpecificOption(String, …)` accepted, unless your initial `views` contain it. Set the option on each view of that type instead, such as `CalendarViewImpl.TIME_GRID_DAY` and `CalendarViewImpl.TIME_GRID_WEEK`. You can also pass your own implementation of `CalendarView` whose `getClientSideValue()` returns the view type.
 
 The [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-constants) section names the field of each former constant.
 
@@ -299,98 +307,150 @@ If your error tracking reports the browser message `ResizeObserver loop complete
 
 ## Option API
 
-### Option enums are top-level types
-
-`Option` and `SchedulerOption` are top-level enums in `org.vaadin.stefan.fullcalendar`. They are no longer nested in `FullCalendar` and `FullCalendarScheduler`. Change the imports, static imports included:
-
-```java
-import org.vaadin.stefan.fullcalendar.Option;          // was: org.vaadin.stefan.fullcalendar.FullCalendar.Option
-import org.vaadin.stefan.fullcalendar.SchedulerOption; // was: org.vaadin.stefan.fullcalendar.FullCalendarScheduler.SchedulerOption
-```
-
-Qualified uses change the same way. `FullCalendar.Option.LOCALE` becomes `Option.LOCALE`, and `FullCalendarScheduler.SchedulerOption.LICENSE_KEY` becomes `SchedulerOption.LICENSE_KEY`.
-
 ### Option values sent to the client
 
-Object values are now converted with Jackson for some options. This includes values inside a collection or Map. Strings, numbers, booleans, `ClientSideValue`, `JsCallback` and options that the add-on converts itself, such as `Option.LOCALE` or `Option.SCROLL_TIME`, are not affected.
+Object values that you pass to `options().setRawOption(…)`, the replacement of `setOption(String, …)`, are converted with Jackson. This includes values inside a collection or Map. Strings, numbers, booleans, `ClientSideValue` and `JsCallback` are not affected. The typed setters of the options object convert their values themselves.
 
 The previous version used Jackson only for a value set with `setOption` on an attached calendar, and only until the calendar was detached and attached again. In all other cases it sent the `toString()` text of the object.
 
-With this version, these objects will now arrive in a different form:
+These objects now arrive in a different form:
 
 - An object or record becomes a JSON object.
-- A `Locale` in an option other than `Option.LOCALE` uses a hyphen (`"de-DE"`, was `"de_DE"`).
+- A `Locale` uses a hyphen (`"de-DE"`, was `"de_DE"`).
 - An object without getters arrives as an empty JSON object `{}`, even if it has a `toString()`.
+- Date types change as well. A `java.util.Date` arrives as an ISO text such as `"1970-01-01T00:00:00.000Z"`, and a `ZonedDateTime` without its zone id, such as `"2026-01-02T10:00:00+01:00"`.
 
-This affects you only if both are true:
+This affects you only if all of these are true:
 
-- You set the value in one of these ways:
-  - while the calendar is not attached, also after a detach, or in the initial options
-  - on an attached calendar that is detached and attached again later
+- You now pass the value to `setRawOption`, as a replacement of `setOption(String, …)` or of a string key of `setViewSpecificOption` or `setViewSpecificOptions`.
+- You set the value in the previous version in one of these ways:
+  - while the calendar was not attached, also after a detach
+  - on an attached calendar that was detached and attached again later
   - as a view-specific option, with `setViewSpecificOption` or `setViewSpecificOptions`
 - The value is one of these:
   - an object of your own
-  - a `Locale` in an option other than `Option.LOCALE`, and your own JavaScript reads it
+  - a `Locale`, and your own JavaScript reads it
 
-Otherwise the value arrives as before, and your code needs no change.
+Otherwise the value arrives as before, and your code needs no change beyond the replacement in [Removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-option-methods).
 
 If the object should arrive as text, pass the `String` instead, or let the class implement `ClientSideValue` and return the value from `getClientSideValue()`:
 
 ```java
-// RoomLabel has a toString() but no getters. Set before attach, the previous version sent its text, and 8.0 sends {}
+// RoomLabel has a toString() but no getters. Set before attach, the previous version sent its text.
+// 8.0 sends {}
 // was: calendar.setOption("myOption", new RoomLabel("Room 4"));
-calendar.setOption("myOption", new RoomLabel("Room 4").toString());
+calendar.options().setRawOption("myOption", new RoomLabel("Room 4").toString());
 ```
 
 ### Time serialization
 
-A `LocalTime` or `LocalDateTime` now always arrives without seconds when the seconds are zero, for example `"10:00"`. The previous version sent the seconds (`"10:00:00"`) for an option set on an attached calendar.
+A `LocalTime` or `LocalDateTime` that you pass to `setRawOption` now always arrives without seconds when the seconds are zero, for example `"10:00"`. The previous version sent the seconds (`"10:00:00"`) for an option set on an attached calendar. Other date types are listed under [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#option-values-sent-to-the-client).
 
-If you set such an option on an attached calendar and your own JavaScript reads the value as text and expects the seconds, pass the `String` you need:
+If you set such an option on an attached calendar in the previous version and your own JavaScript reads the value as text and expects the seconds, pass the `String` you need:
 
 ```java
 // was: calendar.setOption("myStartTime", LocalTime.of(10, 0));
-calendar.setOption("myStartTime", "10:00:00");
+calendar.options().setRawOption("myStartTime", "10:00:00");
 ```
 
 ### Options set to null
 
-`setOption(option, null)` now removes the option. The library then uses its own default again, the same as after `removeOption(option)`. Only options that the add-on sets itself, such as `Option.LOCALE`, get the add-on's default instead.
+Passing `null` to a setter of the options object or to `setRawOption` removes the option, except the locale and the time zone, see below. The library then uses its own default again. Only options that the add-on has its own callback for, such as `eventClick`, get the add-on's callback back instead, see [Callbacks for options the add-on handles](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#callbacks-for-options-the-add-on-handles).
 
-The previous version removed the option only on a calendar that was not attached. On an attached calendar it passed `null` on to the library as the value of the option. The library could treat that `null` differently from an option that is not set.
+The previous version removed the option only on a calendar that was not attached. On an attached calendar, `setOption(option, null)` passed `null` on to the library as the value of the option. The library could treat that `null` differently from an option that is not set.
 
 This affects you only if you set an option to `null` on an attached calendar and relied on the library reading that `null`. 8.0 can no longer pass `null` to the library, so set a value that has the effect you relied on.
 
-If you did not rely on it, your code needs no change, because both lines below remove the option:
+If you did not rely on it, pass `null` to the setter of the field, or call `setRawOption(key, null)` for an option without a field. Both remove the option:
 
 ```java
-calendar.setOption(Option.SLOT_MIN_TIME, null);
-calendar.removeOption(Option.SLOT_MIN_TIME);
+// was: calendar.setOption(Option.SLOT_MIN_TIME, null);
+calendar.options().setSlotMinTime((Duration) null); // the cast picks one of the overloads
+```
+
+The locale and the time zone cannot be removed. A null locale or time zone passed to `options().setLocale(…)` or `options().setTimeZone(…)` throws a `NullPointerException`. If you called `setOption(Option.LOCALE, null)` or `setOption(Option.TIMEZONE, null)`, set the value you want instead, for example the initial value:
+
+```java
+// was: calendar.setOption(Option.LOCALE, null);
+calendar.options().setLocale(CalendarLocale.getDefaultLocale());
+
+// was: calendar.setOption(Option.TIMEZONE, null);
+calendar.options().setTimeZone(Timezone.UTC);
 ```
 
 See [Removing an option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#removing-an-option) in the release notes.
 
+### Initial options
+
+An option in the initial options of `new FullCalendar(ObjectNode)` or `new FullCalendarScheduler(ObjectNode)` is now handled like an option set with `setRawOption`. It wins over the field of the options object with the same name, so the setter of that field does not change what the client gets while the key is in the initial options. In the previous version, `setOption` on an attached calendar replaced an initial option.
+
+This affects you if you change an option later that is also in your initial options. Change it with `setRawOption`, or remove the key from the initial options and use the setter of the field:
+
+```java
+FullCalendar calendar = new FullCalendar(JsonNodeFactory.instance.objectNode().put("weekends", false));
+
+// later, on the attached calendar
+// was: calendar.setOption(Option.WEEKENDS, true);
+calendar.options().setRawOption("weekends", true);
+```
+
+The getters of the options object do not see an option from the initial options. The field keeps its own value, so `options().getWeekends()` returns `null` in the sample above, and `options().getLocale()` returns the default locale as a `LocaleValue` even if the initial options contain a locale. Read such an option with `getRawOption`:
+
+```java
+Optional<JsonNode> weekends = calendar.options().getRawOption("weekends");
+```
+
+The time zone and the views are the exceptions. A `timeZone` in the initial options sets the field, so `options().setTimeZone(…)` changes it later, see [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#time-zone-option). The entries of `views` register custom views and do not become raw options. Change their options with `options().view(…)`, whose values win over the initial `views` entry.
+
+Otherwise your code needs no change.
+
+### Callbacks for options the add-on handles
+
+The add-on has its own callback for some options of the library, such as `eventClick`, `dateClick` and `datesSet`. These callbacks send the server events, such as `EntryClickedEvent`. A callback of yours for such an option, set with `setRawOption` or in the initial options, now replaces the add-on's callback, also when you set it before the calendar is attached. The server then no longer gets the matching event.
+
+In the previous version, the add-on replaced such a callback with its own when the calendar was attached. Only a callback set on an attached calendar replaced the add-on's.
+
+This affects you if you set such a callback before attach or in the initial options. Your callback now runs, and the server no longer gets the event. If the server needs the event, remove the callback and handle the event with a listener on the server. For `navLinkDayClick`, `navLinkWeekClick` and `viewDidMount`, use the setter of the field instead. It runs your callback after the add-on's:
+
+```java
+// was: calendar.setOption("viewDidMount", JsCallback.of("function(info) { … }"));
+calendar.options().setViewDidMount(JsCallback.of("function(info) { … }"));
+```
+
+The `moreLinkClick` option always keeps the add-on's callback, see [More link click event](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#more-link-click-event).
+
+Otherwise your code needs no change.
+
 ### More link click event
 
-`MoreLinkClickedEvent` now also fires when `Option.MORE_LINK_CLICK` is a `JsCallback`. If you set such a callback and also added a `MoreLinkClickedEvent` listener, the listener now runs too. Make sure it does not repeat what your callback does.
+`MoreLinkClickedEvent` now also fires when the `moreLinkClick` option is a callback, set with `options().setMoreLinkClick(JsCallback.of(…))` or as a raw option. If you set such a callback and also added a `MoreLinkClickedEvent` listener, the listener now runs too. Make sure it does not repeat what your callback does.
 
-`Option.MORE_LINK_CLICK` also takes effect now when you set it before the calendar is attached. The previous version replaced such a value with its own handler. If you set it before attach, check that its value does what you want.
+The `moreLinkClick` option also takes effect now when you set it before the calendar is attached. The previous version replaced such a value with its own callback. If you set it before attach, check that its value does what you want.
 
 ### Time zone option
 
-If you call `setOption(Option.TIMEZONE, …)` with a string that is neither a Java time zone id nor `"local"`, `setOption` now throws an `IllegalArgumentException`. The previous version passed the string on to the client. Set a zone id such as `"Europe/Berlin"` instead.
+`options().setTimeZone(…)` takes a `Timezone`. If you passed a zone id as a string to `setOption(Option.TIMEZONE, …)`, create the `Timezone` from the zone id. `"local"` becomes `Timezone.LOCAL`:
+
+```java
+// was: calendar.setOption(Option.TIMEZONE, "Europe/Berlin");
+calendar.options().setTimeZone(new Timezone(ZoneId.of("Europe/Berlin")));
+```
+
+The time zone cannot be a raw option. `setRawOption("timeZone", …)` throws an `IllegalArgumentException`. Use `setTimeZone` instead.
+
+If the initial options of `new FullCalendar(ObjectNode)` or `new FullCalendarScheduler(ObjectNode)` contain a `timeZone` that is neither a Java time zone id nor `"local"`, the constructor now throws an `IllegalArgumentException`. The previous version passed the string on to the client. Set a zone id such as `"Europe/Berlin"` in the initial options instead.
 
 ### Default locale
 
-`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as `Option.LOCALE`. In the previous version, they set no locale, so the calendar showed English, the default of the library.
+`new FullCalendar()` and `new FullCalendarScheduler()` now set `CalendarLocale.getDefaultLocale()` as the `locale` option. In the previous version, they set no locale, so the calendar showed English, the default of the library.
 
 The default locale is the locale of the Java VM if the calendar supports it, for example `de_AT` or `pt_BR`. If the calendar supports only the language of that locale, it is that language, for example `fr` for `fr_FR`. Otherwise it is English. `CalendarLocale.setDefault` replaces it.
 
-If you use one of these constructors and set no locale, the language or date format of the calendar changes, unless the default locale is plain English. To keep English, set the locale:
+If you use one of these constructors and set no locale, the language or date format of the calendar changes, unless the default locale is `CalendarLocale.ENGLISH`. To keep English, set the locale:
 
 ```java
 FullCalendar calendar = new FullCalendar();
-calendar.setOption(Option.LOCALE, Locale.ENGLISH); // the previous version showed English without this line
+calendar.options().setLocale(Locale.ENGLISH); // the previous version showed English without this line
 ```
 
 To keep English for all calendars, call `CalendarLocale.setDefault(CalendarLocale.ENGLISH)` once at startup instead.
@@ -402,9 +462,9 @@ In the previous version, the calendar already used the default locale if you cre
 
 That default now falls back to the language of the Java VM locale, so on a Java VM with `fr_FR`, `es_ES` or `it_IT` the calendar shows French, Spanish or Italian instead of English.
 
-To keep English, set the locale, in the initial options or with `setOption(Option.LOCALE, …)`, or call `CalendarLocale.setDefault(CalendarLocale.ENGLISH)`.
+To keep English, set the locale with `options().setLocale(…)` or in the initial options. A locale in the initial options wins over `options().setLocale(…)`, see [Initial options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#initial-options).
 
-If you set a locale yourself, with `setOption(Option.LOCALE, …)`, `withAutoUiLocale()` or in the initial options, your code needs no change.
+If you set a locale yourself in the previous version, with `setOption(Option.LOCALE, …)`, the builder's `withAutoBrowserLocale()` or in the initial options, the locale needs no further change after you replace those calls, see [Removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-option-methods) and [Removed FullCalendarBuilder](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#removed-fullcalendarbuilder).
 
 ## Option constants
 
