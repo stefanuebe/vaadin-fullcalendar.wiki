@@ -2,11 +2,11 @@ This page is part of the [Migration guide 7.3 to 8.0](https://github.com/stefanu
 
 ## Entries
 
-This section covers the API of entries, entry events, entry sources and entry providers.
+This section goes from the API of entries to entry events, and then to entry providers and remote entry sources.
 
 ### Entry and entry source colors
 
-The library 7.1 has one entry color and a contrast color for the text on it. The separate background and border colors are removed.
+The FullCalendar library 7.1 has one entry color and a contrast color for the text on it. The separate background and border colors are removed.
 
 ```java
 // was: entry.setBackgroundColor("#d33");
@@ -26,17 +26,6 @@ entry.setColor("#d33");
 
 The deprecated text color methods are aliases of the contrast color methods, so replacing them is optional ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)).
 
-### Entry colors in CSS
-
-The library 7.1 also renamed the CSS variables of the entry colors. If your own CSS uses the library 6.1 variables to get the color of an entry, use the new variables. They hold the color of each entry:
-
-| Removed variable | Replacement |
-|---|---|
-| `--fc-event-bg-color`, `--fc-event-border-color` | `--fc-event-color` |
-| `--fc-event-text-color` | `--fc-event-contrast-color` |
-
-To set the colors with CSS, see [Library 6.1 variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Theming#library-61-variables).
-
 If you used `setBorderColor` with a color different from the background color, `setColor` cannot keep it. To style the border, add a class name to the entry and set the border color in your CSS, using the [stable class name](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Themes-and-Styling#stable-class-names) `fc-event`:
 
 ```java
@@ -48,6 +37,34 @@ entry.addClassNames("important");
     border-left: 4px solid #a00;
 }
 ```
+
+### Entry colors in CSS
+
+The library 7.1 also renamed the CSS variables of the entry colors. If your own CSS uses the library 6.1 variables to get the color of an entry, use the new variables:
+
+| Removed variable | Replacement |
+|---|---|
+| `--fc-event-bg-color`, `--fc-event-border-color` | `--fc-event-color` |
+| `--fc-event-text-color` | `--fc-event-contrast-color` |
+
+How to set the entry colors with the new variables is described in [Library 6.1 variables](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Theming#library-61-variables).
+
+### Entry class names
+
+The methods that assign class names to an entry were deprecated in the previous version or earlier, and this version removes them. Use the `add…` and `remove…` methods:
+
+```java
+// was: entry.assignClassNames("urgent");
+entry.addClassNames("urgent");
+```
+
+| Removed | Replacement |
+|---|---|
+| `Entry.assignClassName(String)`, `assignClassNames(String...)` | `addClassNames(String...)` |
+| `Entry.assignClassNames(Collection)` | `addClassNames(Collection)` |
+| `Entry.unassignClassName(String)`, `unassignClassNames(String...)` | `removeClassNames(String...)` |
+| `Entry.unassignClassNames(Collection)` | `removeClassNames(Collection)` |
+| `Entry.unassignAllClassNames()` | `removeClassNames()` |
 
 ### Entry recurrence
 
@@ -83,9 +100,11 @@ entry.setRecurringStartTime(LocalTime.of(9, 0));
 | `Entry.clearRecurringStart()` | `setRecurringStartDate(null)` and `setRecurringStartTime((LocalTime) null)` |
 | `Entry.clearRecurringEnd()` | `setRecurringEndDate(null)` and `setRecurringEndTime((LocalTime) null)` |
 
-To get the `LocalDateTime` the removed getters returned, combine `getRecurringStartDate()` with `getRecurringStartTimeAsLocalTime()`, or `getRecurringEndDate()` with `getRecurringEndTimeAsLocalTime()`.
+To get the `LocalDateTime` the removed getters returned, add the time to the start of the date, for example `getRecurringStartDate().atStartOfDay().plus(getRecurringStartTime().toDuration())`. This also works for times of 24 hours or more. The example needs both a recurring start date and a start time.
 
-If you replace `getRecurringEnd()`, check how your code handles an entry without an end time. `getRecurringEndTime()` returns `null` for it. The removed method returned the end date at 23:59:59 instead.
+The removed `getRecurringStart()` returned `null` when the entry had no recurring start date, and `getRecurringEnd()` the same without an end date.
+
+For an entry without a time, the time getters return `null`. The removed `getRecurringStart()` then returned the start of the day, and `getRecurringEnd()` the end date at 23:59:59. If your code relies on these values, use them when the time getter returns `null`.
 
 #### `RecurringTime` renamed
 
@@ -120,6 +139,8 @@ entry.setConstraint(ConstraintValue.BUSINESS_HOURS);
 | `Entry.setConstraint(String)` with `"businessHours"`, `setConstraintToBusinessHours()` | `setConstraint(ConstraintValue.BUSINESS_HOURS)` |
 | `Entry.setConstraint(BusinessHours)` | `setConstraint(ConstraintValue.ofWindows(…))` |
 | `RemoteEntrySource.withConstraint(String)` | `withConstraint(ConstraintValue.ofGroupId(…))` or `withConstraint(ConstraintValue.BUSINESS_HOURS)` |
+
+The deprecated `Entry.setConstraint(String)` and `RemoteEntrySource.withConstraint(String)` turn `"businessHours"` into `ConstraintValue.BUSINESS_HOURS` and any other string into a group id.
 
 If your code reads the constraint, you have to change it. `Entry.getConstraint()` returns a `ConstraintValue` instead of a `String` or an `ObjectNode`, and `RemoteEntrySource.getConstraint()` returns a `ConstraintValue` instead of a `String`. Compare with the `ConstraintValue` constants instead of the strings:
 
@@ -165,6 +186,8 @@ The description methods of `Entry` are removed as well, together with the key `E
 - `setDescription(x)` becomes `setExtendedProp("description", x)`.
 - `getDescription()` becomes `(String) entry.getExtendedProp("description")`, or `getExtendedProp("description", "")` with a default value.
 
+The constant `Entry.Fields.CUSTOM_PROPERTIES` is removed as well. Use `Entry.Fields.EXTENDED_PROPS` instead.
+
 **Change the Java calls and the JavaScript that reads the values together.** A custom property and an extended prop are stored apart, so JavaScript that reads a custom property does not find an extended prop.
 
 Search your Java code for `CustomProperty`, `EntryCustomProperties` and `Description`, and your JavaScript callbacks for `getCustomProperty`.
@@ -183,7 +206,7 @@ This works in every JavaScript callback that receives an entry, including the re
 |---|---|
 | `info.event.getCustomProperty(key, defaultValue)` | `info.event.extendedProps[key] ?? defaultValue` |
 | `FullCalendar.getCustomProperty(event, key, defaultValue)` | `event.extendedProps[key] ?? defaultValue` |
-| `FullCalendar.setCustomProperty(event, key, value)` | `event.setExtendedProp(key, value)` of the library. It stores the value as an extended prop of its own, not under `customProperties` |
+| `FullCalendar.setCustomProperty(event, key, value)` | the library method `event.setExtendedProp(key, value)`. It stores the value as a separate extended prop, not under `customProperties` |
 
 ### Entries hold no calendar
 
@@ -204,46 +227,15 @@ entry.setStartWithOffset(value, timezone);
 | `Entry.getStartTimezone()`, `getEndTimezone()` | `calendar.options().getTimeZone()` |
 | `Entry.getCalendar()` | none. In an event listener, `event.getSource()` returns the calendar |
 | `Entry.setCalendar(FullCalendar)` | none, remove the call |
+| `Entry.Fields.CALENDAR` | none, remove it |
 
 If your code called one of the removed methods on an entry not yet added to a calendar, it got UTC times. If your code corrected for that, remove the correction and pass the calendar's time zone, or pass `Timezone.UTC` to keep the UTC times.
 
-### Deprecated JsonPropertyConverter
-
-`JsonPropertyConverter` is deprecated, because no method of the add-on accepts it. If your code implements it, replace it with `JsonItemPropertyConverter`, which the `@JsonConverter` annotation of entry fields takes. Replacing it is optional ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)).
-
-### Removed entry and event methods
-
-These methods were deprecated in the previous version or earlier, and this version removes them:
-
-| Removed | Replacement |
-|---|---|
-| `Entry.assignClassName(String)`, `assignClassNames(String...)` | `addClassNames(String...)` |
-| `Entry.assignClassNames(Collection)` | `addClassNames(Collection)` |
-| `Entry.unassignClassName(String)`, `unassignClassNames(String...)` | `removeClassNames(String...)` |
-| `Entry.unassignClassNames(Collection)` | `removeClassNames(Collection)` |
-| `Entry.unassignAllClassNames()` | `removeClassNames()` |
-| `EntryDataEvent.createCopyBasedOnChanges()` | `getChangesAsEntry()`, or `getDetailsAsEntry()` on [events without a change](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-events-without-a-change) |
-| `ViewRenderEvent.getName()` | `getViewName()` |
-
-```java
-// was: entry.assignClassNames("urgent");
-entry.addClassNames("urgent");
-```
-
-This version also removes `Entry.isKnownToTheClient()` and `setKnownToTheClient(boolean)` without a replacement. The previous version did not deprecate them. If you call one of them, remove the call.
-
-These constants of `Entry.Fields` are removed as well. The color constants are listed in [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-and-entry-source-colors).
-
-| Removed | Replacement |
-|---|---|
-| `Entry.Fields.CUSTOM_PROPERTIES` | `Entry.Fields.EXTENDED_PROPS` |
-| `Entry.Fields.CALENDAR`, `Entry.Fields.KNOWN_TO_THE_CLIENT` | none, remove it |
-
 ### Entry events without a change
 
-`applyChangesOnEntry()` is now only available on the events that carry a change. These are the subclasses of `EntryChangedEvent`, such as `EntryDroppedEvent`. The other entry events, such as `EntryClickedEvent` or the drag start and stop events, no longer offer it, because they carry no change. If you call it on one of them, remove the call.
+`applyChangesOnEntry()` and `isChangesApplied()` are now only available on the events that carry a change. These are the subclasses of `EntryChangedEvent`, such as `EntryDroppedEvent`. The other entry events, such as `EntryClickedEvent` or the drag start and stop events, no longer offer them, because they carry no change. If you call one of them on such an event, remove the call.
 
-On the events without a change, `getChangesAsEntry()` is deprecated. Use `getDetailsAsEntry()` instead. It returns the same as `getChangesAsEntry()`, a copy of the entry with the values the browser sent with the event, for example the start and end of a clicked occurrence. Replacing the call is optional ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)):
+On the events without a change, `getChangesAsEntry()` is deprecated. You can use `getDetailsAsEntry()` instead ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)). It returns the same as `getChangesAsEntry()`, a copy of the entry with the values the browser sent with the event, for example the start and end of a clicked occurrence:
 
 ```java
 // was: Entry clicked = event.getChangesAsEntry();
@@ -251,6 +243,8 @@ Entry clicked = event.getDetailsAsEntry();
 ```
 
 On `EntryDroppedEvent` and `EntryResizedEvent`, `getChangesAsEntry()` needs no change.
+
+`EntryDataEvent.createCopyBasedOnChanges()`, deprecated in the previous version or earlier, is removed. Replace it with `getChangesAsEntry()`, or with `getDetailsAsEntry()` on an event without a change, such as `EntryClickedEvent`.
 
 If a subclass of `FullCalendar` passes an entry event that is not an `EntryChangedEvent` to the protected `addAutoRevertAwareListener`, that call no longer compiles. The method now accepts only subclasses of `EntryChangedEvent`. Register such a listener with `addListener` instead.
 
@@ -299,21 +293,22 @@ provider.refreshAll();
 | `removeAllEntries()` | `getItems().clear()` |
 | `updateEntries(entries)` | `refreshAll()`, or `refreshItem(entry)` for each entry |
 | `getEntryById(id)` | `fetchById(id)` |
+| `getEntriesMap()` (protected) | `getItems()`, or `fetchById(id)` for one entry |
 | `onEntryAdd`, `onEntryRemove`, `onEntryUpdate` | none. Run your code where you change the list, or write a [custom entry provider](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#custom-entry-provider) |
 | `EntryProvider.inMemoryFrom(Iterable)`, `InMemoryEntryProvider.from(Iterable)`, `new InMemoryEntryProvider(Iterable)` | the same with a `Collection` |
 
-Some code compiles but behaves differently.
+#### Code that compiles but behaves differently
 
-If you change the entries through `getItems()`, pass a modifiable list to the entry provider. `new InMemoryEntryProvider<>(list)`, `InMemoryEntryProvider.from(list)` and `EntryProvider.inMemoryFrom(list)` now keep the given list. `setItems(list)` keeps the given list as well. With an unmodifiable list, such as one from `List.of(…)`, `getItems().add(entry)` throws an `UnsupportedOperationException`. Pass a copy instead:
+The constructors, `from(list)` and `inMemoryFrom(list)` now keep the given list instead of copying it, and so does the new `setItems(list)`. With an unmodifiable list, such as one from `List.of(…)`, `getItems().add(entry)` throws an `UnsupportedOperationException`. If you change the entries through `getItems()`, pass a modifiable list. To create the entry provider from single entries, pass them directly, which creates a modifiable list:
 
 ```java
 // was: EntryProvider.inMemoryFrom(List.of(meeting, review));
-EntryProvider.inMemoryFrom(new ArrayList<>(List.of(meeting, review)));
+EntryProvider.inMemoryFrom(meeting, review);
 ```
 
-If your code changes a list after it passed the list to the entry provider, and the change is not meant for the calendar, pass a copy as well, such as `new ArrayList<>(entries)`. The previous version copied the entries, so later changes to your list did not reach the calendar. Now they do, after the next `refreshAll()`.
+If your code changes a list after it passed the list to the entry provider, and the change is not meant for the calendar, pass a copy, such as `new ArrayList<>(entries)`. The previous version copied the entries, so later changes to your list did not reach the calendar. Now they do, after the next `refreshAll()`.
 
-If your code may add an entry whose id is already in the list, check `getItems()` for that id first. Two entries with the same id in the list make the next fetch throw an `IllegalStateException`. The previous version ignored the second entry.
+If your code may add an entry whose id is already in the list, check `getItems().contains(entry)` first. Entries with the same id are equal. Two entries with the same id in the list make the next fetch throw an `IllegalStateException`. The previous version ignored the second entry.
 
 If you call `fetchById`, `refreshItem` or `getEntries` after a change to the list, call `refreshAll()` first. Once the entry provider has looked up entries, for example when the calendar fetched them, these methods see added or removed entries only after `refreshAll()`.
 
@@ -328,6 +323,10 @@ An entry provider no longer keeps the calendar it is set on, so one instance can
 
 Code that only sets the entry provider on a calendar needs no change, as the calendar called `setCalendar` itself before.
 
+### Removed client-side event sources
+
+The previous version renamed the client-side event sources to remote entry sources, together with their methods and event classes. This version removes the old names. If you still use them, replace them. Examples are `ClientSideEventSource`, `addClientSideEventSource` and `ExternalEntryDroppedEvent`. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) has the table of the old and the new names.
+
 ### Renamed refresh methods
 
 The calendar methods that fetch the entries again now use the word *refresh*, like the methods of the entry providers. The old names are removed. Replace them:
@@ -336,9 +335,16 @@ The calendar methods that fetch the entries again now use the word *refresh*, li
 |---|---|
 | `refetchEvents()` | `refreshAllEntries()` |
 | `refetchRemoteEntrySource(String)` | `refreshRemoteEntrySource(String)` |
+| `refetchClientSideEventSource(String)` | `refreshRemoteEntrySource(String)` |
 
-### Removed client-side event sources
+### Deprecated `JsonPropertyConverter`
 
-The previous version renamed the client-side event sources to remote entry sources, together with their methods and event classes. This version removes the old names. If you still use them, replace them. Examples are `ClientSideEventSource`, `addClientSideEventSource` and `ExternalEntryDroppedEvent`. The [Migration guide 7.2 to 7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3#replacing-deprecated-api) has the table of the old and the new names.
+`JsonPropertyConverter` is deprecated, because no method of the add-on accepts it. If your code implements it, you can replace it with `JsonItemPropertyConverter` from the package `org.vaadin.stefan.fullcalendar.converters` ([step 4](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0#upgrade-steps)). It is the converter type that the `@JsonConverter` annotation of entry fields takes. It has the methods `supports`, `toClientModel` and `toServerModel`. The conversion methods also take the object that holds the value, such as the entry.
 
-`refetchClientSideEventSource` becomes `refreshRemoteEntrySource`, see [Renamed refresh methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#renamed-refresh-methods).
+### Other removed methods
+
+`ViewRenderEvent.getName()`, deprecated in the previous version or earlier, is removed. Use `getViewName()` instead.
+
+This version also removes `Entry.isKnownToTheClient()` and `setKnownToTheClient(boolean)` without a replacement. The previous version did not deprecate them. If you call one of them, remove the call.
+
+The constant `Entry.Fields.KNOWN_TO_THE_CLIENT` is removed as well, without a replacement. If you use it, remove it.
