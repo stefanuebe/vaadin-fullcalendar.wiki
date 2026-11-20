@@ -2,7 +2,7 @@ This page is part of the [Migration guide 7.3 to 8.0](https://github.com/stefanu
 
 ## FullCalendar
 
-This section covers the `FullCalendar` class itself: its removed and deprecated API, its locale, the packages of the library and how the calendar handles its size. What changed about the options of the calendar follows under [Option API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-api).
+This section covers the `FullCalendar` class itself: its removed and deprecated API, its locale, the packages of the library and how the calendar handles its size. What changed about the options of the calendar follows under [Option API](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-api) and [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-constants).
 
 ### Removed FullCalendarBuilder
 
@@ -36,14 +36,16 @@ scheduler.options().setLocale(Locale.GERMAN);
 | `.withBusinessHours(h)` | `options().setBusinessHours(h)` |
 | `.withDirection(d)` | `options().setDirection(d)` |
 | `.withEntryContent(js)` | `options().setEntryContent(JsCallback.of(js))`. `setEntryContent(String)` takes plain text, not JavaScript |
-| `.withAutoBrowserTimezone()` | `options().setTimeZone(Timezone.LOCAL)`. The server converts with UTC until the browser reports its zone. See [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
-| `.withAutoBrowserLocale()` | `options().setLocale(UI.getCurrent().getLocale())`. To follow later changes of the UI locale, see [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
+| `.withAutoBrowserTimezone()` | `options().setTimeZone(Timezone.LOCAL)`. Until the browser reports its zone, the server converts entry times with UTC. See [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
+| `.withAutoBrowserLocale()` | `options().setLocale(UI.getCurrent().getLocale())`, which sets the UI locale once, as the builder did. To follow later changes of the UI locale, see [Time zone and locale](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0#time-zone-and-locale) |
 | `.withCustomCalendarViews(views)` | `setCustomCalendarViews(views)` |
 | `.withCustomType(Cls.class).build()` | `new Cls()` |
 
 ### Removed setters and getters
 
-The setters and getters that the calendar had for options are removed. Most were deprecated in the previous version and have a replacement on `options()`. A callback that the previous version took as a `String` is now a `JsCallback`:
+The setters and getters that the calendar had for options are removed. Most were deprecated in the previous version and have a replacement on `options()`.
+
+For example:
 
 ```java
 // was: calendar.setTimezone(new Timezone(ZoneId.of("Europe/Berlin")));
@@ -55,6 +57,8 @@ calendar.options().setEntryClass(JsCallback.of("function(arg) { return 'urgent';
 // was: calendar.setSlotMinTime(LocalTime.of(8, 0));
 calendar.options().setSlotMinTime(Duration.ofHours(8));
 ```
+
+A callback that the previous version took as a `String` is now a `JsCallback`.
 
 | Removed | Replacement |
 |---|---|
@@ -96,7 +100,7 @@ calendar.options().setSlotMinTime(Duration.ofHours(8));
 
 ### Toolbar model
 
-The toolbar classes of the previous version, `Header`, `Footer` and `HeaderFooterPart`, are deprecated and still compile, but no setter takes them anymore. Build a `ToolbarValue` instead:
+The toolbar classes of the previous version in the package `org.vaadin.stefan.fullcalendar.model`, such as `Header`, `Footer`, `HeaderFooterPart` and `HeaderFooterItem`, are deprecated and still compile, but no setter takes them anymore. Build a `ToolbarValue` instead:
 
 ```java
 // was: calendar.setHeaderToolbar(new Header(…));
@@ -110,6 +114,7 @@ If you passed other values to `setOption(Option.HEADER_TOOLBAR, …)` or `setOpt
 | Value passed to `setOption` | `ToolbarValue` |
 |---|---|
 | a `Map` with the keys `left`, `center` and `right` | `ToolbarValue.ofLeftRight(left, center, right)` |
+| a `Map` with the keys `start`, `center` and `end` | `ToolbarValue.ofStartEnd(start, center, end)` |
 | `false` | `ToolbarValue.NONE` |
 
 ```java
@@ -119,7 +124,14 @@ calendar.options().setHeaderToolbar(ToolbarValue.ofLeftRight("prev,next", "title
 
 ### Calendar locale
 
-The calendar no longer has its own `getLocale()`. Read the locale with `options().getLocale()`:
+The calendar no longer overrides Vaadin's `Component.getLocale()`, so it does not conflict with Vaadin's locale management. It provides its locale through `options().getLocale()` instead.
+
+For existing calls of `getLocale()`, this means:
+
+- Outside a subclass of `FullCalendar`, `calendar.getLocale()` no longer compiles, because Vaadin's `getLocale()` is `protected`.
+- In a subclass, `getLocale()` still compiles, but returns the locale of the UI. Replace such calls with `options().getLocale()`.
+
+To get a `Locale` as before:
 
 ```java
 // was: Locale locale = calendar.getLocale();
@@ -131,16 +143,11 @@ Locale locale = switch (calendar.options().getLocale()) {
 
 `options().getLocale()` returns a `LocaleValue`. It is either a locale of the library, `LocaleValue.Code`, or a custom locale, `LocaleValue.Custom`. Both have `locale()`.
 
-The previous version overrode Vaadin's `Component.getLocale()`. This version no longer does, so `getLocale()` is Vaadin's again:
-
-- Outside a subclass of `FullCalendar`, `calendar.getLocale()` no longer compiles, because Vaadin's `getLocale()` is `protected`.
-- In a subclass, `getLocale()` still compiles, but returns the locale of the UI. Replace such calls with `options().getLocale()`.
-
 ### Client packages
 
 If your application only uses the Java API of the add-on, your package dependencies need no change. The add-on declares the packages of the library that it needs itself.
 
-If your own frontend code imports packages of the library, for example in custom views or plugins, change the import paths. The core and the standard plugins of the library 7.1 ship as one package, `fullcalendar`, with a subpath for each plugin. The plugins of the scheduler ship in the same way as `fullcalendar-scheduler`. The rrule, google-calendar and icalendar plugins stay separate `@fullcalendar/*` packages.
+If your own frontend code imports packages of the library, for example in custom views or plugins, change the import paths. The core and the standard plugins of the library 7.1 ship as one package, `fullcalendar`, with a subpath for each plugin. Imports from `@fullcalendar/core` move to `fullcalendar`. The plugins of the scheduler ship in the same way as `fullcalendar-scheduler`. The rrule, google-calendar and icalendar plugins stay separate `@fullcalendar/*` packages.
 
 ```js
 // was: import dayGridPlugin from '@fullcalendar/daygrid';
@@ -150,7 +157,7 @@ import dayGridPlugin from 'fullcalendar/daygrid';
 import resourceTimelinePlugin from 'fullcalendar-scheduler/resource-timeline';
 ```
 
-The *Vanilla JS* section of the [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js) lists the paths of the other plugins. Imports from `@fullcalendar/core` move to `fullcalendar`.
+The *Vanilla JS* section of the [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js) lists the paths of the other plugins.
 
 Some packages of the library are gone or renamed. If your frontend code imports `@fullcalendar/moment-timezone`, remove the import. The library 7.1 resolves time zones itself.
 
@@ -200,13 +207,13 @@ calendar.options().setRawOption("myPluginOption", true);
 | Removed | Replacement |
 |---|---|
 | `setOption(Option, …)` | the setter of the option, such as `options().setFirstDay(…)` |
-| `getOption(Option)`, `getOption(Option, false)` | the getter of the option, such as `options().getFirstDay()`. It returns the value or `null`, not an `Optional`, see [Getters return null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#getters-return-null) |
+| `getOption(Option)`, `getOption(Option, false)` | the getter of the option, such as `options().getFirstDay()`. It returns the value in the type of the getter, such as a `CalendarDuration` for `getSlotMinTime()`. Where the previous version returned an empty `Optional`, it returns `null`, see [Getters return null](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#getters-return-null) |
 | `getOption(Option, true)` | no counterpart. It returned the value the client got, and no typed getter returns that value. Read the getter of the option, or `getRawOption` for a raw option |
 | `setOption(SchedulerOption, …)`, `getOption(SchedulerOption, …)` | like the `Option` rows, see [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#scheduler-options) |
 | `setOption(String, …)` | `options().setRawOption(String, …)`, see [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#raw-options) |
 | `getOption(String)`, `getOption(String, boolean)` | `options().getRawOption(String)` |
 | `setViewSpecificOption(…)`, `setViewSpecificOptions(…)` | `options().view(view)` with the setter of the option, or `setRawOption` for an option without a setter, see [View-specific options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#view-specific-options) |
-| the overloads with a separate server-side value, such as `setOption(Option, Object, Object)` | the setter of the option, with the typed value |
+| the overloads with a separate server-side value, such as `setOption(Option, Object, Object)` | the setter of the option, with the typed value. For a string key, use `setRawOption` with the client value and keep the server-side value in your own code |
 | the overloads with a `JsonItemPropertyConverter` | `setRawOption` with the JSON of the converter, see [Raw options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#raw-options) |
 
 A typed setter takes fewer forms of a value than `setOption` did. If you passed one of these values, pass the typed value instead:
@@ -214,6 +221,7 @@ A typed setter takes fewer forms of a value than `setOption` did. If you passed 
 | Value passed to `setOption` | Typed value |
 |---|---|
 | `Option.LOCALE` with a language code, such as `"de"` | a `Locale`, such as `Locale.GERMAN`, or a `LocaleValue` |
+| `Option.TIMEZONE` with a zone id or `"local"` | a `Timezone`, such as `new Timezone(ZoneId.of(…))` or `Timezone.LOCAL`. See [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#time-zone-option) |
 | `Option.DIRECTION` with `"ltr"` or `"rtl"` | `Direction.LTR` or `Direction.RTL` |
 | `Option.FIRST_DAY` with a number, 0 for Sunday | a `DayOfWeek`, such as `DayOfWeek.SUNDAY` |
 | `Option.HIDDEN_DAYS` with an array of numbers, a `DayOfWeek[]` or a collection of `DayOfWeek` | a `Set<DayOfWeek>`, such as `EnumSet.of(…)` |
@@ -221,6 +229,7 @@ A typed setter takes fewer forms of a value than `setOption` did. If you passed 
 | `Option.CONTENT_HEIGHT` with `"auto"` | `HeightValue.AUTO`. The `String` setter throws an `IllegalArgumentException` for `"auto"` |
 | `Option.ENTRY_ORDER` with a comma-separated string, such as `"start,-duration"` | one argument per property, such as `setEntryOrder("start", "-duration")`. A comma throws an `IllegalArgumentException` |
 | `Option.ENTRY_DISPLAY` with a string, such as `"background"` | a `DisplayMode`, such as `DisplayMode.BACKGROUND` |
+| `Option.WEEK_NUMBER_CALCULATION` with `"ISO"` or `"local"` | `WeekNumberCalculation.ISO` or `WeekNumberCalculation.LOCAL` |
 | `Option.VALID_RANGE` with a `Map` | a `DateRange` |
 | `Option.BUSINESS_HOURS` with `true` | `BusinessHoursValue.DEFAULT` |
 | `Option.ENTRY_CONSTRAINT` or `Option.SELECT_CONSTRAINT` with `"businessHours"` | `ConstraintValue.BUSINESS_HOURS`. The `String` setter compiles with `"businessHours"`, but throws an `IllegalArgumentException` |
@@ -233,14 +242,12 @@ calendar.options().setBusinessHours(BusinessHoursValue.DEFAULT);
 calendar.options().setEntryConstraint(ConstraintValue.BUSINESS_HOURS);
 ```
 
-If the setter of an option takes no form of your value, such as a format string of a formatting plugin, set the option with `setRawOption` and its library name:
+If the setter of an option takes no form of your value, such as a format string of a formatting plugin, set the option with `setRawOption` and its library name. The library name is the name of the setter without `set`, with `event` in place of `entry`, such as `eventClass` for `setEntryClass`:
 
 ```java
 // was: calendar.setOption(Option.DAY_HEADER_FORMAT, "ddd D/M");
 calendar.options().setRawOption("dayHeaderFormat", "ddd D/M");
 ```
-
-If you used `getOptionKey()` of a constant to get the option name, write the library name of the option as a string instead, for example for `setRawOption`. [Options set with a string key](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#options-set-with-a-string-key) explains how to find that name.
 
 The [Option constants](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-constants) section lists the constants whose setter has another name or that have no setter.
 
@@ -255,7 +262,9 @@ If you passed a `JsonItemPropertyConverter`, convert the value yourself and pass
 calendar.options().setRawOption("myOption", converter.toClientModel(value, null));
 ```
 
-If you set several converters, use the first one whose `supports(value)` returns true, as the previous version did. `setRawOption` passes a `JsonNode` on unchanged. It converts any other value itself, which can give different JSON, see [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-values-sent-to-the-client).
+If you set several converters, use the first one whose `supports(value)` returns true, as the previous version did.
+
+`setRawOption` passes a `JsonNode` on unchanged. It converts any other value itself, which can give different JSON, see [Option values sent to the client](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-values-sent-to-the-client).
 
 `getRawOption` returns an `Optional<JsonNode>` with the JSON the client gets, not the Java value. Read the value from the JSON:
 
@@ -289,7 +298,7 @@ The previous version used Jackson only for a value set with `setOption` on an at
   - as a view-specific option, with `setViewSpecificOption` or `setViewSpecificOptions`
 - The value is one of these:
   - an object of your own
-  - a `Locale`, and your own JavaScript reads it
+  - a `Locale`, a `java.util.Date` or a `ZonedDateTime`, and your own JavaScript reads it
 
 If this affects you and the value should arrive as text, pass the `String` instead, or let the class implement `ClientSideValue` and return the value from `getClientSideValue()`. For example, a `RoomLabel` that has a `toString()` but no getters now arrives as `{}`, so pass its text:
 
@@ -298,7 +307,7 @@ If this affects you and the value should arrive as text, pass the `String` inste
 calendar.options().setRawOption("myOption", new RoomLabel("Room 4").toString());
 ```
 
-Otherwise the value arrives as before, and your code needs no change beyond the replacement in [Removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-option-methods). Strings, numbers, booleans, `ClientSideValue` and `JsCallback` are not affected. The typed setters of the options object convert their values themselves.
+Otherwise the value arrives as before, and your code needs no change beyond the replacement in [Removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-option-methods). Strings, numbers, booleans, `ClientSideValue` and `JsCallback` are not affected. Values passed to the typed setters of the options object are not affected either.
 
 ### Time serialization
 
@@ -347,9 +356,9 @@ The getters of the options object do not see an option from the initial options.
 Optional<JsonNode> weekends = calendar.options().getRawOption("weekends");
 ```
 
-A `timeZone` in the initial options is an exception. It sets the time zone of the options object, so `options().setTimeZone(…)` changes it later, see [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#time-zone-option).
+Unlike other initial options, a `timeZone` sets the time zone of the options object, so `options().setTimeZone(…)` changes it later, see [Time zone option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#time-zone-option).
 
-The entries of `views` are an exception as well. They register custom views and do not become raw options. Change their options with `options().view(…)`, whose values win over the initial `views` entry.
+The entries of `views` also differ. They register custom views and do not become raw options. Change their options with `options().view(…)`, whose values win over the initial `views` entry.
 
 ### Dropped defaults
 
@@ -465,12 +474,12 @@ If the initial options of `new FullCalendar(ObjectNode)` or `new FullCalendarSch
 
 ### Default locale
 
-This affects calendars that you create in one of these ways and give no locale:
+Calendars without a locale now show the default locale, `CalendarLocale.getDefaultLocale()`, instead of English, the default of the library. This affects calendars that you create in one of these ways:
 
 - `new FullCalendar()`
 - `new FullCalendarScheduler()`
 
-In the previous version, these showed English, the default of the library. They now show the default locale, `CalendarLocale.getDefaultLocale()`. Their language or date format may change, unless the default locale is `CalendarLocale.ENGLISH`.
+Their language or date format may change, unless the default locale is `CalendarLocale.ENGLISH`.
 
 The default locale is the locale of the Java VM if the calendar supports it, for example `de_AT` or `pt_BR`. If the calendar supports only the language of that locale, it falls back to that language, for example `fr` for `fr_FR`. Otherwise it is English. `CalendarLocale.setDefault` replaces it.
 
@@ -511,7 +520,7 @@ LocalTime start = hours.getStart().toLocalTime();
 
 The old comparison with `LocalTime.MAX` still compiles, but now returns `false` for 24:00. Search your code for `equals(LocalTime.MAX)`.
 
-`toLocalTime()` throws for 24:00 and later, because `LocalTime` cannot hold these times.
+`toLocalTime()` throws for 24:00 and later, because `LocalTime` cannot hold these times. Check an end for 24:00 and later before you call `toLocalTime()` on it.
 
 Code that only sets business hours needs no change. `end(LocalTime.MAX)` still means 24:00.
 
@@ -531,9 +540,9 @@ These types moved from the package `org.vaadin.stefan.fullcalendar` to `org.vaad
 
 ## Option constants
 
-Most constants of `Option` are replaced by a setter of `options()` with the name of the constant, such as `setFirstDay` for `Option.FIRST_DAY`. The setters follow the option names of the library 7.1, so some of them have a different name.
+The setters of `options()` follow the option names of the library 7.1, so some of them have a different name.
 
-This section lists the renamed setters, the split render hooks, the hooks of background entries and the removed options. It also covers option names written as strings, the arguments of callbacks and the class name options.
+This section lists the renamed setters, the split render hooks, the hooks of background entries and the removed options. It also covers option names written as strings, the class name options and the arguments of callbacks.
 
 ### Option renames
 
@@ -584,52 +593,6 @@ calendar.options().setSlotHeaderInterval("01:00");
 
 The constants of options that the library 7.1 dropped are listed under [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-options). The renamed options of the Scheduler are listed under [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#scheduler-options).
 
-### Options set with a string key
-
-The add-on does not translate an option name that you write as a string. The library 7.1 ignores an option with an old name and logs `FullCalendar: Unknown option` with the name in the browser console. After the upgrade, check the console for this message.
-
-Check the places where you write option names yourself:
-
-- `options().setRawOption(…)` and `options().view(…).setRawOption(…)`, which replace `setOption` and `setViewSpecificOption` with a string key
-- the initial options of the `FullCalendar(ObjectNode)` or `FullCalendarScheduler(ObjectNode)` constructor
-- the settings of a custom view
-
-The library name of an option is the name of its setter without `set`, with `event` in place of `entry`. For example, `setSlotHeaderFormat` sets `slotHeaderFormat`, and `setEntryClass` sets `eventClass`:
-
-```java
-// was: calendar.setOption("slotLabelInterval", "01:00");
-calendar.options().setRawOption("slotHeaderInterval", "01:00");
-```
-
-These tables show what to rename or remove:
-
-- [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-renames)
-- [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#split-render-hooks)
-- [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-options)
-- [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#scheduler-options)
-
-The [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js) lists the old and new library names.
-
-### Properties of callback arguments
-
-A JavaScript callback gets an `info` object from the library. The library 7.1 renamed or removed some of its properties. For example, the object that `info.event.toPlainObject()` returns has one `color` in place of `backgroundColor` and `borderColor`.
-
-If a `JsCallback` of yours reads such a property, check it against the [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js). Callbacks that do not read the `info` object need no change.
-
-### Class name options take a string
-
-The library 7.1 renamed every `*ClassNames` option to `*Class`. These options take a single string of space-separated class names, or a callback that returns one. Their setters take a `String` or a `JsCallback`.
-
-The library ignores an array and logs a warning in the browser console. So a callback that returned `['a', 'b']` in the previous version has to return `'a b'`:
-
-```java
-// was: calendar.setOption(Option.ENTRY_CLASS_NAMES, JsCallback.of("function(arg) { return ['urgent', 'large']; }"));
-calendar.options().setEntryClass(JsCallback.of("function(arg) { return 'urgent large'; }"));
-
-// a plain string needs no callback
-calendar.options().setDayHeaderClass("my-header");
-```
-
 ### Split render hooks
 
 The library 7.1 split some render hooks by the part of the view they render. The now indicator, week number and all-day hooks have no setter under their old name. Use the setters for the part you styled:
@@ -648,7 +611,7 @@ calendar.options().setNowIndicatorLineClass("my-now");
 | `Option.ALL_DAY_CLASS_NAMES`, `Option.ALL_DAY_CONTENT`, `Option.ALL_DAY_DID_MOUNT`, `Option.ALL_DAY_WILL_UNMOUNT` | all-day header of time grid views | `setAllDayHeaderClass` and the other `setAllDayHeader*` setters |
 | the same constants | "all-day" text of an entry in the list view | the entry render hooks, such as `setEntryContent` |
 
-The day cell and day header hooks stay, but cover fewer parts of the view. The setters that replace `DAY_CELL_CLASS_NAMES`, `DAY_CELL_CONTENT` and `DAY_HEADER_CLASS_NAMES` are listed under [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-renames). The others carry the name of the constant, such as `setDayCellDidMount` and `setDayHeaderContent`. If your hooks styled one of the parts they no longer cover, add the hooks of that part:
+The day cell and day header hooks stay, but cover fewer parts of the view. If your hooks styled one of the parts they no longer cover, add the hooks of that part:
 
 | Previous constants | No longer covers | Add |
 |---|---|---|
@@ -662,7 +625,9 @@ calendar.options().setDayCellClass("my-day");
 calendar.options().setDayLaneClass("my-day"); // the day columns of time grid views
 ```
 
-If you add a content hook for the list day headings with `setListDayHeaderContent`, the library calls it once for each text of the heading. `info.level` is 0 for the `listDayFormat` text and 1 for the `listDayAltFormat` text.
+The setters that replace `DAY_CELL_CLASS_NAMES`, `DAY_CELL_CONTENT` and `DAY_HEADER_CLASS_NAMES` are listed under [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-renames). The others carry the name of the constant, such as `setDayCellDidMount` and `setDayHeaderContent`.
+
+A content hook set with `setListDayHeaderContent` runs once for each text of the heading. Check `info.level` to tell them apart.
 
 ### Hooks of background entries
 
@@ -683,7 +648,7 @@ The library 7.1 dropped these options, so this version has no setter for them:
 | Previous constant | What to do |
 |---|---|
 | `Option.ENTRY_BACKGROUND_COLOR`, `Option.ENTRY_BORDER_COLOR` | Use `options().setEntryColor(…)`. The library 7.1 has one entry color. See [Entry and entry source colors](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Entries#entry-and-entry-source-colors) |
-| `Option.NATIVE_TOOLBAR_BUTTON_HINTS` | Use `setTodayHint`, `setPrevHint`, `setNextHint` and `setViewHint` |
+| `Option.NATIVE_TOOLBAR_BUTTON_HINTS` | Use the hint setters, such as `setTodayHint` and `setViewHint` |
 | `Option.NATIVE_TOOLBAR_BUTTON_TEXT` | Use `setButtons` |
 | `Option.NATIVE_TOOLBAR_DEFAULT_RANGE_SEPARATOR`, `Option.NATIVE_TOOLBAR_TITLE_RANGE_SEPARATOR` | Remove. The `Intl` API of the browser formats date ranges now |
 | `Option.FIXED_MIRROR_PARENT` | Remove. The dragged entry is always attached to `<body>` |
@@ -691,11 +656,57 @@ The library 7.1 dropped these options, so this version has no setter for them:
 | `Option.TIME_HINT`, `Option.ENTRY_HINT` | Remove. The list view no longer renders the table headers that these options labeled |
 | `Option.CONTENT_SECURITY_POLICY`, `Option.DRAG_SCROLL_ELS` | Remove. The library 7.1 does not read these options |
 
-The hint setters take a string or a `TextValue` each, and `setViewHint` covers the view buttons.
-
 `setButtons` takes one map per button. The locale provides the default texts, so set only the texts you change:
 
 ```java
 // was: calendar.setOption(Option.NATIVE_TOOLBAR_BUTTON_TEXT, Map.of("today", "Heute"));
 calendar.options().setButtons(Map.of("today", Map.of("text", "Heute")));
 ```
+
+The hint setters take a string or a `TextValue` each, and `setViewHint` covers the view buttons. For the hint of a single button, such as one view button or `prevYear`, set `hint` in its `setButtons` entry, for example `Map.of("dayGridMonth", Map.of("hint", "Month view"))`.
+
+### Options set with a string key
+
+The add-on does not translate an option name that you write as a string. The library 7.1 ignores an option with an old name and logs `FullCalendar: Unknown option` with the name in the browser console. After the upgrade, check the console for this message.
+
+Check the places where you write option names yourself:
+
+- `options().setRawOption(…)` and `options().view(…).setRawOption(…)`, which replace `setOption` and `setViewSpecificOption` with a string key
+- the initial options of the `FullCalendar(ObjectNode)` or `FullCalendarScheduler(ObjectNode)` constructor
+- the settings of a custom view
+
+Write the library name of the option, as described under [Removed option methods](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-option-methods). For example, `slotLabelInterval` is now `slotHeaderInterval`:
+
+```java
+// was: calendar.setOption("slotLabelInterval", "01:00");
+calendar.options().setRawOption("slotHeaderInterval", "01:00");
+```
+
+These tables show what to rename or remove:
+
+- [Option renames](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#option-renames)
+- [Split render hooks](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#split-render-hooks)
+- [Removed options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-FullCalendar-and-options#removed-options)
+- [Scheduler options](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.3-to-8.0-Scheduler#scheduler-options)
+
+The [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js) lists the old and new library names.
+
+### Class name options take a string
+
+The library 7.1 renamed every `*ClassNames` option to `*Class`. These options take a single string of space-separated class names, or a callback that returns one. Their setters take a `String` or a `JsCallback`.
+
+The library ignores an array and logs a warning in the browser console. So a callback that returned `['a', 'b']` in the previous version has to return `'a b'`:
+
+```java
+// was: calendar.setOption(Option.ENTRY_CLASS_NAMES, JsCallback.of("function(arg) { return ['urgent', 'large']; }"));
+calendar.options().setEntryClass(JsCallback.of("function(arg) { return 'urgent large'; }"));
+
+// a plain string needs no callback
+calendar.options().setDayHeaderClass("my-header");
+```
+
+### Properties of callback arguments
+
+A JavaScript callback gets an `info` object from the library. The library 7.1 renamed or removed some of its properties. For example, the object that `info.event.toPlainObject()` returns has one `color` in place of `backgroundColor` and `borderColor`.
+
+If a `JsCallback` of yours reads such a property, check it against the [upgrade guide of the library](https://fullcalendar.io/docs/upgrading-from-v6-js). Callbacks that do not read the `info` object need no change.
