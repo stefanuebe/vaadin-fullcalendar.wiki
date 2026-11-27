@@ -4,7 +4,8 @@ FullCalendar for Flow brings the FullCalendar JavaScript library to Vaadin as a 
 
 ## Requirements
 
-- **Version 8.x**: Vaadin 25.3+ / Java 21+
+- **Version 8.1+**: Vaadin 25.4+ / Java 21+
+- **Version 8.0**: Vaadin 25.3+ / Java 21+
 - **Version 7.x**: Vaadin 25+ / Java 21+
 - **Version 6.x**: Vaadin 14-24 / Java 11+
 

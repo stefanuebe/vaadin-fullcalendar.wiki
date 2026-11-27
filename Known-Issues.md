@@ -42,11 +42,11 @@ They point at Vaadin's generated file `src/main/frontend/generated/jsx-dev-trans
 
 Vaadin keeps a modified `tsconfig.json` and does not overwrite it. Commit the file, as Vaadin recommends.
 
-## Server-defined JavaScript callbacks need `unsafe-eval`
+## JavaScript callbacks from text need `unsafe-eval`
 
-The add-on uses `new Function()` to evaluate the JavaScript callbacks that the server defines, for example for the render hooks of entries. See [Event Render Hooks](https://fullcalendar.io/docs/event-render-hooks) for the underlying feature of the library.
+A callback given as text, such as `JsCallback.of(String)` or a setter that takes the JavaScript as a string, like `addEntryNativeEventListener(String, String)`, is turned into a function by the browser with `new Function()`. A Content Security Policy without `unsafe-eval`, such as the policy of Vaadin's strict mode, refuses it, and the callback is missing.
 
-A Content Security Policy without `unsafe-eval` blocks `new Function()`, so options with a JavaScript callback do not work. If your application sets a Content Security Policy and you use such callbacks, add `'unsafe-eval'` to its `script-src`.
+Declare such callbacks as snippets, which work under that policy. [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy) shows how. If your application sets its own policy, you can also add `'unsafe-eval'` to its `script-src`.
 
 ## Single-month mount hooks in multi-month views
 
