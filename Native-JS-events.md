@@ -20,9 +20,9 @@ The listeners are attached when the library adds the element of an entry to the 
 
 The add-on does not check or sanitize the JavaScript. Never build it from user input.
 
-`addEntryNativeEventListener` also takes a `JsCallback`, so under a strict Content Security Policy the listener can be a snippet, see [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy). `JsCallback.of(MyCallbacks.class)` finds the method by the name of the browser event, `dblclick` in the following sample.
+Under a strict Content Security Policy, the browser refuses a function given as text, and the listener is missing. For such an application, `addEntryNativeEventListener` also takes a `JsCallback` with a snippet, see [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy). `JsCallback.of(MyCallbacks.class)` finds the method by the name of the browser event, `dblclick` in the following sample.
 
-A snippet does not see `info` on its own. `@JsFunctionParameterNames("info")` passes it to the expression under that name:
+A snippet does not see `info` on its own. `@JsFunctionParameterNames("info")` passes it to the expression under that name. The imports are those of the sample on Calendar configuration, plus `com.vaadin.flow.js.JsFunctionParameterNames`:
 
 ```java
 @JsDefinition

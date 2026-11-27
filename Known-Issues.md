@@ -44,7 +44,7 @@ Vaadin keeps a modified `tsconfig.json` and does not overwrite it. Commit the fi
 
 ## JavaScript callbacks from text need `unsafe-eval`
 
-A callback given as text, such as `JsCallback.of(String)` or a setter that takes the JavaScript as a string, like `addEntryNativeEventListener(String, String)`, is turned into a function by the browser with `new Function()`. A Content Security Policy without `unsafe-eval`, such as the policy of Vaadin's strict mode, refuses it, and the callback is missing.
+The browser turns a callback given as text into a function with `new Function()`. This covers `JsCallback.of(String)` and the methods that take the JavaScript as a string, such as `addEntryNativeEventListener(String, String)` or `withAllow(String)` of an entry source. A Content Security Policy without `unsafe-eval`, such as the policy of Vaadin's strict mode, refuses it, and the callback is missing.
 
 Declare such callbacks as snippets, which work under that policy. [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy) shows how. If your application sets its own policy, you can also add `'unsafe-eval'` to its `script-src`.
 
