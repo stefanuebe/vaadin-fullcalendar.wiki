@@ -169,11 +169,12 @@ The wider fetches send more entries between server and client. If that is a prob
 The unit depends on the view, see [Views and navigation](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Views-and-navigation). The fetch grows by:
 
 - one day on each side in views whose duration is set in days, such as `CalendarViewImpl.TIME_GRID_DAY`
+- one week on each side in week views, such as `CalendarViewImpl.TIME_GRID_WEEK`, and in custom views whose duration is set in weeks, such as `CalendarDuration.ofWeeks(2)`
 - one month on each side in month views, such as `CalendarViewImpl.DAY_GRID_MONTH`
 - one year on each side in year views, such as `CalendarViewImpl.MULTI_MONTH`
 
-In a view that shows exactly one day, one month or one year, this covers the whole previous and next period. A view that shows three days, for example, gets only one extra day on each side.
+A duration set in days, such as `CalendarDuration.ofDays(14)`, uses the unit day, even when it is a whole number of weeks.
 
-Week views get no prefetch. They fetch only the shown period, as if the prefetch mode were off. The same applies to a custom view whose duration is set in weeks, such as `CalendarDuration.ofWeeks(2)`. A duration set in days, such as `CalendarDuration.ofDays(14)`, uses the unit day, even when it is a whole number of weeks.
+In a view that shows exactly one day, one week, one month or one year, the extra unit covers the whole previous and next period. A view that shows three days, for example, gets only one extra day on each side, and a two-week view one extra week.
 
 When the client cannot determine the unit, it fetches only the shown period and logs a warning in the browser console.
