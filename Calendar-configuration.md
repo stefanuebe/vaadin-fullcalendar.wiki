@@ -127,8 +127,6 @@ MyCallbacks callbacks = JsSnippets.of(MyCallbacks.class);
 calendar.options().setDayCellClass(JsCallback.of(callbacks.todayClass("my-today")));
 ```
 
-The parameters can be strings, numbers, booleans, characters, enums and `null`. `JsCallback.of(JsFunction)` throws an `IllegalArgumentException` for other types.
-
 Inside an option value, such as the `click` of a [button of your own](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar#buttons-of-your-own), there is no option name to find the method by. Use `JsCallback.of(JsFunction)` there.
 
 ## Removing an option
