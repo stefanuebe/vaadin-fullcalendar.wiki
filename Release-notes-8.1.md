@@ -51,6 +51,9 @@ With 8.1, week views also fetch the entries of one week before and one week afte
 - `getComponents()` now returns a copy instead of a live view, because `refresh(resource)` now changes the components right away. You can call `refresh(resource)` while you iterate over the map. If your code kept the map to see later changes, call `getComponents()` again instead.
 - A `ComponentResourceColumn` marked with `withGroup(true)` is now rejected ([#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492)). `setResourceColumns(...)` throws an `IllegalArgumentException`. Previously, such a column caused a script error in the browser. Remove `withGroup(true)` from component columns.
 
-## Scheduler after a page reload ([#499](https://github.com/stefanuebe/vaadin-fullcalendar/issues/499))
+## Calendar after a page reload
 
-A scheduler in a view with `@PreserveOnRefresh` now shows its resources after the browser page is reloaded. Previously, it showed no resources, so the components of a `ComponentResourceColumn` did not show either. Your code needs no change.
+A calendar in a view with `@PreserveOnRefresh` now keeps its view, its date, its remote entry sources and, for a scheduler, its resources after the browser page is reloaded. Your code needs no change.
+
+- The view, the date and the entries of the remote entry sources are back ([#503](https://github.com/stefanuebe/vaadin-fullcalendar/issues/503)). Previously, the calendar showed the initial view and the initial date again, and the entries of its remote entry sources were missing.
+- A scheduler shows its resources ([#499](https://github.com/stefanuebe/vaadin-fullcalendar/issues/499)). Previously, it showed no resources, so the components of a `ComponentResourceColumn` did not show either.
