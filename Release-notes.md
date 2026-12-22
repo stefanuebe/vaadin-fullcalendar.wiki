@@ -17,6 +17,9 @@
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.1)
 - requires Vaadin 25.4
 - the calendar works under Vaadin's strict Content Security Policy, and your own callbacks and native event listeners can be declared as snippets, which run under it
+- prefetch also works in week views and after view switches (#442)
+- fixed components in resource columns: removed with their resource, shown again after a refresh, under their own column header; component columns marked as group are rejected (#490, #491, #492)
+- fixed a calendar in a view with `@PreserveOnRefresh` losing its view, date, remote entry sources and scheduler resources after a page reload (#499, #503)
 
 ## 8.0.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
