@@ -20,6 +20,22 @@ The listeners are attached when the library adds the element of an entry to the 
 
 The add-on does not check or sanitize the JavaScript. Never build it from user input.
 
+Under a strict Content Security Policy, the browser refuses a function given as text, and the listener is missing. For such an application, `addEntryNativeEventListener` also takes a `JsCallback` with a snippet, see [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy). `JsCallback.of(MyCallbacks.class)` finds the method by the name of the browser event, `dblclick` in the following sample.
+
+A snippet does not see `info` on its own. `@JsFunctionParameterNames("info")` passes it to the expression under that name. The imports are those of the sample on Calendar configuration, plus `com.vaadin.flow.js.JsFunctionParameterNames`:
+
+```java
+@JsDefinition
+public interface MyCallbacks extends JsSnippets {
+
+    @JsExpression("return function(e) { alert(info.event.title); };")
+    @JsFunctionParameterNames("info")
+    JsFunction dblclick();
+}
+
+calendar.addEntryNativeEventListener("dblclick", JsCallback.of(MyCallbacks.class));
+```
+
 ## Calling server code
 
 A listener can call server code in two ways: through a method of the view marked with `@ClientCallable`, or through a `CustomEvent` that an element listener of the calendar receives on the server. With a `CustomEvent`, the view needs no method of its own.

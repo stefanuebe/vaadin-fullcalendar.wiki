@@ -183,7 +183,7 @@ The first argument is a key that identifies the column. It is not a resource pro
 
 The column creates a component for each resource in the calendar and for each resource added later, and removes it when the resource is removed.
 
-A component column can be set on one calendar at a time.
+A component column can be set on one calendar at a time. It cannot group resources, because each component belongs to one resource. `setResourceColumns(...)` throws an `IllegalArgumentException` for a component column marked with `withGroup(true)`.
 
 ### Updating components
 

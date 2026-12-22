@@ -26,6 +26,7 @@
 ### [FAQ](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/FAQ)
 ### [Known issues](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Known-Issues)
 ### [Release notes](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes)
+- [8.1](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.1)
 - [8.0](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
 - [7.3](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
 - [6.5](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-6.5)

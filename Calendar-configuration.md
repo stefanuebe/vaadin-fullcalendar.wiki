@@ -70,7 +70,7 @@ Options that decide something while the user works with the calendar can take a 
 
 - The add-on sends the text as it is and does not check it. A syntax error shows in the console of the browser.
 - The function text must not contain unchecked user input.
-- The browser creates the function with `new Function()`. This needs `unsafe-eval` in the Content Security Policy, which the default setup of Vaadin allows. Callbacks do not work with the experimental strict CSP mode of Vaadin.
+- The browser creates the function from the text with `new Function()`. Under a Content Security Policy without `unsafe-eval`, use a snippet instead, see [Callbacks under a strict Content Security Policy](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#callbacks-under-a-strict-content-security-policy).
 
 To remove a callback, pass `null` to the setter. `JsCallback.clearCallback()` returns `null` and makes the call easier to read.
 
@@ -81,6 +81,53 @@ A callback sometimes needs the calendar object of the library, for example to re
 A callback written as a regular function is called with `this` set to the calendar of the library. Callbacks that run while the calendar is being created can get a different `this`, and an arrow function has no `this` of its own. The Javadoc of `JsCallback` lists the cases where `this` is not the calendar.
 
 Prefer the arguments over `this`.
+
+### Callbacks under a strict Content Security Policy
+
+Vaadin 25.4 has a strict mode for its Content Security Policy, set with `vaadin.content-security-policy=strict`. In production mode, Vaadin then sends a policy that lets the browser run only the JavaScript of the application bundle. A function built from text is refused, so a callback from `JsCallback.of(String)` is missing in the browser. The calendar itself renders without the callback. Features of the add-on that run in the browser, such as setting the element ids of the entries, need no setup.
+
+In development mode, Vaadin sends no such policy, so a callback from text still runs there. Check the callbacks in a production build.
+
+An application with the strict policy declares its callbacks as JavaScript snippets of Vaadin. A snippet is a method of an interface that extends `JsSnippets` and is annotated with `@JsDefinition`. Vaadin's build puts the JavaScript of these methods into the application bundle, so the browser runs it under the strict policy.
+
+The method returns `JsFunction`. Its `@JsExpression` holds the same function text you would pass to `JsCallback.of(String)`, with `return` in front:
+
+```java
+import com.vaadin.flow.dom.JsFunction;
+import com.vaadin.flow.js.JsDefinition;
+import com.vaadin.flow.js.JsExpression;
+import com.vaadin.flow.js.JsSnippets;
+import org.vaadin.stefan.fullcalendar.option.JsCallback;
+
+@JsDefinition
+public interface MyCallbacks extends JsSnippets {
+
+    @JsExpression("return function(info) { info.el.title = info.event.title; };")
+    JsFunction entryDidMount();
+}
+
+calendar.options().setEntryDidMount(JsCallback.of(MyCallbacks.class));
+```
+
+`JsCallback.of(MyCallbacks.class)` finds the method by the name of the option or property it is set for, here `entryDidMount`. For a [raw option](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Calendar-configuration#raw-options), that is the name of the option in the library. For another setter, such as one of an entry source or a resource, it is the setter's name without `set` or `with`, for example `allow` for `withAllow`. For `addEntryNativeEventListener`, it is the name of the browser event. The method must not have parameters. If the interface has no such method, an `IllegalArgumentException` is thrown. For an option of `calendar.options()`, that happens when the option is sent to the browser. The other setters throw it right away.
+
+The JavaScript of a snippet has to be complete when the application is built, so text joined at runtime, such as `"... " + color + " ..."`, cannot be a snippet. Values the server decides at runtime, such as a CSS class name, go in as parameters of the method. The expression reads them as `$0`, `$1` and so on, and `JsCallback.of(JsFunction)` takes the result of the call. Here the interface gets a second method:
+
+```java
+@JsDefinition
+public interface MyCallbacks extends JsSnippets {
+
+    // entryDidMount() as above
+
+    @JsExpression("return function(arg) { return arg.isToday ? $0 : ''; };")
+    JsFunction todayClass(String className);
+}
+
+MyCallbacks callbacks = JsSnippets.of(MyCallbacks.class);
+calendar.options().setDayCellClass(JsCallback.of(callbacks.todayClass("my-today")));
+```
+
+Inside an option value, such as the `click` of a [button of your own](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Native-toolbar#buttons-of-your-own), there is no option name to find the method by. Use `JsCallback.of(JsFunction)` there.
 
 ## Removing an option
 

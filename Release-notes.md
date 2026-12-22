@@ -1,4 +1,5 @@
 ## Index
+* [8.1.x](#81x)
 * [8.0.x](#80x)
 * [7.3.x](#73x)
 * [7.2.x](#72x)
@@ -11,6 +12,11 @@
 * [6.0.x](#60x)
 * [4.1.x](#41x)
 * [4.0.x](#40x)
+
+## 8.1.x
+[Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.1)
+- requires Vaadin 25.4
+- the calendar works under Vaadin's strict Content Security Policy, and your own callbacks and native event listeners can be declared as snippets, which run under it
 
 ## 8.0.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-8.0)
