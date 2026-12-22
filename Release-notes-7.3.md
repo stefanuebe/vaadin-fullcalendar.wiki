@@ -9,6 +9,14 @@ Bug fixes cover entries, drag and resize, entry providers, the time zone option,
 
 Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
+## 7.3.1 — Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490))
+
+7.3.1 fixes how the components of a `ComponentResourceAreaColumn` show on the page. Your code needs no change.
+
+- **The components of a removed resource are removed from the page.** Before, they stayed on the page, and a resource added again with the same id showed the old component instead of its new one.
+- **After `refresh(resource)`, `refreshAll()` or a new call of `setResourceAreaColumns(...)`, the cells show the new components.** Before, the cells stayed empty after `refresh(resource)` and `refreshAll()`, and kept showing the old components after a new call of `setResourceAreaColumns(...)`.
+- **After the resource columns are set again in a different order, each component shows under its own column header.** Before, a component could show under the header of another component column.
+
 ## Platform
 
 - the FullCalendar library 6.1.21, while the FullCalendar Scheduler library stays on 6.1.9

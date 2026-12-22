@@ -9,9 +9,19 @@ This page gives you an overview of the major changes that came with the release 
 - **Upgrade to 7.1/7.2** if you can move to Vaadin 25 / Java 21. That's the forward line; 6.x is maintenance-track.
 - 6.5 and 7.2 share the same feature set; the choice is about platform, not functionality.
 
-## 6.5.3 — All-day entry end on the DST day ([#274](https://github.com/stefanuebe/vaadin-fullcalendar/issues/274))
+## 6.5.3
+
+### All-day entry end on the DST day ([#274](https://github.com/stefanuebe/vaadin-fullcalendar/issues/274))
 
 - **An all-day entry without end gets the next day as end, also on the DST day.** The client added 24 hours to the start. On the 25-hour day at the end of daylight saving time that stays on the same date, so the server received an end equal to the start. The end is now the start date plus one calendar day. This is the backport of the fix in 7.3.0.
+
+### Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490))
+
+- **The components a `ComponentResourceAreaColumn` shows for a removed resource are removed from the page.** Before, they stayed on the page, and a resource added again with the same id showed the old component instead of its new one.
+- **After `refresh(resource)`, `refreshAll()` or a new call of `setResourceAreaColumns(...)`, the cells of a `ComponentResourceAreaColumn` show the new components.** Before, the cells stayed empty after `refresh(resource)` and `refreshAll()`, and kept showing the old components after a new call of `setResourceAreaColumns(...)`.
+- **After the resource columns are set again in a different order, each component shows under its own column header.** Before, a component could show under the header of another component column.
+
+Your code needs no change.
 
 ## 6.5.2 — FullCalendar and its model are Java-serializable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
