@@ -39,3 +39,11 @@ The prefetch mode is on by default. It widens each entry fetch on both sides, so
 With 8.1, week views also fetch the entries of one week before and one week after the shown period. This applies to the built-in week views and to custom views whose duration is set in weeks. A built-in week view now fetches three weeks of entries instead of one. Your code needs no change. If the extra entries are a problem, for example with slow connections or many entries, switch the prefetch mode off with `calendar.setPrefetchEnabled(false)`. See [Prefetch mode](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Entry-providers#prefetch-mode).
 
 8.1 also fixes how far the first fetch after a view switch is widened. Previously, the first fetch after a view switch was widened by the unit of the previous view, for example by one month after a switch from a month view to a week or day view. Now each fetch is widened by the unit of the view it is for, whatever view came before.
+
+## Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490))
+
+8.1 fixes how the components of a `ComponentResourceColumn` show on the page. Your code needs no change.
+
+- The components of a removed resource are now removed from the page. Previously, they stayed on the page, and a resource added again with the same id showed the old component instead of its new one.
+- After `refresh(resource)`, `refreshAll()` or a new call of `setResourceColumns(...)`, the cells show the new components. Previously, the cells stayed empty after `refresh(resource)` and `refreshAll()`, and kept showing the old components after a new call of `setResourceColumns(...)`.
+- After the resource columns are set again in a different order, each component shows under its own column header. Previously, a component could show under the header of another component column.
