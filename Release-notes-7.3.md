@@ -9,7 +9,9 @@ Bug fixes cover entries, drag and resize, entry providers, the time zone option,
 
 Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
-## 7.3.1 — Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490), [#491](https://github.com/stefanuebe/vaadin-fullcalendar/issues/491), [#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492))
+## 7.3.1
+
+### Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490), [#491](https://github.com/stefanuebe/vaadin-fullcalendar/issues/491), [#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492))
 
 7.3.1 fixes how the components of a `ComponentResourceAreaColumn` show on the page and when `refresh(resource)` and `refreshAll()` take effect. `getComponents()` now returns a copy. Your code needs no change, unless it keeps that map to see later changes or marks a component column with `withGroup(true)`.
 
@@ -19,6 +21,19 @@ Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/
 - **`refresh(resource)` and `refreshAll()` take effect right away.** Before, they did their work only just before the response to the browser. A resource removed after `refresh(resource)` in the same request could then get a new component, and the `IllegalStateException` that `refresh(resource)` and `refreshAll()` throw when a callback returns null or an already attached component did not reach your code.
 - **`getComponents()` returns a copy instead of a live view, because `refresh(resource)` now changes the components right away.** You can call `refresh(resource)` while you iterate over the map. If your code kept the map to see later changes, call `getComponents()` again instead.
 - **A `ComponentResourceAreaColumn` marked with `withGroup(true)` is rejected.** `setResourceAreaColumns(...)` throws an `IllegalArgumentException`. Before, such a column caused a script error in the browser. Remove `withGroup(true)` from component columns.
+
+### Options set while the calendar is detached ([#498](https://github.com/stefanuebe/vaadin-fullcalendar/issues/498))
+
+- **An option set while the calendar is detached keeps its value when the calendar is attached again.** Before, if the option was also set while the calendar was attached, that older value came back on the attach.
+
+Your code needs no change.
+
+### Calendar after a page reload ([#499](https://github.com/stefanuebe/vaadin-fullcalendar/issues/499), [#503](https://github.com/stefanuebe/vaadin-fullcalendar/issues/503))
+
+A calendar in a view with `@PreserveOnRefresh` now keeps its view, its date, the options set after the first attach, its remote entry sources and, for a scheduler, its resources after the browser page is reloaded. Your code needs no change.
+
+- **The view, the date, the options and the entries of the remote entry sources are back.** Before, the calendar showed the initial view and the initial date again, options set after the first attach were lost, and the entries of its remote entry sources were missing.
+- **A scheduler shows its resources.** Before, it showed no resources, so the components of a `ComponentResourceAreaColumn` did not show either.
 
 ## Platform
 

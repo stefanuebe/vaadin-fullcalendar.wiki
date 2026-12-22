@@ -28,6 +28,11 @@
 ## 7.3.x
 [Details](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Release-notes-7.3)
 
+**7.3.1**
+- fixed components in resource columns: removed with their resource, shown again after a refresh, under their own column header; component columns marked as group are rejected; `getComponents()` returns a copy (#490, #491, #492)
+- fixed an option set while the calendar is detached falling back to its older value on the next attach (#498)
+- fixed a calendar in a view with `@PreserveOnRefresh` losing its view, date, options, remote entry sources and scheduler resources after a page reload (#499, #503)
+
 **7.3.0**
 - added extended props for entries and resources (#295)
 - renamed the client-side event sources to remote entry sources (#295)
