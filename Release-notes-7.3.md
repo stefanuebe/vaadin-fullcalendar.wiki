@@ -9,13 +9,16 @@ Bug fixes cover entries, drag and resize, entry providers, the time zone option,
 
 Some fixes change behavior. The [migration guide](https://github.com/stefanuebe/vaadin-fullcalendar/wiki/Migration-guide-7.2-to-7.3) lists what to check.
 
-## 7.3.1 — Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490))
+## 7.3.1 — Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490), [#491](https://github.com/stefanuebe/vaadin-fullcalendar/issues/491), [#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492))
 
-7.3.1 fixes how the components of a `ComponentResourceAreaColumn` show on the page. Your code needs no change.
+7.3.1 fixes how the components of a `ComponentResourceAreaColumn` show on the page and when `refresh(resource)` and `refreshAll()` take effect. `getComponents()` now returns a copy. Your code needs no change, unless it keeps that map to see later changes or marks a component column with `withGroup(true)`.
 
 - **The components of a removed resource are removed from the page.** Before, they stayed on the page, and a resource added again with the same id showed the old component instead of its new one.
 - **After `refresh(resource)`, `refreshAll()` or a new call of `setResourceAreaColumns(...)`, the cells show the new components.** Before, the cells stayed empty after `refresh(resource)` and `refreshAll()`, and kept showing the old components after a new call of `setResourceAreaColumns(...)`.
 - **After the resource columns are set again in a different order, each component shows under its own column header.** Before, a component could show under the header of another component column.
+- **`refresh(resource)` and `refreshAll()` take effect right away.** Before, they did their work only just before the response to the browser. A resource removed after `refresh(resource)` in the same request could then get a new component, and the `IllegalStateException` that `refresh(resource)` and `refreshAll()` throw when a callback returns null or an already attached component did not reach your code.
+- **`getComponents()` returns a copy instead of a live view, because `refresh(resource)` now changes the components right away.** You can call `refresh(resource)` while you iterate over the map. If your code kept the map to see later changes, call `getComponents()` again instead.
+- **A `ComponentResourceAreaColumn` marked with `withGroup(true)` is rejected.** `setResourceAreaColumns(...)` throws an `IllegalArgumentException`. Before, such a column caused a script error in the browser. Remove `withGroup(true)` from component columns.
 
 ## Platform
 

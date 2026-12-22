@@ -15,13 +15,16 @@ This page gives you an overview of the major changes that came with the release 
 
 - **An all-day entry without end gets the next day as end, also on the DST day.** The client added 24 hours to the start. On the 25-hour day at the end of daylight saving time that stays on the same date, so the server received an end equal to the start. The end is now the start date plus one calendar day. This is the backport of the fix in 7.3.0.
 
-### Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490))
+### Components in resource columns ([#490](https://github.com/stefanuebe/vaadin-fullcalendar/issues/490), [#491](https://github.com/stefanuebe/vaadin-fullcalendar/issues/491), [#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492))
 
 - **The components a `ComponentResourceAreaColumn` shows for a removed resource are removed from the page.** Before, they stayed on the page, and a resource added again with the same id showed the old component instead of its new one.
 - **After `refresh(resource)`, `refreshAll()` or a new call of `setResourceAreaColumns(...)`, the cells of a `ComponentResourceAreaColumn` show the new components.** Before, the cells stayed empty after `refresh(resource)` and `refreshAll()`, and kept showing the old components after a new call of `setResourceAreaColumns(...)`.
 - **After the resource columns are set again in a different order, each component shows under its own column header.** Before, a component could show under the header of another component column.
+- **`refresh(resource)` and `refreshAll()` take effect right away.** Before, they did their work only just before the response to the browser. A resource removed after `refresh(resource)` in the same request could then get a new component, and the `IllegalStateException` that `refresh(resource)` and `refreshAll()` throw when a callback returns null or an already attached component did not reach your code.
+- **`getComponents()` returns a copy instead of a live view, because `refresh(resource)` now changes the components right away.** You can call `refresh(resource)` while you iterate over the map. If your code kept the map to see later changes, call `getComponents()` again instead.
+- **A `ComponentResourceAreaColumn` marked with `withGroup(true)` is rejected.** `setResourceAreaColumns(...)` throws an `IllegalArgumentException`. Before, such a column caused a script error in the browser. Remove `withGroup(true)` from component columns.
 
-Your code needs no change.
+Your code needs no change, unless it keeps the map of `getComponents()` to see later changes or marks a component column with `withGroup(true)`.
 
 ## 6.5.2 — FullCalendar and its model are Java-serializable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
