@@ -26,6 +26,19 @@ This page gives you an overview of the major changes that came with the release 
 
 Your code needs no change, unless it keeps the map of `getComponents()` to see later changes or marks a component column with `withGroup(true)`.
 
+### Options set while the calendar is detached ([#498](https://github.com/stefanuebe/vaadin-fullcalendar/issues/498))
+
+- **An option set while the calendar is detached keeps its value when the calendar is attached again.** Before, if the option was also set while the calendar was attached, that older value came back on the attach.
+
+Your code needs no change.
+
+### Calendar after a page reload ([#499](https://github.com/stefanuebe/vaadin-fullcalendar/issues/499), [#503](https://github.com/stefanuebe/vaadin-fullcalendar/issues/503))
+
+A calendar in a view with `@PreserveOnRefresh` now keeps its view, its date, the options set after the first attach, its client-side event sources and, for a scheduler, its resources after the browser page is reloaded. Your code needs no change.
+
+- **The view, the date, the options and the entries of the client-side event sources are back.** Before, the calendar showed the initial view and the initial date again, options set after the first attach were lost, and the entries of its client-side event sources were missing.
+- **A scheduler shows its resources.** Before, it showed no resources, so the components of a `ComponentResourceAreaColumn` did not show either.
+
 ## 6.5.2 — FullCalendar and its model are Java-serializable ([#239](https://github.com/stefanuebe/vaadin-fullcalendar/issues/239))
 
 - **Views with a `FullCalendar` survive session passivation and cluster replication.** Since 6.5.0 the component held a lock object that is not serializable, so the servlet container could not write the session out and failed with a `NotSerializableException`. The lock is removed: all access to a Vaadin component already runs under the `VaadinSession` lock. These types now implement `Serializable`: `EntryProvider`, `ClientSideValue` (which covers all views, enums and time zones), `Entry`, `RRule`, `RecurringTime`, `Resource`, `BusinessHours`, `ResourceAreaColumn`, `ClientSideEventSource` (`JsonFeed`, `ICalendar`, `GoogleCalendar`) and `Draggable`. If you subclass `Entry` or `Resource`, or write your own `EntryProvider`, your own fields must be serializable or `transient`. This is the backport of the fixes in 7.2.2 and 7.2.3.

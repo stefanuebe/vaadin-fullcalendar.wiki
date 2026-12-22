@@ -67,6 +67,9 @@
 
 **6.5.3**
 - fixed the end of an all-day entry without end on the 25-hour DST day (#274) — backport of the 7.3.0 fix
+- fixed components in resource columns: removed with their resource, shown again after a refresh, under their own column header; component columns marked as group are rejected; `getComponents()` returns a copy (#490, #491, #492)
+- fixed an option set while the calendar is detached falling back to its older value on the next attach (#498)
+- fixed a calendar in a view with `@PreserveOnRefresh` losing its view, date, options, client-side event sources and scheduler resources after a page reload (#499, #503)
 
 **6.5.2**
 - fixed `FullCalendar` and its model not being Java-serializable, breaking session passivation and cluster replication (#239) — backport of the 7.2.2 and 7.2.3 fixes
