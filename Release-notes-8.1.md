@@ -50,3 +50,7 @@ With 8.1, week views also fetch the entries of one week before and one week afte
 - `refresh(resource)` and `refreshAll()` now take effect right away ([#491](https://github.com/stefanuebe/vaadin-fullcalendar/issues/491)). Previously, they did their work only just before the response to the browser. A resource removed after `refresh(resource)` in the same request could then get a new component, and the `IllegalStateException` that `refresh(resource)` and `refreshAll()` throw when a callback returns null or an already attached component did not reach your code.
 - `getComponents()` now returns a copy instead of a live view, because `refresh(resource)` now changes the components right away. You can call `refresh(resource)` while you iterate over the map. If your code kept the map to see later changes, call `getComponents()` again instead.
 - A `ComponentResourceColumn` marked with `withGroup(true)` is now rejected ([#492](https://github.com/stefanuebe/vaadin-fullcalendar/issues/492)). `setResourceColumns(...)` throws an `IllegalArgumentException`. Previously, such a column caused a script error in the browser. Remove `withGroup(true)` from component columns.
+
+## Scheduler after a page reload ([#499](https://github.com/stefanuebe/vaadin-fullcalendar/issues/499))
+
+A scheduler in a view with `@PreserveOnRefresh` now shows its resources after the browser page is reloaded. Previously, it showed no resources, so the components of a `ComponentResourceColumn` did not show either. Your code needs no change.
